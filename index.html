@@ -8527,7 +8527,7 @@
       home.hidden = !show;
       if (show) {
         home.innerHTML = '<div class="card-row"><h2>🛬 도착 첫 1시간</h2><button class="link-btn" type="button" data-go="arrival">자세히 ›</button></div>' +
-          '<div class="kpi-row mt-10"><div class="kpi"><span>숙소 도착</span><b>' + zoneClock(c.arriveLodge, c.zone) + '</b></div><div class="kpi"><span>체크인</span><b>' + (c.checkin ? zoneClock(c.checkin, c.zone) : '—') + '</b></div><div class="kpi"><span>짐 공백</span><b class="' + (c.gap >= 45 * MIN ? 'bad' : 'good') + '">' + (c.gap >= 45 * MIN ? dur(c.gap / MIN) : '없음') + '</b></div><div class="kpi"><span>막차</span><b class="' + (c.missed ? 'bad' : 'good') + '">' + (c.missed ? '택시' : '가능') + '</b></div></div>' +
+          '<div class="kpi-row mt-10"><div class="kpi"><span>숙소 도착</span><b>' + zoneClock(c.arriveLodge, c.zone) + '</b></div><div class="kpi"><span>체크인</span><b>' + (c.checkin ? zoneClock(c.checkin, c.zone) : '—') + '</b></div><div class="kpi"><span>짐 공백</span><b class="' + (c.gap >= 45 * MIN ? 'bad' : 'good') + '">' + (c.gap >= 45 * MIN ? dur(c.gap / MIN) : '없음') + '</b></div><div class="kpi"><span>막차</span><b class="' + (c.missed ? 'bad' : 'good') + '">' + (c.mode === 'taxi' ? '택시 이용' : c.missed ? '택시 필요' : '가능') + '</b></div></div>' +
           '<p class="bud-meta mt-8">' + escapeHtml(v10.arr.airport) + ' ' + escapeHtml(v10.arr.date) + ' ' + escapeHtml(v10.arr.time) + ' 착륙 · ' + escapeHtml(v10.arr.lodge || '숙소 미입력') + '</p>';
       }
     }
