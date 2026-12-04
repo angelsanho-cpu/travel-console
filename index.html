@@ -3135,7 +3135,7 @@
   const TABS = $$('.tab');
   const state = Object.assign(
     { flight: 'NRT', layover: 'DOH', seatPref: 'shade', dayView: 'j', stay: 'TYO', pouch: false, theme: 'auto',
-      disrupt: 'DELAY60', medFilter: 'all', b9Pick: 'keep', counts: [] },
+      disrupt: 'DELAY60', medFilter: 'all', b9Pick: null, counts: [] },
     store.getJSON('state', {})
   );
   function saveState() { store.setJSON('state', state); }
@@ -4574,7 +4574,10 @@
     const plans = [b9Plan(items, B, 'keep')];
     if (B.reorder) { plans.push(b9Plan(items, B, 'compress')); plans.push(b9Plan(items, B, 'core')); }
     plans.sort((a, b) => b.score - a.score);
-    const pick = plans[0];
+    /* 사용자가 ‘이 안으로 확정’을 누른 안이 있으면 그 안을 기준으로 보여 준다 */
+    const chosen = state.b9Pick ? plans.find(p => p.mode === state.b9Pick) : null;
+    const pick = chosen || plans[0];
+    const ordered = chosen ? [chosen].concat(plans.filter(p => p !== chosen)) : plans;
     b9State = { B: B, plans: plans, pick: pick };
 
     const remain = Math.max(0, items.filter(it => it.t + it.dur > B.at).length);
@@ -4600,10 +4603,10 @@
       : '<b>위약금 위험 없음</b> · 예약·마감 일정은 모두 살아 있습니다. 대신 이동 시간·체력 여유를 확인하세요.';
 
     const labelOf = { keep: '순서 유지', compress: '압축', core: '핵심만' };
-    $('#b9Plans').innerHTML = plans.map((p, idx) => {
+    $('#b9Plans').innerHTML = ordered.map((p, idx) => {
       const isPick = p === pick;
       return '<article class="replan' + (isPick ? ' is-pick' : '') + '">' +
-        '<h4>' + (idx === 0 ? '★ ' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">추천</span>' : '') + '</h4>' +
+        '<h4>' + (isPick ? '★ ' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">' + (chosen ? '확정' : '추천') + '</span>' : '') + '</h4>' +
         '<div class="big">' + p.kept.length + '개 <span style="font-size:10px;font-weight:700;color:var(--muted)">· 끝 ' + clockAt(p.end) + '</span></div>' +
         '<div class="mini-bar" aria-hidden="true"><span style="width:' + (remain ? (p.kept.length / remain * 100) : 0) + '%"></span></div>' +
         '<ul>' + p.kept.map(k => '<li class="kept">' + clockAt(k.start) + ' ' + escapeHtml(k.title) + '</li>').join('') +
@@ -4612,7 +4615,12 @@
         '<button class="btn btn-sm ' + (isPick ? 'btn-soft' : 'btn-ghost') + ' pick" type="button" data-b9mode="' + p.mode + '">' + (isPick ? '이 안으로 확정' : '이 안 보기') + '</button>' +
         '</article>';
     }).join('');
-    $$('#b9Plans [data-b9mode]').forEach(b => b.addEventListener('click', () => { state.b9Pick = b.dataset.b9mode; saveState(); toast(labelOf[b.dataset.b9mode] + ' 안을 골랐습니다'); }));
+    $$('#b9Plans [data-b9mode]').forEach(b => b.addEventListener('click', () => {
+      const mode = b.dataset.b9mode, same = state.b9Pick === mode;
+      state.b9Pick = same ? null : mode; saveState();
+      toast(same ? '자동 추천으로 돌렸습니다' : labelOf[mode] + ' 안으로 확정했습니다');
+      scheduleRender('disrupt');
+    }));
 
     const next = items.filter(it => it.t + it.dur > B.at).sort((a, b) => a.t - b.t)[0];
     const todo = [];
@@ -4810,7 +4818,7 @@
     if (name === 'layover') { setLayoverPreset('DOH'); $$('#pouchCard [data-check]').forEach(b => { b.checked = false; store.del(b.dataset.check); }); updatePouch(); }
     if (name === 'sun') { setSeatPref('shade'); $('#seatLayout').value = '343'; $('#sunDate').value = '2026-12-04'; applySunPreset('CDG'); }
     if (name === 'stay') { $('#stTv').value = 25000; $('#stBf').value = 8000; $('#stLug').value = 15; setStayPreset('TYO'); }
-    if (name === 'disrupt') { state.counts = []; saveState(); renderCounts(); applyB9Preset('DELAY60'); }
+    if (name === 'disrupt') { state.counts = []; state.b9Pick = null; saveState(); renderCounts(); applyB9Preset('DELAY60'); }
     if (name === 'day') {
       store.del('day'); MEDS_JP.forEach(m => store.del('med-' + m.id));
       $('#dayDate').value = '2026-12-06'; $('#dayCity').value = DAY_DEFAULT.city; $('#dayPrep').value = DAY_DEFAULT.prep;
