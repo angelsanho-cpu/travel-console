@@ -8376,8 +8376,8 @@
           bars.push('<button type="button" class="tl-bar stay" data-tlvid="' + escapeHtml(v.id) + '" title="' + escapeHtml(v.title) + '">🏨 ' + escapeHtml(v.title) + '</button>');
         } else {
           const m = toMin(v.st, null);
-          const left = m == null ? 0 : Math.min(96, m / 1440 * 100);
           const w = v.type === 'flight' ? 26 : v.type === 'bus' || v.type === 'train' ? 18 : 22;
+          const left = m == null ? 0 : Math.min(100 - w, m / 1440 * 100);
           const cls = MOVE_TYPES.indexOf(v.type) >= 0 ? (v.type === 'flight' ? 'flight' : v.type) : 'etc';
           bars.push('<button type="button" class="tl-bar ' + cls + '" data-tlvid="' + escapeHtml(v.id) + '" style="left:' + left.toFixed(1) + '%;width:' + w + '%" title="' + escapeHtml(v.title) + '">' + VTYPES[v.type].ico + ' ' + escapeHtml(v.title) + '</button>');
         }
