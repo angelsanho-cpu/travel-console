@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070f1c" media="(prefers-color-scheme: dark)">
+<title>파워J 여행 콘솔 v0.1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7490'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui' font-size='34' font-weight='800' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+  /* =====================================================================
+     파워J 여행 콘솔 v0.1 — 단일 파일, 외부 요청 0
+     - 모바일 390px 우선, 넓은 화면 2단 그리드
+     - 라이트/다크 자동, safe-area 하단 여백
+     - alert/confirm/prompt 없음
+     ===================================================================== */
+  :root {
+    color-scheme: light;
+    --bg: #f2f5f9;
+    --bg-2: #e7eef7;
+    --surface: #ffffff;
+    --surface-2: #f7f9fc;
+    --surface-3: #edf2f8;
+    --text: #0f1b2d;
+    --text-2: #334155;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --line-2: #c8d4e3;
+    --brand: #0e7490;
+    --brand-2: #0891b2;
+    --brand-soft: #e0f2fe;
+    --good: #047857;
+    --good-soft: #d1fae5;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --bad: #b91c1c;
+    --bad-soft: #fee2e2;
+    --info: #1d4ed8;
+    --info-soft: #dbeafe;
+    --sun: #f59e0b;
+    --sun-soft: #fef3c7;
+    --shade: #0284c7;
+    --shade-soft: #e0f2fe;
+    --accent: #0e7490;
+    --accent-soft: #e0f2fe;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 2px rgba(15, 27, 45, .04), 0 14px 34px -22px rgba(15, 27, 45, .28);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #070f1c;
+      --bg-2: #0b1626;
+      --surface: #0f1c2e;
+      --surface-2: #132238;
+      --surface-3: #182a44;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --line: #24344b;
+      --line-2: #354962;
+      --brand: #22d3ee;
+      --brand-2: #67e8f9;
+      --brand-soft: rgba(34, 211, 238, .12);
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, .13);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, .13);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, .13);
+      --info: #93c5fd;
+      --info-soft: rgba(147, 197, 253, .13);
+      --sun: #fbbf24;
+      --sun-soft: rgba(251, 191, 36, .14);
+      --shade: #38bdf8;
+      --shade-soft: rgba(56, 189, 248, .14);
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, .12);
+      --shadow: 0 1px 0 rgba(255, 255, 255, .03), 0 18px 40px -24px rgba(0, 0, 0, .85);
+    }
+  }
+  /* 패널별 액센트 */
+  #panel-flight { --accent: #0e7490; --accent-soft: #e0f2fe; }
+  #panel-layover { --accent: #1d4ed8; --accent-soft: #dbeafe; }
+  #panel-sun { --accent: #b45309; --accent-soft: #fef3c7; }
+  #panel-day { --accent: #047857; --accent-soft: #d1fae5; }
+  @media (prefers-color-scheme: dark) {
+    #panel-flight { --accent: #22d3ee; --accent-soft: rgba(34, 211, 238, .12); }
+    #panel-layover { --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, .13); }
+    #panel-sun { --accent: #fbbf24; --accent-soft: rgba(251, 191, 36, .13); }
+    #panel-day { --accent: #34d399; --accent-soft: rgba(52, 211, 153, .13); }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { max-width: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 520px at 8% -8%, var(--bg-2), transparent 70%),
+      var(--bg);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [hidden] { display: none !important; }
+  h1, h2, h3, h4, p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .skip {
+    position: absolute; left: -9999px; top: 8px; z-index: 100;
+    background: var(--surface); padding: 8px 12px; border-radius: 8px;
+  }
+  .skip:focus { left: 8px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+  @media (min-width: 640px) { .wrap { padding: 0 20px; } }
+
+  /* ---------- 헤더 ---------- */
+  .app-head {
+    padding: 18px 0 12px;
+  }
+  .brand-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 44px; height: 44px; flex: 0 0 44px;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, var(--brand), #155e75);
+    color: #fff; font-weight: 900; font-size: 23px; letter-spacing: -.04em;
+    box-shadow: 0 8px 18px -10px rgba(14, 116, 144, .8);
+  }
+  .brand h1 {
+    font-size: clamp(19px, 3.6vw, 25px);
+    line-height: 1.2; letter-spacing: -.035em; font-weight: 900;
+  }
+  .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: -.01em; }
+  .head-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .live-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; color: var(--text-2);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 5px 9px; border-radius: 999px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--good); box-shadow: 0 0 0 3px var(--good-soft);
+  }
+  .ver {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 5px 8px; border-radius: 999px; letter-spacing: .04em;
+  }
+
+  /* ---------- 탭 바 ---------- */
+  .tabbar-wrap {
+    position: sticky; top: 0; z-index: 30;
+    padding: 6px 0 10px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.15);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  }
+  @supports not (background: color-mix(in srgb, red, blue)) {
+    .tabbar-wrap { background: var(--bg); }
+  }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px; padding: 5px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow);
+  }
+  .tab {
+    appearance: none; border: 0; background: transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1px; min-width: 0; min-height: 58px;
+    padding: 7px 3px; border-radius: 12px;
+    color: var(--muted); line-height: 1.15;
+    transition: background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .tab .ti { font-size: 18px; line-height: 1.1; }
+  .tab .tl { font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+  .tab .ts { font-family: var(--mono); font-size: 9px; font-weight: 700; opacity: .7; letter-spacing: .02em; }
+  .tab.is-active {
+    background: var(--accent-soft); color: var(--accent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+  .tab.is-active .ts { opacity: 1; }
+  .tab:active { transform: scale(.98); }
+  @media (max-width: 359px) {
+    .tab .ts { display: none; }
+    .tab .tl { font-size: 10.5px; }
+  }
+
+  /* ---------- 패널/히어로 ---------- */
+  main { padding-top: 4px; }
+  .panel { animation: panelIn .28s ease both; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .panel { animation: none; }
+    * { scroll-behavior: auto !important; }
+  }
+  .panel-hero {
+    padding: 18px 2px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 11.5px; font-weight: 800; letter-spacing: .06em;
+    color: var(--accent); text-transform: uppercase;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .eyebrow .sub { color: var(--muted); font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .panel-hero h2 {
+    font-size: clamp(24px, 5.4vw, 38px);
+    line-height: 1.18; letter-spacing: -.045em; font-weight: 900;
+    max-width: 760px; text-wrap: balance;
+  }
+  .panel-hero h2 em { font-style: normal; color: var(--accent); }
+  .panel-hero > p { color: var(--text-2); font-size: 14px; max-width: 660px; }
+  @media (min-width: 640px) { .panel-hero > p { font-size: 15px; } }
+
+  /* ---------- 공통 카드/그리드 ---------- */
+  .layout-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+  .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .input-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .result-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  @media (min-width: 900px) {
+    .layout-2 { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 20px; }
+    .layout-2.wide-right { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  @media (min-width: 640px) { .card { padding: 18px; } }
+  .card + .card { margin-top: 0; }
+  .card-title, .card h2 {
+    font-size: 16px; font-weight: 900; letter-spacing: -.025em;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .card h2 .badge { font-weight: 800; }
+  .card-sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .section-gap { margin-top: 14px; }
+  .card .divider { height: 1px; background: var(--line); margin: 14px 0; border: 0; }
+
+  /* ---------- 배지/칩 ---------- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 800; line-height: 1.35;
+    padding: 3px 8px; border-radius: 999px;
+    border: 1px solid transparent; white-space: nowrap;
+    vertical-align: middle;
+  }
+  .t-good { color: var(--good); background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 22%, transparent); }
+  .t-warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+  .t-bad { color: var(--bad); background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 22%, transparent); }
+  .t-info { color: var(--info); background: var(--info-soft); border-color: color-mix(in srgb, var(--info) 22%, transparent); }
+  .t-muted { color: var(--muted); background: var(--surface-3); border-color: var(--line); }
+  .t-accent { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .t-sun { color: #7c2d12; background: var(--sun-soft); border-color: color-mix(in srgb, var(--sun) 30%, transparent); }
+  .t-shade { color: #075985; background: var(--shade-soft); border-color: color-mix(in srgb, var(--shade) 26%, transparent); }
+  @media (prefers-color-scheme: dark) {
+    .t-sun { color: #fde68a; }
+    .t-shade { color: #bae6fd; }
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    appearance: none; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--text-2);
+    padding: 8px 11px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: -.01em;
+    min-height: 38px; display: inline-flex; align-items: center; gap: 5px;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--line-2); }
+  .chip.is-active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+    box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip.is-active { color: #06141f; }
+  }
+  .chip .code { font-family: var(--mono); font-size: 10px; opacity: .72; font-weight: 700; }
+
+  /* ---------- 폼 ---------- */
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field-label, .field > span:first-child {
+    font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em;
+  }
+  .field input, .field select, .num-input {
+    width: 100%; min-width: 0; height: 44px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--surface-2); color: var(--text);
+    padding: 0 11px; font-size: 16px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .field select { padding-right: 6px; font-size: 15px; }
+  .field input:focus, .field select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field-row.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .field-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .field-row + .field-row { margin-top: 10px; }
+  .field-contact { margin-top: 10px; }
+  .hint { font-size: 11px; color: var(--muted); }
+  .hint b { color: var(--text-2); }
+  .inline-value { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; }
+
+  .stepper {
+    display: flex; align-items: center; gap: 0;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--surface-2); overflow: hidden; min-height: 44px;
+  }
+  .stepper .st-label {
+    padding: 0 10px; font-size: 11.5px; font-weight: 800; color: var(--muted);
+    white-space: nowrap;
+  }
+  .stepper button {
+    appearance: none; border: 0; background: transparent;
+    width: 38px; height: 42px; font-size: 20px; font-weight: 800;
+    color: var(--accent); flex: 0 0 38px;
+  }
+  .stepper button:active { background: var(--accent-soft); }
+  .stepper input {
+    width: 42px; min-width: 0; border: 0; background: transparent;
+    text-align: center; font-size: 16px; font-weight: 900;
+    font-variant-numeric: tabular-nums; -moz-appearance: textfield;
+  }
+  .stepper input::-webkit-outer-spin-button,
+  .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; min-height: 44px; padding: 0 2px;
+    font-size: 12.5px; font-weight: 800; color: var(--text-2);
+    position: relative; cursor: pointer;
+  }
+  .switch-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch-track {
+    width: 44px; height: 26px; flex: 0 0 44px; border-radius: 999px;
+    background: var(--line-2); position: relative; transition: background .15s ease;
+  }
+  .switch-track::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transition: transform .15s ease;
+  }
+  .switch-input:checked + .switch-track { background: var(--accent); }
+  .switch-input:checked + .switch-track::after { transform: translateX(18px); }
+  .switch-input:focus-visible + .switch-track { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .seg {
+    display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    gap: 3px; padding: 3px; border-radius: 12px;
+    background: var(--surface-3); border: 1px solid var(--line);
+    width: 100%;
+  }
+  .seg button {
+    appearance: none; border: 0; background: transparent;
+    color: var(--muted); font-size: 12.5px; font-weight: 800;
+    padding: 8px 9px; border-radius: 9px; min-height: 36px;
+    white-space: nowrap; letter-spacing: -.02em;
+  }
+  .seg button.is-active {
+    background: var(--surface); color: var(--accent);
+    box-shadow: 0 1px 3px rgba(15, 27, 45, .12), inset 0 0 0 1px var(--line);
+  }
+
+  details.adv {
+    margin-top: 12px; border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv > summary {
+    cursor: pointer; list-style: none;
+    font-size: 12px; font-weight: 800; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 30px;
+  }
+  details.adv > summary::-webkit-details-marker { display: none; }
+  details.adv > summary::before { content: "▸"; color: var(--accent); margin-right: 2px; }
+  details.adv[open] > summary::before { content: "▾"; }
+  details.adv > summary .sum-val { font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 600; }
+  details.adv .adv-body { padding-top: 10px; }
+
+  /* ---------- 판정 카드 ---------- */
+  .verdict {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 22px;
+    background:
+      radial-gradient(420px 180px at 100% 0%, var(--accent-soft), transparent 70%),
+      linear-gradient(135deg, var(--surface), var(--surface-2));
+    padding: 18px 18px 18px 22px;
+    box-shadow: var(--shadow);
+  }
+  .verdict::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: var(--accent);
+  }
+  .verdict.is-good::before { background: var(--good); }
+  .verdict.is-warn::before { background: var(--warn); }
+  .verdict.is-bad::before { background: var(--bad); }
+  .v-eyebrow {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    font-size: 10.5px; font-weight: 900; letter-spacing: .1em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .v-eyebrow .tag {
+    color: var(--accent); background: var(--accent-soft);
+    padding: 2px 7px; border-radius: 999px; letter-spacing: .04em;
+  }
+  .verdict h2 {
+    margin: 7px 0 6px;
+    font-size: clamp(21px, 4.5vw, 31px);
+    line-height: 1.22; letter-spacing: -.045em; font-weight: 900;
+    text-wrap: balance;
+  }
+  .verdict h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .verdict h2 .small { font-size: .62em; font-weight: 800; color: var(--muted); }
+  .verdict p { color: var(--text-2); font-size: 13px; max-width: 720px; }
+  .verdict .v-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .v-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 11px; font-size: 11.5px; color: var(--muted); }
+  .v-foot b { color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px;
+    min-width: 0; box-shadow: var(--shadow);
+  }
+  .stat .k { font-size: 10.5px; font-weight: 800; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .stat .v {
+    font-size: clamp(19px, 4.2vw, 26px); font-weight: 900; letter-spacing: -.04em;
+    margin-top: 3px; font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere; line-height: 1.12;
+  }
+  .stat .s { font-size: 10.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat.accent { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 24%, transparent); }
+  .stat.accent .v { color: var(--accent); }
+
+  /* ---------- 항공 비교 ---------- */
+  .shared-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 560px) and (max-width: 899px) { .shared-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .shared-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 12px; }
+  @media (min-width: 720px) and (max-width: 899px) { .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .plan-card {
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--surface-2); padding: 13px;
+    min-width: 0;
+  }
+  .plan-card.is-a { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--warn) 65%, transparent); }
+  .plan-card.is-b { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--good) 65%, transparent); }
+  .plan-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+  .plan-key {
+    width: 32px; height: 32px; flex: 0 0 32px; border-radius: 10px;
+    display: grid; place-items: center; font-weight: 900; font-size: 15px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .plan-card.is-a .plan-key { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+  .plan-card.is-b .plan-key { color: var(--good); background: var(--good-soft); border-color: transparent; }
+  .plan-head h3 { font-size: 14px; font-weight: 900; letter-spacing: -.02em; }
+  .plan-head p { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .plan-head .badge { margin-left: auto; }
+  .plan-card .field input { height: 40px; font-size: 15px; }
+  .plan-card .field-row { gap: 7px; }
+  .plan-card .switch-row { min-height: 40px; font-size: 11.5px; }
+  .plan-card .switch-track { width: 38px; flex-basis: 38px; height: 23px; }
+  .plan-card .switch-track::after { width: 17px; height: 17px; }
+  .plan-card .switch-input:checked + .switch-track::after { transform: translateX(15px); }
+  .plan-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+
+  .result-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  @media (min-width: 640px) and (max-width: 899px) { .result-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .result-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .result-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px; min-width: 0;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .result-card.is-winner { border-color: color-mix(in srgb, var(--good) 40%, var(--line)); box-shadow: 0 0 0 2px var(--good-soft); }
+  .rc-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .rc-head .key { font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--muted); }
+  .rc-head h3 { font-size: 13px; font-weight: 900; }
+  .rc-head .badge { margin-left: auto; }
+  .rc-total {
+    font-size: clamp(24px, 5.4vw, 32px); font-weight: 900; letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere;
+  }
+  .rc-total small { font-size: 10px; font-weight: 800; color: var(--muted); margin-left: 9px; letter-spacing: 0; }
+  .rc-total .up { color: var(--bad); }
+  .rc-total .down { color: var(--good); }
+  .rc-rows { display: flex; flex-direction: column; gap: 4px; }
+  .rc-row { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--text-2); }
+  .rc-row b { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 800; }
+  .rc-row.time { padding-top: 5px; border-top: 1px dashed var(--line); color: var(--muted); }
+  .rc-row.time b { color: var(--text-2); }
+  .stack-bar {
+    display: flex; height: 11px; border-radius: 999px; overflow: hidden;
+    background: var(--surface-3); border: 1px solid var(--line);
+  }
+  .stack-bar span { display: block; height: 100%; min-width: 0; }
+  .seg-ticket { background: #0e7490; }
+  .seg-bag { background: #7c3aed; }
+  .seg-move { background: #f59e0b; }
+  .seg-time { background: #ef4444; }
+  @media (prefers-color-scheme: dark) {
+    .seg-ticket { background: #22d3ee; }
+    .seg-bag { background: #a78bfa; }
+    .seg-move { background: #fbbf24; }
+    .seg-time { background: #f87171; }
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 10px; color: var(--muted); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .rc-times {
+    background: var(--surface-2); border-radius: 10px; padding: 8px 9px;
+    font-size: 11px; color: var(--text-2); line-height: 1.6;
+  }
+  .rc-times b { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .rc-times .bad { color: var(--bad); font-weight: 900; }
+  .rc-times .ok { color: var(--good); font-weight: 900; }
+  .rc-note { font-size: 10.5px; color: var(--muted); }
+
+  .leave-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px; box-shadow: var(--shadow);
+  }
+  .leave-card h3 { font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+  .leave-big {
+    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    margin-top: 8px; font-size: 13px; color: var(--text-2);
+  }
+  .leave-big strong { font-size: 22px; color: var(--accent); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .leave-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+  .leave-meta div { background: var(--surface-2); border-radius: 9px; padding: 7px 9px; font-size: 10.5px; color: var(--muted); }
+  .leave-meta b { display: block; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .note {
+    font-size: 11px; color: var(--muted); line-height: 1.6;
+    background: var(--surface-2); border-radius: 12px; padding: 10px 12px;
+    border: 1px dashed var(--line);
+  }
+  .note b { color: var(--text-2); }
+  .note.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); color: var(--warn); }
+  .note.bad { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 25%, transparent); color: var(--bad); }
+  .note.good { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 25%, transparent); color: var(--good); }
+
+  .fact-strip {
+    display: flex; flex-wrap: wrap; gap: 5px 9px; align-items: center;
+    margin-top: 9px; padding: 8px 10px;
+    background: var(--surface-2); border: 1px dashed var(--line);
+    border-radius: 10px; font-size: 10.5px; color: var(--text-2);
+  }
+  .fact-strip b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .fact-strip .sep { color: var(--line-2); }
+
+  /* ---------- 경유 타임라인 ---------- */
+  .tl-wrap { margin-top: 12px; }
+  .tl-bar {
+    position: relative; display: flex; height: 30px; width: 100%;
+    border-radius: 9px; overflow: hidden;
+    background: var(--surface-3); border: 1px solid var(--line);
+  }
+  .tl-seg { height: 100%; min-width: 0; }
+  .tl-seg.pre { background: #94a3b8; }
+  .tl-seg.move { background: #60a5fa; }
+  .tl-seg.city { background: #34d399; }
+  .tl-seg.form { background: #fbbf24; }
+  .tl-seg.buf { background: #cbd5e1; }
+  @media (prefers-color-scheme: dark) {
+    .tl-seg.pre { background: #475569; }
+    .tl-seg.move { background: #3b82f6; }
+    .tl-seg.city { background: #10b981; }
+    .tl-seg.form { background: #f59e0b; }
+    .tl-seg.buf { background: #334155; }
+  }
+  .tl-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, .55) 1px, transparent 1px);
+    background-size: calc(100% / var(--cells, 18)) 100%;
+    opacity: .55;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tl-grid { background-image: linear-gradient(to right, rgba(0, 0, 0, .45) 1px, transparent 1px); }
+  }
+  .tl-axis {
+    display: flex; justify-content: space-between; gap: 6px;
+    margin-top: 5px; font-family: var(--mono); font-size: 9.5px; color: var(--muted);
+  }
+  .tl-legend { display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: 8px; font-size: 10px; color: var(--muted); }
+  .tl-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .key-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+  @media (min-width: 560px) { .key-times { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .key-times { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .kt {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 9px; min-width: 0;
+  }
+  .kt .k { font-size: 9.5px; color: var(--muted); font-weight: 800; }
+  .kt .v { font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .kt .s { font-size: 9.5px; color: var(--muted); }
+  .kt.hot { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 22%, transparent); }
+  .kt.hot .v { color: var(--warn); }
+
+  /* ---------- 샤워 카드 ---------- */
+  .shower-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+  @media (min-width: 700px) { .shower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .shower-card {
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--surface-2); padding: 12px; min-width: 0;
+  }
+  .shower-card .sc-head { display: flex; align-items: flex-start; gap: 8px; }
+  .shower-card h3 { font-size: 13px; font-weight: 900; line-height: 1.35; }
+  .shower-card .sc-loc { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .shower-card .badge { margin-left: auto; }
+  .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 10px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .spec { background: var(--surface); padding: 6px 8px; min-width: 0; }
+  .spec .k { font-size: 9px; color: var(--muted); font-weight: 800; }
+  .spec .v { font-size: 11.5px; font-weight: 800; margin-top: 1px; overflow-wrap: anywhere; }
+  .spec .v.warn { color: var(--warn); }
+  .spec .v.good { color: var(--good); }
+
+  /* ---------- 체크리스트 ---------- */
+  .tour-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tour-head p { font-size: 12px; color: var(--muted); margin-top: 3px; max-width: 560px; }
+  .switch-btn {
+    appearance: none; border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--text-2);
+    border-radius: 999px; padding: 7px 11px 7px 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 800; min-height: 42px;
+  }
+  .switch-btn .switch-track { pointer-events: none; }
+  .switch-btn[aria-checked="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); }
+  .switch-btn[aria-checked="true"] .switch-track { background: var(--accent); }
+  .switch-btn[aria-checked="true"] .switch-track::after { transform: translateX(18px); }
+  .pouch-progress {
+    display: flex; align-items: center; gap: 9px; margin: 13px 0 12px;
+    font-size: 11px; color: var(--muted); font-weight: 800;
+  }
+  .pouch-progress .track { flex: 1; height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .pouch-progress .fill { height: 100%; width: 0%; background: var(--accent); transition: width .2s ease; }
+  .pouch-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  @media (min-width: 780px) { .pouch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pouch-col { border: 1px solid var(--line); border-radius: 14px; padding: 11px; background: var(--surface-2); min-width: 0; }
+  .pouch-col.cabin { border-color: color-mix(in srgb, var(--info) 28%, var(--line)); }
+  .pouch-col.checked { border-color: color-mix(in srgb, var(--warn) 28%, var(--line)); }
+  .pouch-col h3 { font-size: 12.5px; font-weight: 900; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pouch-col h3 .badge { margin-left: auto; }
+  .check {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 7px 2px; min-height: 40px;
+    font-size: 12px; line-height: 1.45; color: var(--text-2);
+    border-bottom: 1px dashed var(--line); cursor: pointer;
+  }
+  .check:last-of-type { border-bottom: 0; }
+  .check input {
+    appearance: none; width: 20px; height: 20px; flex: 0 0 20px;
+    margin: 0; border: 1.5px solid var(--line-2); border-radius: 6px;
+    background: var(--surface); position: relative; cursor: pointer;
+  }
+  .check input:checked { background: var(--accent); border-color: var(--accent); }
+  .check input:checked::after {
+    content: "✓"; position: absolute; inset: 0;
+    display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 900;
+  }
+  @media (prefers-color-scheme: dark) { .check input:checked::after { color: #06141f; } }
+  .check span { min-width: 0; }
+  .check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-2); }
+
+  /* ---------- 좌석/햇빛 ---------- */
+  .sun-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 11px; }
+  .sun-bar-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 11px; }
+  .sun-bar-row .label { font-weight: 900; color: var(--text-2); }
+  .sun-bar-row .track { height: 15px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; }
+  .sun-bar-row .fill { height: 100%; border-radius: 999px; }
+  .sun-bar-row .fill.sun { background: linear-gradient(90deg, #fbbf24, #f97316); }
+  .sun-bar-row .fill.shade { background: linear-gradient(90deg, #7dd3fc, #0284c7); }
+  .sun-bar-row .val { font-family: var(--mono); font-size: 10.5px; font-weight: 800; min-width: 58px; text-align: right; color: var(--text-2); }
+
+  .plane {
+    margin: 12px auto 0; max-width: 340px; width: 100%;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 28px 28px 18px 18px; padding: 11px 9px 13px;
+    position: relative;
+  }
+  .plane-nose {
+    text-align: center; font-size: 15px; color: var(--muted);
+    padding-bottom: 6px; border-bottom: 1px dashed var(--line); margin-bottom: 8px;
+  }
+  .seatmap {
+    display: grid;
+    grid-template-columns: 17px repeat(3, minmax(0, 1fr)) 7px repeat(4, minmax(0, 1fr)) 7px repeat(3, minmax(0, 1fr));
+    gap: 3px; align-items: center;
+  }
+  .seat {
+    aspect-ratio: 1 / 1.08; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 5px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted);
+    font-family: var(--mono); font-size: 8.5px; font-weight: 700;
+  }
+  .seat.head { background: transparent; border: 0; color: var(--muted); font-size: 8px; aspect-ratio: auto; padding-bottom: 2px; }
+  .seat.rowno { background: transparent; border: 0; color: var(--muted); font-size: 8px; }
+  .seat.aisle { background: transparent; border: 0; }
+  .seat.window-sun { background: linear-gradient(180deg, #fde68a, #f59e0b); border-color: #f59e0b; color: #451a03; font-weight: 900; }
+  .seat.window-shade { background: linear-gradient(180deg, #bae6fd, #38bdf8); border-color: #38bdf8; color: #082f49; font-weight: 900; }
+  .seat.window-neutral { border-style: dashed; }
+  .seat.rec { outline: 2.5px solid var(--accent); outline-offset: 1px; position: relative; z-index: 1; }
+  .seat.rec::after {
+    content: "★"; position: absolute; top: -6px; right: -3px;
+    font-size: 9px; color: var(--accent); text-shadow: 0 1px 0 var(--surface);
+  }
+  .seat-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 9px; font-size: 9.5px; color: var(--muted); }
+  .seat-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .seat-legend .sun { background: #f59e0b; }
+  .seat-legend .shade { background: #38bdf8; }
+  .seat-legend .rec { background: var(--surface); outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .bin-wrap { margin-top: 11px; }
+  .bin-label { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--muted); margin: 7px 0 4px; }
+  .bin-row { display: grid; gap: 2px; width: 100%; }
+  .bin {
+    height: 15px; border-radius: 3px; background: var(--surface-3);
+    border: 1px solid transparent; min-width: 0;
+  }
+  .bin.l { background: rgba(245, 158, 11, .18); }
+  .bin.l.on { background: #f59e0b; border-color: #d97706; }
+  .bin.r { background: rgba(14, 165, 233, .16); }
+  .bin.r.on { background: #0ea5e9; border-color: #0284c7; }
+  .bin-axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 3px; }
+
+  /* ---------- 시차 ---------- */
+  .jet-summary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .jl-rules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 11px; }
+  @media (min-width: 520px) { .jl-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .jl-rule {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 9px 10px; min-width: 0;
+  }
+  .jl-rule .ic { font-size: 15px; }
+  .jl-rule .k { font-size: 10px; font-weight: 900; color: var(--muted); margin-top: 2px; }
+  .jl-rule .v { font-size: 12px; font-weight: 800; margin-top: 2px; line-height: 1.4; }
+  .jl-rule .s { font-family: var(--mono); font-size: 9.5px; color: var(--accent); margin-top: 2px; }
+
+  .hour-rows { display: flex; flex-direction: column; margin-top: 11px; border-top: 1px solid var(--line); }
+  .hour-row {
+    display: grid; grid-template-columns: 78px minmax(0, 1fr);
+    gap: 9px; padding: 7px 0; border-bottom: 1px solid var(--line);
+    font-size: 11.5px; align-items: start;
+  }
+  .hour-row .t { font-family: var(--mono); font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .hour-row .t b { display: block; color: var(--text-2); font-size: 10.5px; }
+  .hour-row .a { color: var(--text-2); line-height: 1.5; min-width: 0; }
+  .hour-row.sleep { background: var(--info-soft); border-radius: 8px; padding-left: 7px; padding-right: 7px; }
+  .hour-row.land { background: var(--accent-soft); border-radius: 8px; padding-left: 7px; padding-right: 7px; }
+  .hour-row .flag { display: inline-block; font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px; margin-left: 4px; }
+  .hour-row .flag.no-caf { color: var(--bad); background: var(--bad-soft); }
+  .hour-row .flag.now { color: var(--accent); background: var(--accent-soft); }
+
+  .adapt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  @media (max-width: 520px) { .adapt-grid { grid-template-columns: minmax(0, 1fr); } }
+  .adapt {
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 9px; min-width: 0;
+  }
+  .adapt .d { font-family: var(--mono); font-size: 9px; font-weight: 900; color: var(--accent); letter-spacing: .04em; }
+  .adapt ul { margin: 5px 0 0; padding-left: 13px; font-size: 10.5px; color: var(--text-2); line-height: 1.55; }
+  .adapt li + li { margin-top: 2px; }
+  .pharm-tip { font-size: 12px; color: var(--text-2); line-height: 1.65; }
+  .pharm-tip ul { margin: 7px 0 0; padding-left: 16px; }
+  .pharm-tip li + li { margin-top: 4px; }
+  .disclaimer { margin-top: 9px; font-size: 10px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 7px; }
+
+  /* ---------- 당일 카드 ---------- */
+  .day-toolbar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px; align-items: end; margin-bottom: 14px;
+  }
+  .day-toolbar .field { grid-column: 1; grid-row: 1; width: 100%; }
+  .day-toolbar .badge { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; margin: 0; }
+  .day-toolbar .seg { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; }
+  @media (min-width: 700px) {
+    .day-toolbar { grid-template-columns: 190px minmax(0, 380px) auto; }
+    .day-toolbar .seg { grid-column: 2; grid-row: 1; }
+    .day-toolbar .badge { grid-column: 3; }
+  }
+  .day-timeline { display: flex; flex-direction: column; margin-top: 10px; position: relative; }
+  .dt-row {
+    display: grid; grid-template-columns: 54px 18px minmax(0, 1fr);
+    gap: 7px; align-items: start; min-height: 43px;
+  }
+  .dt-time { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--text-2); padding-top: 4px; text-align: right; }
+  .dt-rail { position: relative; display: flex; justify-content: center; }
+  .dt-rail::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .dt-row:first-child .dt-rail::before { top: 10px; }
+  .dt-row:last-child .dt-rail::before { bottom: calc(100% - 10px); }
+  .dt-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--surface);
+    border: 2px solid var(--accent); margin-top: 5px; position: relative; z-index: 1;
+  }
+  .dt-row.hot .dt-dot { background: var(--warn); border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+  .dt-body { padding: 2px 0 10px; min-width: 0; }
+  .dt-body b { font-size: 12.5px; font-weight: 900; }
+  .dt-body p { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .dt-body .badge { margin-left: 5px; }
+
+  .locker-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 11px; }
+  @media (min-width: 720px) and (max-width: 899px) { .locker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .locker-card {
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--surface-2); padding: 12px; min-width: 0;
+    transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  .locker-card.is-closed { opacity: .72; border-style: dashed; }
+  .locker-card.is-focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .locker-head { display: flex; align-items: flex-start; gap: 8px; }
+  .locker-head h3 { font-size: 13px; font-weight: 900; line-height: 1.35; }
+  .locker-head .badge { margin-left: auto; }
+  .locker-loc { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .locker-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 9px; margin-top: 9px; font-size: 10.5px; color: var(--muted); }
+  .locker-specs b { display: block; color: var(--text); font-size: 11.5px; margin-top: 1px; }
+  .locker-detail { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 10.5px; color: var(--text-2); }
+  .btn {
+    appearance: none; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text);
+    border-radius: 11px; min-height: 42px; padding: 8px 13px;
+    font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-soft { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn-primary { color: #06141f; } }
+  .btn-block { width: 100%; margin-top: 10px; }
+  .btn:active { transform: scale(.99); }
+
+  .food-card .food-head { display: flex; gap: 10px; align-items: flex-start; }
+  .food-pic {
+    width: 56px; height: 56px; flex: 0 0 56px; border-radius: 13px;
+    background:
+      radial-gradient(circle at 35% 35%, #fbbf24 0 18%, transparent 19%),
+      radial-gradient(circle at 65% 55%, #f97316 0 22%, transparent 23%),
+      linear-gradient(145deg, #fef3c7, #fde68a);
+    border: 1px solid var(--line); display: grid; place-items: center; font-size: 25px;
+  }
+  .food-card h3 { font-size: 14px; font-weight: 900; }
+  .food-card .food-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .food-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .food-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  @media (min-width: 480px) { .food-actions { flex-direction: row; } }
+  .food-actions .btn { flex: 1; text-decoration: none; }
+
+  .med-list { display: flex; flex-direction: column; gap: 8px; margin-top: 11px; }
+  .med {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface-2); padding: 10px;
+  }
+  .med.is-checked { border-color: color-mix(in srgb, var(--good) 35%, var(--line)); background: var(--good-soft); }
+  .med-head { display: flex; align-items: flex-start; gap: 8px; }
+  .med-head .badge { flex: 0 0 auto; }
+  .med-head h3 { font-size: 12.5px; font-weight: 900; line-height: 1.35; }
+  .med-head .sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .med-check { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  .med-check input { width: 17px; height: 17px; accent-color: var(--accent); }
+  .med p { font-size: 10.5px; color: var(--text-2); margin-top: 6px; line-height: 1.55; }
+  .med p b { color: var(--text); }
+  .med-progress { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 10.5px; color: var(--muted); font-weight: 800; }
+  .med-progress .track { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; border: 1px solid var(--line); }
+  .med-progress .fill { height: 100%; width: 0; background: var(--good); transition: width .2s ease; }
+
+  /* ---------- P 카드 ---------- */
+  .phone-wrap { display: flex; justify-content: center; padding: 6px 0 10px; }
+  .phone {
+    width: 100%; max-width: 390px;
+    background: var(--surface); border: 1px solid var(--line-2);
+    border-radius: 34px; padding: 12px;
+    box-shadow: 0 30px 60px -30px rgba(15, 27, 45, .45), 0 0 0 7px color-mix(in srgb, var(--text) 7%, transparent);
+  }
+  .phone-screen {
+    border-radius: 24px; overflow: hidden;
+    background: var(--surface-2); border: 1px solid var(--line);
+  }
+  .p-status {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 13px 3px; font-family: var(--mono); font-size: 9.5px; color: var(--muted);
+  }
+  .p-top {
+    padding: 11px 14px 13px;
+    background: linear-gradient(145deg, var(--accent-soft), transparent 85%);
+    border-bottom: 1px solid var(--line);
+  }
+  .p-top .p-date { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .p-top .p-city { font-size: 19px; font-weight: 900; letter-spacing: -.035em; margin-top: 2px; }
+  .p-top .p-now { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 10px; color: var(--accent); font-weight: 800; }
+  .p-hero { padding: 14px; }
+  .p-next-label { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 900; color: var(--muted); letter-spacing: .05em; }
+  .p-time { font-size: 32px; font-weight: 900; letter-spacing: -.055em; font-variant-numeric: tabular-nums; margin-top: 3px; line-height: 1.05; }
+  .p-place { font-size: 19px; font-weight: 900; letter-spacing: -.03em; margin-top: 2px; }
+  .p-move { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .p-actions .btn { min-height: 46px; font-size: 12.5px; }
+  .p-list { padding: 0 14px; }
+  .p-item { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .p-item:last-child { border-bottom: 0; }
+  .p-item .t { font-family: var(--mono); font-size: 12px; font-weight: 900; color: var(--text-2); flex: 0 0 44px; padding-top: 1px; }
+  .p-item .b { min-width: 0; }
+  .p-item .b b { display: block; font-size: 14px; font-weight: 900; }
+  .p-item .b span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .p-prep { margin: 8px 14px 0; padding: 10px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+  .p-prep .k { font-size: 9.5px; font-weight: 900; color: var(--muted); letter-spacing: .04em; }
+  .p-prep .v { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .p-prep .v span { font-size: 12px; background: var(--surface-2); border: 1px solid var(--line); padding: 3px 8px; border-radius: 999px; }
+  .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px 13px; }
+  .p-foot .tiny { font-size: 9px; color: var(--muted); }
+  .p-help { margin: 0 14px 13px; padding: 10px; border-radius: 12px; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent); }
+  .p-help .k { font-size: 9.5px; font-weight: 900; color: var(--warn); }
+  .p-help textarea { width: 100%; margin-top: 5px; min-height: 54px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 7px; font-size: 11px; }
+  .p-help .row { display: flex; gap: 6px; margin-top: 6px; }
+  .p-help .btn { min-height: 36px; font-size: 10.5px; flex: 1; }
+  .p-notes {
+    max-width: 760px; margin: 4px auto 0;
+    display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 9px;
+  }
+  @media (min-width: 700px) { .p-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .p-note { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 11px; }
+  .p-note b { font-size: 11.5px; }
+  .p-note p { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+  /* ---------- 푸터 ---------- */
+  .app-foot { padding: 22px 0 8px; }
+  .foot-card {
+    border-top: 1px solid var(--line); padding-top: 13px;
+    display: flex; flex-direction: column; gap: 5px;
+    font-size: 10.5px; color: var(--muted); line-height: 1.65;
+  }
+  .foot-card b { color: var(--text-2); }
+  .foot-card .foot-row { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+
+  /* 유틸 */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .nowrap { white-space: nowrap; }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="wrap">
+  <header class="app-head">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <div>
+          <h1>파워J 여행 콘솔</h1>
+          <p>돈과 시간이 새는 곳을 미리 지웁니다.</p>
+        </div>
+      </div>
+      <div class="head-chips">
+        <span class="live-chip"><span class="live-dot" aria-hidden="true"></span>오프라인 계산</span>
+        <span class="ver">v0.1 PROTO</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabbar-wrap">
+    <nav class="tabbar" role="tablist" aria-label="여행 콘솔 탭">
+      <button class="tab is-active" id="tabbtn-flight" role="tab" aria-selected="true" aria-controls="panel-flight" data-tab="flight">
+        <span class="ti" aria-hidden="true">✈️</span><span class="tl">항공 총액</span><span class="ts">A1·A2</span>
+      </button>
+      <button class="tab" id="tabbtn-layover" role="tab" aria-selected="false" aria-controls="panel-layover" data-tab="layover" tabindex="-1">
+        <span class="ti" aria-hidden="true">🌏</span><span class="tl">경유·파우치</span><span class="ts">A3·B8</span>
+      </button>
+      <button class="tab" id="tabbtn-sun" role="tab" aria-selected="false" aria-controls="panel-sun" data-tab="sun" tabindex="-1">
+        <span class="ti" aria-hidden="true">☀️</span><span class="tl">햇빛·시차</span><span class="ts">A4</span>
+      </button>
+      <button class="tab" id="tabbtn-day" role="tab" aria-selected="false" aria-controls="panel-day" data-tab="day" tabindex="-1">
+        <span class="ti" aria-hidden="true">🧳</span><span class="tl">당일 카드</span><span class="ts">B6·B7·B10</span>
+      </button>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ============================================================
+         TAB 1 — 항공 진짜 총액 (A1·A2)
+         ============================================================ -->
+    <section class="panel" id="panel-flight" role="tabpanel" aria-labelledby="tabbtn-flight">
+      <div class="panel-hero">
+        <div class="eyebrow"><span class="dot"></span>A1 · A2 <span class="sub">항공 진짜 총액</span></div>
+        <h2>표값이 싼 비행기가<br><em>진짜</em> 싼 비행기는 아닙니다.</h2>
+        <p>도착 시각·막차·0.5박·잃는 시간을 같은 저울에 올립니다. 표값 차이와 실질 총액이 뒤집히는 지점을 숫자로 보세요.</p>
+      </div>
+
+      <div class="verdict" id="flightVerdict" aria-live="polite">
+        <div class="v-eyebrow"><span class="tag">계산 중</span> 실질 총액 비교</div>
+        <h2>두 후보를 불러오는 중…</h2>
+        <p>프리셋이 채워지면 바로 계산됩니다.</p>
+      </div>
+
+      <div class="layout-2 wide-right mt-16">
+        <div class="input-stack">
+          <section class="card" aria-labelledby="flightInputTitle">
+            <h2 id="flightInputTitle">후보 2편 <span class="badge t-muted">프리셋이 채움</span></h2>
+            <p class="card-sub">가격·도착 시각만 바꿔도 아래 판정이 즉시 다시 계산됩니다.</p>
+
+            <div class="field mt-12">
+              <span class="field-label">도착 공항 프리셋</span>
+              <div class="chips" id="airportChips" role="group" aria-label="도착 공항 프리셋">
+                <button class="chip is-active" data-airport="NRT">나리타 <span class="code">NRT</span></button>
+                <button class="chip" data-airport="KIX">간사이 <span class="code">KIX</span></button>
+                <button class="chip" data-airport="BKK">방콕 수완나품 <span class="code">BKK</span></button>
+                <button class="chip" data-airport="DAD">다낭 <span class="code">DAD</span></button>
+                <button class="chip" data-airport="CUSTOM">직접 입력</button>
+              </div>
+              <div class="fact-strip" id="airportFacts"></div>
+            </div>
+
+            <div class="shared-grid">
+              <div class="stepper" aria-label="인원">
+                <span class="st-label">인원</span>
+                <button type="button" data-step="pax" data-dir="-1" aria-label="인원 줄이기">−</button>
+                <input id="pax" type="number" min="1" max="6" step="1" value="2" inputmode="numeric" aria-label="인원 수">
+                <button type="button" data-step="pax" data-dir="1" aria-label="인원 늘리기">+</button>
+              </div>
+              <div class="stepper" aria-label="온전한 날">
+                <span class="st-label">온전한 날</span>
+                <button type="button" data-step="fullDays" data-dir="-1" aria-label="온전한 날 줄이기">−</button>
+                <input id="fullDays" type="number" min="0" max="7" step="1" value="2" inputmode="numeric" aria-label="도착일 이후 온전한 날 수">
+                <button type="button" data-step="fullDays" data-dir="1" aria-label="온전한 날 늘리기">+</button>
+              </div>
+              <label class="field">내 시간가치 (원/h)
+                <input id="timeValue" type="number" min="0" max="200000" step="5000" value="0" inputmode="numeric">
+              </label>
+              <label class="field">연차 1일 가치 (원)
+                <input id="leaveValue" type="number" min="0" max="1000000" step="10000" value="150000" inputmode="numeric">
+              </label>
+            </div>
+
+            <div class="plan-grid">
+              <article class="plan-card is-a" data-plan="a">
+                <div class="plan-head">
+                  <span class="plan-key">A</span>
+                  <div><h3>싼 밤 비행기</h3><p>표값 우선</p></div>
+                  <span class="badge t-warn" id="aBadge">밤 도착</span>
+                </div>
+                <div class="field-row">
+                  <label class="field">항공권 (1인, 원)
+                    <input id="aPrice" type="number" min="0" step="1000" value="189000" inputmode="numeric">
+                  </label>
+                  <label class="field">공항 도착
+                    <input id="aArrive" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="23:10" data-fallback="23:10">
+                  </label>
+                </div>
+                <div class="plan-mini">
+                  <label class="switch-row"><span>위탁 수하물</span>
+                    <input class="switch-input" id="aBag" type="checkbox">
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </label>
+                  <label class="field">연차 사용 (일)
+                    <input id="aLeave" type="number" min="0" max="9" step="1" value="0" inputmode="numeric">
+                  </label>
+                </div>
+                <details class="adv">
+                  <summary>심야 대체·위탁 추가 <span class="sum-val" id="aAdvSum"></span></summary>
+                  <div class="adv-body">
+                    <div class="field-row">
+                      <label class="field">심야 택시 (1대, 원)
+                        <input id="aTaxi" type="number" min="0" step="1000" value="110000" inputmode="numeric">
+                      </label>
+                      <label class="field">0.5박 (1인, 원)
+                        <input id="aHalf" type="number" min="0" step="1000" value="50000" inputmode="numeric">
+                      </label>
+                    </div>
+                    <label class="field field-contact">위탁 미포함 추가 (1인, 원)
+                      <input id="aBagFee" type="number" min="0" step="1000" value="30000" inputmode="numeric">
+                    </label>
+                    <p class="hint">막차를 놓치면 <b>택시 1대</b>와 <b>0.5박 + 첫차</b> 중 싼 쪽을 자동 선택합니다.</p>
+                  </div>
+                </details>
+              </article>
+
+              <article class="plan-card is-b" data-plan="b">
+                <div class="plan-head">
+                  <span class="plan-key">B</span>
+                  <div><h3>낮 비행기</h3><p>시간 우선</p></div>
+                  <span class="badge t-good" id="bBadge">낮 도착</span>
+                </div>
+                <div class="field-row">
+                  <label class="field">항공권 (1인, 원)
+                    <input id="bPrice" type="number" min="0" step="1000" value="249000" inputmode="numeric">
+                  </label>
+                  <label class="field">공항 도착
+                    <input id="bArrive" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="13:30" data-fallback="13:30">
+                  </label>
+                </div>
+                <div class="plan-mini">
+                  <label class="switch-row"><span>위탁 수하물</span>
+                    <input class="switch-input" id="bBag" type="checkbox" checked>
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </label>
+                  <label class="field">연차 사용 (일)
+                    <input id="bLeave" type="number" min="0" max="9" step="1" value="1" inputmode="numeric">
+                  </label>
+                </div>
+                <details class="adv">
+                  <summary>심야 대체·위탁 추가 <span class="sum-val" id="bAdvSum"></span></summary>
+                  <div class="adv-body">
+                    <div class="field-row">
+                      <label class="field">심야 택시 (1대, 원)
+                        <input id="bTaxi" type="number" min="0" step="1000" value="110000" inputmode="numeric">
+                      </label>
+                      <label class="field">0.5박 (1인, 원)
+                        <input id="bHalf" type="number" min="0" step="1000" value="50000" inputmode="numeric">
+                      </label>
+                    </div>
+                    <label class="field field-contact">위탁 미포함 추가 (1인, 원)
+                      <input id="bBagFee" type="number" min="0" step="1000" value="30000" inputmode="numeric">
+                    </label>
+                    <p class="hint">B안이 낮 도착이면 막차가 살아 있어 이동비가 거의 없습니다.</p>
+                  </div>
+                </details>
+              </article>
+            </div>
+
+            <details class="adv">
+              <summary>공항 가정 조절 <span class="sum-val" id="airportAssumpSum"></span></summary>
+              <div class="adv-body">
+                <div class="field-row">
+                  <label class="field">입국심사 (분)
+                    <input id="imm" type="number" min="0" max="180" step="5" value="40" inputmode="numeric">
+                  </label>
+                  <label class="field">수하물 대기 (분)
+                    <input id="bagWait" type="number" min="0" max="180" step="5" value="25" inputmode="numeric">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
+                  <label class="field">공항철도 막차
+                    <input id="lastTrain" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="22:30" data-fallback="22:30">
+                  </label>
+                  <label class="field">공항→숙소 (분)
+                    <input id="transfer" type="number" min="0" max="240" step="5" value="75" inputmode="numeric">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
+                  <label class="field">철도 요금 (1인, 원)
+                    <input id="fare" type="number" min="0" step="500" value="12000" inputmode="numeric">
+                  </label>
+                  <label class="field">도어이탈+세관 (분)
+                    <input id="doorCustoms" type="number" min="0" max="60" step="5" value="20" inputmode="numeric">
+                  </label>
+                </div>
+                <p class="hint">모든 값은 <b>추정 기본값</b>입니다. 공식 통계가 아니므로 내 도착 시간대에 맞게 바꾸세요.</p>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="result-stack">
+          <div class="stat-grid" id="flightStats" aria-live="polite"></div>
+          <div class="result-pair" id="flightResults" aria-live="polite"></div>
+          <div class="leave-card" id="leaveCard" aria-live="polite"></div>
+          <div class="note" id="flightAssumptions"></div>
+        </div>
+      </div>
+
+      <section class="card mt-16">
+        <h2>읽는 법 <span class="badge t-accent">3줄</span></h2>
+        <p class="card-sub">이 화면의 숫자는 ‘결제 화면 금액’이 아니라 ‘침대에 닿을 때까지 나간 돈’입니다.</p>
+        <div class="note mt-12">
+          <b>실질 총액</b> = 표값×인원 + 수하물 + 이동·0.5박 + (잃는 시간 × 내 시간가치).<br>
+          <b>역전</b> = 표값이 비싼 쪽이 실질 총액은 더 싸지는 순간.<br>
+          <b>시간당 비용</b> = 실질 총액 ÷ 현지에서 멀쩡히 쓸 수 있는 시간.
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         TAB 2 — 경유·샤워·파우치 (A3·B8)
+         ============================================================ -->
+    <section class="panel" id="panel-layover" role="tabpanel" aria-labelledby="tabbtn-layover" hidden>
+      <div class="panel-hero">
+        <div class="eyebrow"><span class="dot"></span>A3 · B8 <span class="sub">경유·샤워·파우치</span></div>
+        <h2>경유 9시간, 버리는 시간이 아니라<br><em>쓸 수 있는 시간</em>입니다.</h2>
+        <p>입출국·왕복 이동·2시간 전 재수속을 빼고, 시내에 실제로 남는 시간을 계산합니다. 못 나가면 공항 생존 카드로 바뀝니다.</p>
+      </div>
+
+      <div class="verdict" id="loVerdict" aria-live="polite">
+        <div class="v-eyebrow"><span class="tag">계산 중</span> 시내 체류 판정</div>
+        <h2>경유 조건을 불러오는 중…</h2>
+      </div>
+
+      <div class="layout-2 mt-16">
+        <div class="input-stack">
+          <section class="card">
+            <h2>경유 조건 <span class="badge t-muted">프리셋 + 직접 조절</span></h2>
+            <p class="card-sub">대기 시간만 바꿔도 판정·타임라인·체크리스트가 함께 바뀝니다.</p>
+
+            <div class="field mt-12">
+              <span class="field-label">경유 공항</span>
+              <div class="chips" id="layoverChips" role="group" aria-label="경유 공항 프리셋">
+                <button class="chip" data-layover="SIN">창이 <span class="code">SIN</span></button>
+                <button class="chip is-active" data-layover="DOH">도하 하마드 <span class="code">DOH</span></button>
+                <button class="chip" data-layover="DXB">두바이 <span class="code">DXB</span></button>
+                <button class="chip" data-layover="IST">이스탄불 <span class="code">IST</span></button>
+                <button class="chip" data-layover="TPE">타이베이 <span class="code">TPE</span></button>
+                <button class="chip" data-layover="CUSTOM">직접 입력</button>
+              </div>
+            </div>
+
+            <div class="field-row field-contact">
+              <label class="field">경유 대기 (시간)
+                <input id="loWait" type="number" min="1" max="24" step="0.5" value="9" inputmode="decimal">
+              </label>
+              <label class="field">착륙 시각
+                <input id="loLand" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="14:05" data-fallback="14:05">
+              </label>
+            </div>
+
+            <div class="fact-strip" id="loFacts"></div>
+
+            <details class="adv">
+              <summary>차감 시간 조절 <span class="sum-val" id="loSum"></span></summary>
+              <div class="adv-body">
+                <div class="field-row">
+                  <label class="field">입출국+수하물 (분)
+                    <input id="loIo" type="number" min="0" max="240" step="5" value="45" inputmode="numeric">
+                  </label>
+                  <label class="field">공항↔시내 왕복 (분)
+                    <input id="loRound" type="number" min="0" max="360" step="5" value="90" inputmode="numeric">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
+                  <label class="field">출발 2시간 전 재수속 (분)
+                    <input id="loRecheck" type="number" min="0" max="300" step="10" value="120" inputmode="numeric">
+                  </label>
+                  <label class="field">안전 버퍼 (분)
+                    <input id="loBuffer" type="number" min="0" max="120" step="5" value="30" inputmode="numeric">
+                  </label>
+                </div>
+                <p class="hint">스루 배기지면 수하물 대기 0분으로 잡아도 됩니다. <b>탑승수속 때 항공사에 확인</b>하세요.</p>
+              </div>
+            </details>
+          </section>
+        </div>
+
+        <div class="result-stack">
+          <div class="stat-grid" id="loStats" aria-live="polite"></div>
+
+          <section class="card">
+            <h2>30분 타임라인</h2>
+            <p class="card-sub">착륙부터 다음 탑승까지. 초록 구간이 실제로 쓸 수 있는 시내 시간입니다. 각 칸은 30분.</p>
+            <div class="tl-wrap">
+              <div class="tl-bar" id="loBar" role="img" aria-label="경유 30분 타임라인"></div>
+              <div class="tl-axis" id="loAxis"></div>
+              <div class="tl-legend">
+                <span><i style="background:#94a3b8"></i>입출국</span>
+                <span><i style="background:#60a5fa"></i>이동</span>
+                <span><i style="background:#34d399"></i>시내 체류</span>
+                <span><i style="background:#fbbf24"></i>재수속</span>
+                <span><i style="background:#cbd5e1"></i>버퍼</span>
+              </div>
+            </div>
+            <div class="key-times" id="loKeyTimes"></div>
+          </section>
+
+          <section class="card" id="loSurvival">
+            <h2>공항 생존 <span class="badge" id="loSurvivalBadge">대안</span></h2>
+            <div id="loSurvivalBody"></div>
+          </section>
+
+          <section class="card" id="loCourseCard">
+            <h2>시내 한 코스 <span class="badge" id="loCourseBadge">자동</span></h2>
+            <div id="loCourse"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="card mt-16" id="pouchSection">
+        <div class="tour-head">
+          <div>
+            <h2>경유 투어 ON <span class="badge t-accent">위탁 vs 기내</span></h2>
+            <p>시내에 나가면, 기내 가방 하나로 살아남아야 합니다. 켜면 100ml 이하 파우치와 스루 배기지 짐을 자동으로 나눠 줍니다.</p>
+          </div>
+          <button class="switch-btn" id="pouchToggle" type="button" role="switch" aria-checked="false" aria-controls="pouchCard">
+            <span class="switch-track" aria-hidden="true"></span><span>투어 체크리스트</span>
+          </button>
+        </div>
+        <div id="pouchCard" hidden>
+          <div class="pouch-progress">
+            <span id="pouchDone">0 / 14</span>
+            <span class="track"><span class="fill" id="pouchFill"></span></span>
+            <span>체크</span>
+          </div>
+          <div class="pouch-grid">
+            <div class="pouch-col cabin">
+              <h3>기내 파우치 <span class="badge t-info">100ml 이하</span></h3>
+              <label class="check"><input type="checkbox" data-check="cabin-passport"><span>여권·탑승권·경유지 입국 서류</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-liquid"><span>100ml 이하 세면 세트 (클렌징·로션·치약)</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-tooth"><span>칫솔·면도기·압축 타월</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-clothes"><span>여벌 속옷·양말·얇은 상의 1장</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-meds"><span>상비약 1일분 + 처방전 사본</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-battery"><span>보조배터리·충전 케이블</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-adapter"><span>110V 돼지코·멀티어댑터</span></label>
+              <label class="check"><input type="checkbox" data-check="cabin-pouch"><span>방수 파우치·접이식 에코백·번호형 자물쇠</span></label>
+            </div>
+            <div class="pouch-col checked">
+              <h3>위탁 가방 <span class="badge t-warn">스루 배기지</span></h3>
+              <label class="check"><input type="checkbox" data-check="checked-case"><span>28인치 캐리어 — 최종 목적지까지 직행</span></label>
+              <label class="check"><input type="checkbox" data-check="checked-liquid"><span>큰 액체류·선물·면세품</span></label>
+              <label class="check"><input type="checkbox" data-check="checked-shoes"><span>여분 신발·겉옷</span></label>
+              <label class="check"><input type="checkbox" data-check="checked-rain"><span>우산·경량 방수 재킷</span></label>
+              <label class="check"><input type="checkbox" data-check="checked-pillow"><span>여행용 베개·목쿠션</span></label>
+              <label class="check"><input type="checkbox" data-check="checked-docs"><span>귀국편 서류 사본 (기내에도 1부)</span></label>
+            </div>
+          </div>
+          <div class="note warn mt-12"><b>위탁 금지·기내 필수:</b> 보조배터리·여분 리튬배터리·전자담배·여권·상비약 1일분. 스루 배기지는 경유지에서 꺼낼 수 없습니다.</div>
+          <p class="hint mt-8">스루 배기지 여부는 항공사·발권 조건에 따라 다릅니다. 탑승수속 때 확인하세요. 액체류는 1인 1L 지퍼백, 용기 100ml 이하.</p>
+        </div>
+      </section>
+
+      <section class="card mt-16">
+        <h2>공항 샤워실 스펙 <span class="badge t-warn">프로토타입 예시</span></h2>
+        <p class="card-sub">수건 포함/유료, 샴푸·드라이기, 24시간 여부까지. 요금·운영시간은 출발 전 공식 페이지에서 다시 확인하세요.</p>
+        <div class="shower-grid" id="showerCards"></div>
+        <div class="note mt-12"><b>정직 표시:</b> 이 카드의 요금·운영시간은 화면 검증용 예시값입니다. 실제 방문 전 공항 공식 페이지나 현장 안내로 확인해야 하며, 확인되지 않은 값은 확정으로 표시하지 않습니다.</div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         TAB 3 — 햇빛·좌석·시차 (A4)
+         ============================================================ -->
+    <section class="panel" id="panel-sun" role="tabpanel" aria-labelledby="tabbtn-sun" hidden>
+      <div class="panel-hero">
+        <div class="eyebrow"><span class="dot"></span>A4 <span class="sub">햇빛·좌석·시차</span></div>
+        <h2>어느 쪽 창가가 그늘인지,<br><em>언제 자야 하는지</em>까지.</h2>
+        <p>위경도로 태양 위치를 계산해 좌·우 직사광을 비교하고, 시차 적응을 1시간 단위로 짭니다. 외부 API 없이 이 페이지 안에서 계산합니다.</p>
+      </div>
+
+      <div class="verdict" id="sunVerdict" aria-live="polite">
+        <div class="v-eyebrow"><span class="tag">계산 중</span> 좌석·햇빛 판정</div>
+        <h2>노선을 불러오는 중…</h2>
+      </div>
+
+      <div class="layout-2 mt-16">
+        <div class="input-stack">
+          <section class="card">
+            <h2>노선 <span class="badge t-muted">프리셋 + 직접 좌표</span></h2>
+            <div class="chips mt-12" id="sunPresets" role="group" aria-label="노선 프리셋">
+              <button class="chip is-active" data-sunpreset="CDG">인천→파리 <span class="code">11:00</span></button>
+              <button class="chip" data-sunpreset="LAX">인천→LA <span class="code">14:30</span></button>
+              <button class="chip" data-sunpreset="NRT">인천→도쿄 <span class="code">09:00</span></button>
+              <button class="chip" data-sunpreset="SIN">인천→싱가포르 <span class="code">10:30</span></button>
+              <button class="chip" data-sunpreset="IST">인천→이스탄불 <span class="code">22:00</span></button>
+            </div>
+
+            <div class="field-row field-contact">
+              <label class="field">출발 공항
+                <select id="sunOrigin">
+                  <option value="ICN" selected>인천 (ICN)</option>
+                  <option value="NRT">도쿄 나리타 (NRT)</option>
+                  <option value="SIN">싱가포르 창이 (SIN)</option>
+                  <option value="BKK">방콕 수완나품 (BKK)</option>
+                  <option value="IST">이스탄불 (IST)</option>
+                  <option value="CDG">파리 CDG (CDG)</option>
+                  <option value="LAX">LAX (LAX)</option>
+                </select>
+              </label>
+              <label class="field">도착 공항
+                <select id="sunDest">
+                  <option value="ICN">인천 (ICN)</option>
+                  <option value="NRT">도쿄 나리타 (NRT)</option>
+                  <option value="SIN">싱가포르 창이 (SIN)</option>
+                  <option value="BKK">방콕 수완나품 (BKK)</option>
+                  <option value="IST">이스탄불 (IST)</option>
+                  <option value="CDG" selected>파리 CDG (CDG)</option>
+                  <option value="LAX">LAX (LAX)</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row field-contact">
+              <label class="field">출발일 (YYYY-MM-DD)
+                <input id="sunDate" class="date-input" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off" value="2026-12-04" data-fallback="2026-12-04">
+              </label>
+              <label class="field">출발 시각 (현지·24h)
+                <input id="sunTime" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="11:00" data-fallback="11:00">
+              </label>
+            </div>
+
+            <div class="field mt-12">
+              <span class="field-label">좌석 취향</span>
+              <div class="seg" id="seatPref" role="group" aria-label="좌석 취향">
+                <button type="button" class="is-active" data-pref="shade" aria-pressed="true">그늘 선호</button>
+                <button type="button" data-pref="view" aria-pressed="false">햇빛·뷰</button>
+                <button type="button" data-pref="any" aria-pressed="false">무관</button>
+              </div>
+            </div>
+
+            <details class="adv">
+              <summary>프리셋에 없는 노선 직접 입력 <span class="sum-val">위경도·UTC</span></summary>
+              <div class="adv-body">
+                <label class="switch-row"><span>직접 좌표 사용</span>
+                  <input class="switch-input" id="useCustom" type="checkbox">
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+                <div class="field-row">
+                  <label class="field">출발 위도
+                    <input id="oLat" type="number" min="-90" max="90" step="0.0001" value="37.4602" inputmode="decimal">
+                  </label>
+                  <label class="field">출발 경도
+                    <input id="oLon" type="number" min="-180" max="180" step="0.0001" value="126.4407" inputmode="decimal">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
+                  <label class="field">출발 UTC
+                    <input id="oTz" type="number" min="-12" max="14" step="0.5" value="9" inputmode="decimal">
+                  </label>
+                  <label class="field">도착 위도
+                    <input id="dLat" type="number" min="-90" max="90" step="0.0001" value="49.0097" inputmode="decimal">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
+                  <label class="field">도착 경도
+                    <input id="dLon" type="number" min="-180" max="180" step="0.0001" value="2.5479" inputmode="decimal">
+                  </label>
+                  <label class="field">도착 UTC
+                    <input id="dTz" type="number" min="-12" max="14" step="0.5" value="1" inputmode="decimal">
+                  </label>
+                </div>
+                <p class="hint">직접 좌표를 쓰면 위 선택 공항은 무시됩니다. UTC는 한국 9, 파리 1, LA −8처럼 입력합니다.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="card">
+            <h2>좌석 미니 다이어그램 <span class="badge t-muted">3-4-3 예시</span></h2>
+            <div id="seatMap"></div>
+            <div class="seat-legend">
+              <span><i class="sun"></i>직사광 창가</span>
+              <span><i class="shade"></i>그늘 창가</span>
+              <span><i class="rec"></i>추천</span>
+            </div>
+            <p class="hint mt-8">A열=왼쪽 창가, K열=오른쪽 창가(3-4-3 기준). 항공사·기종마다 좌석 문자가 다르니 좌석배치도에서 확인하세요.</p>
+          </section>
+        </div>
+
+        <div class="result-stack">
+          <div class="stat-grid" id="sunStats" aria-live="polite"></div>
+
+          <section class="card">
+            <h2>좌우 직사광</h2>
+            <div class="sun-bars" id="sunSideBars"></div>
+            <p class="hint mt-8">태양 고도가 0°보다 높고, 진행 방향 기준 좌·우 30~150° 안에 있을 때만 ‘창가 직사광’으로 셉니다.</p>
+          </section>
+
+          <section class="card">
+            <h2>30분 단위 햇빛 타임라인</h2>
+            <div class="bin-wrap" id="sunBins"></div>
+            <p class="hint mt-8">색이 진할수록 그 30분 동안 직사광이 길었습니다. 정면 일출·일몰은 좌우 어느 쪽도 아니어서 비어 보일 수 있습니다.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="layout-2 mt-16">
+        <section class="card">
+          <h2>시차 적응 1시간 타임라인</h2>
+          <div id="jetlagSummary"></div>
+          <div id="jetlagRules" class="jl-rules"></div>
+          <div id="jetlagRows" class="hour-rows"></div>
+          <div class="note mt-12">기내 시계는 <b>출발지 시각</b> 기준입니다. 현지 시각을 함께 표시했습니다. 수면·카페인 규칙은 일반 원칙 기반 제안이며 의학 조언이 아닙니다.</div>
+        </section>
+        <div class="stack">
+          <section class="card" id="adaptCard"></section>
+          <section class="card" id="pharmCard"></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4 — 당일 카드 & P 뷰 (B6·B7·B10)
+         ============================================================ -->
+    <section class="panel" id="panel-day" role="tabpanel" aria-labelledby="tabbtn-day" hidden>
+      <div class="panel-hero">
+        <div class="eyebrow"><span class="dot"></span>B6 · B7 · B10 <span class="sub">당일 카드</span></div>
+        <h2>당일에는 ‘예쁜 일정’보다<br><em>실패하지 않는 카드</em>.</h2>
+        <p>짐 보관 2단 백업, 영업시간 원클릭 확인, 반입약 체크, 그리고 동행자(P)의 3초 카드까지.</p>
+      </div>
+
+      <div class="day-toolbar card">
+        <label class="field">여행 날짜 (YYYY-MM-DD)
+          <input id="dayDate" class="date-input" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off" value="2026-12-04" data-fallback="2026-12-04">
+        </label>
+        <div class="seg" id="viewToggle" role="group" aria-label="화면 전환">
+          <button type="button" class="is-active" data-view="j" aria-pressed="true">J 편집·생존 뷰</button>
+          <button type="button" data-view="p" aria-pressed="false">P 오늘 카드</button>
+        </div>
+        <span class="badge t-accent" id="dayLabel">12.4 (금) · 도쿄</span>
+      </div>
+
+      <div id="jView">
+        <div class="verdict" id="dayVerdict" aria-live="polite">
+          <div class="v-eyebrow"><span class="tag">오늘의 판정</span> 짐·영업·약</div>
+          <h2>짐 탈출은 A안 → B안 2단으로.</h2>
+        </div>
+
+        <div class="layout-2 mt-16">
+          <div class="stack">
+            <section class="card">
+              <h2>오늘의 타임라인 <span class="badge t-muted" id="dayTimelineDate">12.4</span></h2>
+              <div class="day-timeline" id="dayTimeline"></div>
+            </section>
+
+            <section class="card">
+              <h2>짐 보관 2단 백업 <span class="badge t-good">A 실패 → B</span> <span class="badge t-warn">예시</span></h2>
+              <p class="card-sub">락커 하나만 믿지 않습니다. A안이 휴무·만석이면 B안이 이미 화면에 있어야 합니다. <b>요금·운영시간은 예시.</b></p>
+              <div id="lockerAlert"></div>
+              <div class="locker-grid" id="lockerCards">
+                <article class="locker-card" id="lockerA">
+                  <div class="locker-head">
+                    <div><h3>신주쿠역 유인 카운터</h3><div class="locker-loc">JR 신주쿠역 미나미구치 · 도보 3분</div></div>
+                    <span class="badge t-good" id="lockerAStatus">1순위 · 영업</span>
+                  </div>
+                  <div class="locker-specs">
+                    <div>요금<b>¥1,000 / 일</b></div>
+                    <div>운영<b>07:00–20:00</b></div>
+                    <div>규격<b>28인치 2개 OK</b></div>
+                    <div>결제<b>현금·카드</b></div>
+                  </div>
+                  <div class="locker-detail">문 높이 약 60cm · 24시간 아님 · <b>일요일 휴무</b> · 실시간 만석 정보 없음</div>
+                </article>
+                <article class="locker-card" id="lockerB">
+                  <div class="locker-head">
+                    <div><h3>ecbo cloak 시부야</h3><div class="locker-loc">시부야 파트너 카페 · 도보 7분</div></div>
+                    <span class="badge t-warn">2순위 · 예약</span>
+                  </div>
+                  <div class="locker-specs">
+                    <div>요금<b>¥800 / 일</b></div>
+                    <div>운영<b>09:00–21:00</b></div>
+                    <div>규격<b>28인치 OK</b></div>
+                    <div>결제<b>카드·QR</b></div>
+                  </div>
+                  <div class="locker-detail">A안 만석·휴무 시 대안 · 사전 예약 가능 · 영업일은 링크에서 확인</div>
+                  <div class="locker-detail" id="lockerBFallback" hidden><b>B안 상세:</b> 예약 후 QR 제시 → 짐 맡김 → 18:20까지 픽업. 20:00 마감인 A안보다 늦게까지 가능하지만, 신주쿠에서 시부야로 7분 이동이 추가됩니다.</div>
+                </article>
+              </div>
+              <button class="btn btn-soft btn-block" id="fallbackBtn" type="button" aria-expanded="false" aria-controls="lockerBFallback">A안 만석이면 B안 보기</button>
+              <p class="hint mt-8">체크아웃 11:00 → 보관 11:20 → 관광 → <b>18:30 픽업</b> → 19:00 NEX → 20:20 나리타.</p>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section class="card food-card">
+              <div class="food-head">
+                <div class="food-pic" aria-hidden="true">🍣</div>
+                <div>
+                  <h3>스시 잇토 신주쿠</h3>
+                  <div class="food-sub">점심 예약 12:00 · 카운터 8석 · 1인 ¥4,500 예시</div>
+                </div>
+                <span class="badge t-warn">예시</span>
+              </div>
+              <div class="food-meta">
+                <span class="badge t-muted">브레이크 15:00–17:00</span>
+                <span class="badge t-muted">라스트오더 14:30</span>
+                <span class="badge t-warn">영업일 변동</span>
+              </div>
+              <div class="food-actions">
+                <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8A%A4%EC%8B%9C%20%EC%9E%87%ED%86%A0%20%EC%8B%A0%EC%A3%BC%EC%BF%A0" target="_blank" rel="noopener">구글맵 최신 영업시간 확인</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%8A%A4%EC%8B%9C%20%EC%9E%87%ED%86%A0%20%EC%8B%A0%EC%A3%BC%EC%BF%A0" target="_blank" rel="noopener">길찾기</a>
+              </div>
+              <p class="hint mt-8">영업시간은 링크에서 최신 확인. 이 카드는 전화·예약을 대신하지 않습니다.</p>
+            </section>
+
+            <section class="card">
+              <h2>여행 전 10분 약사 체크 <span class="badge t-bad">일본 기준</span></h2>
+              <p class="card-sub">성분 단위로 반입 가능/서류 필요/금지를 나눕니다.</p>
+              <div class="med-list">
+                <article class="med" data-med="pseudo">
+                  <div class="med-head">
+                    <span class="badge t-bad">🔴 제한</span>
+                    <div><h3>슈도에페드린</h3><div class="sub">감기약·코막힘약</div></div>
+                    <label class="med-check"><input type="checkbox" data-medcheck="pseudo">확인</label>
+                  </div>
+                  <p>10% 초과 농도·특정 제형은 반입 금지 가능. <b>종합감기약 성분표</b>를 먼저 확인하고, 필요하면 아세트아미노펜 단일제로 대체 상담.</p>
+                </article>
+                <article class="med" data-med="codeine">
+                  <div class="med-head">
+                    <span class="badge t-bad">🔴 마약류</span>
+                    <div><h3>코데인·디히드로코데인</h3><div class="sub">진해제·진통제</div></div>
+                    <label class="med-check"><input type="checkbox" data-medcheck="codeine">확인</label>
+                  </div>
+                  <p>마약류로 분류될 수 있어 <b>처방전·영문 소견서</b>가 필요. 1개월분 이내 등 수량 기준을 공식 확인. 코데인 함유 감기약은 기내 1일분만.</p>
+                </article>
+                <article class="med" data-med="adhd">
+                  <div class="med-head">
+                    <span class="badge t-warn">🟡 사전 승인</span>
+                    <div><h3>ADHD 약 (메틸페니데이트 등)</h3><div class="sub">처방약</div></div>
+                    <label class="med-check"><input type="checkbox" data-medcheck="adhd">확인</label>
+                  </div>
+                  <p>일본은 <b>야쿠간 제도</b>로 사전 승인·서류가 필요할 수 있습니다. 출발 2주 전 신청을 목표로 처방전·소견서를 준비하세요.</p>
+                </article>
+              </div>
+              <div class="med-progress"><span id="medProgressText">0 / 3 확인</span><span class="track"><span class="fill" id="medFill"></span></span></div>
+              <div class="note mt-12"><b>정보 제공이며 진단·처방이 아닙니다.</b> 최종 판단은 현지 세관·의료진과 상담하세요. <a href="https://www.mofa.go.kr/jp-osaka-ko/brd/m_26891/view.do?seq=1945800" target="_blank" rel="noopener">주오사카 총영사관 안내</a> · <a href="https://www.customs.go.kr" target="_blank" rel="noopener">관세청</a></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="pView" hidden>
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="p-status"><span>9:41</span><span>P VIEW · 설치 없음</span></div>
+              <div class="p-top">
+                <div class="p-date" id="pDate">12.4 (금) · 도쿄</div>
+                <div class="p-city">오늘은 3개만.</div>
+                <div class="p-now"><span class="live-dot" aria-hidden="true"></span>지금 13:52 · 다음 일정까지 18분</div>
+              </div>
+              <div class="p-hero">
+                <div class="p-next-label"><span>다음 일정</span><span class="badge t-accent">도보 6분</span></div>
+                <div class="p-time">14:10</div>
+                <div class="p-place">신주쿠역 B4 출구</div>
+                <div class="p-move">→ 도보 6분 · 카페 · 예약 없음</div>
+                <div class="p-actions">
+                  <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%8B%A0%EC%A3%BC%EC%BF%A0%EC%97%AD%20B4%20%EC%B6%9C%EA%B5%AC" target="_blank" rel="noopener">지금 출발</a>
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%8B%A0%EC%A3%BC%EC%BF%A0%EC%97%AD" target="_blank" rel="noopener">지도</a>
+                </div>
+              </div>
+              <div class="p-list">
+                <div class="p-item"><div class="t">15:30</div><div class="b"><b>이세탄 신주쿠 6F</b><span>쇼핑 · 17:00까지</span></div></div>
+                <div class="p-item"><div class="t">17:00</div><div class="b"><b>카페 (예약 17:00)</b><span>2명 · 창가 자리</span></div></div>
+              </div>
+              <div class="p-prep">
+                <div class="k">오늘 준비</div>
+                <div class="v"><span>현금 ¥3,000</span><span>교통카드</span><span>우산</span></div>
+              </div>
+              <div class="p-foot">
+                <span class="tiny">J가 링크 하나로 공유</span>
+                <button class="btn btn-soft" id="pHelpBtn" type="button" style="min-height:36px;font-size:11px" aria-expanded="false" aria-controls="pHelpBox">도움 요청</button>
+              </div>
+              <div class="p-help" id="pHelpBox" hidden>
+                <div class="k">J에게 보낼 문구</div>
+                <textarea id="pHelpText" readonly>지금 신주쿠역인데 이세탄 6F 어떻게 가? 도보야?</textarea>
+                <div class="row"><button class="btn" id="pCopyBtn" type="button">복사</button><button class="btn" id="pHelpClose" type="button">닫기</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-notes">
+          <div class="p-note"><b>3초 규칙</b><p>스크롤 없이 시간·장소·이동만. 나머지는 접힘.</p></div>
+          <div class="p-note"><b>설치 없음</b><p>P는 앱 설치·회원가입·이름 입력을 하지 않습니다.</p></div>
+          <div class="p-note"><b>링크 하나</b><p>카톡으로 받은 링크 그대로. 만료·재발급은 J가 관리.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-foot">
+    <div class="foot-card">
+      <div class="foot-row"><b>파워J 여행 콘솔 v0.1</b> <span>프로토타입 · 계산은 모두 이 페이지 안에서</span> <span>외부 요청 0</span></div>
+      <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
+      <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   파워J 여행 콘솔 v0.1 — 계산/인터랙션
+   외부 요청 없음. alert/confirm/prompt 없음.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 작은 유틸 ---------- */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const NF = new Intl.NumberFormat('ko-KR');
+  const HOUR = 3600000;
+  const MIN = 60000;
+  const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  function num(v, fallback) {
+    const n = Number(String(v == null ? '' : v).replace(/,/g, '').trim());
+    return Number.isFinite(n) ? n : (fallback == null ? 0 : fallback);
+  }
+  function won(n) {
+    const v = Math.round(Number(n) || 0);
+    return (v < 0 ? '−' : '') + '₩' + NF.format(Math.abs(v));
+  }
+  function wonShort(n) {
+    const v = Math.round(Number(n) || 0);
+    const a = Math.abs(v);
+    if (a >= 10000) return (v < 0 ? '−' : '') + '₩' + NF.format(Math.round(a / 1000) * 1000);
+    return won(v);
+  }
+  function dur(min) {
+    const m = Math.max(0, Math.round(Number(min) || 0));
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    if (h === 0) return r + '분';
+    if (r === 0) return h + '시간';
+    return h + '시간 ' + r + '분';
+  }
+  function hours1(min) { return (Math.max(0, Number(min) || 0) / 60).toFixed(1); }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function hhmm(minutes) {
+    const m = ((Math.round(minutes) % 1440) + 1440) % 1440;
+    return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+  }
+  function clock(minutes, showNextDay) {
+    const m = Math.round(minutes);
+    const day = Math.floor(m / 1440);
+    const s = hhmm(m);
+    if (day > 0 && showNextDay !== false) return '익일 ' + s;
+    if (day < 0 && showNextDay !== false) return '전일 ' + s;
+    return s;
+  }
+  function toMin(value, fallback) {
+    const s = String(value == null ? '' : value).trim();
+    let m = /^(\d{1,2}):(\d{1,2})$/.exec(s);
+    if (m) {
+      const h = Number(m[1]), mi = Number(m[2]);
+      if (h < 24 && mi < 60) return h * 60 + mi;
+    }
+    m = /^(\d{3,4})$/.exec(s);
+    if (m) {
+      const d = m[1].padStart(4, '0');
+      const h = Number(d.slice(0, 2)), mi = Number(d.slice(2));
+      if (h < 24 && mi < 60) return h * 60 + mi;
+    }
+    return fallback === undefined ? 0 : fallback;
+  }
+  function parseDateStr(value) {
+    const s = String(value == null ? '' : value).trim().replace(/[./]/g, '-');
+    let m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+    if (!m) {
+      const digits = s.replace(/\D/g, '');
+      if (digits.length === 8) m = [null, digits.slice(0, 4), digits.slice(4, 6), digits.slice(6, 8)];
+    }
+    if (!m) return null;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, mo: mo, d: d, iso: y + '-' + pad2(mo) + '-' + pad2(d) };
+  }
+  function normalizeTimeInput(el) {
+    const raw = String(el.value || '').trim();
+    if (!raw) { el.value = el.dataset.fallback || ''; return; }
+    let m = toMin(raw, null);
+    if (m == null) {
+      const digits = raw.replace(/\D/g, '');
+      if (digits) {
+        const h = clamp(Number(digits.slice(0, 2)), 0, 23);
+        const mi = digits.length > 2 ? clamp(Number(digits.slice(2, 4)), 0, 59) : 0;
+        m = h * 60 + mi;
+      }
+    }
+    el.value = m == null ? (el.dataset.fallback || '') : hhmm(m);
+  }
+  function normalizeDateInput(el) {
+    const p = parseDateStr(el.value);
+    el.value = p ? p.iso : (el.dataset.fallback || '');
+  }
+  function clockUtc(utcMs, tz) {
+    const d = new Date(utcMs + tz * HOUR);
+    return {
+      hh: d.getUTCHours(),
+      mm: d.getUTCMinutes(),
+      day: Math.floor((utcMs + tz * HOUR) / 86400000),
+      text: pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()),
+      date: d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate())
+    };
+  }
+  function dualClock(utcMs, tzA, labelA, tzB, labelB) {
+    if (utcMs == null || !Number.isFinite(utcMs)) return '—';
+    const a = clockUtc(utcMs, tzA);
+    const b = clockUtc(utcMs, tzB);
+    return '<b>' + labelA + ' ' + a.text + '</b> · ' + labelB + ' ' + b.text;
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function badge(text, cls) { return '<span class="badge ' + (cls || 't-muted') + '">' + text + '</span>'; }
+
+  const store = {
+    get(k) { try { return window.localStorage.getItem('pjtc.v01.' + k); } catch (e) { return null; } },
+    set(k, v) { try { window.localStorage.setItem('pjtc.v01.' + k, v); } catch (e) { /* noop */ } },
+    del(k) { try { window.localStorage.removeItem('pjtc.v01.' + k); } catch (e) { /* noop */ } }
+  };
+
+  /* ---------- 데이터: 항공 프리셋 ---------- */
+  /* 모든 수치는 프로토타입용 추정 기본값. 화면에서 조절 가능. */
+  const FLIGHT = {
+    NRT: {
+      label: '나리타', code: 'NRT', imm: 40, bag: 25, last: '22:30', fare: 12000, transfer: 75,
+      taxi: 110000, half: 50000,
+      a: { price: 189000, arrive: '23:10', bag: false, leave: 0 },
+      b: { price: 249000, arrive: '13:30', bag: true, leave: 1 }
+    },
+    KIX: {
+      label: '간사이', code: 'KIX', imm: 35, bag: 20, last: '23:09', fare: 11000, transfer: 50,
+      taxi: 90000, half: 45000,
+      a: { price: 129000, arrive: '23:40', bag: false, leave: 0 },
+      b: { price: 189000, arrive: '12:30', bag: true, leave: 1 }
+    },
+    BKK: {
+      label: '방콕 수완나품', code: 'BKK', imm: 45, bag: 25, last: '00:00', fare: 3800, transfer: 30,
+      taxi: 65000, half: 40000,
+      a: { price: 240000, arrive: '00:20', bag: true, leave: 0 },
+      b: { price: 310000, arrive: '14:00', bag: true, leave: 1 }
+    },
+    DAD: {
+      label: '다낭', code: 'DAD', imm: 30, bag: 20, last: '22:15', fare: 5000, transfer: 25,
+      taxi: 35000, half: 30000,
+      a: { price: 199000, arrive: '23:50', bag: false, leave: 0 },
+      b: { price: 259000, arrive: '13:10', bag: true, leave: 1 }
+    },
+    CUSTOM: {
+      label: '직접 입력', code: '—', imm: 40, bag: 25, last: '23:00', fare: 12000, transfer: 50,
+      taxi: 90000, half: 50000,
+      a: { price: 200000, arrive: '23:30', bag: false, leave: 0 },
+      b: { price: 260000, arrive: '13:00', bag: true, leave: 1 }
+    }
+  };
+
+  /* ---------- 데이터: 경유 프리셋 ---------- */
+  const LAYOVER = {
+    SIN: {
+      label: '싱가포르 창이', code: 'SIN', wait: 9, land: '14:05', io: 45, round: 75, recheck: 120, buffer: 30,
+      city: '싱가포르', course: '가든스 바이 더 베이 → 맥스웰 푸드센터 → 차이나타운',
+      tip: 'MRT 30분 · 편도 약 S$2.5 · 복귀 30분 전'
+    },
+    DOH: {
+      label: '도하 하마드', code: 'DOH', wait: 9, land: '14:05', io: 45, round: 90, recheck: 120, buffer: 30,
+      city: '도하', course: '수크 와키프 → 이슬람 미술관 → 코니시',
+      tip: '메트로 25분 · 편도 약 QAR 2 · 복귀 30분 전'
+    },
+    DXB: {
+      label: '두바이', code: 'DXB', wait: 10, land: '13:30', io: 50, round: 100, recheck: 150, buffer: 30,
+      city: '두바이', course: '두바이몰 → 분수쇼 → 메트로',
+      tip: '터미널 변경 시 재수속 30분 추가 · 메트로 30분'
+    },
+    IST: {
+      label: '이스탄불', code: 'IST', wait: 11, land: '09:00', io: 50, round: 120, recheck: 120, buffer: 30,
+      city: '이스탄불', course: '술탄아흐메트 → 아야 소피아 → 그랜드 바자르',
+      tip: '공항→시내 50분 · 편도 약 ₺30 · 복귀 40분 전'
+    },
+    TPE: {
+      label: '타이베이 타오위안', code: 'TPE', wait: 6, land: '12:00', io: 40, round: 70, recheck: 90, buffer: 30,
+      city: '타이베이', course: '시먼딩 → 중정기념관 → 닝샤 야시장',
+      tip: 'MRT 35분 · 편도 NT$150 · 복귀 30분 전'
+    },
+    CUSTOM: {
+      label: '직접 입력', code: '—', wait: 9, land: '14:05', io: 45, round: 90, recheck: 120, buffer: 30,
+      city: '시내', course: '시내 1곳 → 카페 → 복귀',
+      tip: '현지 교통편·복귀 시간은 직접 확인'
+    }
+  };
+
+  /* ---------- 데이터: 샤워실 (프로토타입 예시) ---------- */
+  const SHOWERS = {
+    SIN: [
+      { name: 'T3 환승구역 샤워실', loc: '터미널 3 · 환승 구역', hours: '24시간', price: '약 ₩8,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '소형', access: '환승 승객', pay: '카드·QR', note: '수건 포함. 샴푸·바디워시 비치.' },
+      { name: 'T1 Rainforest Lounge', loc: '터미널 1 · 라운지 내', hours: '24시간', price: '약 ₩10,000', towel: '유료 ₩2,000', shampoo: '비치', dryer: '있음', locker: '없음', access: '출발 승객', pay: '카드', note: '수건 유료 → 압축 타월 체크.' }
+    ],
+    DOH: [
+      { name: 'Oryx Airport Hotel 샤워', loc: '환승 구역 · 호텔 데스크', hours: '24시간', price: '약 ₩28,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '있음', access: '호텔 이용객', pay: '카드', note: '수건·어메니티 포함. 사전 예약 권장.' },
+      { name: 'Al Mourjan 라운지 샤워', loc: '환승 구역 · 라운지 내', hours: '24시간', price: '라운지 이용권', towel: '포함', shampoo: '비치', dryer: '있음', locker: '있음', access: '비즈니스·퍼스트', pay: '탑승권', note: '라운지 이용권 필요. 일반석은 이용 불가.' }
+    ],
+    DXB: [
+      { name: 'Be Relax Spa (T3)', loc: '터미널 3 · B게이트 인근', hours: '24시간', price: '약 ₩35,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '없음', access: '누구나', pay: '카드', note: '수건 포함. 30분 샤워 패키지.' },
+      { name: 'T3 Showers (Concourse B)', loc: '터미널 3 · B 콘코스', hours: '24시간', price: '약 ₩29,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '소형', access: '환승 승객', pay: '카드', note: '수건 포함. 만석 가능.' }
+    ],
+    IST: [
+      { name: 'IGA Lounge 샤워', loc: '국제선 · 라운지 내', hours: '24시간', price: '약 ₩23,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '있음', access: '라운지 이용객', pay: '카드', note: '수건 포함. 라운지 이용권 필요.' },
+      { name: 'Airport Hotel 샤워', loc: '공항 호텔 · 도보 5분', hours: '24시간', price: '약 ₩31,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '있음', access: '누구나', pay: '카드', note: '수건 포함. 호텔 데스크에서 결제.' }
+    ],
+    TPE: [
+      { name: 'T1 2F 샤워실', loc: '터미널 1 · 2층', hours: '06:00–22:00', price: '약 ₩4,300', towel: '유료 ₩2,000', shampoo: '비치', dryer: '있음', locker: '없음', access: '탑승권 필요', pay: '현금', note: '수건 유료 → 압축 타월 체크.' },
+      { name: 'T2 4F 샤워실', loc: '터미널 2 · 4층', hours: '06:00–22:00', price: '약 ₩4,300', towel: '포함', shampoo: '비치', dryer: '있음', locker: '없음', access: '누구나', pay: '현금', note: '수건 포함. 22시 마감.' }
+    ],
+    CUSTOM: [
+      { name: '공항 샤워실 (직접 확인)', loc: '터미널·층 미확인', hours: '확인 필요', price: '확인 필요', towel: '확인 필요', shampoo: '확인 필요', dryer: '확인 필요', locker: '확인 필요', access: '확인 필요', pay: '확인 필요', note: '이 공항은 예시 데이터가 없습니다. 공식 안내를 확인하세요.' }
+    ]
+  };
+
+  /* ---------- 데이터: 햇빛 노선 ---------- */
+  const SUN_AIRPORTS = {
+    ICN: { name: '인천', code: 'ICN', lat: 37.4602, lon: 126.4407, tz: 9 },
+    NRT: { name: '도쿄 나리타', code: 'NRT', lat: 35.7720, lon: 140.3929, tz: 9 },
+    SIN: { name: '싱가포르 창이', code: 'SIN', lat: 1.3644, lon: 103.9915, tz: 8 },
+    BKK: { name: '방콕 수완나품', code: 'BKK', lat: 13.6900, lon: 100.7501, tz: 7 },
+    IST: { name: '이스탄불', code: 'IST', lat: 41.2753, lon: 28.7519, tz: 3 },
+    CDG: { name: '파리 CDG', code: 'CDG', lat: 49.0097, lon: 2.5479, tz: 1 },
+    LAX: { name: 'LAX', code: 'LAX', lat: 33.9416, lon: -118.4085, tz: -8 }
+  };
+  const SUN_PRESETS = {
+    CDG: { origin: 'ICN', dest: 'CDG', time: '11:00' },
+    LAX: { origin: 'ICN', dest: 'LAX', time: '14:30' },
+    NRT: { origin: 'ICN', dest: 'NRT', time: '09:00' },
+    SIN: { origin: 'ICN', dest: 'SIN', time: '10:30' },
+    IST: { origin: 'ICN', dest: 'IST', time: '22:00' }
+  };
+
+  /* ---------- 탭 ---------- */
+  const PANELS = {
+    flight: $('#panel-flight'),
+    layover: $('#panel-layover'),
+    sun: $('#panel-sun'),
+    day: $('#panel-day')
+  };
+  const TABS = $$('.tab');
+  const state = { flight: 'NRT', layover: 'DOH', seatPref: 'shade', dayView: 'j' };
+
+  function activateTab(name, doScroll) {
+    if (!PANELS[name]) name = 'flight';
+    TABS.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(PANELS).forEach(k => { PANELS[k].hidden = k !== name; });
+    try { history.replaceState(null, '', '#' + name); } catch (e) { /* noop */ }
+    if (doScroll) window.scrollTo(0, 0);
+  }
+
+  /* =====================================================================
+     TAB 1 — 항공 진짜 총액
+     ===================================================================== */
+  function setFlightPreset(key) {
+    const p = FLIGHT[key] || FLIGHT.CUSTOM;
+    state.flight = key;
+    $$('#airportChips .chip').forEach(c => c.classList.toggle('is-active', c.dataset.airport === key));
+    $('#imm').value = p.imm;
+    $('#bagWait').value = p.bag;
+    $('#lastTrain').value = p.last;
+    $('#fare').value = p.fare;
+    $('#transfer').value = p.transfer;
+    $('#aTaxi').value = p.taxi;
+    $('#aHalf').value = p.half;
+    $('#bTaxi').value = p.taxi;
+    $('#bHalf').value = p.half;
+    $('#aPrice').value = p.a.price;
+    $('#aArrive').value = p.a.arrive;
+    $('#aBag').checked = !!p.a.bag;
+    $('#aLeave').value = p.a.leave;
+    $('#bPrice').value = p.b.price;
+    $('#bArrive').value = p.b.arrive;
+    $('#bBag').checked = !!p.b.bag;
+    $('#bLeave').value = p.b.leave;
+    renderFlight();
+  }
+
+  function calcFlight(k) {
+    const pax = clamp(num($('#pax').value, 2), 1, 6);
+    const fullDays = clamp(num($('#fullDays').value, 2), 0, 7);
+    const timeValue = Math.max(0, num($('#timeValue').value, 0));
+    const imm = Math.max(0, num($('#imm').value, 40));
+    const bagWait = Math.max(0, num($('#bagWait').value, 25));
+    const transfer = Math.max(0, num($('#transfer').value, 50));
+    const fare = Math.max(0, num($('#fare').value, 0));
+    const door = Math.max(0, num($('#doorCustoms').value, 20));
+    const price = Math.max(0, num($('#' + k + 'Price').value, 0));
+    const arrive = toMin($('#' + k + 'Arrive').value, k === 'a' ? 20 : 840);
+    const bag = $('#' + k + 'Bag').checked;
+    const leave = Math.max(0, num($('#' + k + 'Leave').value, 0));
+    const taxi = Math.max(0, num($('#' + k + 'Taxi').value, 0));
+    const half = Math.max(0, num($('#' + k + 'Half').value, 0));
+    const bagFeePer = Math.max(0, num($('#' + k + 'BagFee').value, 0));
+    const bagFee = bag ? 0 : bagFeePer * pax;
+
+    const exit = arrive + door + imm + (bag ? bagWait : 0);
+    const lodge = exit + transfer;
+    const lastTod = toMin($('#lastTrain').value, 0);
+    let last = lastTod;
+    if (arrive >= 720 && lastTod < 720) last += 1440; // 00:00 막차 = 자정
+    const early = arrive < 360; // 06시 이전 도착 → 첫차
+    const noWait = arrive < 300; // 05시 이전 도착 → 전날 막차 지남
+    const buffer = last - 10 - lodge;
+    // 05시 이전 도착은 전날 막차가 이미 지났다. 첫차까지 몇 시간을 공항에서
+    // 기다리는 대신 택시/0.5박으로 계산한다(보수적).
+    const trainOk = buffer >= 0 && !(noWait && lastTod > 360);
+
+    const halfCost = half * pax + fare * pax;
+    let mode, moveCost, modeLabel;
+    if (trainOk) {
+      mode = 'train'; moveCost = fare * pax; modeLabel = '공항철도';
+    } else if (halfCost > 0 && halfCost < taxi) {
+      mode = 'half'; moveCost = halfCost; modeLabel = '0.5박 + 첫차';
+    } else {
+      mode = 'taxi'; moveCost = taxi; modeLabel = '심야 택시 1대';
+    }
+
+    // 첫날 실가동: 08시 이전(익일 포함) 도착은 4시간 수면 회복, 이후는 1시간.
+    // 09:00 이전에 시작하지 않고, 도착일 22:00에 끝난다. 하루 최대 10시간.
+    const lodgeClock = ((lodge % 1440) + 1440) % 1440;
+    const recovery = lodgeClock < 480 ? 240 : 60;
+    const start = Math.max(lodge + recovery, 540);
+    const dayOffset = Math.floor(lodge / 1440);
+    const firstDay = clamp(1320 + dayOffset * 1440 - start, 0, 600);
+    const lost = 600 - firstDay;
+    const timeCost = (lost / 60) * timeValue;
+    const real = price * pax + bagFee + moveCost + timeCost;
+    const active = firstDay / 60 + fullDays * 10;
+    const hourly = active > 0 ? real / active : null;
+
+    let badgeCls, badgeText;
+    if (trainOk && buffer >= 30) { badgeCls = 't-good'; badgeText = early ? '🟢 첫차 탑승' : '🟢 막차 탑승'; }
+    else if (trainOk) { badgeCls = 't-warn'; badgeText = '🟡 빠듯'; }
+    else if (mode === 'half') { badgeCls = 't-bad'; badgeText = '🔴 0.5박 필요'; }
+    else { badgeCls = 't-warn'; badgeText = '🟠 심야 택시'; }
+
+    return {
+      key: k, price, arrive, bag, leave, taxi, half, bagFee, bagFeePer,
+      exit, lodge, last, lastTod, buffer, trainOk, early, noWait, mode, modeLabel, moveCost,
+      firstDay, lost, timeCost, real, active, hourly,
+      badgeCls, badgeText, pax, fullDays, timeValue, fare, imm, bagWait, transfer, door
+    };
+  }
+
+  function flightSegBar(P, maxTotal) {
+    const parts = [
+      ['seg-ticket', '표값', P.price * P.pax],
+      ['seg-bag', '수하물', P.bagFee],
+      ['seg-move', '이동·0.5박', P.moveCost],
+      ['seg-time', '시간 환산', P.timeCost]
+    ];
+    const total = Math.max(maxTotal, 1);
+    return '<div class="stack-bar" aria-hidden="true">' + parts.map(p => {
+      const w = (Math.max(0, p[2]) / total) * 100;
+      return w > 0 ? '<span class="' + p[0] + '" style="width:' + w.toFixed(2) + '%" title="' + p[1] + ' ' + won(p[2]) + '"></span>' : '';
+    }).join('') + '</div>' +
+      '<div class="legend">' + parts.map(p => '<span><i style="background:' + ({ 'seg-ticket': '#0e7490', 'seg-bag': '#7c3aed', 'seg-move': '#f59e0b', 'seg-time': '#ef4444' }[p[0]]) + '"></i>' + p[1] + ' ' + won(p[2]) + '</span>').join('') + '</div>';
+  }
+
+  function renderFlight() {
+    const A = calcFlight('a');
+    const B = calcFlight('b');
+    const pax = A.pax;
+    const ticketA = A.price * pax;
+    const ticketB = B.price * pax;
+    const ticketDiff = ticketB - ticketA; // +면 A가 표값 저렴
+    const diff = A.real - B.real;          // +면 B가 실질 저렴
+    const absDiff = Math.abs(diff);
+    const moneyWinner = diff <= 0 ? 'A' : 'B';
+    const cheaper = ticketDiff === 0 ? null : (ticketDiff > 0 ? 'A' : 'B');
+    const reversed = (ticketDiff > 0 && moneyWinner === 'B') || (ticketDiff < 0 && moneyWinner === 'A');
+    const hourlyWinner = (A.hourly != null && B.hourly != null) ? (A.hourly <= B.hourly ? 'A' : 'B') : null;
+    const hourlyDiff = (A.hourly != null && B.hourly != null) ? Math.abs(A.hourly - B.hourly) : 0;
+
+    // 공항 사실
+    $('#airportFacts').innerHTML = '<b>' + (FLIGHT[state.flight] ? FLIGHT[state.flight].code : '—') + '</b> 입국심사 <b>' + Math.round(A.imm) + '분</b><span class="sep">·</span> 수하물 <b>' + Math.round(A.bagWait) + '분</b><span class="sep">·</span> 막차 <b>' + clock(A.last % 1440, false) + '</b><span class="sep">·</span> 철도 <b>' + won(A.fare) + ' / ' + Math.round(A.transfer) + '분</b> ' + badge('추정', 't-muted');
+    $('#airportAssumpSum').textContent = '입국 ' + Math.round(A.imm) + '분 · 막차 ' + clock(A.last % 1440, false) + ' · 철도 ' + won(A.fare);
+    $('#aAdvSum').textContent = '택시 ' + won(A.taxi) + ' · 0.5박 ' + won(A.half);
+    $('#bAdvSum').textContent = '택시 ' + won(B.taxi) + ' · 0.5박 ' + won(B.half);
+
+    $('#aBadge').className = 'badge ' + A.badgeCls;
+    $('#aBadge').textContent = A.badgeText;
+    $('#bBadge').className = 'badge ' + B.badgeCls;
+    $('#bBadge').textContent = B.badgeText;
+
+    // 히어로 판정
+    const verdict = $('#flightVerdict');
+    verdict.className = 'verdict ' + (absDiff < 500 ? '' : (reversed ? 'is-warn' : 'is-good'));
+    let vh, vp, eyebrow, badges = [];
+    if (absDiff < 500) {
+      eyebrow = '실질 판정 · 사실상 동일';
+      vh = '두 안의 실질 총액이 <span class="num">거의 같습니다</span>';
+      vp = '표값·이동·수하물을 넣어도 차이가 500원 미만입니다. 시간과 피로로 고르세요.';
+    } else {
+      eyebrow = reversed ? '표값 역전' : (hourlyWinner && hourlyWinner !== moneyWinner ? '지출 vs 시간당' : '실질 판정');
+      vh = moneyWinner + '안이 ' + (A.timeValue > 0 ? '실질' : '지출') + ' <span class="num">' + won(absDiff) + '</span> 이득';
+      if (reversed) {
+        vp = '표값만 보면 ' + cheaper + '안이 ' + won(Math.abs(ticketDiff)) + ' 저렴하지만, 이동·수하물·0.5박을 넣으면 ' + moneyWinner + '안이 앞섭니다.';
+      } else if (ticketDiff === 0) {
+        vp = '표값은 같고, 이동·수하물·시간에서 ' + moneyWinner + '안이 ' + won(absDiff) + ' 앞섭니다.';
+      } else if (cheaper === moneyWinner) {
+        vp = cheaper + '안이 표값 ' + won(Math.abs(ticketDiff)) + ' 저렴하고, 실질 총액도 ' + won(absDiff) + ' 앞섭니다.';
+      } else {
+        vp = cheaper + '안이 표값 ' + won(Math.abs(ticketDiff)) + ' 저렴하지만, 실질 총액은 ' + moneyWinner + '안이 ' + won(absDiff) + ' 앞섭니다.';
+      }
+      if (hourlyWinner && hourlyWinner !== moneyWinner) {
+        vp += ' 다만 시간당 비용은 ' + hourlyWinner + '안이 ' + won(hourlyDiff) + ' 저렴합니다. 돈을 아끼려면 ' + moneyWinner + '안, 시간 효율을 보려면 ' + hourlyWinner + '안.';
+      }
+    }
+    if (ticketDiff !== 0) badges.push(badge((ticketDiff > 0 ? 'A' : 'B') + '안 표값 −' + won(Math.abs(ticketDiff)), 't-muted'));
+    badges.push(badge(moneyWinner + '안 ' + (A.timeValue > 0 ? '실질' : '지출') + ' 우세', 't-accent'));
+    if (hourlyWinner) badges.push(badge('시간당 ' + hourlyWinner + '안 우세', hourlyWinner === moneyWinner ? 't-good' : 't-warn'));
+    if (reversed) badges.push(badge('역전 발생', 't-warn'));
+    if (A.timeValue === 0) badges.push(badge('시간가치 0원 · 지출만', 't-muted'));
+    verdict.innerHTML = '<div class="v-eyebrow"><span class="tag">' + eyebrow + '</span> 실질 총액 비교</div>' +
+      '<h2>' + vh + '</h2><p>' + vp + '</p>' +
+      '<div class="v-badges">' + badges.join('') + '</div>' +
+      '<div class="v-foot"><span>A 실질 <b>' + won(A.real) + '</b></span><span>B 실질 <b>' + won(B.real) + '</b></span><span>' + pax + '인 · 온전한 날 ' + A.fullDays + '일 기준</span></div>';
+
+    // 스탯
+    const stat = (k, v, s, accent) => '<div class="stat' + (accent ? ' accent' : '') + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>';
+    $('#flightStats').innerHTML =
+      stat('A 실질 총액', won(A.real), '표값 ' + won(ticketA), A.real <= B.real) +
+      stat('B 실질 총액', won(B.real), '표값 ' + won(ticketB), B.real < A.real) +
+      stat('A 시간당', A.hourly == null ? '—' : won(A.hourly), '실가동 ' + hours1(A.active * 60) + 'h', hourlyWinner === 'A') +
+      stat('B 시간당', B.hourly == null ? '—' : won(B.hourly), '실가동 ' + hours1(B.active * 60) + 'h', hourlyWinner === 'B');
+
+    // 결과 카드
+    const maxTotal = Math.max(A.real, B.real, 1);
+    function resultCard(P, label, sub, isWinner) {
+      const other = P.key === 'a' ? B : A;
+      const delta = P.real - other.real;
+      const timeNote = P.mode === 'half'
+        ? '0.5박 ' + won(P.half * pax) + ' + 첫차 ' + won(P.fare * pax)
+        : P.mode === 'taxi'
+          ? '택시 1대 · 인원 무관'
+          : won(P.fare) + ' × ' + pax + '명';
+      const trainLine = P.trainOk
+        ? (P.early ? '첫차 이용 <span class="ok">가능</span> · 막차 ' + clock(P.lastTod, false) : '막차 ' + clock(P.last % 1440, false) + ' <span class="ok">탑승 가능</span>')
+        : '막차 ' + clock(P.lastTod, false) + ' <span class="bad">불가</span>';
+      return '<article class="result-card' + (isWinner ? ' is-winner' : '') + '">' +
+        '<div class="rc-head"><span class="key">' + P.key.toUpperCase() + '</span><h3>' + label + '</h3><span class="badge ' + P.badgeCls + '">' + P.badgeText + '</span></div>' +
+        '<div class="rc-total">' + won(P.real) + '<small>실질</small></div>' +
+        flightSegBar(P, maxTotal) +
+        '<div class="rc-rows">' +
+          '<div class="rc-row"><span>표값 × ' + pax + '인</span><b>' + won(P.price * pax) + '</b></div>' +
+          '<div class="rc-row"><span>수하물 ' + (P.bag ? '포함' : '미포함 추가') + '</span><b>' + won(P.bagFee) + '</b></div>' +
+          '<div class="rc-row"><span>이동 · ' + P.modeLabel + '</span><b>' + won(P.moveCost) + '</b></div>' +
+          '<div class="rc-row"><span>시간 환산 (' + dur(P.lost) + ' 손실)</span><b>' + won(P.timeCost) + '</b></div>' +
+          '<div class="rc-row time"><span>' + sub + '</span><b>' + (delta === 0 ? '동일' : (delta > 0 ? '+' : '−') + won(Math.abs(delta))) + '</b></div>' +
+        '</div>' +
+        '<div class="rc-times">공항 탈출 <b>' + clock(P.exit) + '</b> → 숙소 <b>' + clock(P.lodge) + '</b><br>' + trainLine + ' · ' + P.modeLabel + ' ' + won(P.moveCost) + '<br><span class="muted">첫날 실가동 ' + dur(P.firstDay) + ' · 잃는 시간 ' + dur(P.lost) + ' · 연차 ' + P.leave + '일</span></div>' +
+        '<div class="rc-note">' + (P.trainOk ? '대중교통 ' + timeNote : (P.mode === 'half' ? timeNote : '심야 택시 1대 ' + won(P.taxi) + ' 기준')) + '</div>' +
+      '</article>';
+    }
+    $('#flightResults').innerHTML =
+      resultCard(A, 'A안 · ' + (A.arrive < 360 || A.arrive > 1320 ? '밤 비행기' : '이른 비행기'), 'B 대비', A.real <= B.real) +
+      resultCard(B, 'B안 · 낮 비행기', 'A 대비', B.real < A.real);
+
+    // 연차
+    const dLeave = A.leave - B.leave;
+    const dActive = A.active - B.active;
+    let leaveHtml = '<h3>연차 비교 <span class="badge ' + (dLeave === 0 ? 't-muted' : 't-accent') + '">A ' + A.leave + '일 · B ' + B.leave + '일</span></h3>';
+    if (dLeave === 0) {
+      leaveHtml += '<div class="leave-big"><span>두 안 모두 연차 ' + A.leave + '일</span><strong>' + (dActive >= 0 ? '+' : '−') + Math.abs(dActive).toFixed(1) + 'h</strong><span>A−B 실가동</span></div>';
+      leaveHtml += '<p class="hint mt-8">연차 차이가 없으면 시간당 비용으로 고르세요. A ' + (A.hourly == null ? '—' : won(A.hourly)) + ' / B ' + (B.hourly == null ? '—' : won(B.hourly)) + '.</p>';
+    } else {
+      const extraSide = dLeave > 0 ? 'A' : 'B';
+      const extraN = Math.abs(dLeave);
+      const extraCost = extraSide === 'A' ? (A.real - B.real) : (B.real - A.real);
+      const perDay = extraCost / extraN;
+      const perAbs = Math.abs(perDay);
+      const extraActive = extraSide === 'A' ? dActive : -dActive;
+      leaveHtml += '<div class="leave-big"><span>' + extraSide + '안이 연차 ' + extraN + '일을 더 씀</span><strong>' + won(perAbs) + '</strong><span>연차 1일당 ' + (perDay >= 0 ? '비용' : '이득') + '</span></div>';
+      const timePhrase = extraActive > 0
+        ? '실가동 <b>' + extraActive.toFixed(1) + '시간</b>을 더 얻고'
+        : extraActive < 0
+          ? '실가동 <b>' + Math.abs(extraActive).toFixed(1) + '시간</b>을 오히려 잃고'
+          : '실가동은 그대로이고';
+      leaveHtml += '<p class="hint mt-8">그 대가로 ' + timePhrase + ', 총액은 <b>' + (perDay >= 0 ? won(perAbs) + ' 더 씁니다' : won(perAbs) + ' 더 적습니다') + '</b>.</p>';
+      if (perDay > 0 && extraActive <= 0) {
+        leaveHtml += '<div class="note bad mt-8">연차를 더 쓰는데 실가동은 ' + (extraActive < 0 ? '줄고' : '늘지 않고') + ' 총액은 늘어납니다. ' + extraSide + '안을 고를 이유가 약합니다.</div>';
+      } else if (perDay > 0) {
+        const lv = Math.max(0, num($('#leaveValue').value, 150000));
+        leaveHtml += '<div class="note ' + (perDay <= lv ? 'good' : 'warn') + ' mt-8">연차 1일 가치 ' + won(lv) + '보다 ' + (perDay <= lv ? '낮습니다 → 연차를 쓰는 쪽이 합리적' : '높습니다 → 연차를 아끼는 쪽을 검토') + '.</div>';
+      } else if (perDay < 0 && extraActive >= 0) {
+        leaveHtml += '<div class="note good mt-8">연차를 더 쓰면서 총액은 줄고 실가동은 늘어납니다 → ' + extraSide + '안이 유리합니다.</div>';
+      } else if (perDay < 0) {
+        leaveHtml += '<div class="note warn mt-8">연차를 더 쓰고 총액은 ' + won(perAbs) + ' 줄지만, 실가동도 ' + Math.abs(extraActive).toFixed(1) + '시간 줄어듭니다. 돈과 시간 중 무엇을 살지 고르세요.</div>';
+      }
+      leaveHtml += '<div class="leave-meta"><div>실가동 A<b>' + hours1(A.active * 60) + 'h</b></div><div>실가동 B<b>' + hours1(B.active * 60) + 'h</b></div></div>';
+    }
+    $('#leaveCard').innerHTML = leaveHtml;
+
+    $('#flightAssumptions').innerHTML = '<b>계산 가정:</b> 도어이탈+세관 ' + Math.round(A.door) + '분 · 입국심사 ' + Math.round(A.imm) + '분 · 수하물 ' + Math.round(A.bagWait) + '분 · 숙소까지 ' + Math.round(A.transfer) + '분 · 첫날 회복 1~4시간 · 온전한 날 10시간/일. ' + ((A.noWait || B.noWait) ? '<b>05시 이전 도착</b>은 전날 막차가 지난 것으로 보고 첫차 대기 대신 택시/0.5박으로 계산합니다. ' : '') + (A.timeValue === 0 ? '시간가치가 0원이라 <b>지출만</b> 비교합니다. 시간까지 넣으려면 위 입력에서 20,000원 등으로 올리세요.' : '시간가치 ' + won(A.timeValue) + '/h를 총액에 반영했습니다.') + ' 모든 값은 <b>추정</b>이며 화면에서 바꿀 수 있습니다.';
+  }
+
+  /* =====================================================================
+     TAB 2 — 경유·샤워·파우치
+     ===================================================================== */
+  function setLayoverPreset(key) {
+    const p = LAYOVER[key] || LAYOVER.CUSTOM;
+    state.layover = key;
+    $$('#layoverChips .chip').forEach(c => c.classList.toggle('is-active', c.dataset.layover === key));
+    $('#loWait').value = p.wait;
+    $('#loLand').value = p.land;
+    $('#loIo').value = p.io;
+    $('#loRound').value = p.round;
+    $('#loRecheck').value = p.recheck;
+    $('#loBuffer').value = p.buffer;
+    renderLayover();
+  }
+
+  function calcLayover() {
+    const waitMin = Math.round(clamp(num($('#loWait').value, 9), 1, 24) * 60);
+    const landing = toMin($('#loLand').value, 845);
+    const io = Math.max(0, num($('#loIo').value, 45));
+    const round = Math.max(0, num($('#loRound').value, 90));
+    const recheck = Math.max(0, num($('#loRecheck').value, 120));
+    const buffer = Math.max(0, num($('#loBuffer').value, 30));
+    const oneWay = Math.round(round / 2);
+    const depart = landing + waitMin;
+    const cityStart = landing + io + oneWay;
+    const cityEnd = depart - buffer - recheck - oneWay;
+    const cityMin = cityEnd - cityStart;
+    const airportAt = cityEnd + oneWay;
+    const deduction = io + round + recheck + buffer;
+    let verdict;
+    if (cityMin >= 240) verdict = { cls: 'is-good', badge: '🟢 투어 ON', tone: 'good', label: '반나절 투어 가능' };
+    else if (cityMin >= 120) verdict = { cls: 'is-warn', badge: '🟡 근거리 1곳', tone: 'warn', label: '근거리 1곳만' };
+    else if (cityMin >= 0) verdict = { cls: 'is-warn', badge: '🟠 공항권', tone: 'warn', label: '공항 생존 추천' };
+    else verdict = { cls: 'is-bad', badge: '🔴 탈출 불가', tone: 'bad', label: '게이트 대기' };
+    return { waitMin, landing, io, round, recheck, buffer, oneWay, depart, cityStart, cityEnd, cityMin, airportAt, deduction, verdict };
+  }
+
+  function renderLayover() {
+    const L = calcLayover();
+    const p = LAYOVER[state.layover] || LAYOVER.CUSTOM;
+    const verdict = L.verdict;
+    const v = $('#loVerdict');
+    v.className = 'verdict ' + verdict.cls;
+    v.innerHTML = '<div class="v-eyebrow"><span class="tag">' + verdict.badge + '</span> ' + p.city + ' · 대기 ' + dur(L.waitMin) + '</div>' +
+      '<h2>' + verdict.label + ' — 시내 <span class="num">' + dur(Math.max(0, L.cityMin)) + '</span></h2>' +
+      '<p>입출국 ' + Math.round(L.io) + '분 + 왕복 ' + Math.round(L.round) + '분 + 재수속 ' + Math.round(L.recheck) + '분 + 버퍼 ' + Math.round(L.buffer) + '분 = <b>' + dur(L.deduction) + ' 차감</b>. ' + (L.cityMin >= 240 ? '복귀 컷 ' + clock(L.cityEnd) + '만 지키면 반나절 코스가 가능합니다.' : (L.cityMin >= 0 ? '시내에 나가도 1곳이 한계입니다. 복귀 컷을 먼저 정하세요.' : '시내 진입이 사실상 불가능합니다. 공항 안에서 씻고 자는 쪽이 낫습니다.')) + '</p>' +
+      '<div class="v-badges">' + badge(p.code + ' · ' + p.label, 't-muted') + badge('복귀 컷 ' + clock(L.cityEnd), 't-warn') + badge('탑승 ' + clock(L.depart), 't-info') + '</div>';
+
+    $('#loFacts').innerHTML = '차감 <b>' + dur(L.deduction) + '</b> = 입출국 <b>' + Math.round(L.io) + '분</b><span class="sep">·</span> 왕복 <b>' + Math.round(L.round) + '분</b><span class="sep">·</span> 재수속 <b>' + Math.round(L.recheck) + '분</b><span class="sep">·</span> 버퍼 <b>' + Math.round(L.buffer) + '분</b> ' + badge('추정', 't-muted');
+    $('#loSum').textContent = '차감 ' + dur(L.deduction);
+
+    const stat = (k, val, s, accent) => '<div class="stat' + (accent ? ' accent' : '') + '"><div class="k">' + k + '</div><div class="v">' + val + '</div><div class="s">' + s + '</div></div>';
+    $('#loStats').innerHTML =
+      stat('시내 체류', dur(Math.max(0, L.cityMin)), L.cityMin >= 240 ? '반나절 가능' : (L.cityMin >= 0 ? '1곳만' : '탈출 불가'), L.cityMin >= 240) +
+      stat('복귀 컷', clock(L.cityEnd), '이 시각 시내 출발', false) +
+      stat('공항 재수속', clock(L.airportAt), '재수속 ' + Math.round(L.recheck) + '분', false) +
+      stat('대기 총량', dur(L.waitMin), p.code + ' 프리셋', false);
+
+    // 타임라인
+    const bar = $('#loBar');
+    const cells = Math.max(2, Math.round(L.waitMin / 30));
+    bar.style.setProperty('--cells', cells);
+    let segs;
+    if (L.cityMin >= 0) {
+      segs = [
+        ['pre', '입출국', L.io],
+        ['move', '시내 이동', L.oneWay],
+        ['city', '시내 체류', L.cityMin],
+        ['move', '공항 복귀', L.oneWay],
+        ['form', '재수속', L.recheck],
+        ['buf', '버퍼', L.buffer]
+      ];
+    } else {
+      const airportWait = Math.max(0, L.waitMin - L.io - L.recheck - L.buffer);
+      segs = [
+        ['pre', '입출국', L.io],
+        ['buf', '공항 대기', airportWait],
+        ['form', '재수속', L.recheck],
+        ['buf', '버퍼', L.buffer]
+      ];
+    }
+    const sum = segs.reduce((a, s) => a + Math.max(0, s[2]), 0) || 1;
+    bar.innerHTML = segs.map(s => '<span class="tl-seg ' + s[0] + '" style="width:' + (Math.max(0, s[2]) / sum * 100).toFixed(2) + '%" title="' + s[1] + ' ' + dur(s[2]) + '"></span>').join('') +
+      '<span class="tl-grid" aria-hidden="true"></span>';
+    $('#loAxis').innerHTML = '<span>' + clock(L.landing) + ' 착륙</span><span>' + clock(L.landing + L.waitMin / 2) + '</span><span>' + clock(L.depart) + ' 탑승</span>';
+
+    const kt = (k, val, s, hot) => '<div class="kt' + (hot ? ' hot' : '') + '"><div class="k">' + k + '</div><div class="v">' + val + '</div><div class="s">' + s + '</div></div>';
+    $('#loKeyTimes').innerHTML =
+      kt('착륙', clock(L.landing), '게이트 이탈', false) +
+      kt('시내 도착', L.cityMin >= 0 ? clock(L.cityStart) : '—', Math.round(L.oneWay) + '분 이동', false) +
+      kt('복귀 컷', L.cityMin >= 0 ? clock(L.cityEnd) : '—', '이 시각 시내 출발', true) +
+      kt('공항 도착', L.cityMin >= 0 ? clock(L.airportAt) : '—', Math.round(L.oneWay) + '분 복귀', false) +
+      kt('다음 탑승', clock(L.depart), '재수속 ' + Math.round(L.recheck) + '분', false);
+
+    // 코스
+    $('#loCourseBadge').className = 'badge ' + (L.cityMin >= 240 ? 't-good' : L.cityMin >= 0 ? 't-warn' : 't-bad');
+    $('#loCourseBadge').textContent = L.cityMin >= 240 ? '투어 ON' : L.cityMin >= 0 ? '1곳만' : '공항권';
+    if (L.cityMin >= 240) {
+      $('#loCourse').innerHTML = '<p class="card-sub">' + p.city + ' · ' + dur(L.cityMin) + ' · 복귀 컷 ' + clock(L.cityEnd) + '</p>' +
+        '<div class="note good mt-12"><b>' + p.course + '</b><br>' + p.tip + '</div>' +
+        '<p class="hint mt-8">무료 스탑오버 투어는 최소 환승 시간·운영 시간·신청 장소 조건이 맞을 때만 가능합니다. 공식 페이지에서 확인하세요.</p>';
+    } else if (L.cityMin >= 120) {
+      $('#loCourse').innerHTML = '<p class="card-sub">' + p.city + ' · ' + dur(L.cityMin) + ' · 한 곳만</p>' +
+        '<div class="note warn mt-12"><b>욕심내지 마세요:</b> ' + p.course.split('→')[0].trim() + ' 1곳만. 복귀 컷 ' + clock(L.cityEnd) + '보다 30분 일찍 움직이세요.</div>';
+    } else if (L.cityMin >= 0) {
+      $('#loCourse').innerHTML = '<p class="card-sub">시내 진입 비추천</p><div class="note warn mt-12"><b>공항 안이 낫습니다.</b> 샤워 · 수면 · 짐 보관 · 라운지 중 2개를 고르세요. 아래 샤워 스펙에서 수건·24시간 여부를 확인하세요.</div>';
+    } else {
+      $('#loCourse').innerHTML = '<p class="card-sub">탈출 불가</p><div class="note bad mt-12"><b>게이트 대기.</b> 최소 연결편으로 움직이고, 샤워·수면은 공항 안에서 해결하세요.</div>';
+    }
+
+    // 생존 카드
+    $('#loSurvivalBadge').className = 'badge ' + (L.cityMin >= 240 ? 't-good' : 't-warn');
+    $('#loSurvivalBadge').textContent = L.cityMin >= 240 ? '투어 후 샤워' : '공항 생존';
+    $('#loSurvivalBody').innerHTML = L.cityMin >= 240
+      ? '<p class="card-sub">복귀 후 30분 샤워 + 15분 여유. 수건 포함 여부를 먼저 확인하세요.</p><div class="note good mt-12"><b>동선:</b> 시내 복귀 → 샤워 30분 → 재수속 2시간 → 탑승. 수건 유료면 압축 타월을 기내 파우치에.</div>'
+      : '<p class="card-sub">시내 대신 공항 안에서 해결하는 3종 세트.</p><div class="note warn mt-12"><b>샤워 30분 + 수면 60~90분 + 짐 보관.</b> 아래 샤워 스펙에서 24시간·수건·드라이기 여부를 확인하고, 락커는 2순위까지 보세요.</div>';
+
+    renderShowers();
+  }
+
+  function renderShowers() {
+    const list = SHOWERS[state.layover] || SHOWERS.CUSTOM;
+    const spec = (k, v, cls) => '<div class="spec"><div class="k">' + k + '</div><div class="v ' + (cls || '') + '">' + v + '</div></div>';
+    $('#showerCards').innerHTML = list.map(s => {
+      const towelCls = s.towel === '포함' ? 'good' : 'warn';
+      const hoursCls = /24/.test(s.hours) ? 'good' : 'warn';
+      return '<article class="shower-card">' +
+        '<div class="sc-head"><div><h3>' + s.name + '</h3><div class="sc-loc">' + s.loc + '</div></div><span class="badge t-warn">예시</span></div>' +
+        '<div class="spec-grid">' +
+          spec('운영', s.hours, hoursCls) + spec('요금', s.price) +
+          spec('수건', s.towel, towelCls) + spec('샴푸', s.shampoo) +
+          spec('드라이기', s.dryer) + spec('락커', s.locker) +
+          spec('이용 조건', s.access) + spec('결제', s.pay) +
+        '</div>' +
+        '<p class="hint mt-8">' + s.note + '</p>' +
+        '<p class="hint">출처: 공항 공식 페이지 확인 필요 · 확인일 미기재(예시)</p>' +
+      '</article>';
+    }).join('');
+  }
+
+  function updatePouch() {
+    const boxes = $$('#pouchCard [data-check]');
+    const done = boxes.filter(b => b.checked).length;
+    $('#pouchDone').textContent = done + ' / ' + boxes.length;
+    $('#pouchFill').style.width = boxes.length ? (done / boxes.length * 100) + '%' : '0%';
+  }
+
+  function setPouch(on) {
+    const btn = $('#pouchToggle');
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btn.querySelector('span:last-child').textContent = on ? '체크리스트 접기' : '투어 체크리스트';
+    $('#pouchCard').hidden = !on;
+    updatePouch();
+  }
+
+  /* =====================================================================
+     TAB 3 — 햇빛·좌석·시차
+     ===================================================================== */
+  const D2R = Math.PI / 180;
+  const R2D = 180 / Math.PI;
+  const rad = d => d * D2R;
+  const deg = r => r * R2D;
+
+  function gcDistance(a, b) {
+    const la1 = rad(a.lat), la2 = rad(b.lat);
+    const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+    const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function gcBearing(a, b) {
+    const la1 = rad(a.lat), la2 = rad(b.lat), dLon = rad(b.lon - a.lon);
+    const y = Math.sin(dLon) * Math.cos(la2);
+    const x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dLon);
+    return (deg(Math.atan2(y, x)) + 360) % 360;
+  }
+  function gcInterp(a, b, f) {
+    const la1 = rad(a.lat), lo1 = rad(a.lon), la2 = rad(b.lat), lo2 = rad(b.lon);
+    const d = gcDistance(a, b) / 6371;
+    if (d < 1e-9) return { lat: a.lat, lon: a.lon };
+    const A = Math.sin((1 - f) * d) / Math.sin(d);
+    const B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(la1) * Math.cos(lo1) + B * Math.cos(la2) * Math.cos(lo2);
+    const y = A * Math.cos(la1) * Math.sin(lo1) + B * Math.cos(la2) * Math.sin(lo2);
+    const z = A * Math.sin(la1) + B * Math.sin(la2);
+    return { lat: deg(Math.atan2(z, Math.hypot(x, y))), lon: deg(Math.atan2(y, x)) };
+  }
+
+  function sunPosition(utcMs, lat, lon) {
+    const jd = utcMs / 86400000 + 2440587.5;
+    const n = jd - 2451545.0;
+    const T = n / 36525.0;
+    let L0 = (280.46646 + T * (36000.76983 + T * 0.0003032)) % 360;
+    if (L0 < 0) L0 += 360;
+    const M = rad(357.52911 + T * (35999.05029 - 0.0001537 * T));
+    const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    const C = Math.sin(M) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+      Math.sin(2 * M) * (0.019993 - 0.000101 * T) +
+      Math.sin(3 * M) * 0.000289;
+    const omega = rad(125.04 - 1934.136 * T);
+    const lambda = rad(L0 + C - 0.00569 - 0.00478 * Math.sin(omega));
+    const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+    const eps = rad(eps0 + 0.00256 * Math.cos(omega));
+    const decl = Math.asin(Math.sin(eps) * Math.sin(lambda));
+    const y = Math.tan(eps / 2) * Math.tan(eps / 2);
+    const L0r = rad(L0);
+    const eqTime = 4 * deg(
+      y * Math.sin(2 * L0r) - 2 * e * Math.sin(M) +
+      4 * e * y * Math.sin(M) * Math.cos(2 * L0r) -
+      0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * M)
+    );
+    const utcHours = ((utcMs / HOUR) % 24 + 24) % 24;
+    const tst = (utcHours * 60 + eqTime + 4 * lon) % 1440;
+    const H = rad(tst / 4 - 180);
+    const sinAlt = Math.sin(rad(lat)) * Math.sin(decl) + Math.cos(rad(lat)) * Math.cos(decl) * Math.cos(H);
+    const alt = Math.asin(clamp(sinAlt, -1, 1));
+    const cosAz = (Math.sin(decl) - Math.sin(rad(lat)) * sinAlt) /
+      (Math.cos(rad(lat)) * Math.cos(alt) || 1e-9);
+    let az = deg(Math.acos(clamp(cosAz, -1, 1)));
+    if (Math.sin(H) > 0) az = 360 - az;
+    return { az: az, alt: deg(alt) };
+  }
+
+  function sunPoint(side) {
+    const useCustom = $('#useCustom').checked;
+    if (!useCustom) {
+      const ap = SUN_AIRPORTS[$('#sun' + side).value] || SUN_AIRPORTS.ICN;
+      return { name: ap.name, code: ap.code, lat: ap.lat, lon: ap.lon, tz: ap.tz };
+    }
+    const isO = side === 'Origin';
+    return {
+      name: isO ? '출발지(직접)' : '도착지(직접)',
+      code: 'CUSTOM',
+      lat: clamp(num($(isO ? '#oLat' : '#dLat').value, 37.46), -90, 90),
+      lon: clamp(num($(isO ? '#oLon' : '#dLon').value, 126.44), -180, 180),
+      tz: clamp(num($(isO ? '#oTz' : '#dTz').value, 9), -12, 14)
+    };
+  }
+
+  function calcSun() {
+    const o = sunPoint('Origin');
+    const d = sunPoint('Dest');
+    const dist = gcDistance(o, d);
+    const flightMin = Math.max(30, Math.round((dist / 860) * 60 + 45));
+    const dp = parseDateStr($('#sunDate').value) || { y: 2026, mo: 12, d: 4 };
+    const depMinLocal = toMin($('#sunTime').value, 660);
+    const depUtc = Date.UTC(dp.y, dp.mo - 1, dp.d, Math.floor(depMinLocal / 60), depMinLocal % 60) - o.tz * HOUR;
+    const arrUtc = depUtc + flightMin * MIN;
+
+    const step = 5;
+    const n = Math.max(1, Math.ceil(flightMin / step));
+    const binCount = Math.max(1, Math.ceil(flightMin / 30));
+    const binsL = new Array(binCount).fill(0);
+    const binsR = new Array(binCount).fill(0);
+    let left = 0, right = 0, night = 0, day = 0, front = 0;
+    for (let i = 0; i < n; i++) {
+      const f = (i + 0.5) / n;
+      const p = gcInterp(o, d, f);
+      const hdg = gcBearing(p, d);
+      const t = depUtc + (i + 0.5) * step * MIN;
+      const sp = sunPosition(t, p.lat, p.lon);
+      const rel = ((sp.az - hdg + 540) % 360) - 180;
+      const bin = Math.min(binCount - 1, Math.floor((i * step) / 30));
+      if (sp.alt <= 0) { night += step; }
+      else {
+        day += step;
+        if (rel > 30 && rel < 150) { right += step; binsR[bin] += step; }
+        else if (rel < -30 && rel > -150) { left += step; binsL[bin] += step; }
+        else if (Math.abs(rel) <= 30) { front += step; }
+      }
+    }
+    const other = Math.max(0, flightMin - left - right);
+    return { o, d, dist, flightMin, depUtc, arrUtc, left, right, night, day, front, other, binsL, binsR, binCount };
+  }
+
+  function sideLabel(side) { return side === 'left' ? '왼쪽 A열' : side === 'right' ? '오른쪽 K열' : '양쪽'; }
+  function signed(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
+
+  function renderSun() {
+    const S = calcSun();
+    const pref = state.seatPref;
+    let recSide = null;
+    if (S.left + S.right >= 10) {
+      if (pref === 'shade') recSide = S.left === S.right ? null : (S.left < S.right ? 'left' : 'right');
+      else if (pref === 'view') recSide = S.left === S.right ? null : (S.left > S.right ? 'left' : 'right');
+    }
+    const sunnySide = S.left === S.right ? null : (S.left > S.right ? 'left' : 'right');
+    const shadeSide = S.left === S.right ? null : (S.left < S.right ? 'left' : 'right');
+
+    const v = $('#sunVerdict');
+    v.className = 'verdict ' + (recSide ? 'is-good' : (S.left + S.right >= 10 ? 'is-warn' : ''));
+    let title, sub;
+    if (S.left + S.right < 10) {
+      title = '이 노선은 창가 직사광이 <span class="num">거의 없습니다</span>';
+      sub = '야간 비행이 길거나 태양이 정면입니다. 좌석은 편한 쪽으로 고르고, 아래 시차 타임라인을 보세요.';
+    } else if (pref === 'any') {
+      title = '왼쪽 <span class="num">' + dur(S.left) + '</span> · 오른쪽 <span class="num">' + dur(S.right) + '</span>';
+      sub = '취향이 무관하다면 그늘이 적은 ' + sideLabel(shadeSide) + '이 편합니다. 직사광은 ' + sideLabel(sunnySide) + '에 집중됩니다.';
+    } else if (pref === 'view') {
+      title = sideLabel(sunnySide) + ' 창가가 <span class="num">햇빛·뷰</span>';
+      sub = '직사광 ' + dur(Math.max(S.left, S.right)) + '. 일출·일몰을 보고 싶다면 이쪽. 블라인드는 내릴 수 있습니다.';
+    } else {
+      title = sideLabel(shadeSide) + ' 창가가 <span class="num">그늘</span>';
+      sub = '직사광이 ' + dur(Math.min(S.left, S.right)) + '뿐입니다. 반대쪽은 ' + dur(Math.max(S.left, S.right)) + '. 햇빛을 피하려면 이쪽.';
+    }
+    v.innerHTML = '<div class="v-eyebrow"><span class="tag">' + (pref === 'shade' ? '그늘 추천' : pref === 'view' ? '뷰 추천' : '좌우 비교') + '</span> ' + S.o.code + ' → ' + S.d.code + ' · ' + dur(S.flightMin) + '</div>' +
+      '<h2>' + title + '</h2><p>' + sub + '</p>' +
+      '<div class="v-badges">' + badge('왼쪽 ' + dur(S.left), 't-sun') + badge('오른쪽 ' + dur(S.right), 't-shade') + badge('창가 직사광 아님 ' + dur(S.other), 't-muted') + badge(Math.round(S.dist).toLocaleString('ko-KR') + 'km', 't-muted') + '</div>';
+
+    const stat = (k, val, s, accent) => '<div class="stat' + (accent ? ' accent' : '') + '"><div class="k">' + k + '</div><div class="v">' + val + '</div><div class="s">' + s + '</div></div>';
+    $('#sunStats').innerHTML =
+      stat('비행 시간', dur(S.flightMin), Math.round(S.dist).toLocaleString('ko-KR') + 'km · 860km/h 가정', false) +
+      stat('왼쪽 직사광', dur(S.left), 'A열 창가', S.left > S.right) +
+      stat('오른쪽 직사광', dur(S.right), 'K열 창가', S.right > S.left) +
+      stat('시차', signed(S.d.tz - S.o.tz) + '시간', S.d.name + ' 기준', false);
+
+    // 좌우 바
+    const maxSun = Math.max(S.left, S.right, 1);
+    const barRow = (label, val, cls) => '<div class="sun-bar-row"><span class="label">' + label + '</span><span class="track"><span class="fill ' + cls + '" style="width:' + (val / maxSun * 100).toFixed(1) + '%"></span></span><span class="val">' + dur(val) + '</span></div>';
+    $('#sunSideBars').innerHTML = barRow('왼쪽 A열', S.left, 'sun') + barRow('오른쪽 K열', S.right, 'sun') +
+      '<p class="hint">창가 직사광 아님 ' + dur(S.other) + ' · 낮 ' + dur(S.day) + '</p>';
+
+    // 30분 빈
+    const bins = (arr, cls) => '<div class="bin-row" style="grid-template-columns:repeat(' + S.binCount + ',minmax(0,1fr))">' + arr.map((v, i) => {
+      const on = v > 0;
+      const op = on ? (0.45 + 0.55 * Math.min(1, v / 30)).toFixed(2) : 1;
+      const bStart = clockUtc(S.depUtc + i * 30 * MIN, S.o.tz).text;
+      const bEnd = clockUtc(S.depUtc + (i + 1) * 30 * MIN, S.o.tz).text;
+      return '<span class="bin ' + cls + (on ? ' on' : '') + '" style="opacity:' + op + '" title="' + bStart + '–' + bEnd + ' · ' + dur(v) + '"></span>';
+    }).join('') + '</div>';
+    const depLocal = clockUtc(S.depUtc, S.o.tz).text;
+    const arrLocal = clockUtc(S.arrUtc, S.d.tz).text;
+    $('#sunBins').innerHTML = '<div class="bin-label"><span>왼쪽 A열</span><span>' + dur(S.left) + '</span></div>' +
+      bins(S.binsL, 'l') +
+      '<div class="bin-label"><span>오른쪽 K열</span><span>' + dur(S.right) + '</span></div>' +
+      bins(S.binsR, 'r') +
+      '<div class="bin-axis"><span>출발 ' + depLocal + '</span><span>' + dur(S.flightMin) + '</span><span>도착 ' + arrLocal + '</span></div>';
+
+    // 좌석맵
+    const leftSunny = S.left > S.right + 10;
+    const rightSunny = S.right > S.left + 10;
+    const leftCls = leftSunny ? 'window-sun' : rightSunny ? 'window-shade' : 'window-neutral';
+    const rightCls = rightSunny ? 'window-sun' : leftSunny ? 'window-shade' : 'window-neutral';
+    const cols = ['A', 'B', 'C', '', 'D', 'E', 'F', 'G', '', 'H', 'J', 'K'];
+    let seatHtml = '<div class="note ' + (recSide ? 'good' : '') + '"><b>추천:</b> ' + (recSide ? sideLabel(recSide) + ' (' + (pref === 'shade' ? '그늘' : '햇빛·뷰') + ')' : (S.left + S.right < 10 ? '직사광이 없어 아무 창가나 무난' : '좌우 차이가 작아 아무 쪽이나 무난')) + '. 복도는 화장실·갤리에서 먼 중간 열이 편합니다.</div>';
+    seatHtml += '<div class="plane"><div class="plane-nose">✈ 진행 방향</div><div class="seatmap">';
+    seatHtml += '<span class="seat head"></span>' + cols.map(c => '<span class="seat ' + (c === '' ? 'aisle' : 'head') + '">' + c + '</span>').join('');
+    for (let r = 1; r <= 5; r++) {
+      seatHtml += '<span class="seat rowno">' + r + '</span>';
+      cols.forEach(c => {
+        if (c === '') { seatHtml += '<span class="seat aisle"></span>'; return; }
+        let cls = 'seat';
+        let title = '';
+        if (c === 'A') { cls += ' ' + leftCls; title = '왼쪽 창가 · 직사광 ' + dur(S.left); }
+        if (c === 'K') { cls += ' ' + rightCls; title = '오른쪽 창가 · 직사광 ' + dur(S.right); }
+        if ((c === 'A' && recSide === 'left') || (c === 'K' && recSide === 'right')) cls += ' rec';
+        seatHtml += '<span class="' + cls + '" title="' + title + '">' + (c === 'A' || c === 'K' ? c : '') + '</span>';
+      });
+    }
+    seatHtml += '</div></div>';
+    $('#seatMap').innerHTML = seatHtml;
+
+    renderJetlag(S);
+  }
+
+  function renderJetlag(S) {
+    const rawDiff = S.d.tz - S.o.tz;
+    const shift = ((rawDiff + 12) % 24 + 24) % 24 - 12;
+    const east = shift > 0;
+    const absShift = Math.abs(shift);
+    const adaptDays = absShift === 0 ? 0 : Math.ceil(absShift / (east ? 1 : 1.5));
+    const arrLocal = clockUtc(S.arrUtc, S.d.tz);
+    const arrLocalHour = arrLocal.hh + arrLocal.mm / 60;
+    // 도착지 현지 0시를 실제 UTC로 환산 (로컬-UTC 혼용 방지)
+    const arrLocalDayStartUtc = Math.floor((S.arrUtc + S.d.tz * HOUR) / 86400000) * 86400000 - S.d.tz * HOUR;
+
+    let sleepStart = null, sleepEnd = null, sleepLabel;
+    if (arrLocalHour >= 5 && arrLocalHour < 11) {
+      sleepStart = S.arrUtc - 6 * HOUR; sleepEnd = S.arrUtc - 1.5 * HOUR; sleepLabel = '기내 수면 4시간 30분';
+    } else if (arrLocalHour >= 11 && arrLocalHour < 17) {
+      sleepStart = S.arrUtc - 3.5 * HOUR; sleepEnd = S.arrUtc - 2 * HOUR; sleepLabel = '90분 낮잠만';
+    } else if (arrLocalHour >= 17 && arrLocalHour < 24) {
+      sleepLabel = '기내 수면 없음 · 도착 후 22:30 취침';
+    } else {
+      sleepStart = S.arrUtc - 6 * HOUR; sleepEnd = S.arrUtc - 1 * HOUR; sleepLabel = '도착 전 최대 수면';
+    }
+    if (sleepStart != null) {
+      sleepStart = Math.max(sleepStart, S.depUtc);
+      sleepEnd = Math.min(sleepEnd, S.arrUtc);
+      if (sleepEnd - sleepStart < 30 * MIN) { sleepStart = null; sleepEnd = null; sleepLabel = '짧은 비행 · 기내 수면 없음'; }
+    }
+
+    const caffeineDestMin = 14 * 60 + 30; // 현지 14:30
+    const caffeineOriginMin = ((caffeineDestMin - rawDiff * 60) % 1440 + 1440) % 1440;
+    const sunWindow = east
+      ? { start: 7 * 60, end: 8 * 60, label: '오전 07:00–08:00' }
+      : { start: 16 * 60, end: 17 * 60, label: '오후 16:00–17:00' };
+    const sunDay = (arrLocalHour >= sunWindow.end / 60 + 1) ? 'D1' : 'D0';
+
+    $('#jetlagSummary').innerHTML = '<div class="jet-summary">' +
+      badge('시차 ' + signed(rawDiff) + '시간', 't-info') +
+      badge(absShift === 0 ? '시차 없음' : (east ? '동쪽' : '서쪽') + ' ' + absShift + '시간', 't-muted') +
+      badge(absShift === 0 ? '적응 필요 없음' : '적응 약 ' + adaptDays + '일', 't-accent') +
+      badge('도착 ' + arrLocal.text + (arrLocal.day !== Math.floor((S.depUtc + S.o.tz * HOUR) / 86400000) ? ' (익일)' : ''), 't-muted') +
+      '</div>';
+
+    const rule = (ic, k, v, s) => '<div class="jl-rule"><div class="ic">' + ic + '</div><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>';
+    $('#jetlagRules').innerHTML =
+      rule('😴', '기내 취침', sleepLabel, sleepStart == null ? '수면 창 없음' : dualClock(sleepStart, S.o.tz, '출발', S.d.tz, '현지') + ' → 현지 ' + clockUtc(sleepEnd, S.d.tz).text) +
+      rule('☕', '카페인 컷', '현지 ' + hhmm(caffeineDestMin) + ' 이후 금지', '출발지 ' + hhmm(caffeineOriginMin) + ' · 반감기 5~6h 보수') +
+      rule('☀️', '도착 후 햇빛', sunWindow.label + ' 30~60분', '선글라스 착용 · ' + sunDay + ' · 낮잠 20분 이내');
+
+    // 1시간 단위 행
+    const rows = [];
+    const row = (utc, label, action, cls, flag) => {
+      const t = clockUtc(utc, S.o.tz);
+      const dest = clockUtc(utc, S.d.tz);
+      const dayMark = dest.day !== Math.floor((S.depUtc + S.o.tz * HOUR) / 86400000) ? '익일 ' : '';
+      rows.push('<div class="hour-row ' + (cls || '') + '"><div class="t"><b>' + t.text + '</b>현지 ' + dayMark + dest.text + '</div><div class="a">' + action + (flag || '') + '</div></div>');
+    };
+    row(S.depUtc, '', '🛫 이륙 — 시계를 현지 시각으로', 'land');
+    const startHour = Math.ceil(S.depUtc / HOUR);
+    const endHour = Math.floor(S.arrUtc / HOUR);
+    const depMin = ((S.depUtc / HOUR) % 24 + 24) % 24 * 60;
+    const cutDelta = ((caffeineOriginMin - depMin) % 1440 + 1440) % 1440;
+    for (let t = startHour; t <= endHour; t++) {
+      const utc = t * HOUR;
+      if (utc <= S.depUtc || utc >= S.arrUtc) continue;
+      let action, cls = '', flag = '';
+      if (sleepStart != null && utc >= sleepStart && utc < sleepEnd) { action = '😴 취침 — 눈가리개·귀마개'; cls = 'sleep'; }
+      else if (sleepEnd != null && utc >= sleepEnd && utc < sleepEnd + HOUR) { action = '☀️ 기상 — 물 300ml, 스트레칭'; }
+      else if (utc > S.arrUtc - 2 * HOUR) { action = '🕰️ 시계를 현지 시각으로 — 착륙 준비'; }
+      else { action = '🎬 영화·스트레칭 — 물 200ml'; }
+      const elapsed = (utc - S.depUtc) / HOUR;
+      if (elapsed >= cutDelta / 60) flag = ' <span class="flag no-caf">카페인 금지</span>';
+      row(utc, '', action, cls, flag);
+    }
+    row(S.arrUtc, '', '🛬 착륙 — 숙소 이동, 짐 풀기', 'land');
+
+    // 도착일 현지 이벤트
+    const bedLocal = arrLocalDayStartUtc + 22.5 * HOUR;
+    const sunLocal = arrLocalDayStartUtc + (sunWindow.start / 60) * HOUR;
+    const arrivalDayIndex = Math.floor((S.arrUtc + S.d.tz * HOUR) / 86400000);
+    const events = [];
+    if (sunLocal > S.arrUtc + 30 * MIN) events.push({ at: sunLocal, label: '☀️ 현지 햇빛 30~60분 — 선글라스, 눈은 보호' });
+    else events.push({ at: arrLocalDayStartUtc + 24 * HOUR + (sunWindow.start / 60) * HOUR, label: '☀️ 현지 햇빛 30~60분 — 선글라스, 눈은 보호' });
+    const bed = bedLocal > S.arrUtc ? bedLocal : bedLocal + 24 * HOUR;
+    events.push({ at: bed, label: '🛏️ 목표 취침 22:30 — 낮잠 금지, 방 어둡게' });
+    events.sort((a, b) => a.at - b.at);
+    events.forEach(e => {
+      const dest = clockUtc(e.at, S.d.tz);
+      const dayIndex = Math.floor((e.at + S.d.tz * HOUR) / 86400000);
+      const dayLabel = 'D' + Math.max(0, dayIndex - arrivalDayIndex);
+      rows.push('<div class="hour-row land"><div class="t"><b>' + dayLabel + ' ' + dest.text + '</b>현지</div><div class="a">' + e.label + '</div></div>');
+    });
+    $('#jetlagRows').innerHTML = rows.join('');
+
+    // 3일 카드
+    const d0Sun = east ? '오전' : '오후';
+    $('#adaptCard').innerHTML = '<h2>도착 후 3일 <span class="badge t-accent">' + (absShift === 0 ? '적응 필요 없음' : '적응 약 ' + adaptDays + '일') + '</span></h2>' +
+      '<p class="card-sub">' + (absShift === 0 ? '시차 없음' : (east ? '동쪽' : '서쪽') + ' ' + absShift + '시간') + ' · 목표 취침 22:30 현지 기준.</p>' +
+      '<div class="adapt-grid">' +
+        '<div class="adapt"><div class="d">D0</div><ul><li>도착 ' + arrLocal.text + '</li><li>햇빛 ' + (sunDay === 'D0' ? d0Sun + ' 30~60분' : 'D1 ' + d0Sun + ' 30~60분') + '</li><li>22:30 취침</li><li>낮잠 20분·15시 이후 금지</li></ul></div>' +
+        '<div class="adapt"><div class="d">D1</div><ul><li>07:00 기상</li><li>' + d0Sun + ' 햇빛 40분</li><li>22:30 취침</li><li>카페인 14:30 컷</li></ul></div>' +
+        '<div class="adapt"><div class="d">D2</div><ul><li>같은 리듬 유지</li><li>필요하면 20분 낮잠</li><li>저녁은 밝게, 방은 어둡게</li><li>야식·알코올 금지</li></ul></div>' +
+      '</div>' +
+      '<p class="hint mt-8">D3 이후도 같은 리듬을 유지하세요. 피로일수는 휴리스틱입니다(동쪽 1시간/일, 서쪽 1.5시간/일). 개인차가 큽니다.</p>';
+
+    $('#pharmCard').innerHTML = '<h2>약사 한 줄 <span class="badge t-muted">일반 정보</span></h2>' +
+      '<div class="pharm-tip"><ul>' +
+        '<li><b>멜라토닌</b>은 도착지 취침 30~60분 전, 0.5~1mg 저용량부터. 개인차·복용약 상호작용·임신·간질환은 상담이 필요합니다.</li>' +
+        '<li><b>수면제는 권하지 않습니다.</b> 혈압약·갑상선약 등 복용 시간 이동은 약사·의사와 상의하세요.</li>' +
+        '<li><b>알코올</b>은 기내 수면의 질을 떨어뜨립니다. 물 200ml씩 자주.</li>' +
+        '<li>기내에서는 <b>출발지 시계</b>가 아니라 도착지 일정에 맞춰 자고 깨는 것이 핵심입니다.</li>' +
+      '</ul></div>' +
+      '<div class="disclaimer"><b>정보 제공이며 진단·처방이 아닙니다.</b> 복용 중인 약·질환이 있으면 출발 전 약사·의사와 상담하세요.</div>';
+  }
+
+  /* =====================================================================
+     TAB 4 — 당일 카드
+     ===================================================================== */
+  function renderDay() {
+    const parsed = parseDateStr($('#dayDate').value) || { y: 2026, mo: 12, d: 4, iso: '2026-12-04' };
+    const dt = new Date(Date.UTC(parsed.y, parsed.mo - 1, parsed.d));
+    const wd = WEEKDAYS[dt.getUTCDay()];
+    const md = parsed.mo + '.' + parsed.d;
+    const label = md + ' (' + wd + ') · 도쿄';
+    const sunday = dt.getUTCDay() === 0;
+    $('#dayLabel').textContent = label;
+    $('#pDate').textContent = label;
+    $('#dayTimelineDate').textContent = md;
+
+    // 락커 상태
+    const aStatus = $('#lockerAStatus');
+    aStatus.className = 'badge ' + (sunday ? 't-bad' : 't-good');
+    aStatus.textContent = sunday ? '일요일 휴무' : '1순위 · 영업';
+    $('#lockerA').classList.toggle('is-closed', sunday);
+    $('#lockerAlert').innerHTML = sunday
+      ? '<div class="note bad mt-12"><b>선택한 날짜는 일요일입니다.</b> A안(신주쿠역 유인 카운터)은 휴무 — B안(ecbo cloak 시부야)으로 바로 가세요.</div>'
+      : '<div class="note good mt-12"><b>A안 영업일.</b> A가 만석이면 아래 버튼으로 B안을 확인하세요. 실시간 만석 정보는 제공하지 않습니다.</div>';
+
+    // 판정
+    const dv = $('#dayVerdict');
+    dv.className = 'verdict ' + (sunday ? 'is-warn' : 'is-good');
+    dv.innerHTML = '<div class="v-eyebrow"><span class="tag">' + (sunday ? '일요일' : '출국일') + '</span> 짐·영업·약</div>' +
+      '<h2>' + (sunday ? 'A안 휴무 — <span class="num">B안으로 바로</span>' : '짐 탈출은 <span class="num">A안 → B안</span> 2단으로') + '</h2>' +
+      '<p>' + (sunday ? 'A안은 일요일 휴무입니다. B안은 09:00–21:00, 예약 가능. 18:20까지 픽업하면 19:00 NEX에 탑승합니다.' : '11:00 체크아웃 → 11:20 보관 → 18:30 픽업 → 19:00 NEX → 20:20 나리타. A가 만석이면 B안이 이미 준비되어 있습니다.') + '</p>' +
+      '<div class="v-badges">' + badge('체크아웃 11:00', 't-muted') + badge('픽업 18:30', 't-warn') + badge('NEX 19:00', 't-info') + badge(sunday ? 'B안 사용' : 'A안 1순위', sunday ? 't-bad' : 't-good') + '</div>';
+
+    // 타임라인
+    const rows = [
+      { t: '11:00', b: '호텔 체크아웃', p: '짐 2개 · 28인치', cls: '' },
+      { t: '11:20', b: sunday ? 'A안 휴무 → B안 보관' : 'A안 짐 보관', p: sunday ? 'ecbo cloak 시부야 · 18:20 픽업' : '신주쿠역 유인 카운터 · 20:00 마감', cls: 'hot' },
+      { t: '12:00', b: '점심 · 스시 잇토', p: '예약 12:00 · 라스트오더 14:30', cls: '' },
+      { t: '18:30', b: '짐 픽업', p: sunday ? 'B안에서 픽업 → 신주쿠 이동' : 'A안 또는 B안', cls: 'hot' },
+      { t: '19:00', b: 'NEX 나리타행', p: '20:20 공항 도착', cls: '' },
+      { t: '23:30', b: '출국편', p: '국제선 3시간 전 도착 기준', cls: '' }
+    ];
+    $('#dayTimeline').innerHTML = rows.map(r => '<div class="dt-row ' + r.cls + '"><div class="dt-time">' + r.t + '</div><div class="dt-rail"><span class="dt-dot"></span></div><div class="dt-body"><b>' + r.b + '</b><p>' + r.p + '</p></div></div>').join('');
+  }
+
+  function updateMed() {
+    const boxes = $$('[data-medcheck]');
+    let done = 0;
+    boxes.forEach(b => {
+      const card = b.closest('.med');
+      if (card) card.classList.toggle('is-checked', b.checked);
+      if (b.checked) done++;
+    });
+    $('#medProgressText').textContent = done + ' / ' + boxes.length + ' 확인';
+    $('#medFill').style.width = boxes.length ? (done / boxes.length * 100) + '%' : '0%';
+  }
+
+  function setDayView(view) {
+    state.dayView = view;
+    $$('#viewToggle button').forEach(b => {
+      const on = b.dataset.view === view;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#jView').hidden = view !== 'j';
+    $('#pView').hidden = view !== 'p';
+  }
+
+  function setFallback(open) {
+    $('#lockerBFallback').hidden = !open;
+    $('#lockerB').classList.toggle('is-focus', open);
+    const b = $('#fallbackBtn');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? 'B안 접기' : 'A안 만석이면 B안 보기';
+  }
+
+  function setPHelp(open) {
+    $('#pHelpBox').hidden = !open;
+    $('#pHelpBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) $('#pHelpText').focus();
+  }
+
+  function copyHelp() {
+    const ta = $('#pHelpText');
+    const btn = $('#pCopyBtn');
+    const text = ta.value;
+    const done = () => { btn.textContent = '복사됨'; setTimeout(() => { btn.textContent = '복사'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { ta.focus(); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '길게 눌러 복사'; } });
+    } else {
+      ta.focus(); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '길게 눌러 복사'; }
+    }
+  }
+
+  /* =====================================================================
+     이벤트
+     ===================================================================== */
+  function stepValue(id, dir) {
+    const input = $('#' + id);
+    if (!input) return;
+    const min = input.min === '' ? -Infinity : Number(input.min);
+    const max = input.max === '' ? Infinity : Number(input.max);
+    const v = clamp(Math.round(num(input.value, 0)) + dir, min, max);
+    input.value = v;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function onInput(e) {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.classList && t.classList.contains('time-input')) {
+      const cleaned = t.value.replace(/[^\d:]/g, '').slice(0, 5);
+      if (cleaned !== t.value) t.value = cleaned;
+    }
+    if (t.classList && t.classList.contains('date-input')) {
+      const cleaned = t.value.replace(/[^\d.\-/]/g, '').slice(0, 10);
+      if (cleaned !== t.value) t.value = cleaned;
+    }
+    const panel = t.closest('.panel');
+    if (!panel) return;
+    if (panel.id === 'panel-flight') renderFlight();
+    else if (panel.id === 'panel-layover') renderLayover();
+    else if (panel.id === 'panel-sun') renderSun();
+    else if (panel.id === 'panel-day') {
+      if (t.id === 'dayDate') renderDay();
+    }
+  }
+
+  function bind() {
+    // 탭
+    TABS.forEach(t => t.addEventListener('click', () => activateTab(t.dataset.tab, true)));
+    $('.tabbar').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const cur = TABS.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      const next = (cur + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+      activateTab(TABS[next].dataset.tab, false);
+      TABS[next].focus();
+    });
+
+    // 프리셋
+    $$('#airportChips .chip').forEach(c => c.addEventListener('click', () => setFlightPreset(c.dataset.airport)));
+    $$('#layoverChips .chip').forEach(c => c.addEventListener('click', () => setLayoverPreset(c.dataset.layover)));
+    $$('#sunPresets .chip').forEach(c => c.addEventListener('click', () => applySunPreset(c.dataset.sunpreset)));
+
+    // 스테퍼
+    $$('[data-step]').forEach(b => b.addEventListener('click', () => stepValue(b.dataset.step, Number(b.dataset.dir))));
+
+    // 세그먼트
+    $('#seatPref').addEventListener('click', e => {
+      const b = e.target.closest('button[data-pref]');
+      if (!b) return;
+      state.seatPref = b.dataset.pref;
+      $$('#seatPref button').forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      renderSun();
+    });
+    $('#viewToggle').addEventListener('click', e => {
+      const b = e.target.closest('button[data-view]');
+      if (!b) return;
+      setDayView(b.dataset.view);
+    });
+
+    // 노선 선택
+    $('#sunOrigin').addEventListener('change', () => { $('#useCustom').checked = false; markSunPreset(); renderSun(); });
+    $('#sunDest').addEventListener('change', () => { $('#useCustom').checked = false; markSunPreset(); renderSun(); });
+
+    // 투어 스위치
+    $('#pouchToggle').addEventListener('click', () => setPouch($('#pouchToggle').getAttribute('aria-checked') !== 'true'));
+
+    // 체크리스트 저장/복원
+    $$('#pouchCard [data-check]').forEach(box => {
+      const key = box.dataset.check;
+      if (store.get(key) === '1') box.checked = true;
+      box.addEventListener('change', () => {
+        if (box.checked) store.set(key, '1'); else store.del(key);
+        updatePouch();
+      });
+    });
+    $$('[data-medcheck]').forEach(box => {
+      const key = 'med-' + box.dataset.medcheck;
+      if (store.get(key) === '1') box.checked = true;
+      box.addEventListener('change', () => {
+        if (box.checked) store.set(key, '1'); else store.del(key);
+        updateMed();
+      });
+    });
+
+    // 당일 버튼
+    $('#fallbackBtn').addEventListener('click', () => setFallback($('#fallbackBtn').getAttribute('aria-expanded') !== 'true'));
+    $('#pHelpBtn').addEventListener('click', () => setPHelp($('#pHelpBox').hidden));
+    $('#pHelpClose').addEventListener('click', () => setPHelp(false));
+    $('#pCopyBtn').addEventListener('click', copyHelp);
+
+    // 입력 전체
+    document.addEventListener('input', onInput);
+    document.addEventListener('change', onInput);
+    document.addEventListener('focusout', e => {
+      const t = e.target;
+      if (!t || !t.classList) return;
+      if (t.classList.contains('time-input')) {
+        normalizeTimeInput(t);
+        onInput({ target: t });
+      } else if (t.classList.contains('date-input')) {
+        normalizeDateInput(t);
+        onInput({ target: t });
+      }
+    });
+
+    // 해시
+    window.addEventListener('hashchange', () => {
+      const name = (location.hash || '').replace('#', '');
+      if (PANELS[name]) activateTab(name, false);
+    });
+  }
+
+  function applySunPreset(key) {
+    const p = SUN_PRESETS[key];
+    if (!p) return;
+    $('#useCustom').checked = false;
+    $('#sunOrigin').value = p.origin;
+    $('#sunDest').value = p.dest;
+    $('#sunTime').value = p.time;
+    markSunPreset();
+    renderSun();
+  }
+
+  function markSunPreset() {
+    const o = $('#sunOrigin').value, d = $('#sunDest').value, t = $('#sunTime').value;
+    $$('#sunPresets .chip').forEach(c => {
+      const p = SUN_PRESETS[c.dataset.sunpreset];
+      c.classList.toggle('is-active', !!p && p.origin === o && p.dest === d && p.time === t);
+    });
+  }
+
+  function restoreChecks() {
+    $$('#pouchCard [data-check]').forEach(box => { if (store.get(box.dataset.check) === '1') box.checked = true; });
+    $$('[data-medcheck]').forEach(box => { if (store.get('med-' + box.dataset.medcheck) === '1') box.checked = true; });
+    updatePouch();
+    updateMed();
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    bind();
+    restoreChecks();
+    setFlightPreset(state.flight);
+    setLayoverPreset(state.layover);
+    applySunPreset('CDG');
+    renderDay();
+    setDayView('j');
+    setFallback(false);
+    setPHelp(false);
+    const initial = (location.hash || '').replace('#', '');
+    activateTab(PANELS[initial] ? initial : 'flight', false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
