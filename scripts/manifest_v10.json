@@ -1,0 +1,2836 @@
+{
+  "name": "pjtc-v1.0",
+  "total": 313,
+  "categories": [
+    "1. 브랜드·디자인 시스템",
+    "2. 예산 대시보드",
+    "3. 지갑↔B9 통합",
+    "4. 통합 백업·복원",
+    "5. K7 도착 첫 1시간",
+    "6. K10 택스프리",
+    "7. K12 타임라인",
+    "8. K13 공유",
+    "9. F12 시간대",
+    "10. 샘플·초기화·빈 상태",
+    "11. 접근성·UX·문서"
+  ],
+  "items": [
+    {
+      "no": 1,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "v1.0 정식 버전 제목·메타",
+      "check": {
+        "type": "contains",
+        "value": "<title>파워J 여행 콘솔 v1.0"
+      }
+    },
+    {
+      "no": 2,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "메타 설명에 예산 대시보드 반영",
+      "check": {
+        "type": "contains",
+        "value": "예산 대시보드"
+      }
+    },
+    {
+      "no": 3,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "키워드에 택스프리·멀티시티 추가",
+      "check": {
+        "type": "contains",
+        "value": "택스프리 환급 계산"
+      }
+    },
+    {
+      "no": 4,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "OG 제목 v1.0",
+      "check": {
+        "type": "contains",
+        "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v1.0"
+      }
+    },
+    {
+      "no": 5,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "헤더 버전 배지 v1.0",
+      "check": {
+        "type": "contains",
+        "value": "class=\"brand-ver\""
+      }
+    },
+    {
+      "no": 6,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "버전 배지 스타일",
+      "check": {
+        "type": "contains",
+        "value": ".brand-ver {"
+      }
+    },
+    {
+      "no": 7,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "8px 여백 스케일 토큰",
+      "check": {
+        "type": "contains",
+        "value": "--v10-space-8: 32px"
+      }
+    },
+    {
+      "no": 8,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "카드 라운드 토큰",
+      "check": {
+        "type": "contains",
+        "value": "--v10-radius-lg: 18px"
+      }
+    },
+    {
+      "no": 9,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "카드 그림자 단계",
+      "check": {
+        "type": "contains",
+        "value": "--v10-shadow-1"
+      }
+    },
+    {
+      "no": 10,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "주 카드 위계(.card-hero)",
+      "check": {
+        "type": "contains",
+        "value": ".card.card-hero"
+      }
+    },
+    {
+      "no": 11,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "보조 카드 위계(.card-flat)",
+      "check": {
+        "type": "contains",
+        "value": ".card.card-flat"
+      }
+    },
+    {
+      "no": 12,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "카드 제목 타이포 정돈",
+      "check": {
+        "type": "contains",
+        "value": ".card > h2, .card .card-row h2 { font-size: 15.5px"
+      }
+    },
+    {
+      "no": 13,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "디스플레이 타이포",
+      "check": {
+        "type": "contains",
+        "value": ".v10-display"
+      }
+    },
+    {
+      "no": 14,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "섹션 타이포",
+      "check": {
+        "type": "contains",
+        "value": ".v10-h2"
+      }
+    },
+    {
+      "no": 15,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "라벨 타이포",
+      "check": {
+        "type": "contains",
+        "value": ".v10-label"
+      }
+    },
+    {
+      "no": 16,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "숫자 정렬 타이포",
+      "check": {
+        "type": "contains",
+        "value": ".v10-num"
+      }
+    },
+    {
+      "no": 17,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "배지 높이 규격",
+      "check": {
+        "type": "contains",
+        "value": ".badge { min-height: 22px"
+      }
+    },
+    {
+      "no": 18,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "배지 색상 톤 통일(good)",
+      "check": {
+        "type": "contains",
+        "value": ".badge.t-good {"
+      }
+    },
+    {
+      "no": 19,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "버튼 액션 줄 컴포넌트",
+      "check": {
+        "type": "contains",
+        "value": ".v10-actions"
+      }
+    },
+    {
+      "no": 20,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "포커스 링 토큰",
+      "check": {
+        "type": "contains",
+        "value": "--v10-ring"
+      }
+    },
+    {
+      "no": 21,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "키보드 포커스 표시",
+      "check": {
+        "type": "contains",
+        "value": ":focus-visible {"
+      }
+    },
+    {
+      "no": 22,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "빈 상태 컴포넌트",
+      "check": {
+        "type": "contains",
+        "value": ".v10-empty {"
+      }
+    },
+    {
+      "no": 23,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "빈 상태 아이콘",
+      "check": {
+        "type": "contains",
+        "value": ".ve-ico"
+      }
+    },
+    {
+      "no": 24,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "다크모드 성공 배경",
+      "check": {
+        "type": "contains",
+        "value": "--v10-good-bg"
+      }
+    },
+    {
+      "no": 25,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "다크모드 그림자",
+      "check": {
+        "type": "contains",
+        "value": "--v10-shadow-2"
+      }
+    },
+    {
+      "no": 26,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "모션 최소화 존중",
+      "check": {
+        "type": "contains",
+        "value": "prefers-reduced-motion: reduce"
+      }
+    },
+    {
+      "no": 27,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "인쇄 시 내비 숨김",
+      "check": {
+        "type": "contains",
+        "value": ".bnav, .subnav, .app-foot .tool-row"
+      }
+    },
+    {
+      "no": 28,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "지갑 필터 줄바꿈",
+      "check": {
+        "type": "contains",
+        "value": "#wFilter { flex-wrap: wrap"
+      }
+    },
+    {
+      "no": 29,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "입력·검색 44px",
+      "check": {
+        "type": "contains",
+        "value": "#wSearch { min-height: 44px; }"
+      }
+    },
+    {
+      "no": 30,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "아코디언 44px",
+      "check": {
+        "type": "contains",
+        "value": "summary { min-height: 44px; }"
+      }
+    },
+    {
+      "no": 31,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "문장 버튼 44px",
+      "check": {
+        "type": "contains",
+        "value": ".ph-actions button { min-height: 44px; }"
+      }
+    },
+    {
+      "no": 32,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "타임라인 막대 44px 히트영역",
+      "check": {
+        "type": "contains",
+        "value": "#wTimelineCard .tl-bar::after"
+      }
+    },
+    {
+      "no": 33,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "건너뛰기 링크 44px",
+      "check": {
+        "type": "contains",
+        "value": ".skip { min-height: 44px"
+      }
+    },
+    {
+      "no": 34,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "프로토타입 표기(PROTO) 제거",
+      "check": {
+        "type": "absent",
+        "value": "PROTO"
+      }
+    },
+    {
+      "no": 35,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "프로토타입 문구 제거",
+      "check": {
+        "type": "absent",
+        "value": "프로토타입"
+      }
+    },
+    {
+      "no": 36,
+      "cat": "1. 브랜드·디자인 시스템",
+      "title": "인쇄 머리말 v1.0",
+      "check": {
+        "type": "contains",
+        "value": "파워J 여행 콘솔 v1.0 · 약사 상담 보조용"
+      }
+    },
+    {
+      "no": 37,
+      "cat": "2. 예산 대시보드",
+      "title": "예산 계산 함수",
+      "check": {
+        "type": "contains",
+        "value": "function v10BudgetStats()"
+      }
+    },
+    {
+      "no": 38,
+      "cat": "2. 예산 대시보드",
+      "title": "홈 예산 카드",
+      "check": {
+        "type": "contains",
+        "value": "id=\"homeBudget\""
+      }
+    },
+    {
+      "no": 39,
+      "cat": "2. 예산 대시보드",
+      "title": "환율 탭 예산 카드",
+      "check": {
+        "type": "contains",
+        "value": "id=\"fxBudget\""
+      }
+    },
+    {
+      "no": 40,
+      "cat": "2. 예산 대시보드",
+      "title": "사전 예약 합계",
+      "check": {
+        "type": "contains",
+        "value": "사전 예약"
+      }
+    },
+    {
+      "no": 41,
+      "cat": "2. 예산 대시보드",
+      "title": "현지 지출 합계",
+      "check": {
+        "type": "contains",
+        "value": "현지 지출"
+      }
+    },
+    {
+      "no": 42,
+      "cat": "2. 예산 대시보드",
+      "title": "여행 총지출",
+      "check": {
+        "type": "contains",
+        "value": "여행 총지출"
+      }
+    },
+    {
+      "no": 43,
+      "cat": "2. 예산 대시보드",
+      "title": "남은 예산",
+      "check": {
+        "type": "contains",
+        "value": "남은 예산"
+      }
+    },
+    {
+      "no": 44,
+      "cat": "2. 예산 대시보드",
+      "title": "진행 막대",
+      "check": {
+        "type": "contains",
+        "value": "class=\"bud-track\""
+      }
+    },
+    {
+      "no": 45,
+      "cat": "2. 예산 대시보드",
+      "title": "사전 예약 막대",
+      "check": {
+        "type": "contains",
+        "value": "class=\"pre\" style=\"width:"
+      }
+    },
+    {
+      "no": 46,
+      "cat": "2. 예산 대시보드",
+      "title": "현지 지출 막대",
+      "check": {
+        "type": "contains",
+        "value": "class=\"loc\" style=\"width:"
+      }
+    },
+    {
+      "no": 47,
+      "cat": "2. 예산 대시보드",
+      "title": "3칸 범례",
+      "check": {
+        "type": "contains",
+        "value": "class=\"bud-legend\""
+      }
+    },
+    {
+      "no": 48,
+      "cat": "2. 예산 대시보드",
+      "title": "예산 초과 문구",
+      "check": {
+        "type": "contains",
+        "value": "예산을 넘었습니다"
+      }
+    },
+    {
+      "no": 49,
+      "cat": "2. 예산 대시보드",
+      "title": "예산 사용률",
+      "check": {
+        "type": "contains",
+        "value": "예산의 <b>'"
+      }
+    },
+    {
+      "no": 50,
+      "cat": "2. 예산 대시보드",
+      "title": "남은 날 하루 금액",
+      "check": {
+        "type": "contains",
+        "value": "하루 <b>'"
+      }
+    },
+    {
+      "no": 51,
+      "cat": "2. 예산 대시보드",
+      "title": "여행 설정 총예산 입력",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tripBudget\""
+      }
+    },
+    {
+      "no": 52,
+      "cat": "2. 예산 대시보드",
+      "title": "지출 카드 총예산 라벨",
+      "check": {
+        "type": "contains",
+        "value": "여행 총예산(원)"
+      }
+    },
+    {
+      "no": 53,
+      "cat": "2. 예산 대시보드",
+      "title": "총예산 입력 즉시 반영",
+      "check": {
+        "type": "contains",
+        "value": "spend.budget = Math.max(0, num(tb.value, 0))"
+      }
+    },
+    {
+      "no": 54,
+      "cat": "2. 예산 대시보드",
+      "title": "홈 예산 초과 알림",
+      "check": {
+        "type": "contains",
+        "value": "예산 초과 "
+      }
+    },
+    {
+      "no": 55,
+      "cat": "2. 예산 대시보드",
+      "title": "예약 합계 설명",
+      "check": {
+        "type": "contains",
+        "value": "사전 예약은 지갑에 남아 있는 예약의 원화 합계("
+      }
+    },
+    {
+      "no": 56,
+      "cat": "2. 예산 대시보드",
+      "title": "지출 카드 남은 예산에 예약 포함",
+      "check": {
+        "type": "contains",
+        "value": "'사전 예약 포함'"
+      }
+    },
+    {
+      "no": 57,
+      "cat": "2. 예산 대시보드",
+      "title": "예약 합계를 spendStats에 포함",
+      "check": {
+        "type": "contains",
+        "value": "const booked = Math.round(analyzeWallet().krw);"
+      }
+    },
+    {
+      "no": 58,
+      "cat": "2. 예산 대시보드",
+      "title": "총지출 = 예약 + 지출",
+      "check": {
+        "type": "contains",
+        "value": "const grand = total + booked;"
+      }
+    },
+    {
+      "no": 59,
+      "cat": "2. 예산 대시보드",
+      "title": "남은 예산 = 예산 − 총지출",
+      "check": {
+        "type": "contains",
+        "value": "const left = spend.budget > 0 ? spend.budget - grand : null;"
+      }
+    },
+    {
+      "no": 60,
+      "cat": "2. 예산 대시보드",
+      "title": "홈 지출 요약 하루 사용 가능",
+      "check": {
+        "type": "contains",
+        "value": "하루 사용 가능"
+      }
+    },
+    {
+      "no": 61,
+      "cat": "2. 예산 대시보드",
+      "title": "지갑 원화 합계 재사용",
+      "check": {
+        "type": "contains",
+        "value": "analyzeWallet().krw"
+      }
+    },
+    {
+      "no": 62,
+      "cat": "2. 예산 대시보드",
+      "title": "환율 탭 예산 본문",
+      "check": {
+        "type": "contains",
+        "value": "id=\"fxBudgetBody\""
+      }
+    },
+    {
+      "no": 63,
+      "cat": "2. 예산 대시보드",
+      "title": "홈 예산에서 지출 기록 이동",
+      "check": {
+        "type": "contains",
+        "value": "data-go=\"fx\">지출 기록"
+      }
+    },
+    {
+      "no": 64,
+      "cat": "2. 예산 대시보드",
+      "title": "예산 막대 스크린리더 설명",
+      "check": {
+        "type": "contains",
+        "value": "aria-label=\"사전 예약 "
+      }
+    },
+    {
+      "no": 65,
+      "cat": "2. 예산 대시보드",
+      "title": "예산 미설정 안내",
+      "check": {
+        "type": "contains",
+        "value": "예산 넣기 ›"
+      }
+    },
+    {
+      "no": 66,
+      "cat": "2. 예산 대시보드",
+      "title": "초과 색상 클래스",
+      "check": {
+        "type": "contains",
+        "value": "(over ? 'is-over' : '')"
+      }
+    },
+    {
+      "no": 67,
+      "cat": "2. 예산 대시보드",
+      "title": "예약 건수 표시",
+      "check": {
+        "type": "contains",
+        "value": "priced: wallet.filter(v => v.price > 0).length"
+      }
+    },
+    {
+      "no": 68,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "지갑 위약금 입력칸",
+      "check": {
+        "type": "contains",
+        "value": "id=\"wFee\""
+      }
+    },
+    {
+      "no": 69,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "위약금 라벨",
+      "check": {
+        "type": "contains",
+        "value": "취소 위약금(원)"
+      }
+    },
+    {
+      "no": 70,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "위약금 저장",
+      "check": {
+        "type": "contains",
+        "value": "fee: Math.max(0, num($('#wFee').value, 0))"
+      }
+    },
+    {
+      "no": 71,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "위약금 폼 복원",
+      "check": {
+        "type": "contains",
+        "value": "set('wFee', o.fee || '')"
+      }
+    },
+    {
+      "no": 72,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "위약금 데이터 정리",
+      "check": {
+        "type": "contains",
+        "value": "fee: Math.max(0, Math.min(1e9, num(v.fee, 0)))"
+      }
+    },
+    {
+      "no": 73,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "카드 위약금 배지",
+      "check": {
+        "type": "contains",
+        "value": "'위약금 ' + won(v.fee)"
+      }
+    },
+    {
+      "no": 74,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "지갑→카운트 동기화 함수",
+      "check": {
+        "type": "contains",
+        "value": "function syncCountsFromWallet"
+      }
+    },
+    {
+      "no": 75,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "예약 id로 연동",
+      "check": {
+        "type": "contains",
+        "value": "wid: v.id"
+      }
+    },
+    {
+      "no": 76,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "수동 항목 보존",
+      "check": {
+        "type": "contains",
+        "value": "const manual = old.filter(c => !c.wid);"
+      }
+    },
+    {
+      "no": 77,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "중복 수동 항목 정리",
+      "check": {
+        "type": "contains",
+        "value": "const kept = manual.filter"
+      }
+    },
+    {
+      "no": 78,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "저장·삭제 시 즉시 동기화",
+      "check": {
+        "type": "contains",
+        "value": "if (typeof syncCountsFromWallet === 'function') { syncCountsFromWallet(true); renderCounts(); }"
+      }
+    },
+    {
+      "no": 79,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "지갑에서 가져오기 버튼",
+      "check": {
+        "type": "contains",
+        "value": "id=\"b9PullWallet\""
+      }
+    },
+    {
+      "no": 80,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "가져오기 핸들러",
+      "check": {
+        "type": "contains",
+        "value": "function pullWalletCounts()"
+      }
+    },
+    {
+      "no": 81,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 현황 패널",
+      "check": {
+        "type": "contains",
+        "value": "id=\"countsLinked\""
+      }
+    },
+    {
+      "no": 82,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 배지",
+      "check": {
+        "type": "contains",
+        "value": "'지갑 연동'"
+      }
+    },
+    {
+      "no": 83,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 행 스타일",
+      "check": {
+        "type": "contains",
+        "value": "count-row' + (linked ? ' is-linked'"
+      }
+    },
+    {
+      "no": 84,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 항목 지갑 열기",
+      "check": {
+        "type": "contains",
+        "value": "data-clink=\""
+      }
+    },
+    {
+      "no": 85,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 항목 클릭 처리",
+      "check": {
+        "type": "contains",
+        "value": "const c = state.counts[Number(t.dataset.clink)]"
+      }
+    },
+    {
+      "no": 86,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "미등록 항목 직접 추가",
+      "check": {
+        "type": "contains",
+        "value": "+ 미등록 항목 직접 추가"
+      }
+    },
+    {
+      "no": 87,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "카운트 시간대 기준",
+      "check": {
+        "type": "contains",
+        "value": "const zone = tripZone();"
+      }
+    },
+    {
+      "no": 88,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "카운트 절대 시각 계산",
+      "check": {
+        "type": "contains",
+        "value": "at = zonedEpoch(m[1], m[2], zone);"
+      }
+    },
+    {
+      "no": 89,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "한국 시각 병기",
+      "check": {
+        "type": "contains",
+        "value": "' · 한국 ' + kstShort(st.at)"
+      }
+    },
+    {
+      "no": 90,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "카운트 부연 문구 함수",
+      "check": {
+        "type": "contains",
+        "value": "function countSubText(c)"
+      }
+    },
+    {
+      "no": 91,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 배지에 지갑 표시",
+      "check": {
+        "type": "contains",
+        "value": "c.wid ? '지갑 · ' + btext"
+      }
+    },
+    {
+      "no": 92,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "홈 알림 중복 제거",
+      "check": {
+        "type": "contains",
+        "value": "if (!c.wid && c.ms != null"
+      }
+    },
+    {
+      "no": 93,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "ICS 연동 항목 포함",
+      "check": {
+        "type": "contains",
+        "value": "countStatus().filter(c => c.at != null)"
+      }
+    },
+    {
+      "no": 94,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "ICS 취소 마감 UTC",
+      "check": {
+        "type": "contains",
+        "value": "'DTSTART:' + icsUtc(v.cd, ct)"
+      }
+    },
+    {
+      "no": 95,
+      "cat": "3. 지갑↔B9 통합",
+      "title": "연동 완료 토스트",
+      "check": {
+        "type": "contains",
+        "value": "건의 취소 마감을 연동했습니다"
+      }
+    },
+    {
+      "no": 96,
+      "cat": "4. 통합 백업·복원",
+      "title": "전체 백업 버튼(QR·PDF)",
+      "check": {
+        "type": "contains",
+        "value": "id=\"backupBtn\">전체 백업 저장 (QR·PDF 포함)"
+      }
+    },
+    {
+      "no": 97,
+      "cat": "4. 통합 백업·복원",
+      "title": "푸터 전체 백업",
+      "check": {
+        "type": "contains",
+        "value": "id=\"dataExportBtn\">전체 백업 저장"
+      }
+    },
+    {
+      "no": 98,
+      "cat": "4. 통합 백업·복원",
+      "title": "푸터 백업 복원",
+      "check": {
+        "type": "contains",
+        "value": "id=\"restoreFileFoot\""
+      }
+    },
+    {
+      "no": 99,
+      "cat": "4. 통합 백업·복원",
+      "title": "v1.0 백업 포맷",
+      "check": {
+        "type": "contains",
+        "value": "v: '1.0', at: new Date().toISOString(), mk: 'full'"
+      }
+    },
+    {
+      "no": 100,
+      "cat": "4. 통합 백업·복원",
+      "title": "샘플 스냅샷은 백업 제외",
+      "check": {
+        "type": "contains",
+        "value": "if (k === 'preSample') return;"
+      }
+    },
+    {
+      "no": 101,
+      "cat": "4. 통합 백업·복원",
+      "title": "백업 형식 판별",
+      "check": {
+        "type": "contains",
+        "value": "function backupPayload(o)"
+      }
+    },
+    {
+      "no": 102,
+      "cat": "4. 통합 백업·복원",
+      "title": "pjtc 백업 인식",
+      "check": {
+        "type": "contains",
+        "value": "o.app === 'pjtc' && o.ls"
+      }
+    },
+    {
+      "no": 103,
+      "cat": "4. 통합 백업·복원",
+      "title": "ls-only 백업 인식",
+      "check": {
+        "type": "contains",
+        "value": "o.ls && typeof o.ls === 'object' && !Array.isArray(o.ls)"
+      }
+    },
+    {
+      "no": 104,
+      "cat": "4. 통합 백업·복원",
+      "title": "구버전 덤프 인식",
+      "check": {
+        "type": "contains",
+        "value": "v: 'legacy-dump'"
+      }
+    },
+    {
+      "no": 105,
+      "cat": "4. 통합 백업·복원",
+      "title": "구버전 키 접두사 제거",
+      "check": {
+        "type": "contains",
+        "value": "k.replace(/^pjtc\\.v01\\./, '')"
+      }
+    },
+    {
+      "no": 106,
+      "cat": "4. 통합 백업·복원",
+      "title": "복원 요약 함수",
+      "check": {
+        "type": "contains",
+        "value": "function backupSummary(ls, files)"
+      }
+    },
+    {
+      "no": 107,
+      "cat": "4. 통합 백업·복원",
+      "title": "요약: 여행 이름",
+      "check": {
+        "type": "contains",
+        "value": "const trip = rd('trip', {})"
+      }
+    },
+    {
+      "no": 108,
+      "cat": "4. 통합 백업·복원",
+      "title": "요약: 예약 수",
+      "check": {
+        "type": "contains",
+        "value": "const w = rd('wallet', [])"
+      }
+    },
+    {
+      "no": 109,
+      "cat": "4. 통합 백업·복원",
+      "title": "요약: 지출 수",
+      "check": {
+        "type": "contains",
+        "value": "const sp = rd('spend', { items: [] })"
+      }
+    },
+    {
+      "no": 110,
+      "cat": "4. 통합 백업·복원",
+      "title": "v1.0 복원 안내",
+      "check": {
+        "type": "contains",
+        "value": "v1.0 전체 백업"
+      }
+    },
+    {
+      "no": 111,
+      "cat": "4. 통합 백업·복원",
+      "title": "구버전 복원 안내",
+      "check": {
+        "type": "contains",
+        "value": "이전 버전 백업"
+      }
+    },
+    {
+      "no": 112,
+      "cat": "4. 통합 백업·복원",
+      "title": "덮어쓰기 경고",
+      "check": {
+        "type": "contains",
+        "value": "덮어씁니다. 지금 기록은 백업 내용으로 바뀝니다"
+      }
+    },
+    {
+      "no": 113,
+      "cat": "4. 통합 백업·복원",
+      "title": "첨부 파일 복원",
+      "check": {
+        "type": "contains",
+        "value": "for (const id of fids) await files.put"
+      }
+    },
+    {
+      "no": 114,
+      "cat": "4. 통합 백업·복원",
+      "title": "복원 후 새로고침",
+      "check": {
+        "type": "contains",
+        "value": "setTimeout(() => location.reload(), 700);"
+      }
+    },
+    {
+      "no": 115,
+      "cat": "4. 통합 백업·복원",
+      "title": "백업 완료 안내",
+      "check": {
+        "type": "contains",
+        "value": "전체 백업을 저장했습니다"
+      }
+    },
+    {
+      "no": 116,
+      "cat": "4. 통합 백업·복원",
+      "title": "중복 가져오기 버튼 제거",
+      "check": {
+        "type": "absent",
+        "value": "id=\"dataImportBtn\""
+      }
+    },
+    {
+      "no": 117,
+      "cat": "4. 통합 백업·복원",
+      "title": "alert() 미사용",
+      "check": {
+        "type": "absent",
+        "value": "alert("
+      }
+    },
+    {
+      "no": 118,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "도착 패널",
+      "check": {
+        "type": "contains",
+        "value": "id=\"panel-arrival\""
+      }
+    },
+    {
+      "no": 119,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "서브내비 도착",
+      "check": {
+        "type": "contains",
+        "value": "data-go=\"arrival\">🛬 도착"
+      }
+    },
+    {
+      "no": 120,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "계산기 허브 카드",
+      "check": {
+        "type": "contains",
+        "value": "data-go=\"arrival\" style=\"--tc:#0369a1\""
+      }
+    },
+    {
+      "no": 121,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "히어로 카피",
+      "check": {
+        "type": "contains",
+        "value": "첫 1시간</em>이 여행을 망칠 수도"
+      }
+    },
+    {
+      "no": 122,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "도착 공항 선택",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrAirport\""
+      }
+    },
+    {
+      "no": 123,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "착륙 날짜",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrDate\""
+      }
+    },
+    {
+      "no": 124,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "착륙 시각",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrTime\""
+      }
+    },
+    {
+      "no": 125,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "입국심사 시간 선택",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrImmig\""
+      }
+    },
+    {
+      "no": 126,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "위탁 짐 선택",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrBags\""
+      }
+    },
+    {
+      "no": 127,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "숙소 이름",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrLodge\""
+      }
+    },
+    {
+      "no": 128,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "체크인 시각",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrCheckin\""
+      }
+    },
+    {
+      "no": 129,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "숙소 도보 시간",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrWalk\""
+      }
+    },
+    {
+      "no": 130,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "이동 수단",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrMode\""
+      }
+    },
+    {
+      "no": 131,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "이동 요금",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrFare\""
+      }
+    },
+    {
+      "no": 132,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "이동 시간",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrMove\""
+      }
+    },
+    {
+      "no": 133,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "마지막 차편",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrLast\""
+      }
+    },
+    {
+      "no": 134,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "택시 예상 요금",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrTaxi\""
+      }
+    },
+    {
+      "no": 135,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "지갑에서 불러오기",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrPull\""
+      }
+    },
+    {
+      "no": 136,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "공항 시간대 배지",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrZoneBadge\""
+      }
+    },
+    {
+      "no": 137,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "도착 계산 함수",
+      "check": {
+        "type": "contains",
+        "value": "function arrCalc()"
+      }
+    },
+    {
+      "no": 138,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "체크인 공백 계산",
+      "check": {
+        "type": "contains",
+        "value": "const gap = checkin != null ? Math.max(0, checkin - arriveLodge) : 0;"
+      }
+    },
+    {
+      "no": 139,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "막차 놓침 판정",
+      "check": {
+        "type": "contains",
+        "value": "const missed = a.mode !== 'taxi' && last != null && station > last;"
+      }
+    },
+    {
+      "no": 140,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "동선 단계 목록",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrSteps\""
+      }
+    },
+    {
+      "no": 141,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "짐 공백 카드",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrGap\""
+      }
+    },
+    {
+      "no": 142,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "짐 보관 안내",
+      "check": {
+        "type": "contains",
+        "value": "체크인 전 짐 공백"
+      }
+    },
+    {
+      "no": 143,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "플랜 B",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrPlanB\""
+      }
+    },
+    {
+      "no": 144,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "60·120분 연착 시뮬레이션",
+      "check": {
+        "type": "contains",
+        "value": "[60, 120].map(d =>"
+      }
+    },
+    {
+      "no": 145,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "홈 도착 카드",
+      "check": {
+        "type": "contains",
+        "value": "id=\"homeArrival\""
+      }
+    },
+    {
+      "no": 146,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "홈 도착 KPI",
+      "check": {
+        "type": "contains",
+        "value": "class=\"kpi\"><span>숙소 도착"
+      }
+    },
+    {
+      "no": 147,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "출발 7일 전부터 홈 노출",
+      "check": {
+        "type": "contains",
+        "value": "phv.d <= 7"
+      }
+    },
+    {
+      "no": 148,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "나리타 프리셋",
+      "check": {
+        "type": "contains",
+        "value": "NRT: { train: 3070"
+      }
+    },
+    {
+      "no": 149,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "하네다 프리셋",
+      "check": {
+        "type": "contains",
+        "value": "HND: { train: 500"
+      }
+    },
+    {
+      "no": 150,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "간사이 프리셋",
+      "check": {
+        "type": "contains",
+        "value": "KIX: { train: 1490"
+      }
+    },
+    {
+      "no": 151,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "타오위안 프리셋",
+      "check": {
+        "type": "contains",
+        "value": "TPE: { train: 160"
+      }
+    },
+    {
+      "no": 152,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "방콕 프리셋",
+      "check": {
+        "type": "contains",
+        "value": "BKK: { train: 45"
+      }
+    },
+    {
+      "no": 153,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "파리 프리셋",
+      "check": {
+        "type": "contains",
+        "value": "CDG: { train: 11.8"
+      }
+    },
+    {
+      "no": 154,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "숙소 메모에 판정 넣기",
+      "check": {
+        "type": "contains",
+        "value": "id=\"arrAddStay\""
+      }
+    },
+    {
+      "no": 155,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "체크인·짐 보관 메모",
+      "check": {
+        "type": "contains",
+        "value": "체크인 ' + v10.arr.checkin + ' · 짐 보관"
+      }
+    },
+    {
+      "no": 156,
+      "cat": "5. K7 도착 첫 1시간",
+      "title": "시간대 가정 표시",
+      "check": {
+        "type": "contains",
+        "value": "시간대는 ' + (AIR_ZONE[v10.arr.airport]"
+      }
+    },
+    {
+      "no": 157,
+      "cat": "6. K10 택스프리",
+      "title": "택스프리 패널",
+      "check": {
+        "type": "contains",
+        "value": "id=\"panel-taxfree\""
+      }
+    },
+    {
+      "no": 158,
+      "cat": "6. K10 택스프리",
+      "title": "서브내비 택스프리",
+      "check": {
+        "type": "contains",
+        "value": "data-go=\"taxfree\">🧾 택스프리"
+      }
+    },
+    {
+      "no": 159,
+      "cat": "6. K10 택스프리",
+      "title": "허브 카드",
+      "check": {
+        "type": "contains",
+        "value": "data-go=\"taxfree\" style=\"--tc:#a16207\""
+      }
+    },
+    {
+      "no": 160,
+      "cat": "6. K10 택스프리",
+      "title": "히어로 카피",
+      "check": {
+        "type": "contains",
+        "value": "면세점에서 안 받은 돈"
+      }
+    },
+    {
+      "no": 161,
+      "cat": "6. K10 택스프리",
+      "title": "국가 선택",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfCountry\""
+      }
+    },
+    {
+      "no": 162,
+      "cat": "6. K10 택스프리",
+      "title": "구매 금액",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfAmt\""
+      }
+    },
+    {
+      "no": 163,
+      "cat": "6. K10 택스프리",
+      "title": "통화",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfCur\""
+      }
+    },
+    {
+      "no": 164,
+      "cat": "6. K10 택스프리",
+      "title": "상품 종류",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfKind\""
+      }
+    },
+    {
+      "no": 165,
+      "cat": "6. K10 택스프리",
+      "title": "환급 수수료",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfFee\""
+      }
+    },
+    {
+      "no": 166,
+      "cat": "6. K10 택스프리",
+      "title": "환급 결과",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfOut\""
+      }
+    },
+    {
+      "no": 167,
+      "cat": "6. K10 택스프리",
+      "title": "출국 체크리스트",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfCheck\""
+      }
+    },
+    {
+      "no": 168,
+      "cat": "6. K10 택스프리",
+      "title": "일본 최소 5,000엔(세전)",
+      "check": {
+        "type": "contains",
+        "value": "min: 5000, minPre: true"
+      }
+    },
+    {
+      "no": 169,
+      "cat": "6. K10 택스프리",
+      "title": "프랑스 최소 €100.01",
+      "check": {
+        "type": "contains",
+        "value": "min: 100.01"
+      }
+    },
+    {
+      "no": 170,
+      "cat": "6. K10 택스프리",
+      "title": "독일 최소 €50.01",
+      "check": {
+        "type": "contains",
+        "value": "min: 50.01"
+      }
+    },
+    {
+      "no": 171,
+      "cat": "6. K10 택스프리",
+      "title": "이탈리아 최소 €70.01",
+      "check": {
+        "type": "contains",
+        "value": "min: 70.01"
+      }
+    },
+    {
+      "no": 172,
+      "cat": "6. K10 택스프리",
+      "title": "스페인 최소액 없음",
+      "check": {
+        "type": "contains",
+        "value": "min: 0, days: 90"
+      }
+    },
+    {
+      "no": 173,
+      "cat": "6. K10 택스프리",
+      "title": "태국 최소 2,000밧·60일",
+      "check": {
+        "type": "contains",
+        "value": "min: 2000, days: 60"
+      }
+    },
+    {
+      "no": 174,
+      "cat": "6. K10 택스프리",
+      "title": "대만 최소 NT$2,000·90일",
+      "check": {
+        "type": "contains",
+        "value": "min: 2000, days: 90"
+      }
+    },
+    {
+      "no": 175,
+      "cat": "6. K10 택스프리",
+      "title": "싱가포르 최소 S$100·60일",
+      "check": {
+        "type": "contains",
+        "value": "min: 100, days: 60"
+      }
+    },
+    {
+      "no": 176,
+      "cat": "6. K10 택스프리",
+      "title": "일본 2026-11-01 환급 방식 안내",
+      "check": {
+        "type": "contains",
+        "value": "2026-11-01부터 구매 시 세금 포함 결제"
+      }
+    },
+    {
+      "no": 177,
+      "cat": "6. K10 택스프리",
+      "title": "태국 고정 수수료",
+      "check": {
+        "type": "contains",
+        "value": "feeFixed: 100"
+      }
+    },
+    {
+      "no": 178,
+      "cat": "6. K10 택스프리",
+      "title": "싱가포르 고정 수수료",
+      "check": {
+        "type": "contains",
+        "value": "feeFixed: 2.5"
+      }
+    },
+    {
+      "no": 179,
+      "cat": "6. K10 택스프리",
+      "title": "부가세 포함액 계산",
+      "check": {
+        "type": "contains",
+        "value": "const grossVat = amt * vat / (100 + vat);"
+      }
+    },
+    {
+      "no": 180,
+      "cat": "6. K10 택스프리",
+      "title": "세전 금액 계산",
+      "check": {
+        "type": "contains",
+        "value": "const preTax = amt * 100 / (100 + vat);"
+      }
+    },
+    {
+      "no": 181,
+      "cat": "6. K10 택스프리",
+      "title": "최소 구매액 판정",
+      "check": {
+        "type": "contains",
+        "value": "const eligible = (d.minPre ? preTax >= d.min : amt >= d.min) && !overLimit;"
+      }
+    },
+    {
+      "no": 182,
+      "cat": "6. K10 택스프리",
+      "title": "예상 환급액 계산",
+      "check": {
+        "type": "contains",
+        "value": "const refund = Math.max(0, grossVat * (1 - feePct / 100)"
+      }
+    },
+    {
+      "no": 183,
+      "cat": "6. K10 택스프리",
+      "title": "실효 환급률",
+      "check": {
+        "type": "contains",
+        "value": "rate: amt > 0 ? refund / amt * 100 : 0"
+      }
+    },
+    {
+      "no": 184,
+      "cat": "6. K10 택스프리",
+      "title": "결과 복사",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfCopy\""
+      }
+    },
+    {
+      "no": 185,
+      "cat": "6. K10 택스프리",
+      "title": "지갑 금액 가져오기",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfFromWallet\""
+      }
+    },
+    {
+      "no": 186,
+      "cat": "6. K10 택스프리",
+      "title": "국가 변경 시 금액 환산",
+      "check": {
+        "type": "contains",
+        "value": "const conv = convert(amt, oldCur, newCur);"
+      }
+    },
+    {
+      "no": 187,
+      "cat": "6. K10 택스프리",
+      "title": "출처 링크",
+      "check": {
+        "type": "contains",
+        "value": "class=\"src-ref\" href=\""
+      }
+    },
+    {
+      "no": 188,
+      "cat": "6. K10 택스프리",
+      "title": "일본 세관 출처",
+      "check": {
+        "type": "contains",
+        "value": "https://www.customs.go.jp/kaigairyoko/taxrefund.htm"
+      }
+    },
+    {
+      "no": 189,
+      "cat": "6. K10 택스프리",
+      "title": "태국 국세청 출처",
+      "check": {
+        "type": "contains",
+        "value": "https://www.rd.go.th/63040.html"
+      }
+    },
+    {
+      "no": 190,
+      "cat": "6. K10 택스프리",
+      "title": "대만 재정부 출처",
+      "check": {
+        "type": "contains",
+        "value": "https://www.mof.gov.tw/Eng/singlehtml/"
+      }
+    },
+    {
+      "no": 191,
+      "cat": "6. K10 택스프리",
+      "title": "싱가포르 IRAS 출처",
+      "check": {
+        "type": "contains",
+        "value": "https://www.iras.gov.sg/taxes/goods-services-tax"
+      }
+    },
+    {
+      "no": 192,
+      "cat": "6. K10 택스프리",
+      "title": "EU 환급 안내 출처",
+      "check": {
+        "type": "contains",
+        "value": "https://europa.eu/youreurope/citizens/travel/customs/vat-refund"
+      }
+    },
+    {
+      "no": 193,
+      "cat": "6. K10 택스프리",
+      "title": "체크 상태 저장",
+      "check": {
+        "type": "contains",
+        "value": "v10.tf.checks[k][t.dataset.tfck] = on;"
+      }
+    },
+    {
+      "no": 194,
+      "cat": "6. K10 택스프리",
+      "title": "체크 진행 배지",
+      "check": {
+        "type": "contains",
+        "value": "id=\"tfCheckBadge\""
+      }
+    },
+    {
+      "no": 195,
+      "cat": "6. K10 택스프리",
+      "title": "정직한 가정 표시",
+      "check": {
+        "type": "contains",
+        "value": "환급률·최소액·수수료는 매장과 환급 대행사에 따라"
+      }
+    },
+    {
+      "no": 196,
+      "cat": "6. K10 택스프리",
+      "title": "일본 소모품 50만 엔 한도 판정",
+      "check": {
+        "type": "contains",
+        "value": "const overLimit = v10.tf.country === 'JP' && v10.tf.kind === 'consumable' && preTax > 500000;"
+      }
+    },
+    {
+      "no": 197,
+      "cat": "6. K10 택스프리",
+      "title": "소모품 한도 결과 줄",
+      "check": {
+        "type": "contains",
+        "value": "소모품 한도 (세전 50만 엔)"
+      }
+    },
+    {
+      "no": 198,
+      "cat": "7. K12 타임라인",
+      "title": "보기 전환",
+      "check": {
+        "type": "contains",
+        "value": "id=\"wViewToggle\""
+      }
+    },
+    {
+      "no": 199,
+      "cat": "7. K12 타임라인",
+      "title": "타임라인 버튼",
+      "check": {
+        "type": "contains",
+        "value": "data-wview=\"timeline\""
+      }
+    },
+    {
+      "no": 200,
+      "cat": "7. K12 타임라인",
+      "title": "타임라인 카드",
+      "check": {
+        "type": "contains",
+        "value": "id=\"wTimelineCard\""
+      }
+    },
+    {
+      "no": 201,
+      "cat": "7. K12 타임라인",
+      "title": "14일 범위",
+      "check": {
+        "type": "contains",
+        "value": "data-tlrange=\"14\""
+      }
+    },
+    {
+      "no": 202,
+      "cat": "7. K12 타임라인",
+      "title": "30일 범위",
+      "check": {
+        "type": "contains",
+        "value": "data-tlrange=\"30\""
+      }
+    },
+    {
+      "no": 203,
+      "cat": "7. K12 타임라인",
+      "title": "타임라인 렌더",
+      "check": {
+        "type": "contains",
+        "value": "function v10RenderTimeline()"
+      }
+    },
+    {
+      "no": 204,
+      "cat": "7. K12 타임라인",
+      "title": "범위 계산",
+      "check": {
+        "type": "contains",
+        "value": "function v10TimelineRange()"
+      }
+    },
+    {
+      "no": 205,
+      "cat": "7. K12 타임라인",
+      "title": "숙소 막대",
+      "check": {
+        "type": "contains",
+        "value": "v.sd <= day && day < (v.ed || addDaysIso(v.sd, 1))"
+      }
+    },
+    {
+      "no": 206,
+      "cat": "7. K12 타임라인",
+      "title": "교통 막대",
+      "check": {
+        "type": "contains",
+        "value": "v.sd === day;"
+      }
+    },
+    {
+      "no": 207,
+      "cat": "7. K12 타임라인",
+      "title": "취소 마감 점선",
+      "check": {
+        "type": "contains",
+        "value": "v.cd === day"
+      }
+    },
+    {
+      "no": 208,
+      "cat": "7. K12 타임라인",
+      "title": "빈 밤 표시",
+      "check": {
+        "type": "contains",
+        "value": "숙소 없는 밤 — 여기를 채우세요"
+      }
+    },
+    {
+      "no": 209,
+      "cat": "7. K12 타임라인",
+      "title": "중복 숙소 배지",
+      "check": {
+        "type": "contains",
+        "value": "숙소 ' + overlaps[day] + '곳"
+      }
+    },
+    {
+      "no": 210,
+      "cat": "7. K12 타임라인",
+      "title": "오늘 배지",
+      "check": {
+        "type": "contains",
+        "value": "class=\"tl-today\""
+      }
+    },
+    {
+      "no": 211,
+      "cat": "7. K12 타임라인",
+      "title": "범위 컨트롤",
+      "check": {
+        "type": "contains",
+        "value": "id=\"wTlRange\""
+      }
+    },
+    {
+      "no": 212,
+      "cat": "7. K12 타임라인",
+      "title": "막대 클릭",
+      "check": {
+        "type": "contains",
+        "value": "data-tlvid=\""
+      }
+    },
+    {
+      "no": 213,
+      "cat": "7. K12 타임라인",
+      "title": "막대 클릭 처리",
+      "check": {
+        "type": "contains",
+        "value": "const v = wallet.find(x => x.id === t.dataset.tlvid)"
+      }
+    },
+    {
+      "no": 214,
+      "cat": "7. K12 타임라인",
+      "title": "숙소·교통 2단 레인",
+      "check": {
+        "type": "contains",
+        "value": "#wTimelineCard .tl-bar.stay { top: 3px"
+      }
+    },
+    {
+      "no": 215,
+      "cat": "7. K12 타임라인",
+      "title": "막대 히트영역 확장",
+      "check": {
+        "type": "contains",
+        "value": "top: -13px; bottom: -13px"
+      }
+    },
+    {
+      "no": 216,
+      "cat": "7. K12 타임라인",
+      "title": "빈 타임라인 안내",
+      "check": {
+        "type": "contains",
+        "value": "타임라인에 그릴 예약이 없습니다"
+      }
+    },
+    {
+      "no": 217,
+      "cat": "7. K12 타임라인",
+      "title": "범위 저장",
+      "check": {
+        "type": "contains",
+        "value": "tlRange: ['trip', '14', '30']"
+      }
+    },
+    {
+      "no": 218,
+      "cat": "7. K12 타임라인",
+      "title": "목록 숨김",
+      "check": {
+        "type": "contains",
+        "value": "$('#wList').hidden = on;"
+      }
+    },
+    {
+      "no": 219,
+      "cat": "7. K12 타임라인",
+      "title": "빈 밤 수 요약",
+      "check": {
+        "type": "contains",
+        "value": "'빈 밤 ' + A.gaps.length"
+      }
+    },
+    {
+      "no": 220,
+      "cat": "8. K13 공유",
+      "title": "J 공유 카드",
+      "check": {
+        "type": "contains",
+        "value": "id=\"dayShareCard\""
+      }
+    },
+    {
+      "no": 221,
+      "cat": "8. K13 공유",
+      "title": "공유 링크 버튼",
+      "check": {
+        "type": "contains",
+        "value": "id=\"pLinkBtn2\""
+      }
+    },
+    {
+      "no": 222,
+      "cat": "8. K13 공유",
+      "title": "P 미리보기",
+      "check": {
+        "type": "contains",
+        "value": "id=\"pPreviewBtn\""
+      }
+    },
+    {
+      "no": 223,
+      "cat": "8. K13 공유",
+      "title": "J 마스킹 토글",
+      "check": {
+        "type": "contains",
+        "value": "id=\"pMask\""
+      }
+    },
+    {
+      "no": 224,
+      "cat": "8. K13 공유",
+      "title": "P 마스킹 토글",
+      "check": {
+        "type": "contains",
+        "value": "id=\"pMask2\""
+      }
+    },
+    {
+      "no": 225,
+      "cat": "8. K13 공유",
+      "title": "마스킹 기본값",
+      "check": {
+        "type": "contains",
+        "value": "pMask: o.pMask !== false"
+      }
+    },
+    {
+      "no": 226,
+      "cat": "8. K13 공유",
+      "title": "P 링크 v3",
+      "check": {
+        "type": "contains",
+        "value": "v: 3, d:"
+      }
+    },
+    {
+      "no": 227,
+      "cat": "8. K13 공유",
+      "title": "가린 예약 필드",
+      "check": {
+        "type": "contains",
+        "value": "? [v.type, v.title, v.sd, v.st, v.place, '', '']"
+      }
+    },
+    {
+      "no": 228,
+      "cat": "8. K13 공유",
+      "title": "전체 예약 필드",
+      "check": {
+        "type": "contains",
+        "value": ": [v.type, v.title, v.sd, v.st, v.place, v.code || '',"
+      }
+    },
+    {
+      "no": 229,
+      "cat": "8. K13 공유",
+      "title": "v1·v2·v3 하위호환",
+      "check": {
+        "type": "contains",
+        "value": "o.v !== 1 && o.v !== 2) && o.v !== 3"
+      }
+    },
+    {
+      "no": 230,
+      "cat": "8. K13 공유",
+      "title": "P 링크 마스킹 복원",
+      "check": {
+        "type": "contains",
+        "value": "mask: o.v === 3 ? !!o.mk : true"
+      }
+    },
+    {
+      "no": 231,
+      "cat": "8. K13 공유",
+      "title": "P 지갑 요약 렌더",
+      "check": {
+        "type": "contains",
+        "value": "function v10RenderPWallet"
+      }
+    },
+    {
+      "no": 232,
+      "cat": "8. K13 공유",
+      "title": "P 지갑 블록",
+      "check": {
+        "type": "contains",
+        "value": "id=\"pWallet\""
+      }
+    },
+    {
+      "no": 233,
+      "cat": "8. K13 공유",
+      "title": "P-only 지갑 없으면 숨김",
+      "check": {
+        "type": "contains",
+        "value": "if (readOnly && !(P && Array.isArray(P.w)"
+      }
+    },
+    {
+      "no": 234,
+      "cat": "8. K13 공유",
+      "title": "가린 예약번호 표시",
+      "check": {
+        "type": "contains",
+        "value": "예약번호 ••••"
+      }
+    },
+    {
+      "no": 235,
+      "cat": "8. K13 공유",
+      "title": "링크에 미포함 안내",
+      "check": {
+        "type": "contains",
+        "value": "예약번호와 금액은 링크에 담지 않았습니다"
+      }
+    },
+    {
+      "no": 236,
+      "cat": "8. K13 공유",
+      "title": "가림 상태 배지",
+      "check": {
+        "type": "contains",
+        "value": "id=\"pMaskBadge\""
+      }
+    },
+    {
+      "no": 237,
+      "cat": "8. K13 공유",
+      "title": "공유 시트 길이 표시",
+      "check": {
+        "type": "contains",
+        "value": "길이 ' + url.length + '자"
+      }
+    },
+    {
+      "no": 238,
+      "cat": "8. K13 공유",
+      "title": "공유 예약 20건 상한",
+      "check": {
+        "type": "contains",
+        "value": ".slice(0, 20)"
+      }
+    },
+    {
+      "no": 239,
+      "cat": "8. K13 공유",
+      "title": "P 지갑 블록 CSS",
+      "check": {
+        "type": "contains",
+        "value": ".p-wallet {"
+      }
+    },
+    {
+      "no": 240,
+      "cat": "9. F12 시간대",
+      "title": "국가 IANA 시간대 맵",
+      "check": {
+        "type": "contains",
+        "value": "const V10_ZONE = {"
+      }
+    },
+    {
+      "no": 241,
+      "cat": "9. F12 시간대",
+      "title": "일본 Asia/Tokyo",
+      "check": {
+        "type": "contains",
+        "value": "JP: 'Asia/Tokyo'"
+      }
+    },
+    {
+      "no": 242,
+      "cat": "9. F12 시간대",
+      "title": "유럽 Europe/Paris",
+      "check": {
+        "type": "contains",
+        "value": "EU: 'Europe/Paris'"
+      }
+    },
+    {
+      "no": 243,
+      "cat": "9. F12 시간대",
+      "title": "UTC 오프셋 함수",
+      "check": {
+        "type": "contains",
+        "value": "function tzOffsetMin(zone, ms)"
+      }
+    },
+    {
+      "no": 244,
+      "cat": "9. F12 시간대",
+      "title": "현지 시각→절대 시각",
+      "check": {
+        "type": "contains",
+        "value": "function zonedEpoch(iso, hm, zone)"
+      }
+    },
+    {
+      "no": 245,
+      "cat": "9. F12 시간대",
+      "title": "서머타임 2차 보정",
+      "check": {
+        "type": "contains",
+        "value": "if (off2 !== off) t = naive - off2 * MIN;"
+      }
+    },
+    {
+      "no": 246,
+      "cat": "9. F12 시간대",
+      "title": "현지 시계 표기",
+      "check": {
+        "type": "contains",
+        "value": "function zoneClock(ms, zone)"
+      }
+    },
+    {
+      "no": 247,
+      "cat": "9. F12 시간대",
+      "title": "한국 시각 표기",
+      "check": {
+        "type": "contains",
+        "value": "function kstShort(ms)"
+      }
+    },
+    {
+      "no": 248,
+      "cat": "9. F12 시간대",
+      "title": "지갑 시각 시간대 반영",
+      "check": {
+        "type": "contains",
+        "value": "return zonedEpoch(p.iso, m == null ? hhmm(defMin) : hhmm(m), tripZone());"
+      }
+    },
+    {
+      "no": 249,
+      "cat": "9. F12 시간대",
+      "title": "취소 마감 절대 시각",
+      "check": {
+        "type": "contains",
+        "value": "function vCancelAbs(v)"
+      }
+    },
+    {
+      "no": 250,
+      "cat": "9. F12 시간대",
+      "title": "카운트다운 시간대 반영",
+      "check": {
+        "type": "contains",
+        "value": "at = zonedEpoch(m[1], m[2], zone);"
+      }
+    },
+    {
+      "no": 251,
+      "cat": "9. F12 시간대",
+      "title": "카운트에 한국 시각",
+      "check": {
+        "type": "contains",
+        "value": "' · 한국 ' + kstShort(st.at)"
+      }
+    },
+    {
+      "no": 252,
+      "cat": "9. F12 시간대",
+      "title": "ICS UTC 변환",
+      "check": {
+        "type": "contains",
+        "value": "function icsUtc(iso, t)"
+      }
+    },
+    {
+      "no": 253,
+      "cat": "9. F12 시간대",
+      "title": "ICS 취소 UTC",
+      "check": {
+        "type": "contains",
+        "value": "'DTSTART:' + icsUtc(v.cd, ct)"
+      }
+    },
+    {
+      "no": 254,
+      "cat": "9. F12 시간대",
+      "title": "공항별 시간대",
+      "check": {
+        "type": "contains",
+        "value": "const AIR_ZONE = {"
+      }
+    },
+    {
+      "no": 255,
+      "cat": "9. F12 시간대",
+      "title": "서머타임 안내",
+      "check": {
+        "type": "contains",
+        "value": "서머타임 포함"
+      }
+    },
+    {
+      "no": 256,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 여행 버튼",
+      "check": {
+        "type": "contains",
+        "value": "id=\"sampleTripBtn\""
+      }
+    },
+    {
+      "no": 257,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 로더",
+      "check": {
+        "type": "contains",
+        "value": "function v10LoadSample()"
+      }
+    },
+    {
+      "no": 258,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "원래 기록 스냅샷",
+      "check": {
+        "type": "contains",
+        "value": "store.setJSON('preSample'"
+      }
+    },
+    {
+      "no": 259,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 플래그",
+      "check": {
+        "type": "contains",
+        "value": "sample: true"
+      }
+    },
+    {
+      "no": 260,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "원래 기록 복귀",
+      "check": {
+        "type": "contains",
+        "value": "function v10ExitSample()"
+      }
+    },
+    {
+      "no": 261,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 배너",
+      "check": {
+        "type": "contains",
+        "value": "id=\"v10SampleBar\""
+      }
+    },
+    {
+      "no": 262,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "원래 기록 버튼",
+      "check": {
+        "type": "contains",
+        "value": "id=\"v10SampleExit\""
+      }
+    },
+    {
+      "no": 263,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "안전 초기화",
+      "check": {
+        "type": "contains",
+        "value": "function v10ResetAll()"
+      }
+    },
+    {
+      "no": 264,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "초기화 1단계",
+      "check": {
+        "type": "contains",
+        "value": "안전 초기화 1/2"
+      }
+    },
+    {
+      "no": 265,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "초기화 전 백업",
+      "check": {
+        "type": "contains",
+        "value": "await makeBackup();"
+      }
+    },
+    {
+      "no": 266,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "초기화 2단계",
+      "check": {
+        "type": "contains",
+        "value": "정말 초기화할까요?"
+      }
+    },
+    {
+      "no": 267,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "첫 실행 안내",
+      "check": {
+        "type": "contains",
+        "value": "id=\"v10Welcome\""
+      }
+    },
+    {
+      "no": 268,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "3단계 안내 문구",
+      "check": {
+        "type": "contains",
+        "value": "3분이면 여행 콘솔이 완성됩니다"
+      }
+    },
+    {
+      "no": 269,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "안내에서 샘플",
+      "check": {
+        "type": "contains",
+        "value": "id=\"welcomeSample\""
+      }
+    },
+    {
+      "no": 270,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "안내 닫기",
+      "check": {
+        "type": "contains",
+        "value": "id=\"welcomeClose\""
+      }
+    },
+    {
+      "no": 271,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "지갑 첫 예약 빈 상태",
+      "check": {
+        "type": "contains",
+        "value": "＋ 첫 예약 추가"
+      }
+    },
+    {
+      "no": 272,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "빈 지갑 샘플 버튼",
+      "check": {
+        "type": "contains",
+        "value": "id=\"emptySample\""
+      }
+    },
+    {
+      "no": 273,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "홈 다음 예약 빈 상태",
+      "check": {
+        "type": "contains",
+        "value": "등록된 예약이 없습니다"
+      }
+    },
+    {
+      "no": 274,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 예산",
+      "check": {
+        "type": "contains",
+        "value": "budget: 4000000"
+      }
+    },
+    {
+      "no": 275,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 예약 5건",
+      "check": {
+        "type": "contains",
+        "value": "samplefl0002"
+      }
+    },
+    {
+      "no": 276,
+      "cat": "10. 샘플·초기화·빈 상태",
+      "title": "샘플 도착 설정",
+      "check": {
+        "type": "contains",
+        "value": "lodge: '신주쿠 그레이서리 호텔'"
+      }
+    },
+    {
+      "no": 277,
+      "cat": "11. 접근성·UX·문서",
+      "title": "예산 막대 role=img",
+      "check": {
+        "type": "contains",
+        "value": "class=\"bud-track\" role=\"img\""
+      }
+    },
+    {
+      "no": 278,
+      "cat": "11. 접근성·UX·문서",
+      "title": "구매 금액 aria-label",
+      "check": {
+        "type": "contains",
+        "value": "aria-label=\"구매 금액\""
+      }
+    },
+    {
+      "no": 279,
+      "cat": "11. 접근성·UX·문서",
+      "title": "도착 공항 aria-label",
+      "check": {
+        "type": "contains",
+        "value": "aria-label=\"도착 공항\""
+      }
+    },
+    {
+      "no": 280,
+      "cat": "11. 접근성·UX·문서",
+      "title": "보기 전환 aria-pressed",
+      "check": {
+        "type": "contains",
+        "value": "aria-pressed=\"true\">📋 목록"
+      }
+    },
+    {
+      "no": 281,
+      "cat": "11. 접근성·UX·문서",
+      "title": "타임라인 범위 aria-label",
+      "check": {
+        "type": "contains",
+        "value": "aria-label=\"타임라인 기간\""
+      }
+    },
+    {
+      "no": 282,
+      "cat": "11. 접근성·UX·문서",
+      "title": "택스프리 체크박스 라벨",
+      "check": {
+        "type": "contains",
+        "value": "class=\"tf-check\""
+      }
+    },
+    {
+      "no": 283,
+      "cat": "11. 접근성·UX·문서",
+      "title": "마스킹 라벨",
+      "check": {
+        "type": "contains",
+        "value": "class=\"mask-row p-share\""
+      }
+    },
+    {
+      "no": 284,
+      "cat": "11. 접근성·UX·문서",
+      "title": "면세 국가 aria-label",
+      "check": {
+        "type": "contains",
+        "value": "aria-label=\"면세 국가\""
+      }
+    },
+    {
+      "no": 285,
+      "cat": "11. 접근성·UX·문서",
+      "title": "토스트 그림자",
+      "check": {
+        "type": "contains",
+        "value": ".toast { box-shadow"
+      }
+    },
+    {
+      "no": 286,
+      "cat": "11. 접근성·UX·문서",
+      "title": "저장 상태 점",
+      "check": {
+        "type": "contains",
+        "value": ".save-dot"
+      }
+    },
+    {
+      "no": 287,
+      "cat": "11. 접근성·UX·문서",
+      "title": "KPI 그리드",
+      "check": {
+        "type": "contains",
+        "value": ".kpi-row"
+      }
+    },
+    {
+      "no": 288,
+      "cat": "11. 접근성·UX·문서",
+      "title": "도착 단계 CSS",
+      "check": {
+        "type": "contains",
+        "value": ".arr-steps"
+      }
+    },
+    {
+      "no": 289,
+      "cat": "11. 접근성·UX·문서",
+      "title": "택스프리 CSS",
+      "check": {
+        "type": "contains",
+        "value": ".tf-flags"
+      }
+    },
+    {
+      "no": 290,
+      "cat": "11. 접근성·UX·문서",
+      "title": "예산 CSS",
+      "check": {
+        "type": "contains",
+        "value": ".bud-card"
+      }
+    },
+    {
+      "no": 291,
+      "cat": "11. 접근성·UX·문서",
+      "title": "타임라인 레인 CSS",
+      "check": {
+        "type": "contains",
+        "value": "#wTimelineCard .tl-lane"
+      }
+    },
+    {
+      "no": 292,
+      "cat": "11. 접근성·UX·문서",
+      "title": "첫 실행 카드 CSS",
+      "check": {
+        "type": "contains",
+        "value": ".v10-welcome"
+      }
+    },
+    {
+      "no": 293,
+      "cat": "11. 접근성·UX·문서",
+      "title": "외부 스크립트 없음",
+      "check": {
+        "type": "absent",
+        "value": "<script src="
+      }
+    },
+    {
+      "no": 294,
+      "cat": "11. 접근성·UX·문서",
+      "title": "외부 연결 차단 CSP",
+      "check": {
+        "type": "contains",
+        "value": "connect-src 'none'"
+      }
+    },
+    {
+      "no": 295,
+      "cat": "11. 접근성·UX·문서",
+      "title": "confirm() 미사용",
+      "check": {
+        "type": "absent",
+        "value": "confirm("
+      }
+    },
+    {
+      "no": 296,
+      "cat": "11. 접근성·UX·문서",
+      "title": "prompt() 미사용",
+      "check": {
+        "type": "absent",
+        "value": "prompt("
+      }
+    },
+    {
+      "no": 297,
+      "cat": "11. 접근성·UX·문서",
+      "title": "입력 44px 그룹",
+      "check": {
+        "type": "contains",
+        "value": ".field input, .field select, .field textarea"
+      }
+    },
+    {
+      "no": 298,
+      "cat": "11. 접근성·UX·문서",
+      "title": "다크 대비 빨강",
+      "check": {
+        "type": "contains",
+        "value": "--bad: #f87171"
+      }
+    },
+    {
+      "no": 299,
+      "cat": "11. 접근성·UX·문서",
+      "title": "모션 0.001ms",
+      "check": {
+        "type": "contains",
+        "value": "animation-duration: .001ms"
+      }
+    },
+    {
+      "no": 300,
+      "cat": "11. 접근성·UX·문서",
+      "title": "인쇄 카드 분할 방지",
+      "check": {
+        "type": "contains",
+        "value": ".card { box-shadow: none; break-inside: avoid; }"
+      }
+    },
+    {
+      "no": 301,
+      "cat": "11. 접근성·UX·문서",
+      "title": "테스트 훅 v1.0",
+      "check": {
+        "type": "contains",
+        "value": "version: '1.0',"
+      }
+    },
+    {
+      "no": 302,
+      "cat": "11. 접근성·UX·문서",
+      "title": "지갑 분석 훅",
+      "check": {
+        "type": "contains",
+        "value": "analyzeWallet: () => analyzeWallet(),"
+      }
+    },
+    {
+      "no": 303,
+      "cat": "11. 접근성·UX·문서",
+      "title": "카운트 훅",
+      "check": {
+        "type": "contains",
+        "value": "countStatus, fmtLeft"
+      }
+    },
+    {
+      "no": 304,
+      "cat": "11. 접근성·UX·문서",
+      "title": "v1.0 새 기능 버튼",
+      "check": {
+        "type": "contains",
+        "value": "id=\"whatsNewBtn\""
+      }
+    },
+    {
+      "no": 305,
+      "cat": "11. 접근성·UX·문서",
+      "title": "v1.0 새 기능 내용",
+      "check": {
+        "type": "contains",
+        "value": "v1.0 정식 버전 · 새 기능"
+      }
+    },
+    {
+      "no": 306,
+      "cat": "11. 접근성·UX·문서",
+      "title": "푸터 v1.0",
+      "check": {
+        "type": "contains",
+        "value": "<b>파워J 여행 콘솔 v1.0</b>"
+      }
+    },
+    {
+      "no": 307,
+      "cat": "11. 접근성·UX·문서",
+      "title": "구버전 백업 안내",
+      "check": {
+        "type": "contains",
+        "value": "예전(v0.3·v0.4) 백업 JSON도 그대로 읽습니다"
+      }
+    },
+    {
+      "no": 308,
+      "cat": "11. 접근성·UX·문서",
+      "title": "예산 초과 알림 아이콘",
+      "check": {
+        "type": "contains",
+        "value": "💸"
+      }
+    },
+    {
+      "no": 309,
+      "cat": "11. 접근성·UX·문서",
+      "title": "택스프리 환급 강조",
+      "check": {
+        "type": "contains",
+        "value": "class=\"tf-net\""
+      }
+    },
+    {
+      "no": 310,
+      "cat": "11. 접근성·UX·문서",
+      "title": "개인정보 가림 배지",
+      "check": {
+        "type": "contains",
+        "value": "class=\"privacy-badge\""
+      }
+    },
+    {
+      "no": 311,
+      "cat": "11. 접근성·UX·문서",
+      "title": "지갑 뷰 전환 CSS",
+      "check": {
+        "type": "contains",
+        "value": "#wFilter button"
+      }
+    },
+    {
+      "no": 312,
+      "cat": "11. 접근성·UX·문서",
+      "title": "부드러운 스크롤",
+      "check": {
+        "type": "contains",
+        "value": "scroll-behavior: smooth"
+      }
+    },
+    {
+      "no": 313,
+      "cat": "11. 접근성·UX·문서",
+      "title": "선택 색상",
+      "check": {
+        "type": "contains",
+        "value": "::selection"
+      }
+    }
+  ]
+}

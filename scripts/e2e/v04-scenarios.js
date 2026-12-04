@@ -92,7 +92,8 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   const icsPath = OUT + 'trip.ics';
   await dl.saveAs(icsPath);
   const ics = require('fs').readFileSync(icsPath, 'utf8');
-  ok('ics events', (ics.match(/BEGIN:VEVENT/g) || []).length === 5 && /DTSTART:20261220T150000/.test(ics), (ics.match(/BEGIN:VEVENT/g) || []).length + '');
+  /* v1.0 F12: 시간대를 반영해 .ics를 UTC로 내보낸다 (도쿄 15:00 = 06:00Z) */
+  ok('ics events', (ics.match(/BEGIN:VEVENT/g) || []).length === 5 && /DTSTART:20261220T060000Z/.test(ics), (ics.match(/BEGIN:VEVENT/g) || []).length + '');
 
   // fx
   await page.click('.nav-btn[data-tab="fx"]');
