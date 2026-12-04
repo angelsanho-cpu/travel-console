@@ -170,18 +170,20 @@
    "title": "짐 보관 픽업 자정 넘김 보정",
    "check": {
     "type": "contains",
-    "value": "const pickAdj = pick < drop ? pick + 1440 : pick;"
+    "value": "const nextDay = pick < drop;"
    },
-   "no": 19
+   "no": 19,
+   "note": "v0.4 F8: 픽업 자정 넘김을 nextDay(다음날 픽업 요일 휴무까지)로 재구현"
   },
   {
    "cat": "1. v0.2 결함 수정·호환",
    "title": "짐 보관 야간 운영(마감<오픈) 보정",
    "check": {
     "type": "contains",
-    "value": "const close = close0 <= open ? close0 + 1440 : close0;"
+    "value": "const overnight = !allDay && close0 < open;"
    },
-   "no": 20
+   "no": 20,
+   "note": "v0.4 F8: 야간 운영을 운영 창(inWin) 판정으로 재구현 — 자정 넘어 맡김·24시간 운영 오판정 수정"
   },
   {
    "cat": "1. v0.2 결함 수정·호환",
@@ -268,10 +270,11 @@
    "cat": "1. v0.2 결함 수정·호환",
    "title": "공유·P 해시 라우팅에 disrupt 탭 추가",
    "check": {
-    "type": "contains",
-    "value": "(flight|layover|sun|stay|day|disrupt)"
+    "type": "regex",
+    "value": "\\|day\\|disrupt\\)\\(\\?:"
    },
-   "no": 30
+   "no": 30,
+   "note": "v0.4: 홈·지갑·환율·번역·계산기 경로가 앞에 추가되어 정규식으로 대조"
   },
   {
    "cat": "1. v0.2 결함 수정·호환",
@@ -720,9 +723,10 @@
    "title": "예약별 UID로 캘린더 중복 방지",
    "check": {
     "type": "contains",
-    "value": "'UID:pjtc-' + c.at + '-' + c.i"
+    "value": "'UID:pjtc-count-' + id"
    },
-   "no": 80
+   "no": 80,
+   "note": "v0.4 F6: UID가 마감 시각·순번에 묶여 수정 시 중복되던 문제 → 예약별 고정 id"
   },
   {
    "cat": "2. B9 돌발 재편·무료 취소(신규)",
@@ -1376,9 +1380,10 @@
    "title": "공항 택시 왕복 vs 대중교통 최소값",
    "check": {
     "type": "contains",
-    "value": "const airport = taxiAir > 0 ? Math.min(air * 2 * pax, taxiAir * 2)"
+    "value": "Math.min(air * 2 * pax, taxiAir * 2 * cars)"
    },
-   "no": 151
+   "no": 151,
+   "note": "v0.4 F13: 택시 왕복에 대수(4인 1대) 반영"
   },
   {
    "cat": "6. A5 숙소 숨은 이동비",
@@ -1801,10 +1806,11 @@
    "cat": "8. 공통 UX·접근성·문서",
    "title": "테스트 훅 버전 0.3·새 계산기 노출",
    "check": {
-    "type": "contains",
-    "value": "version: '0.3',"
+    "type": "regex",
+    "value": "version: '0\\.[3-9]',"
    },
-   "no": 198
+   "no": 198,
+   "note": "v0.4: 버전 상향(0.4)에 맞춰 0.3 이상으로 대조"
   },
   {
    "cat": "8. 공통 UX·접근성·문서",
