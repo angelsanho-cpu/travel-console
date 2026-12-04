@@ -1304,7 +1304,7 @@
   .nav-btn .nl { font-size: 11px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
   .nav-btn[aria-current="page"] { color: var(--text); background: var(--surface-3); }
   .nav-btn[aria-current="page"] .ni { filter: none; opacity: 1; transform: translateY(-1px) scale(1.06); }
-  @media (min-width: 900px) { .nav-btn .nbadge { top: 50%; left: auto; right: 8px; transform: translateY(-50%); } }
+  @media (min-width: 900px) { .nav-btn .nbadge { position: static; transform: none; margin-left: 3px; order: 3; } }
   .nbadge { position: absolute; top: 3px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 10px; font-weight: 900; display: grid; place-items: center; }
   @media (min-width: 900px) {
     body { padding-bottom: 32px; }
