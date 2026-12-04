@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-wide data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#f2f5f9">
-<title>항공 진짜 총액 계산기 · 파워J 여행 콘솔 v0.2</title>
-<meta name="description" content="밤 비행기가 정말 쌀까? 항공권 실질 총액(막차·택시·0.5박·연차), 경유 시내 체류 시간, 비행기 햇빛 좌석·시차 적응, 숙소 숨은 이동비, 일본 반입 금지 약 성분까지 약사가 만든 무료 여행 계산기. 설치·가입 없이 오프라인 계산.">
-<meta name="keywords" content="항공권 총액 계산기, 밤 비행기 막차, 경유 시내 투어 시간, 비행기 햇빛 좌석, 시차 적응, 숙소 이동비 비교, 일본 반입 금지 약, 슈도에페드린 일본">
+<title>항공 진짜 총액 계산기 · 파워J 여행 콘솔 v0.3</title>
+<meta name="description" content="밤 비행기가 정말 쌀까? 항공권 실질 총액(막차·택시·0.5박·연차·리무진), 경유 시내 체류 시간, 비행기 햇빛 좌석·시차 적응, 숙소 숨은 이동비, 돌발 연착·폭우 재편과 무료 취소 데드라인, 일본 반입 금지 약 성분까지 약사가 만든 무료 여행 계산기. 설치·가입 없이 오프라인 계산.">
+<meta name="keywords" content="항공권 총액 계산기, 밤 비행기 막차, 경유 시내 투어 시간, 비행기 햇빛 좌석, 시차 적응, 숙소 이동비 비교, 무료 취소 데드라인, 여행 연착 재편, 일본 반입 금지 약, 슈도에페드린 일본">
 <link rel="canonical" href="https://angelsanho-cpu.github.io/travel-console/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="파워J 여행 콘솔 — 표값이 싼 비행기가 진짜 싼 비행기는 아닙니다">
-<meta property="og:description" content="항공 실질 총액 · 경유 시내 체류 · 햇빛 좌석·시차 · 숙소 이동비 · 약 반입 점검. 설치 없이 바로 계산.">
+<meta property="og:description" content="항공 실질 총액 · 경유 시내 체류 · 햇빛 좌석·시차 · 숙소 이동비 · 돌발 재편·무료 취소 · 약 반입 점검. 설치 없이 바로 계산.">
 <meta property="og:url" content="https://angelsanho-cpu.github.io/travel-console/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7490'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui' font-size='34' font-weight='800' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
@@ -33,7 +33,7 @@
 </script>
 <style>
   /* =====================================================================
-     파워J 여행 콘솔 v0.2 — 단일 파일, 외부 요청 0
+     파워J 여행 콘솔 v0.3 — 단일 파일, 외부 요청 0
      - 모바일 390px 우선, 넓은 화면 2단 그리드
      - 라이트/다크 자동, safe-area 하단 여백
      - alert/confirm/prompt 없음
@@ -47,7 +47,7 @@
     --surface-3: #edf2f8;
     --text: #0f1b2d;
     --text-2: #334155;
-    --muted: #64748b;
+    --muted: #55657a;
     --line: #dbe3ee;
     --line-2: #c8d4e3;
     --brand: #0e7490;
@@ -81,7 +81,7 @@
       --surface-3: #182a44;
       --text: #f1f5f9;
       --text-2: #cbd5e1;
-      --muted: #94a3b8;
+      --muted: #a7b6c8;
       --line: #24344b;
       --line-2: #354962;
       --brand: #22d3ee;
@@ -986,8 +986,14 @@
   /* =====================================================================
      v0.2 추가 스타일
      ===================================================================== */
-  .tabbar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  @media (max-width: 389px) { .tab .tl { font-size: 10.5px; letter-spacing: -.04em; } .tab .ti { font-size: 16px; } }
+  .tabbar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 430px) {
+    .tabbar { gap: 3px; padding: 4px; }
+    .tab { padding: 6px 1px; min-height: 56px; }
+    .tab .tl { font-size: 10px; letter-spacing: -.05em; }
+    .tab .ti { font-size: 16px; }
+    .tab .ts { display: none; }
+  }
   #panel-stay { --accent: #6d28d9; --accent-soft: #ede9fe; }
   :root[data-theme="dark"] #panel-stay { --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, .14); }
 
@@ -1060,6 +1066,9 @@
   .it-row input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .it-row .it-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .it-row .it-main input.sub { height: 34px; font-size: 13px; font-weight: 600; }
+  .it-row .it-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .it-row .it-meta label { display: flex; flex-direction: column; gap: 2px; font-size: 9.5px; font-weight: 800; color: var(--muted); }
+  .it-row .it-meta input, .it-row .it-meta select { height: 36px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 7px; }
   .it-row .it-ctl { display: flex; flex-direction: column; gap: 4px; }
   .it-row .it-ctl button { width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 900; color: var(--text-2); }
   .it-row .it-ctl button.del { color: var(--bad); }
@@ -1115,6 +1124,137 @@
     .card, .verdict, .stat { box-shadow: none !important; break-inside: avoid; }
     a { color: #000; }
   }
+
+  /* =====================================================================
+     v0.3 추가 — 돌발 재편(B9)·카운트다운·접근성·인쇄 범위
+     ===================================================================== */
+  /* 44px 터치 타겟 (v0.2 미달 요소 보정) */
+  .chip { min-height: 44px; }
+  .icon-btn { min-height: 44px; min-width: 44px; }
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 44px; }
+  .stepper button { width: 44px; flex-basis: 44px; height: 44px; }
+  .stepper input { width: 46px; }
+  .seg button { min-height: 40px; }
+  .check { min-height: 44px; padding: 9px 2px; }
+  .check input { width: 22px; height: 22px; flex-basis: 22px; }
+  .med-check input { width: 22px; height: 22px; }
+  .it-row .it-ctl button { width: 44px; height: 44px; }
+  .wd-chips span { min-width: 44px; height: 44px; }
+  .p-actions .btn { min-height: 48px; }
+  .tool-row .btn { min-height: 44px; }
+  .switch-row { min-height: 48px; }
+  .faq summary { min-height: 44px; display: flex; align-items: center; }
+  details.adv > summary { min-height: 44px; }
+  .sheet .sheet-actions .btn { min-height: 48px; }
+
+  /* 잘못된 입력 표시 */
+  .field input[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad-soft); }
+  .field-msg { font-size: 10.5px; color: var(--bad); font-weight: 700; min-height: 0; }
+
+  /* B9 돌발·취소 */
+  #panel-disrupt { --accent: #c2410c; --accent-soft: #ffedd5; }
+  :root[data-theme="dark"] #panel-disrupt { --accent: #fb923c; --accent-soft: rgba(251, 146, 60, .14); }
+  #panel-disrupt .verdict::before { background: var(--accent); }
+  .b9-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  @media (min-width: 640px) { .b9-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .b9-box { border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 12px; min-width: 0; }
+  .b9-box h3 { font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .b9-box h3 .badge { margin-left: auto; }
+  .b9-box p { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+  .count-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .count-row { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px; }
+  .count-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .count-head b { font-size: 12.5px; }
+  .count-head .badge { margin-left: auto; }
+  .count-timer { font-family: var(--mono); font-size: 20px; font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 3px; }
+  .count-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .count-row.is-urgent { border-color: var(--bad); background: var(--bad-soft); }
+  .count-row.is-urgent .count-timer { color: var(--bad); }
+  .count-row.is-soon { border-color: var(--warn); background: var(--warn-soft); }
+  .count-row.is-soon .count-timer { color: var(--warn); }
+  .count-row.is-over { opacity: .78; border-style: dashed; }
+  .count-row.is-over .count-timer { color: var(--muted); text-decoration: line-through; }
+  .count-edit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 7px; align-items: end; }
+  .count-edit input { height: 40px; font-size: 14px; }
+
+  .replan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+  @media (min-width: 760px) { .replan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .replan { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 11px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .replan.is-pick { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .replan h4 { font-size: 12.5px; font-weight: 900; display: flex; gap: 5px; align-items: center; }
+  .replan .big { font-family: var(--mono); font-size: 17px; font-weight: 900; letter-spacing: -.03em; }
+  .replan ul { margin: 2px 0 0; padding-left: 15px; font-size: 10.5px; color: var(--text-2); line-height: 1.55; }
+  .replan li.dropped { color: var(--muted); text-decoration: line-through; }
+  .replan li.kept { color: var(--good); font-weight: 800; }
+  .replan .pick { margin-top: auto; }
+
+  .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  @media (min-width: 560px) { .kv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .kv { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; font-size: 9.5px; color: var(--muted); }
+  .kv b { display: block; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .tag-row .badge { font-size: 10px; }
+  .mini-bar { height: 8px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line); overflow: hidden; margin-top: 6px; }
+  .mini-bar span { display: block; height: 100%; background: var(--accent); }
+
+  /* 복사 폴백 — 선택 가능한 텍스트 */
+  .copy-fallback { margin-top: 10px; }
+  .copy-fallback textarea {
+    width: 100%; min-height: 96px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface-2); color: var(--text); padding: 9px; font-size: 12px;
+    font-family: var(--mono); resize: vertical;
+  }
+
+  /* 포커스 트랩용 */
+  .sheet { max-height: 92vh; overflow: auto; }
+  body.sheet-open { overflow: hidden; }
+
+  /* 고대비·모션 선호 */
+  @media (prefers-contrast: more) {
+    :root { --line: #94a3b8; --line-2: #64748b; }
+    .card, .stat, .b9-box, .count-row { border-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip, .tab, .btn, .toast, .sheet { transition: none !important; animation: none !important; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover, .icon-btn:hover { border-color: var(--line-2); }
+    .tab:hover:not(.is-active) { background: var(--surface-2); color: var(--text-2); }
+  }
+
+  /* 인쇄는 약 점검 카드만 */
+  @media print {
+    .app-head, .panel-hero, .verdict, .stat-grid, .tool-row, .day-toolbar, #jView > .layout-2 > .stack:first-child,
+    #lockerSection, .faq, .p-notes, .p-share, .p-banner, .tabbar-wrap, .app-foot .foot-row a { display: none !important; }
+    #panel-day .layout-2 { display: block !important; }
+    #medCard { border: 0 !important; padding: 0 !important; }
+    #medCard .med { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; }
+    #medCard .med.is-checked { background: #f4f4f4 !important; }
+    .print-head { display: block !important; margin-bottom: 8px; }
+    .print-head h2 { font-size: 16pt; }
+    .print-head p { font-size: 9pt; color: #333; }
+    .trust { border: 1px solid #999; }
+  }
+  .print-head { display: none; }
+
+  /* 구형 WebView 호환: color-mix 미지원 시 테두리·그림자 대체 */
+  @supports not (color: color-mix(in srgb, red, blue)) {
+    .badge { border-color: var(--line); }
+    .chip.is-active { box-shadow: none; }
+    .tab.is-active { box-shadow: inset 0 0 0 1px var(--line-2); }
+    .replan.is-pick { box-shadow: none; border-color: var(--accent); }
+    .result-card.is-winner { box-shadow: none; border-color: var(--good); }
+    .plan-card.is-a, .plan-card.is-b { box-shadow: inset 0 3px 0 var(--line-2); }
+    .locker-card.is-focus { box-shadow: none; border-width: 2px; }
+    .switch-btn[aria-checked="true"] { border-color: var(--accent); }
+  }
+  body { min-height: 100dvh; }
+  @supports not (min-height: 100dvh) { body { min-height: 100vh; } }
+  .replan ul { overflow-wrap: anywhere; }
+  .count-edit input[type="datetime-local"] { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -1134,7 +1274,7 @@
       <div class="head-chips">
         <span class="live-chip" title="계산은 이 기기 안에서만 합니다. 서버로 보내는 값이 없습니다."><span class="live-dot" aria-hidden="true"></span>오프라인 계산</span>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">🌓 <span id="themeLabel">자동</span></button>
-        <span class="ver">v0.2 PROTO</span>
+        <span class="ver">v0.3 PROTO</span>
       </div>
     </div>
   </header>
@@ -1145,21 +1285,24 @@
         <span class="ti" aria-hidden="true">✈️</span><span class="tl">항공 총액</span><span class="ts">A1·A2</span>
       </button>
       <button class="tab" id="tabbtn-layover" role="tab" aria-selected="false" aria-controls="panel-layover" data-tab="layover" tabindex="-1">
-        <span class="ti" aria-hidden="true">🌏</span><span class="tl">경유·파우치</span><span class="ts">A3·B8</span>
+        <span class="ti" aria-hidden="true">🌏</span><span class="tl">경유·짐</span><span class="ts">A3·B8</span>
       </button>
       <button class="tab" id="tabbtn-sun" role="tab" aria-selected="false" aria-controls="panel-sun" data-tab="sun" tabindex="-1">
         <span class="ti" aria-hidden="true">☀️</span><span class="tl">햇빛·시차</span><span class="ts">A4</span>
       </button>
       <button class="tab" id="tabbtn-stay" role="tab" aria-selected="false" aria-controls="panel-stay" data-tab="stay" tabindex="-1">
-        <span class="ti" aria-hidden="true">🏨</span><span class="tl">숙소 이동비</span><span class="ts">A5</span>
+        <span class="ti" aria-hidden="true">🏨</span><span class="tl">숙소비</span><span class="ts">A5</span>
       </button>
       <button class="tab" id="tabbtn-day" role="tab" aria-selected="false" aria-controls="panel-day" data-tab="day" tabindex="-1">
         <span class="ti" aria-hidden="true">🧳</span><span class="tl">당일 카드</span><span class="ts">B6·B7·B10</span>
       </button>
+      <button class="tab" id="tabbtn-disrupt" role="tab" aria-selected="false" aria-controls="panel-disrupt" data-tab="disrupt" tabindex="-1">
+        <span class="ti" aria-hidden="true">🌧️</span><span class="tl">돌발·취소</span><span class="ts">B9</span>
+      </button>
     </nav>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- ============================================================
          TAB 1 — 항공 진짜 총액 (A1·A2)
          ============================================================ -->
@@ -1174,7 +1317,7 @@
         </div>
       </div>
 
-      <div class="verdict" id="flightVerdict" aria-live="polite">
+      <div class="verdict" id="flightVerdict" aria-live="polite" aria-atomic="true">
         <div class="v-eyebrow"><span class="tag">계산 중</span> 실질 총액 비교</div>
         <h2>두 후보를 불러오는 중…</h2>
         <p>프리셋이 채워지면 바로 계산됩니다.</p>
@@ -1188,15 +1331,7 @@
 
             <div class="field mt-12">
               <span class="field-label" id="airportChipsLabel">도착 공항 프리셋</span>
-              <div class="chips" id="airportChips" role="group" aria-labelledby="airportChipsLabel">
-                <button class="chip is-active" type="button" data-airport="NRT" aria-pressed="true">나리타 <span class="code">NRT</span></button>
-                <button class="chip" type="button" data-airport="HND" aria-pressed="false">하네다 <span class="code">HND</span></button>
-                <button class="chip" type="button" data-airport="KIX" aria-pressed="false">간사이 <span class="code">KIX</span></button>
-                <button class="chip" type="button" data-airport="FUK" aria-pressed="false">후쿠오카 <span class="code">FUK</span></button>
-                <button class="chip" type="button" data-airport="BKK" aria-pressed="false">방콕 <span class="code">BKK</span></button>
-                <button class="chip" type="button" data-airport="DAD" aria-pressed="false">다낭 <span class="code">DAD</span></button>
-                <button class="chip" type="button" data-airport="CUSTOM" aria-pressed="false">직접 입력</button>
-              </div>
+              <div class="chips" id="airportChips" role="group" aria-labelledby="airportChipsLabel"><!-- 프리셋 칩은 데이터에서 자동 생성 --></div>
               <div class="fact-strip" id="airportFacts"></div>
             </div>
 
@@ -1252,7 +1387,7 @@
                     <select id="aDay"><option value="0" selected>출발 당일</option><option value="1">익일 새벽(밤샘 비행)</option></select>
                   </label>
                   <label class="field">연차 사용 (일)
-                    <input id="aLeave" type="number" min="0" max="14" step="1" value="0" inputmode="numeric">
+                    <input id="aLeave" type="number" min="0" max="14" step="0.5" value="0" inputmode="decimal">
                   </label>
                 </div>
                 <label class="switch-row"><span>운임에 위탁 수하물 포함</span>
@@ -1297,7 +1432,7 @@
                     <select id="bDay"><option value="0" selected>출발 당일</option><option value="1">익일 새벽(밤샘 비행)</option></select>
                   </label>
                   <label class="field">연차 사용 (일)
-                    <input id="bLeave" type="number" min="0" max="14" step="1" value="1" inputmode="numeric">
+                    <input id="bLeave" type="number" min="0" max="14" step="0.5" value="1" inputmode="decimal">
                   </label>
                 </div>
                 <label class="switch-row"><span>운임에 위탁 수하물 포함</span>
@@ -1360,6 +1495,22 @@
                   </label>
                 </div>
                 <div class="field-row field-contact">
+                  <label class="field">리무진 요금 (1인, 원)
+                    <input id="busFare" type="number" min="0" step="500" value="15000" inputmode="numeric" data-won>
+                  </label>
+                  <label class="field">리무진 소요 (분)
+                    <input id="busMin" type="number" min="0" max="360" step="5" value="85" inputmode="numeric">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
+                  <label class="field">택시 소요 (분)
+                    <input id="taxiMin" type="number" min="0" max="240" step="5" value="55" inputmode="numeric">
+                  </label>
+                  <label class="field">택시 심야 할증 (%)
+                    <input id="taxiNight" type="number" min="0" max="100" step="5" value="20" inputmode="numeric">
+                  </label>
+                </div>
+                <div class="field-row field-contact">
                   <label class="field">첫차 대기 허용 (시간)
                     <input id="waitMax" type="number" min="0" max="10" step="0.5" value="3" inputmode="decimal">
                   </label>
@@ -1370,6 +1521,28 @@
                 <p class="hint">모든 값은 <b>추정 기본값</b>입니다(공식 통계 아님). 막차·첫차는 <b>공항 출발</b> 기준이며 노선·요일마다 다르니 철도 공식 시간표로 바꾸세요.</p>
               </div>
             </details>
+          </section>
+
+          <section class="card">
+            <h2>출국편 역산 <span class="badge t-muted">호텔 출발 시각</span></h2>
+            <p class="card-sub">귀국편 출발 시각에서 거꾸로 계산해 “몇 시에 호텔을 나서야 하는지”를 정합니다.</p>
+            <div class="field-row mt-12">
+              <label class="field">출국편 출발 (현지)
+                <input id="dpTime" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="23:30" data-fallback="23:30">
+              </label>
+              <label class="field">공항 도착 목표 (분 전)
+                <input id="dpLead" type="number" min="60" max="300" step="10" value="150" inputmode="numeric">
+              </label>
+            </div>
+            <div class="field-row field-contact">
+              <label class="field">호텔→공항 (분)
+                <input id="dpMove" type="number" min="0" max="300" step="5" value="75" inputmode="numeric">
+              </label>
+              <label class="field">짐 픽업·체크아웃 (분)
+                <input id="dpPack" type="number" min="0" max="180" step="5" value="30" inputmode="numeric">
+              </label>
+            </div>
+            <div id="dpOut" class="mt-12"></div>
           </section>
         </div>
 
@@ -1408,7 +1581,7 @@
         </div>
       </div>
 
-      <div class="verdict" id="loVerdict" aria-live="polite">
+      <div class="verdict" id="loVerdict" aria-live="polite" aria-atomic="true">
         <div class="v-eyebrow"><span class="tag">계산 중</span> 시내 체류 판정</div>
         <h2>경유 조건을 불러오는 중…</h2>
       </div>
@@ -1494,6 +1667,14 @@
                 <input id="viaTv" type="number" min="0" step="5000" value="20000" inputmode="numeric" data-won>
               </label>
             </div>
+            <div class="field-row field-contact">
+              <label class="field">시내 체류 비용 (1인, 원)
+                <input id="viaCityCost" type="number" min="0" step="1000" value="15000" inputmode="numeric" data-won>
+              </label>
+              <label class="field">시내 체류 인정 기준 (시간)
+                <input id="viaCityMin" type="number" min="0" max="12" step="0.5" value="2" inputmode="decimal">
+              </label>
+            </div>
             <div id="viaResult" class="mt-12"></div>
           </section>
         </div>
@@ -1534,6 +1715,28 @@
           </section>
         </div>
       </div>
+
+      <section class="card mt-16" id="backupCard">
+        <h2>짐 2단 백업 <span class="badge t-accent">A 위탁 → B 기내</span></h2>
+        <p class="card-sub">위탁이 안 되거나 연결이 빠듯할 때를 대비해, 기내로 옮길 것과 시간을 미리 정합니다.</p>
+        <div class="field-row mt-12">
+          <label class="field">최소 연결 시간(MCT, 분)
+            <input id="bkMct" type="number" min="20" max="240" step="5" value="60" inputmode="numeric">
+          </label>
+          <label class="field">이번 환승 여유 (분)
+            <input id="bkSlack" type="number" min="0" max="600" step="5" value="90" inputmode="numeric">
+          </label>
+        </div>
+        <label class="switch-row"><span>별도 발권(짐 재수속 필요)</span>
+          <input class="switch-input" id="bkSep" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row"><span>위탁 짐 있음</span>
+          <input class="switch-input" id="bkChecked" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <div id="backupOut" class="mt-12"></div>
+      </section>
 
       <section class="card mt-16" id="pouchSection">
         <div class="tour-head">
@@ -1603,7 +1806,7 @@
         </div>
       </div>
 
-      <div class="verdict" id="sunVerdict" aria-live="polite">
+      <div class="verdict" id="sunVerdict" aria-live="polite" aria-atomic="true">
         <div class="v-eyebrow"><span class="tag">계산 중</span> 좌석·햇빛 판정</div>
         <h2>노선을 불러오는 중…</h2>
       </div>
@@ -1757,7 +1960,7 @@
         </div>
       </div>
 
-      <div class="verdict" id="stayVerdict" aria-live="polite">
+      <div class="verdict" id="stayVerdict" aria-live="polite" aria-atomic="true">
         <div class="v-eyebrow"><span class="tag">계산 중</span> 숙소 실질 총액</div>
         <h2>숙소 조건을 불러오는 중…</h2>
       </div>
@@ -1830,6 +2033,17 @@
                     <input id="stAXfer" type="number" min="0" max="5" step="1" value="1" inputmode="numeric">
                   </label>
                 </div>
+                <div class="field-row field-contact">
+                  <label class="field">교통 1일권 (원, 0=없음)
+                    <input id="stAPass" type="number" min="0" step="100" value="0" inputmode="numeric" data-won>
+                  </label>
+                  <label class="field">공항 택시 (1대, 원)
+                    <input id="stATaxi" type="number" min="0" step="10000" value="0" inputmode="numeric" data-won>
+                  </label>
+                </div>
+                <label class="field">짐 보관비 (1회, 원)
+                  <input id="stALugFee" type="number" min="0" step="500" value="0" inputmode="numeric" data-won>
+                </label>
                 <label class="switch-row"><span>조식 포함</span>
                   <input class="switch-input" id="stABf" type="checkbox">
                   <span class="switch-track" aria-hidden="true"></span>
@@ -1864,6 +2078,17 @@
                     <input id="stBXfer" type="number" min="0" max="5" step="1" value="0" inputmode="numeric">
                   </label>
                 </div>
+                <div class="field-row field-contact">
+                  <label class="field">교통 1일권 (원, 0=없음)
+                    <input id="stBPass" type="number" min="0" step="100" value="0" inputmode="numeric" data-won>
+                  </label>
+                  <label class="field">공항 택시 (1대, 원)
+                    <input id="stBTaxi" type="number" min="0" step="10000" value="0" inputmode="numeric" data-won>
+                  </label>
+                </div>
+                <label class="field">짐 보관비 (1회, 원)
+                  <input id="stBLugFee" type="number" min="0" step="500" value="0" inputmode="numeric" data-won>
+                </label>
                 <label class="switch-row"><span>조식 포함</span>
                   <input class="switch-input" id="stBBf" type="checkbox">
                   <span class="switch-track" aria-hidden="true"></span>
@@ -1892,6 +2117,7 @@
         <div class="tool-row">
           <button class="btn btn-ghost" type="button" data-reset="day">이 탭 초기화</button>
           <button class="btn btn-ghost" type="button" id="printBtn">약 점검 인쇄</button>
+          <button class="btn btn-ghost" type="button" id="dayExport">일정 텍스트 복사</button>
         </div>
       </div>
 
@@ -1907,7 +2133,7 @@
       </div>
 
       <div id="jView">
-        <div class="verdict" id="dayVerdict" aria-live="polite">
+        <div class="verdict" id="dayVerdict" aria-live="polite" aria-atomic="true">
           <div class="v-eyebrow"><span class="tag">오늘의 판정</span> 짐·영업·약</div>
           <h2>짐 탈출은 A안 → B안 2단으로.</h2>
         </div>
@@ -1936,7 +2162,7 @@
           </div>
 
           <div class="stack">
-            <section class="card">
+            <section class="card" id="lockerSection">
               <h2>짐 보관 2단 백업 <span class="badge t-good">A 실패 → B</span></h2>
               <p class="card-sub">락커 하나만 믿지 않습니다. 휴무 요일·운영시간·픽업 시각으로 A/B를 자동 판정합니다. <b>기본값은 예시.</b></p>
               <div class="field-row mt-12">
@@ -1981,14 +2207,34 @@
             </section>
 
             <section class="card" id="medCard">
+              <div class="print-head">
+                <h2>여행 약 점검표</h2>
+                <p>이 화면은 약사 상담 보조용입니다. 세관 제시용으로는 처방전·소견서 원본이 우선입니다.</p>
+              </div>
               <h2>여행 전 10분 약사 점검 <span class="badge t-bad" id="medCountryBadge">일본</span></h2>
               <p class="card-sub">성분 단위로 금지 / 서류·수량 제한 / 조건부 허용을 나눕니다. 확인되지 않은 국가는 초록불을 켜지 않습니다.</p>
-              <label class="field mt-12">여행 국가
-                <select id="medCountry">
-                  <option value="JP" selected>일본</option>
-                  <option value="OTHER">그 외 국가 (확인 필요)</option>
-                </select>
-              </label>
+              <div class="field-row mt-12">
+                <label class="field">여행 국가
+                  <select id="medCountry">
+                    <option value="JP" selected>일본</option>
+                    <option value="US">미국</option>
+                    <option value="EU">유럽(솅겐)</option>
+                    <option value="TH">태국</option>
+                    <option value="VN">베트남</option>
+                    <option value="TW">대만</option>
+                    <option value="OTHER">그 외 국가 (확인 필요)</option>
+                  </select>
+                </label>
+                <label class="field">성분 검색
+                  <input id="medQuery" type="search" maxlength="20" placeholder="예: 슈도, 수면, 인슐린" autocomplete="off" aria-controls="medList">
+                </label>
+              </div>
+              <div class="tag-row" id="medFilter" role="group" aria-label="성분 필터">
+                <button class="chip is-active" type="button" data-medfilter="all" aria-pressed="true">전체</button>
+                <button class="chip" type="button" data-medfilter="bad" aria-pressed="false">반입 불가·위험</button>
+                <button class="chip" type="button" data-medfilter="warn" aria-pressed="false">서류·확인 필요</button>
+                <button class="chip" type="button" data-medfilter="good" aria-pressed="false">조건부 허용</button>
+              </div>
               <div class="med-list" id="medList"></div>
               <div class="med-progress"><span id="medProgressText">0 / 0 확인</span><span class="track"><span class="fill" id="medFill"></span></span></div>
               <h3 class="mt-12" style="font-size:13px;font-weight:900">서류 체크리스트</h3>
@@ -2035,7 +2281,7 @@
               <div class="p-help" id="pHelpBox" hidden>
                 <label class="k" for="pHelpText">J에게 보낼 문구 (고쳐도 됩니다)</label>
                 <textarea id="pHelpText"></textarea>
-                <div class="row"><button class="btn" id="pCopyBtn" type="button">복사</button><button class="btn" id="pHelpClose" type="button">닫기</button></div>
+                <div class="row"><button class="btn" id="pCopyBtn" type="button">복사</button><button class="btn" id="pHelpReset" type="button">문구 다시</button><button class="btn" id="pHelpClose" type="button">닫기</button></div>
               </div>
             </div>
           </div>
@@ -2048,19 +2294,128 @@
       </div>
     </section>
 
+    <!-- ============================================================
+         TAB 6 — 돌발 재편 · 무료 취소 데드라인 (B9)
+         ============================================================ -->
+    <section class="panel" id="panel-disrupt" role="tabpanel" aria-labelledby="tabbtn-disrupt" tabindex="-1" hidden>
+      <div class="panel-hero">
+        <div class="eyebrow"><span class="dot"></span>B9 <span class="sub">돌발 재편 · 무료 취소</span></div>
+        <h2>여행은 계획대로 되지 않습니다.<br><em>버릴 것</em>을 먼저 정하면 덜 망칩니다.</h2>
+        <p>연착·결항·폭우·체력 방전이 터진 순간, 남은 일정을 3안으로 다시 짜고 공항 역산 데드라인과 무료 취소 마감을 한 화면에 모읍니다. 입력은 이 기기에만 저장됩니다.</p>
+        <div class="tool-row">
+          <button class="btn btn-soft" type="button" data-share="disrupt">결과 공유·복사</button>
+          <button class="btn btn-ghost" type="button" data-reset="disrupt">이 탭 초기화</button>
+        </div>
+      </div>
+
+      <div class="verdict" id="b9Verdict" aria-live="polite" aria-atomic="true">
+        <div class="v-eyebrow"><span class="tag">계산 중</span> 재편 판정</div>
+        <h2>돌발 상황을 불러오는 중…</h2>
+      </div>
+
+      <div class="layout-2 wide-right mt-16">
+        <div class="input-stack">
+          <section class="card">
+            <h2>돌발 상황 <span class="badge t-muted">프리셋</span></h2>
+            <p class="card-sub">상황을 고르면 지연·이동·체력 가정이 채워집니다. 숫자는 전부 직접 고칠 수 있습니다.</p>
+            <div class="field mt-12">
+              <span class="field-label" id="b9PresetLabel">상황 프리셋</span>
+              <div class="chips" id="b9Presets" role="group" aria-labelledby="b9PresetLabel"></div>
+            </div>
+            <div class="field-row field-contact">
+              <label class="field">돌발 시각 (현지)
+                <input id="b9At" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="14:10" data-fallback="14:10">
+              </label>
+              <label class="field">지연·소요 (분)
+                <input id="b9Delay" type="number" min="0" max="720" step="10" value="60" inputmode="numeric">
+              </label>
+            </div>
+            <div class="field-row field-contact">
+              <label class="field">출국편 시각 (현지)
+                <input id="b9Flight" class="time-input" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="23:30" data-fallback="23:30">
+              </label>
+              <label class="field">공항까지 이동+수속 (분)
+                <input id="b9AirLead" type="number" min="30" max="360" step="10" value="180" inputmode="numeric">
+              </label>
+            </div>
+            <div class="field-row field-contact">
+              <label class="field">체력 (%)
+                <input id="b9Energy" type="number" min="0" max="100" step="5" value="70" inputmode="numeric">
+              </label>
+              <label class="field">일정 사이 이동 (분)
+                <input id="b9Move" type="number" min="0" max="120" step="5" value="15" inputmode="numeric">
+              </label>
+            </div>
+            <label class="switch-row"><span>일정 순서 바꾸기 허용</span>
+              <input class="switch-input" id="b9Reorder" type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+            <label class="switch-row"><span>예약 위약금 회피를 우선</span>
+              <input class="switch-input" id="b9AvoidFee" type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+            <details class="adv">
+              <summary>재편 가정 조정 <span class="sum-val" id="b9Sum"></span></summary>
+              <div class="adv-body">
+                <div class="field-row">
+                  <label class="field">공항 도착 여유 (분)
+                    <input id="b9AirBuffer" type="number" min="0" max="180" step="10" value="30" inputmode="numeric">
+                  </label>
+                  <label class="field">체력 10%당 휴식 (분)
+                    <input id="b9RestPer" type="number" min="0" max="30" step="1" value="6" inputmode="numeric">
+                  </label>
+                </div>
+                <p class="hint">일정의 <b>소요 시간·중요도</b>는 ‘당일 카드’ 탭 일정 편집기에서 정합니다. 우선순위 1은 먼저 버리고, 3은 지킵니다.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="card">
+            <h2>무료 취소 데드라인 <span class="badge t-warn" id="b9CountBadge">0건</span></h2>
+            <p class="card-sub">숙소·투어·렌터카의 <b>무료 취소 마감</b>을 넣으면 남은 시간을 1초 단위로 셉니다. 마감이 지나면 위약금이 확정됩니다.</p>
+            <div class="count-list" id="b9Counts"></div>
+            <div class="tool-row mt-12">
+              <button class="btn btn-soft" type="button" id="b9AddCount">+ 예약 추가</button>
+              <button class="btn btn-ghost" type="button" id="b9Ics">캘린더 파일(.ics)</button>
+            </div>
+            <p class="hint mt-8">마감 일시는 <b>현지 시각</b>으로 넣으세요. 예약 사이트의 취소 규정(며칠 전 18시 등)을 그대로 옮기면 됩니다.</p>
+          </section>
+        </div>
+
+        <div class="result-stack">
+          <div class="stat-grid" id="b9Stats"></div>
+          <div class="break-line" id="b9Break"></div>
+          <section class="card">
+            <h2>재편 3안 <span class="badge t-accent">자동</span></h2>
+            <p class="card-sub">남은 일정을 <b>순서 유지 / 압축 / 핵심만</b>으로 다시 짭니다. 못 지키는 일정은 취소선으로 표시됩니다.</p>
+            <div class="replan-grid" id="b9Plans"></div>
+          </section>
+          <section class="card">
+            <h2>지금 할 일 <span class="badge t-muted" id="b9NowBadge">순서대로</span></h2>
+            <div id="b9Now"></div>
+          </section>
+          <div class="note" id="b9Assumptions"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="card mt-16 faq" aria-labelledby="faqTitle">
       <h2 id="faqTitle">자주 묻는 질문 <span class="badge t-muted">FAQ</span></h2>
-      <details><summary>밤 비행기가 정말 더 비쌀 수 있나요?</summary><p>표값이 싸도 공항철도 막차를 놓치면 택시·0.5박 비용이 붙고, 첫날 오전을 잃습니다. 항공 총액 탭은 이 비용을 합쳐 ‘분기점’(1인 표값 차이가 얼마 이내면 비싼 표가 이득인지)을 보여 줍니다.</p></details>
+      <details><summary>연착되면 남은 일정은 어떻게 버리나요?</summary><p>돌발·취소 탭에서 상황(연착·결항·폭우·체력 방전 등)을 고르면 남은 일정을 <b>순서 유지 / 압축 / 핵심만</b> 3안으로 다시 짭니다. 일정마다 소요 시간과 중요도(1~3)를 넣어 두면, 공항 데드라인까지 몇 개를 지킬 수 있는지와 포기할 일정이 자동으로 나옵니다.</p></details>
+      <details><summary>무료 취소 마감은 어떻게 세나요?</summary><p>숙소·투어·렌터카의 무료 취소 마감을 현지 시각으로 넣으면 1초 단위로 남은 시간을 셉니다. 6시간·24시간·3일 이내로 색이 바뀌고, 캘린더 파일(.ics)로 내려받아 마감 30분 전 알림을 걸 수 있습니다. 마감이 지나면 위약금이 확정되므로 먼저 처리하세요.</p></details>
+      <details><summary>숙소 1일권·택시까지 넣어 비교하나요?</summary><p>네. 숙소비 탭은 편도 요금×횟수와 1일권 중 싼 쪽, 공항 대중교통과 택시 왕복 중 싼 쪽, 조식과 짐 보관비까지 더해 ‘숨은 이동비’를 계산합니다. 1박 요금 차이가 이 금액 안이면 비싼 역세권 숙소가 실질적으로 더 쌉니다.</p></details>
+      <details><summary>밤 비행기가 정말 더 비쌀 수 있나요?</summary><p>표값이 싸도 공항철도 막차를 놓치면 택시·0.5박 비용이 붙고, 첫날 오전을 잃습니다. 항공 총액 탭은 철도·리무진·택시·0.5박을 (돈 + 잃는 시간)으로 비교해 ‘분기점’을 보여 줍니다.</p></details>
       <details><summary>경유 9시간이면 시내에 나갈 수 있나요?</summary><p>입국·수하물 45분, 공항↔시내 왕복 90분, 출발 전 재수속 2시간, 버퍼 30분을 빼면 시내 체류는 약 4시간 15분입니다. 4시간 이상이면 반나절 코스, 2~4시간이면 근거리 1곳, 그 미만은 공항 안 샤워·수면을 권합니다. 경유지 입국 조건은 출발 전 반드시 확인하세요.</p></details>
       <details><summary>비행기 어느 쪽 창가가 햇빛이 덜 드나요?</summary><p>노선·날짜·출발 시각에 따라 달라집니다. 햇빛·시차 탭은 대권항로를 5분 간격으로 나눠 태양 방위·고도를 계산하고 왼쪽·오른쪽 창가 직사광 시간을 비교합니다.</p></details>
       <details><summary>일본에 감기약을 가져가도 되나요?</summary><p>일본 후생노동성 안내에 따르면 슈도에페드린이 10%를 넘는 의약품은 각성제 원료로 분류되어 반입할 수 없습니다. 종합감기약은 성분표를 먼저 확인하고, 처방약은 1개월분 이내가 기준입니다. 당일 카드 탭의 약사 점검에서 성분별로 확인하세요.</p></details>
-      <details><summary>입력한 내용은 어디에 저장되나요?</summary><p>이 기기 브라우저(localStorage)에만 저장됩니다. 서버 전송·계정이 없습니다. P에게 보내는 링크는 일정이 주소 안에 담겨 전달됩니다.</p></details>
+      <details><summary>입력한 내용은 어디에 저장되나요?</summary><p>이 기기 브라우저(localStorage)에만 저장됩니다. 서버 전송·계정이 없습니다. 푸터의 ‘데이터 내보내기’로 JSON을 복사해 두면 다른 기기에서 ‘가져오기’로 복원할 수 있습니다. P에게 보내는 링크는 일정이 주소 안에 담겨 전달됩니다.</p></details>
     </section>
   </main>
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b>파워J 여행 콘솔 v0.2</b> <span>프로토타입 · 계산은 모두 이 페이지 안에서</span> <span>외부 요청 0</span> <span>근거 확인일 2026-12-04</span></div>
+      <div class="foot-row"><b>파워J 여행 콘솔 v0.3</b> <span>프로토타입 · 계산은 모두 이 페이지 안에서</span> <span>외부 요청 0</span> <span>근거 확인일 2026-12-04</span></div>
+      <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">데이터 내보내기</button><button class="btn btn-sm btn-ghost" type="button" id="dataImportBtn">가져오기</button><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
       <div><b>근거 목록</b></div>
@@ -2074,6 +2429,8 @@
         <li>Herxheimer A, Petrie KJ. Melatonin for the prevention and treatment of jet lag. <i>Cochrane Database Syst Rev</i>. 2002;(2):CD001520.</li>
         <li>Drake C, et al. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. <i>J Clin Sleep Med</i>. 2013;9(11):1195–1200.</li>
         <li>태양 위치: NOAA Solar Calculator 알고리즘(Meeus, <i>Astronomical Algorithms</i>) 간이식</li>
+        <li>일본 후생노동성, 의약품 반입 안내(영문) — <a href="https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html" target="_blank" rel="noopener noreferrer">mhlw.go.jp</a></li>
+        <li>외교부 해외안전여행(국가별 입국·안전 정보) — <a href="https://www.0404.go.kr" target="_blank" rel="noopener noreferrer">0404.go.kr</a></li>
       </ol>
     </div>
   </footer>
@@ -2094,7 +2451,7 @@
 
 <script>
 /* =====================================================================
-   파워J 여행 콘솔 v0.2 — 계산/인터랙션
+   파워J 여행 콘솔 v0.3 — 계산/인터랙션
    외부 요청 없음. alert/confirm/prompt 없음. 저장 키 접두사 pjtc.v01.*
    ===================================================================== */
 (function () {
@@ -2191,17 +2548,39 @@
   }
   function normalizeTimeInput(el) {
     const raw = String(el.value || '').trim();
-    if (!raw) { el.value = el.dataset.fallback || ''; return; }
+    if (!raw) { el.value = el.dataset.fallback || ''; clearInvalid(el); return; }
     let m = toMin(raw, null);
     if (m == null) {
       const digits = raw.replace(/\D/g, '');
-      if (digits) {
-        const h = clamp(Number(digits.slice(0, 2)), 0, 23);
-        const mi = digits.length > 2 ? clamp(Number(digits.slice(2, 4)), 0, 59) : 0;
-        m = h * 60 + mi;
+      if (digits && digits.length <= 4) {
+        const h = Number(digits.slice(0, digits.length > 2 ? 2 : 1));
+        const mi = digits.length > 2 ? Number(digits.slice(2, 4)) : 0;
+        if (h <= 23 && mi <= 59) m = h * 60 + mi;
       }
     }
-    el.value = m == null ? (el.dataset.fallback || '') : hhmm(m);
+    if (m == null) {
+      /* 2500 같은 잘못된 입력을 조용히 23:00으로 바꾸지 않는다 */
+      markInvalid(el, '시각은 00:00–23:59로 넣어 주세요. 예: 2310');
+      el.value = el.dataset.fallback || '';
+      return;
+    }
+    clearInvalid(el);
+    el.value = hhmm(m);
+  }
+  function markInvalid(el, msg) {
+    el.setAttribute('aria-invalid', 'true');
+    const field = el.closest('.field');
+    if (!field) return;
+    let m = field.querySelector('.field-msg');
+    if (!m) { m = document.createElement('span'); m.className = 'field-msg'; field.appendChild(m); }
+    m.textContent = msg;
+    m.setAttribute('role', 'alert');
+  }
+  function clearInvalid(el) {
+    el.removeAttribute('aria-invalid');
+    const field = el.closest('.field');
+    const m = field && field.querySelector('.field-msg');
+    if (m) m.remove();
   }
   function normalizeDateInput(el) {
     const p = parseDateStr(el.value);
@@ -2235,7 +2614,13 @@
   const PREFIX = 'pjtc.v01.';
   const store = {
     get(k) { try { return window.localStorage.getItem(PREFIX + k); } catch (e) { return null; } },
-    set(k, v) { try { window.localStorage.setItem(PREFIX + k, v); return true; } catch (e) { return false; } },
+    set(k, v) {
+      try { window.localStorage.setItem(PREFIX + k, v); return true; }
+      catch (e) {
+        if (!store._warned) { store._warned = true; setTimeout(() => { try { toast('저장 공간이 부족해 이 기기에 저장하지 못했습니다', 'bad'); } catch (e2) { /* noop */ } }, 0); }
+        return false;
+      }
+    },
     del(k) { try { window.localStorage.removeItem(PREFIX + k); } catch (e) { /* noop */ } },
     getJSON(k, fb) { try { const v = this.get(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
     setJSON(k, v) { return this.set(k, JSON.stringify(v)); },
@@ -2246,14 +2631,16 @@
   function toast(msg, kind) {
     const host = $('#toastHost');
     if (!host) return;
+    while (host.children.length >= 3) host.removeChild(host.firstChild);
     const el = document.createElement('div');
     el.className = 'toast' + (kind === 'bad' ? ' bad' : '');
     el.textContent = msg;
     host.appendChild(el);
-    setTimeout(() => { el.remove(); }, 2600);
+    setTimeout(() => { el.remove(); }, 2800);
   }
   let sheetResolve = null;
   let sheetReturnFocus = null;
+  let sheetScrollY = 0;
   function openSheet(opts) {
     const sh = $('#sheet');
     $('#sheetTitle').textContent = opts.title || '확인';
@@ -2261,33 +2648,64 @@
     const ta = $('#sheetText');
     ta.hidden = opts.text == null;
     ta.value = opts.text || '';
+    ta.readOnly = !opts.editable;
+    ta.setAttribute('aria-label', opts.text == null ? '내용' : '복사할 내용');
     $('#sheetOk').textContent = opts.ok || '확인';
     $('#sheetCancel').textContent = opts.cancel || '취소';
+    $('#sheetCancel').hidden = opts.single === true;
     $('#sheetOk').classList.toggle('btn-danger', !!opts.danger);
     sheetReturnFocus = document.activeElement;
+    sheetScrollY = window.scrollY || 0;
+    document.body.classList.add('sheet-open');
+    document.body.style.top = (-sheetScrollY) + 'px';
+    document.body.style.position = 'fixed';
+    document.body.style.width = '100%';
     sh.hidden = false;
     setTimeout(() => $('#sheetOk').focus(), 30);
     return new Promise(res => { sheetResolve = res; });
   }
   function closeSheet(result) {
     $('#sheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, sheetScrollY);
     if (sheetResolve) { const r = sheetResolve; sheetResolve = null; r(result); }
     if (sheetReturnFocus && sheetReturnFocus.focus) sheetReturnFocus.focus();
   }
+  function trapSheetFocus(e) {
+    if (e.key !== 'Tab' || $('#sheet').hidden) return;
+    const f = $$('button, [href], input, textarea, select', $('#sheet')).filter(el => !el.hidden && !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function copyFallback(text, reason) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (e) { done = false; }
+    ta.remove();
+    if (done) { toast('복사했습니다'); return; }
+    /* 자동 복사가 막힌 환경: 선택 가능한 텍스트를 그대로 보여 준다 */
+    if ($('#sheet').hidden) {
+      openSheet({
+        title: '직접 복사해 주세요',
+        body: (reason || '이 환경은 자동 복사를 막습니다.') + ' 아래 글자를 길게 눌러 전체 선택 후 복사하세요.',
+        text: text, ok: '닫기', single: true
+      });
+    } else {
+      toast('아래 글자를 길게 눌러 직접 복사하세요', 'bad');
+    }
+  }
   function copyText(text, btn) {
-    const ok = () => toast('복사했습니다');
-    const fallback = () => {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      let done = false;
-      try { done = document.execCommand('copy'); } catch (e) { done = false; }
-      ta.remove();
-      if (done) ok(); else toast('길게 눌러 직접 복사하세요', 'bad');
-    };
+    const done = () => toast('복사했습니다');
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(ok).catch(fallback);
-    } else fallback();
+      navigator.clipboard.writeText(text).then(done).catch(() => copyFallback(text));
+    } else copyFallback(text, '이 브라우저는 자동 복사를 지원하지 않습니다.');
     if (btn) { const t = btn.textContent; btn.textContent = '복사됨'; setTimeout(() => { btn.textContent = t; }, 1500); }
   }
 
@@ -2312,44 +2730,114 @@
      ===================================================================== */
   const FLIGHT = {
     NRT: {
-      label: '나리타', code: 'NRT', imm: 40, bag: 25, first: '07:00', last: '22:30', fare: 12000, transfer: 75,
-      taxi: 230000, half: 50000, allDay: false, note: '나리타→도심 택시는 정액제여도 2만 엔대(추정). 스카이라이너·게이세이 막차는 노선별로 다름.',
+      label: '나리타', code: 'NRT', country: '일본', imm: 40, bag: 25, first: '07:00', last: '22:30', fare: 12000, transfer: 75,
+      bus: 15000, busMin: 85, taxi: 230000, taxiMin: 55, half: 50000, allDay: false,
+      note: '나리타→도심 택시는 정액제여도 2만 엔대(추정). 스카이라이너·게이세이 막차는 노선별로 다름.',
       a: { price: 189000, arrive: '23:10', day: 0, bag: false, leave: 0 },
       b: { price: 249000, arrive: '13:30', day: 0, bag: true, leave: 1 }
     },
     HND: {
-      label: '하네다', code: 'HND', imm: 30, bag: 20, first: '05:30', last: '23:40', fare: 5000, transfer: 40,
-      taxi: 110000, half: 50000, allDay: false, note: '하네다는 도심이 가까워 심야 택시도 나리타보다 훨씬 쌉니다(추정).',
+      label: '하네다', code: 'HND', country: '일본', imm: 30, bag: 20, first: '05:30', last: '23:40', fare: 5000, transfer: 40,
+      bus: 11000, busMin: 45, taxi: 110000, taxiMin: 30, half: 50000, allDay: false,
+      note: '하네다는 도심이 가까워 심야 택시도 나리타보다 훨씬 쌉니다(추정).',
       a: { price: 259000, arrive: '23:35', day: 0, bag: false, leave: 0 },
       b: { price: 289000, arrive: '12:40', day: 0, bag: true, leave: 1 }
     },
     KIX: {
-      label: '간사이', code: 'KIX', imm: 35, bag: 20, first: '06:00', last: '23:30', fare: 10000, transfer: 50,
-      taxi: 170000, half: 45000, allDay: false, note: '난카이·JR 막차가 다릅니다. 늦은 도착이면 난카이 기준으로 확인(추정).',
+      label: '간사이', code: 'KIX', country: '일본', imm: 35, bag: 20, first: '06:00', last: '23:30', fare: 10000, transfer: 50,
+      bus: 13000, busMin: 55, taxi: 170000, taxiMin: 45, half: 45000, allDay: false,
+      note: '난카이·JR 막차가 다릅니다. 늦은 도착이면 난카이 기준으로 확인(추정).',
       a: { price: 129000, arrive: '23:40', day: 0, bag: false, leave: 0 },
       b: { price: 189000, arrive: '12:30', day: 0, bag: true, leave: 1 }
     },
     FUK: {
-      label: '후쿠오카', code: 'FUK', imm: 30, bag: 20, first: '05:30', last: '23:50', fare: 3000, transfer: 20,
-      taxi: 25000, half: 40000, allDay: false, note: '후쿠오카공항은 22시 이후 이착륙 제한(통금)이 있어 심야 도착편 자체가 드뭅니다. 지하철로 하카타 약 5분.',
+      label: '후쿠오카', code: 'FUK', country: '일본', imm: 30, bag: 20, first: '05:30', last: '23:50', fare: 3000, transfer: 20,
+      bus: 3000, busMin: 25, taxi: 25000, taxiMin: 15, half: 40000, allDay: false,
+      note: '후쿠오카공항은 22시 이후 이착륙 제한(통금)이 있어 심야 도착편 자체가 드뭅니다. 지하철로 하카타 약 5분.',
       a: { price: 119000, arrive: '21:40', day: 0, bag: false, leave: 0 },
       b: { price: 159000, arrive: '11:50', day: 0, bag: true, leave: 1 }
     },
     BKK: {
-      label: '방콕 수완나품', code: 'BKK', imm: 45, bag: 25, first: '05:30', last: '00:00', fare: 3800, transfer: 30,
-      taxi: 25000, half: 40000, allDay: false, note: '공항철도(ARL) 운행은 대략 05:30–24:00. 미터 택시는 공항 할증·톨비 포함 수백 바트대(추정).',
+      label: '방콕 수완나품', code: 'BKK', country: '태국', imm: 45, bag: 25, first: '05:30', last: '00:00', fare: 3800, transfer: 30,
+      bus: 1500, busMin: 60, taxi: 25000, taxiMin: 40, half: 40000, allDay: false,
+      note: '공항철도(ARL) 운행은 대략 05:30–24:00. 미터 택시는 공항 할증·톨비 포함 수백 바트대(추정).',
       a: { price: 240000, arrive: '00:20', day: 1, bag: true, leave: 0 },
       b: { price: 310000, arrive: '14:00', day: 0, bag: true, leave: 1 }
     },
     DAD: {
-      label: '다낭', code: 'DAD', imm: 30, bag: 20, first: '00:00', last: '23:59', fare: 4000, transfer: 25,
-      taxi: 12000, half: 30000, allDay: true, note: '철도가 없어 24시간 차량호출(그랩 등)을 대중교통으로 가정. 요금은 1인 분담 추정.',
+      label: '다낭', code: 'DAD', country: '베트남', imm: 30, bag: 20, first: '00:00', last: '23:59', fare: 4000, transfer: 25,
+      bus: 4000, busMin: 30, taxi: 12000, taxiMin: 20, half: 30000, allDay: true,
+      note: '철도가 없어 24시간 차량호출(그랩 등)을 대중교통으로 가정. 요금은 1인 분담 추정.',
       a: { price: 199000, arrive: '23:50', day: 0, bag: false, leave: 0 },
       b: { price: 259000, arrive: '13:10', day: 0, bag: true, leave: 1 }
     },
+    TPE: {
+      label: '타이베이', code: 'TPE', country: '대만', imm: 30, bag: 20, first: '06:00', last: '23:00', fare: 6000, transfer: 50,
+      bus: 4000, busMin: 65, taxi: 45000, taxiMin: 40, half: 45000, allDay: false,
+      note: '공항 MRT는 06:00경부터. 심야 도착이면 국광객운(버스)이나 택시를 확인하세요(추정).',
+      a: { price: 179000, arrive: '22:50', day: 0, bag: false, leave: 0 },
+      b: { price: 229000, arrive: '12:20', day: 0, bag: true, leave: 1 }
+    },
+    SIN: {
+      label: '싱가포르 창이', code: 'SIN', country: '싱가포르', imm: 30, bag: 20, first: '05:30', last: '00:00', fare: 3000, transfer: 40,
+      bus: 2500, busMin: 60, taxi: 30000, taxiMin: 25, half: 70000, allDay: false,
+      note: 'MRT는 05:30경부터 자정까지(추정). 심야에는 공항 셔틀·택시 할증이 붙습니다.',
+      a: { price: 289000, arrive: '23:30', day: 0, bag: false, leave: 0 },
+      b: { price: 349000, arrive: '13:00', day: 0, bag: true, leave: 1 }
+    },
+    HKG: {
+      label: '홍콩', code: 'HKG', country: '홍콩', imm: 30, bag: 20, first: '05:50', last: '00:45', fare: 20000, transfer: 25,
+      bus: 5000, busMin: 50, taxi: 45000, taxiMin: 35, half: 80000, allDay: false,
+      note: '공항철도(AEL)는 약 24분. 심야 버스(N버스)가 대안이지만 소요가 깁니다(추정).',
+      a: { price: 239000, arrive: '23:15', day: 0, bag: false, leave: 0 },
+      b: { price: 299000, arrive: '12:45', day: 0, bag: true, leave: 1 }
+    },
+    DOH: {
+      label: '도하 하마드', code: 'DOH', country: '카타르', imm: 30, bag: 25, first: '06:00', last: '23:00', fare: 2000, transfer: 20,
+      bus: 1500, busMin: 35, taxi: 20000, taxiMin: 20, half: 60000, allDay: false,
+      note: '도하 메트로는 금요일 오전 늦게 시작합니다(추정). 심야는 택시 위주.',
+      a: { price: 449000, arrive: '23:40', day: 0, bag: false, leave: 0 },
+      b: { price: 529000, arrive: '13:20', day: 0, bag: true, leave: 1 }
+    },
+    DXB: {
+      label: '두바이', code: 'DXB', country: '아랍에미리트', imm: 35, bag: 25, first: '05:00', last: '00:00', fare: 3000, transfer: 25,
+      bus: 2000, busMin: 45, taxi: 25000, taxiMin: 20, half: 70000, allDay: false,
+      note: '두바이 메트로는 금요일 낮 시간대 운행이 달라집니다(추정). 터미널 간 이동 시간을 추가하세요.',
+      a: { price: 419000, arrive: '00:30', day: 1, bag: false, leave: 0 },
+      b: { price: 499000, arrive: '13:40', day: 0, bag: true, leave: 1 }
+    },
+    IST: {
+      label: '이스탄불', code: 'IST', country: '튀르키예', imm: 40, bag: 25, first: '06:00', last: '00:00', fare: 3000, transfer: 55,
+      bus: 8000, busMin: 70, taxi: 45000, taxiMin: 50, half: 70000, allDay: false,
+      note: '공항→시내 50~60분, 교통 체증 변동이 큽니다(추정).',
+      a: { price: 529000, arrive: '23:50', day: 0, bag: false, leave: 0 },
+      b: { price: 619000, arrive: '14:10', day: 0, bag: true, leave: 1 }
+    },
+    CDG: {
+      label: '파리 CDG', code: 'CDG', country: '프랑스', imm: 45, bag: 30, first: '04:50', last: '00:30', fare: 18000, transfer: 50,
+      bus: 20000, busMin: 70, taxi: 90000, taxiMin: 50, half: 90000, allDay: false,
+      note: 'RER B는 04:50경부터. 심야에는 야간버스·택시만 있습니다(추정).',
+      a: { price: 649000, arrive: '23:20', day: 0, bag: false, leave: 0 },
+      b: { price: 739000, arrive: '13:10', day: 0, bag: true, leave: 1 }
+    },
+    LHR: {
+      label: '런던 히스로', code: 'LHR', country: '영국', imm: 50, bag: 30, first: '05:10', last: '23:30', fare: 10000, transfer: 50,
+      bus: 8000, busMin: 70, taxi: 120000, taxiMin: 50, half: 100000, allDay: false,
+      note: '피카딜리 라인은 05시경부터. 히드로 익스프레스는 별도 요금이 더 비쌉니다(추정).',
+      a: { price: 729000, arrive: '22:40', day: 0, bag: false, leave: 0 },
+      b: { price: 819000, arrive: '13:30', day: 0, bag: true, leave: 1 }
+    },
+    LAX: {
+      label: 'LA', code: 'LAX', country: '미국', imm: 60, bag: 30, first: '00:00', last: '23:59', fare: 13000, transfer: 45,
+      bus: 13000, busMin: 60, taxi: 90000, taxiMin: 35, half: 90000, allDay: true,
+      note: 'LAX는 24시간 셔틀·차량호출이 가능해 ‘막차’ 개념이 약합니다. 렌터카 카운터 대기를 따로 넣으세요(추정).',
+      a: { price: 890000, arrive: '23:30', day: 0, bag: false, leave: 0 },
+      b: { price: 990000, arrive: '14:20', day: 0, bag: true, leave: 1 }
+    },
     CUSTOM: {
-      label: '직접 입력', code: '—', imm: 40, bag: 25, first: '06:00', last: '23:00', fare: 12000, transfer: 50,
-      taxi: 90000, half: 50000, allDay: false, note: '모든 값을 직접 넣으세요.',
+      label: '직접 입력', code: '—', country: '', imm: 40, bag: 25, first: '06:00', last: '23:00', fare: 12000, transfer: 50,
+      bus: 15000, busMin: 70, taxi: 90000, taxiMin: 45, half: 50000, allDay: false,
+      note: '모든 값을 직접 넣으세요.',
       a: { price: 200000, arrive: '23:30', day: 0, bag: false, leave: 0 },
       b: { price: 260000, arrive: '13:00', day: 0, bag: true, leave: 1 }
     }
@@ -2392,6 +2880,24 @@
       tip: '공항철도(AEL) 홍콩역 약 24분 · 시내 체크인 서비스는 항공사별 확인',
       entry: '한국 여권 무비자 입국 대상(90일 이내, 확인 필요)'
     },
+    KUL: {
+      label: '쿠알라룸푸르', code: 'KUL', wait: 7, land: '08:20', io: 45, round: 90, recheck: 120, buffer: 30,
+      city: '쿠알라룸푸르', course: 'KLCC → 부킷빈탕 → 차이나타운',
+      tip: 'KLIA Ekspres 약 30분 · 편도 RM 55대 · 시내 이동은 차량호출',
+      entry: '한국 여권 무비자 입국 대상(확인 필요) · 입국카드 작성'
+    },
+    MNL: {
+      label: '마닐라', code: 'MNL', wait: 8, land: '09:40', io: 60, round: 120, recheck: 120, buffer: 40,
+      city: '마닐라', course: '마카티 → 보니파시오 하이스트리트 → 몰 오브 아시아',
+      tip: '교통 체증이 커서 왕복 2시간 이상 잡으세요 · 차량호출 위주',
+      entry: '한국 여권 무비자 입국 대상(확인 필요) · eTravel 사전 등록'
+    },
+    PVG: {
+      label: '상하이 푸둥', code: 'PVG', wait: 8, land: '11:10', io: 60, round: 120, recheck: 150, buffer: 30,
+      city: '상하이', course: '와이탄 → 난징둥루 → 신천지',
+      tip: '자기부상열차+지하철 약 60분 · 환승 여유를 길게',
+      entry: '무비자 여부·입국카드 요건을 출발 전 공관에서 확인'
+    },
     CUSTOM: {
       label: '직접 입력', code: '—', wait: 9, land: '14:05', io: 45, round: 90, recheck: 120, buffer: 30,
       city: '시내', course: '시내 1곳 → 카페 → 복귀',
@@ -2424,6 +2930,15 @@
     ],
     HKG: [
       { name: '유료 라운지 샤워', loc: '홍콩공항 · 출국 구역', hours: '24시간(예시)', price: '라운지 이용료', towel: '포함', shampoo: '비치', dryer: '있음', locker: '없음', access: '라운지 이용객', pay: '카드', note: '시간제 이용권.' }
+    ],
+    KUL: [
+      { name: '환승구역 샤워·스파', loc: 'KLIA · 위성터미널', hours: '24시간(예시)', price: '약 ₩12,000', towel: '포함', shampoo: '비치', dryer: '있음', locker: '소형', access: '환승 승객', pay: '카드', note: '위성터미널과 KLIA2 위치가 다릅니다.' }
+    ],
+    MNL: [
+      { name: '라운지 샤워', loc: '니노이 아키노 · T3', hours: '라운지 운영시간(예시)', price: '라운지 이용료', towel: '포함', shampoo: '비치', dryer: '있음', locker: '없음', access: '라운지 이용객', pay: '카드', note: '터미널 이동이 길어 여유를 두세요.' }
+    ],
+    PVG: [
+      { name: '환승 라운지 샤워', loc: '푸둥공항 · 국제선 환승', hours: '확인 필요', price: '라운지 이용료', towel: '포함', shampoo: '비치', dryer: '있음', locker: '없음', access: '라운지 이용객', pay: '카드', note: '환승 보안검색 후 구역에만 있습니다.' }
     ],
     CUSTOM: [
       { name: '공항 샤워실 (직접 확인)', loc: '터미널·층 미확인', hours: '확인 필요', price: '확인 필요', towel: '확인 필요', shampoo: '확인 필요', dryer: '확인 필요', locker: '확인 필요', access: '확인 필요', pay: '확인 필요', note: '이 공항은 예시 데이터가 없습니다. 공식 안내를 확인하세요.' }
@@ -2458,16 +2973,33 @@
     JFK: { name: '뉴욕 JFK', lat: 40.6413, lon: -73.7781, tz: -5, dst: 'US' },
     LAX: { name: 'LA', lat: 33.9416, lon: -118.4085, tz: -8, dst: 'US' },
     SFO: { name: '샌프란시스코', lat: 37.6213, lon: -122.3790, tz: -8, dst: 'US' },
-    HNL: { name: '호놀룰루', lat: 21.3187, lon: -157.9225, tz: -10 }
+    HNL: { name: '호놀룰루', lat: 21.3187, lon: -157.9225, tz: -10 },
+    KUL: { name: '쿠알라룸푸르', lat: 2.7456, lon: 101.7099, tz: 8 },
+    MNL: { name: '마닐라', lat: 14.5086, lon: 121.0194, tz: 8 },
+    PVG: { name: '상하이 푸둥', lat: 31.1443, lon: 121.8083, tz: 8 },
+    CAN: { name: '광저우', lat: 23.3924, lon: 113.2988, tz: 8 },
+    HAN: { name: '하노이', lat: 21.2212, lon: 105.8072, tz: 7 },
+    DEL: { name: '델리', lat: 28.5562, lon: 77.1000, tz: 5.5 },
+    BCN: { name: '바르셀로나', lat: 41.2974, lon: 2.0833, tz: 1, dst: 'EU' },
+    YVR: { name: '밴쿠버', lat: 49.1967, lon: -123.1815, tz: -8, dst: 'US' },
+    AKL: { name: '오클랜드', lat: -37.0082, lon: 174.7850, tz: 12, dst: 'AU' }
   };
   /* dur: 대표 예정 비행시간(분) — 추정. 항공권 표기값으로 바꾸세요 */
   const SUN_PRESETS = {
-    CDG: { origin: 'ICN', dest: 'CDG', time: '11:00', dur: '14:10' },
-    LAX: { origin: 'ICN', dest: 'LAX', time: '14:30', dur: '10:40' },
-    JFK: { origin: 'ICN', dest: 'JFK', time: '10:00', dur: '14:00' },
-    SYD: { origin: 'ICN', dest: 'SYD', time: '19:00', dur: '10:20' },
-    SIN: { origin: 'ICN', dest: 'SIN', time: '10:30', dur: '6:30' },
-    IST: { origin: 'ICN', dest: 'IST', time: '22:00', dur: '12:30' }
+    CDG: { label: '인천→파리', origin: 'ICN', dest: 'CDG', time: '11:00', dur: '14:10' },
+    LAX: { label: '인천→LA', origin: 'ICN', dest: 'LAX', time: '14:30', dur: '10:40' },
+    JFK: { label: '인천→뉴욕', origin: 'ICN', dest: 'JFK', time: '10:00', dur: '14:00' },
+    SYD: { label: '인천→시드니', origin: 'ICN', dest: 'SYD', time: '19:00', dur: '10:20' },
+    SIN: { label: '인천→싱가포르', origin: 'ICN', dest: 'SIN', time: '10:30', dur: '6:30' },
+    IST: { label: '인천→이스탄불', origin: 'ICN', dest: 'IST', time: '22:00', dur: '12:30' },
+    TPE: { label: '인천→타이베이', origin: 'ICN', dest: 'TPE', time: '08:30', dur: '2:40' },
+    BKK: { label: '인천→방콕', origin: 'ICN', dest: 'BKK', time: '19:30', dur: '6:00' },
+    HKG: { label: '인천→홍콩', origin: 'ICN', dest: 'HKG', time: '09:00', dur: '3:50' },
+    LHR: { label: '인천→런던', origin: 'ICN', dest: 'LHR', time: '10:40', dur: '14:30' },
+    FCO: { label: '인천→로마', origin: 'ICN', dest: 'FCO', time: '12:20', dur: '13:20' },
+    HNL: { label: '인천→호놀룰루', origin: 'ICN', dest: 'HNL', time: '20:10', dur: '8:20' },
+    GUM: { label: '인천→괌', origin: 'ICN', dest: 'GUM', time: '20:30', dur: '4:20' },
+    DXB: { label: '인천→두바이', origin: 'ICN', dest: 'DXB', time: '23:40', dur: '10:20' }
   };
   const SEAT_LAYOUTS = {
     '343': ['A', 'B', 'C', '', 'D', 'E', 'F', 'G', '', 'H', 'J', 'K'],
@@ -2477,10 +3009,13 @@
   };
 
   const STAY = {
-    TYO: { nights: 3, pax: 2, legs: 2, a: ['아사쿠사', 80000, 3000, 30, 6000, 70, 1, false], b: ['신주쿠', 110000, 1000, 10, 4000, 80, 0, false] },
-    OSA: { nights: 3, pax: 2, legs: 2, a: ['신이마미야', 60000, 2000, 25, 11000, 50, 1, false], b: ['난바', 95000, 1000, 10, 10000, 45, 0, false] },
-    BKK: { nights: 4, pax: 2, legs: 2, a: ['방나', 35000, 1500, 40, 3000, 40, 1, false], b: ['아속', 70000, 1500, 15, 3000, 35, 1, true] },
-    CUSTOM: { nights: 3, pax: 2, legs: 2, a: ['숙소 A', 80000, 2000, 30, 10000, 60, 1, false], b: ['숙소 B', 110000, 1000, 10, 10000, 60, 0, false] }
+    TYO: { nights: 3, pax: 2, legs: 2, a: ['아사쿠사', 80000, 3000, 30, 6000, 70, 1, false, 0, 0, 0], b: ['신주쿠', 110000, 1000, 10, 4000, 80, 0, false, 0, 0, 0] },
+    OSA: { nights: 3, pax: 2, legs: 2, a: ['신이마미야', 60000, 2000, 25, 11000, 50, 1, false, 0, 0, 0], b: ['난바', 95000, 1000, 10, 10000, 45, 0, false, 8000, 0, 0] },
+    BKK: { nights: 4, pax: 2, legs: 2, a: ['방나', 35000, 1500, 40, 3000, 40, 1, false, 0, 0, 0], b: ['아속', 70000, 1500, 15, 3000, 35, 1, true, 0, 0, 0] },
+    TPE: { nights: 3, pax: 2, legs: 3, a: ['반차오', 45000, 800, 25, 4000, 55, 1, true, 0, 45000, 0], b: ['타이베이역', 70000, 500, 8, 3500, 45, 0, false, 5000, 0, 0] },
+    SIN: { nights: 3, pax: 2, legs: 2, a: ['주롱', 85000, 1200, 35, 2500, 45, 1, false, 0, 30000, 0], b: ['부기스', 130000, 900, 10, 2500, 25, 0, true, 12000, 0, 0] },
+    PAR: { nights: 4, pax: 2, legs: 2, a: ['포르트 도리', 110000, 2200, 30, 18000, 55, 1, false, 0, 0, 0], b: ['오페라', 170000, 2200, 10, 18000, 50, 0, false, 9000, 90000, 0] },
+    CUSTOM: { nights: 3, pax: 2, legs: 2, a: ['숙소 A', 80000, 2000, 30, 10000, 60, 1, false, 0, 0, 0], b: ['숙소 B', 110000, 1000, 10, 10000, 60, 0, false, 0, 0, 0] }
   };
 
   /* 약 성분 — 일본 기준. trust: confirmed(공식 출처 확인) / check(확인 필요) */
@@ -2506,23 +3041,79 @@
     { id: 'cbd', lv: 'bad', tag: '🔴 위험', name: 'CBD·대마 유래 성분', sub: '오일·젤리·화장품', trust: 'check',
       body: '일본은 2024년 12월 개정 대마 관련 법 시행으로 THC 잔류 기준을 엄격히 적용합니다. 해외 CBD 제품은 THC 함량 확인이 어려워 가져가지 않는 것이 안전합니다.' },
     { id: 'mel', lv: 'warn', tag: '🟡 확인 필요', name: '멜라토닌', sub: '수면 보조', trust: 'check',
-      body: '한국에서는 <b>전문의약품</b>(처방 필요)입니다. 해외 보충제 형태 멜라토닌은 목적지와 <b>귀국 시 국내 반입 기준</b>을 각각 확인하세요.' }
+      body: '한국에서는 <b>전문의약품</b>(처방 필요)입니다. 해외 보충제 형태 멜라토닌은 목적지와 <b>귀국 시 국내 반입 기준</b>을 각각 확인하세요.' },
+    { id: 'ephedrine', lv: 'bad', tag: '🔴 확인 필수', name: '에페드린·에페드린 함유제', sub: '감기약·천식제', trust: 'check',
+      body: '각성제 원료로 분류될 수 있어 일본 반입에 제한이 있을 수 있습니다. 성분표에 에페드린·슈도에페드린·페닐레프린이 있는지 확인하고, 필요하면 대체 성분을 상담하세요.' },
+    { id: 'tramadol', lv: 'bad', tag: '🔴 사전 확인', name: '트라마돌', sub: '진통제', trust: 'check',
+      body: '마약류로 분류되는 국가가 있습니다. 일본 반입은 처방·서류 조건을 공관과 후생노동성 안내에서 확인하고, 소지량·처방전 사본을 준비하세요.' },
+    { id: 'hormone', lv: 'warn', tag: '🟡 서류 준비', name: '테스토스테론·스테로이드', sub: '호르몬·주사', trust: 'check',
+      body: '호르몬·단백동화 스테로이드는 의약품으로 분류되어 처방전·소견서 없이 반입하면 문제가 될 수 있습니다. 주사제는 기내 휴대와 소견서를 함께 준비하세요.' },
+    { id: 'ppa', lv: 'warn', tag: '🟡 확인 필요', name: '페닐프로판올아민(PPA)', sub: '구세대 감기약', trust: 'check',
+      body: '국가별로 판매·반입 기준이 다릅니다. 국내에서도 성분 함량 제한이 있으니 여행 전 성분표를 확인하고 장기 복용은 피하세요.' }
   ];
+
+  /* 국가별 요약 — 일본만 상세, 나머지는 '확인 필요'를 유지한다(안전 우선) */
+  const MED_COUNTRIES = {
+    JP: { label: '일본', detail: true, clinch: '일본 기준', note: '' },
+    US: {
+      label: '미국', detail: false, clinch: '미국 · 확인 필요',
+      note: '<b>미국은 연방법과 주법이 다릅니다.</b> 처방약은 원래 용기·라벨이 원칙이고, CBD·대마 제품은 주법과 연방법이 충돌합니다. 세관(CBP) 신고 기준과 항공사 규정을 확인하세요. 아래 항목은 일본 기준을 그대로 적용하면 안 됩니다.'
+    },
+    EU: {
+      label: '유럽(솅겐)', detail: false, clinch: '솅겐 · 확인 필요',
+      note: '<b>솅겐 지역은 국가별 마약류 규정이 다릅니다.</b> 처방약은 여행자 휴대량·영문 소견서 요건을 각국 대사관에서 확인하고, 국경 검문에 대비해 서류를 함께 지니세요.'
+    },
+    TH: {
+      label: '태국', detail: false, clinch: '태국 · 확인 필요',
+      note: '<b>태국은 마약·향정류 처벌이 매우 엄격합니다.</b> 처방전이 있어도 사전 허가가 필요할 수 있어, 반입 전 태국 식약청·공관 안내를 확인하세요.'
+    },
+    VN: {
+      label: '베트남', detail: false, clinch: '베트남 · 확인 필요',
+      note: '<b>베트남은 처방약 소지에 영문 처방전·소견서를 권고합니다.</b> 성분별 규정은 공관 안내로 확인하고, 수량은 여행 기간에 맞게 최소화하세요.'
+    },
+    TW: {
+      label: '대만', detail: false, clinch: '대만 · 확인 필요',
+      note: '<b>대만은 처방약 1개월분·영문 소견서를 권고합니다.</b> 성분별 규정은 대만 식약서·공관 안내로 확인하세요.'
+    },
+    OTHER: {
+      label: '그 외 국가', detail: false, clinch: '확인 필요',
+      note: '<b>이 국가의 기준은 검증되지 않았습니다.</b> 해당국 대사관·세관과 외교부 해외안전여행에서 성분명(일반명)으로 확인하세요. 일본 기준을 그대로 적용하지 마세요.'
+    }
+  };
+  const INTL_NOTE = {
+    pseudo: '슈도에페드린은 국가별로 함량 제한이 다릅니다. 감기약 성분표를 촬영해 두고, 필요하면 아세트아미노펜 단일제로 대체하세요.',
+    stim: '암페타민 계열은 많은 국가에서 각성제로 규제됩니다. 처방이 있어도 사전 허가가 필요할 수 있습니다.',
+    adhd: '메틸페니데이트는 대부분 국가에서 향정신성의약품입니다. 총량 기준·사전 신청 여부를 공관에서 확인하세요.',
+    cbd: 'CBD·대마 제품은 국가별로 허용 범위가 크게 다르고, 일부 국가는 0% THC만 허용합니다.',
+    mel: '멜라토닌은 국가별로 처방약/보충제 지위가 다릅니다. 귀국 시 국내 반입 기준도 함께 확인하세요.',
+    inj: '주사제·인슐린은 기내 휴대와 영문 소견서를 준비하고, 날카로운 폐기물 처리 방법을 미리 확인하세요.'
+  };
 
   const DAY_DEFAULT = {
     city: '도쿄',
     prep: '현금 ¥3,000, 교통카드, 우산',
     items: [
-      { t: '11:00', title: '호텔 체크아웃', place: '신주쿠 호텔', note: '짐 2개 · 28인치', hot: false },
-      { t: '11:20', title: '짐 보관', place: '신주쿠역', note: 'A안 → 휴무·만석이면 B안', hot: true },
-      { t: '12:00', title: '점심 예약', place: '신주쿠 스시', note: '예약 12:00 · 라스트오더 14:30 (예시)', hot: false },
-      { t: '14:10', title: '카페', place: '신주쿠역 B4 출구', note: '도보 6분 · 예약 없음', hot: false },
-      { t: '15:30', title: '쇼핑', place: '이세탄 신주쿠', note: '6F · 17:00까지', hot: false },
-      { t: '18:30', title: '짐 픽업', place: '신주쿠역', note: '보관소 마감 전', hot: true },
-      { t: '19:00', title: '공항행 열차', place: '신주쿠역', note: '20:20 공항 도착 (예시)', hot: false },
-      { t: '23:30', title: '출국편', place: '나리타공항', note: '국제선 2~3시간 전 도착', hot: false }
+      { t: '11:00', title: '호텔 체크아웃', place: '신주쿠 호텔', note: '짐 2개 · 28인치', hot: false, dur: 40, pri: 3 },
+      { t: '11:20', title: '짐 보관', place: '신주쿠역', note: 'A안 → 휴무·만석이면 B안', hot: true, dur: 20, pri: 3 },
+      { t: '12:00', title: '점심 예약', place: '신주쿠 스시', note: '예약 12:00 · 라스트오더 14:30 (예시)', hot: false, dur: 80, pri: 2 },
+      { t: '14:10', title: '카페', place: '신주쿠역 B4 출구', note: '도보 6분 · 예약 없음', hot: false, dur: 50, pri: 1 },
+      { t: '15:30', title: '쇼핑', place: '이세탄 신주쿠', note: '6F · 17:00까지', hot: false, dur: 90, pri: 2 },
+      { t: '18:30', title: '짐 픽업', place: '신주쿠역', note: '보관소 마감 전', hot: true, dur: 15, pri: 3 },
+      { t: '19:00', title: '공항행 열차', place: '신주쿠역', note: '20:20 공항 도착 (예시)', hot: false, dur: 60, pri: 3 },
+      { t: '23:30', title: '출국편', place: '나리타공항', note: '국제선 2~3시간 전 도착', hot: false, dur: 180, pri: 3 }
     ],
     lockers: { a: [0], b: [] }
+  };
+
+  /* B9 돌발 프리셋 — 숫자는 추정 기본값, 전부 수정 가능 */
+  const B9_PRESETS = {
+    DELAY60: { label: '연착 60분', at: '14:10', delay: 60, energy: 70, move: 15, note: '항공기 연착·입국 지연' },
+    DELAY180: { label: '연착 180분', at: '14:10', delay: 180, energy: 60, move: 15, note: '장시간 연착·결항 직전' },
+    CANCEL: { label: '결항', at: '13:40', delay: 300, energy: 55, move: 20, note: '결항·재예약 대기' },
+    RAIN: { label: '폭우', at: '15:00', delay: 20, energy: 60, move: 25, note: '야외 일정 중단' },
+    TIRED: { label: '체력 방전', at: '16:00', delay: 0, energy: 25, move: 20, note: '걷기 한계' },
+    STRIKE: { label: '교통 파업', at: '09:30', delay: 45, energy: 80, move: 35, note: '철도·버스 중단' },
+    LOST: { label: '짐 분실', at: '12:30', delay: 90, energy: 60, move: 20, note: '위탁 짐 지연·분실 신고' }
   };
 
   /* =====================================================================
@@ -2533,11 +3124,13 @@
     layover: $('#panel-layover'),
     sun: $('#panel-sun'),
     stay: $('#panel-stay'),
-    day: $('#panel-day')
+    day: $('#panel-day'),
+    disrupt: $('#panel-disrupt')
   };
   const TABS = $$('.tab');
   const state = Object.assign(
-    { flight: 'NRT', layover: 'DOH', seatPref: 'shade', dayView: 'j', stay: 'TYO', pouch: false, theme: 'auto' },
+    { flight: 'NRT', layover: 'DOH', seatPref: 'shade', dayView: 'j', stay: 'TYO', pouch: false, theme: 'auto',
+      disrupt: 'DELAY60', medFilter: 'all', b9Pick: 'keep', counts: [] },
     store.getJSON('state', {})
   );
   function saveState() { store.setJSON('state', state); }
@@ -2555,8 +3148,10 @@
     saveState();
     try { history.replaceState(null, '', '#' + name); } catch (e) { /* noop */ }
     if (doScroll) window.scrollTo(0, 0);
-    const titles = { flight: '항공 진짜 총액', layover: '경유·파우치', sun: '햇빛·시차', stay: '숙소 숨은 이동비', day: '당일 카드' };
-    document.title = titles[name] + ' 계산기 · 파워J 여행 콘솔 v0.2';
+    const titles = { flight: '항공 진짜 총액', layover: '경유·짐', sun: '햇빛·시차', stay: '숙소 숨은 이동비', day: '당일 카드', disrupt: '돌발 재편·무료 취소' };
+    document.title = titles[name] + ' 계산기 · 파워J 여행 콘솔 v0.3';
+    /* 다른 탭에서 고친 값을 반영해 다시 그린다 */
+    if (typeof RENDER !== 'undefined' && RENDER[name]) scheduleRender(name);
   }
 
   function chipsSelect(groupSel, attr, key) {
@@ -2565,6 +3160,49 @@
       c.classList.toggle('is-active', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  }
+  /* 칩을 데이터에서 생성 — HTML과 데이터의 불일치를 없앤다 */
+  function chipHtml(attr, key, label, code) {
+    return '<button class="chip" type="button" data-' + attr + '="' + key + '" aria-pressed="false">' + escapeHtml(label) +
+      (code ? ' <span class="code">' + escapeHtml(code) + '</span>' : '') + '</button>';
+  }
+  function renderAirportChips() {
+    const box = $('#airportChips');
+    if (!box) return;
+    box.innerHTML = Object.keys(FLIGHT).filter(k => k !== 'CUSTOM').map(k => chipHtml('airport', k, FLIGHT[k].label, FLIGHT[k].code)).join('') +
+      chipHtml('airport', 'CUSTOM', '직접 입력', '');
+    $$('#airportChips .chip').forEach(c => c.addEventListener('click', () => setFlightPreset(c.dataset.airport)));
+    chipsSelect('#airportChips', 'airport', state.flight);
+  }
+  function renderLayoverChips() {
+    const box = $('#layoverChips');
+    if (!box) return;
+    box.innerHTML = Object.keys(LAYOVER).filter(k => k !== 'CUSTOM').map(k => chipHtml('layover', k, LAYOVER[k].city, LAYOVER[k].code)).join('') +
+      chipHtml('layover', 'CUSTOM', '직접 입력', '');
+    $$('#layoverChips .chip').forEach(c => c.addEventListener('click', () => setLayoverPreset(c.dataset.layover)));
+    chipsSelect('#layoverChips', 'layover', state.layover);
+  }
+  function renderSunChips() {
+    const box = $('#sunPresets');
+    if (!box) return;
+    box.innerHTML = Object.keys(SUN_PRESETS).map(k => chipHtml('sunpreset', k, SUN_PRESETS[k].label, SUN_PRESETS[k].time)).join('');
+    $$('#sunPresets .chip').forEach(c => c.addEventListener('click', () => applySunPreset(c.dataset.sunpreset)));
+  }
+  function renderStayChips() {
+    const box = $('#stayChips');
+    if (!box) return;
+    const names = { TYO: '도쿄 예시', OSA: '오사카 예시', BKK: '방콕 예시', TPE: '타이베이 예시', SIN: '싱가포르 예시', PAR: '파리 예시' };
+    box.innerHTML = Object.keys(STAY).filter(k => k !== 'CUSTOM').map(k => chipHtml('stay', k, names[k] || k, '')).join('') +
+      chipHtml('stay', 'CUSTOM', '직접 입력', '');
+    $$('#stayChips .chip').forEach(c => c.addEventListener('click', () => setStayPreset(c.dataset.stay)));
+    chipsSelect('#stayChips', 'stay', state.stay);
+  }
+  function renderB9Chips() {
+    const box = $('#b9Presets');
+    if (!box) return;
+    box.innerHTML = Object.keys(B9_PRESETS).map(k => chipHtml('b9', k, B9_PRESETS[k].label, '')).join('');
+    $$('#b9Presets .chip').forEach(c => c.addEventListener('click', () => applyB9Preset(c.dataset.b9)));
+    chipsSelect('#b9Presets', 'b9', state.disrupt);
   }
 
   /* =====================================================================
@@ -2577,6 +3215,7 @@
     const set = (id, v) => { const el = $('#' + id); if (el) { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; } };
     set('imm', p.imm); set('bagWait', p.bag); set('firstTrain', p.first); set('lastTrain', p.last);
     set('fare', p.fare); set('transfer', p.transfer);
+    set('busFare', p.bus); set('busMin', p.busMin); set('taxiMin', p.taxiMin);
     ['a', 'b'].forEach(k => {
       set(k + 'Taxi', p.taxi); set(k + 'Half', p.half);
       set(k + 'Price', p[k].price); set(k + 'Arrive', p[k].arrive); set(k + 'Day', p[k].day);
@@ -2600,6 +3239,10 @@
       bagWait: Math.max(0, num($('#bagWait').value, 25)),
       transfer: Math.max(0, num($('#transfer').value, 50)),
       fare: Math.max(0, num($('#fare').value, 0)),
+      busFare: Math.max(0, num($('#busFare').value, 0)),
+      busMin: Math.max(0, num($('#busMin').value, 85)),
+      taxiMin: Math.max(0, num($('#taxiMin').value, 55)),
+      taxiNight: clamp(num($('#taxiNight').value, 20), 0, 100),
       door: Math.max(0, num($('#doorCustoms').value, 20)),
       first: toMin($('#firstTrain').value, 360),
       last: toMin($('#lastTrain').value, 1350),
@@ -2649,7 +3292,7 @@
     const dayShift = $('#' + k + 'Day').value === '1' ? 1 : 0;
     const arrive = arriveTod + dayShift * 1440;
     const bagIncl = $('#' + k + 'Bag').checked;
-    const leave = clamp(Math.round(num($('#' + k + 'Leave').value, 0)), 0, 14);
+    const leave = clamp(Math.round(num($('#' + k + 'Leave').value, 0) * 2) / 2, 0, 14);
     const taxi = Math.max(0, num($('#' + k + 'Taxi').value, 0));
     const half = Math.max(0, num($('#' + k + 'Half').value, 0));
     const bagFeePer = Math.max(0, num($('#' + k + 'BagFee').value, 0));
@@ -2660,6 +3303,12 @@
     const t = trainAt(board, S);
     const cars = Math.ceil(pax / S.taxiCap);
     const ideal = (S.fullDays + 1) * 600;
+    /* 심야 할증: 승강장(또는 차량) 탑승 시각이 22–06시면 붙인다 */
+    const boardHour = ((Math.round(board) % 1440) + 1440) % 1440;
+    const isNight = boardHour >= 1320 || boardHour < 360;
+    const taxiUnit = Math.round(taxi * (1 + (isNight ? S.taxiNight : 0) / 100));
+    const busHour = boardHour;
+    const busRuns = busHour >= 330 && busHour <= 1320;
 
     const opts = [];
     function addOpt(mode, label, money, lodge, recovery, extra) {
@@ -2676,14 +3325,17 @@
     } else {
       const waitMin = t.next - board;
       if (waitMin <= S.waitMax) addOpt('wait', '첫차 대기 ' + dur(waitMin), S.fare * pax, t.next + S.transfer, 180, { waitMin: waitMin });
-      addOpt('taxi', '심야 택시 ' + cars + '대', taxi * cars, exit + 15 + S.transfer, null, { cars: cars });
-      if (half > 0) {
-        const nextFirst = trainAt(t.next, S).next;
-        addOpt('half', '0.5박 + 첫차', half * pax + S.fare * pax, Math.max(nextFirst, t.next) + S.transfer, 60, { waitMin: 0 });
-      }
+      else opts.push({ mode: 'skip', label: '첫차 대기 ' + dur(waitMin) + ' — 허용 ' + dur(S.waitMax) + ' 초과', skip: true });
     }
-    opts.sort((x, y) => x.score - y.score || x.money - y.money);
-    const pick = opts[0];
+    if (busRuns && S.busFare > 0) addOpt('bus', isNight ? '심야 버스' : '리무진 버스', S.busFare * pax, board + S.busMin, null, {});
+    addOpt('taxi', '택시 ' + cars + '대' + (isNight ? ' · 심야할증' : ''), taxiUnit * cars, exit + 15 + S.taxiMin, null, { cars: cars, night: isNight });
+    if (half > 0 && !t.now) {
+      const nextFirst = trainAt(t.next, S).next;
+      addOpt('half', '0.5박 + 첫차', half * pax + S.fare * pax, Math.max(nextFirst, t.next) + S.transfer, 60, { waitMin: 0 });
+    }
+    opts.sort((x, y) => (x.score == null ? 1e18 : x.score) - (y.score == null ? 1e18 : y.score) || (x.money || 0) - (y.money || 0));
+    const pick = opts.find(o => !o.skip) || opts[0];
+    const skipped = opts.filter(o => o.skip);
     const leaveCost = S.leaveInTotal ? leave * S.leaveValue : 0;
     const ticket = price * pax;
     const real = ticket + bagFee + pick.money + pick.timeCost + leaveCost;
@@ -2693,15 +3345,17 @@
     let badgeCls, badgeText;
     if (pick.mode === 'train' && (t.slack >= 30)) { badgeCls = 't-good'; badgeText = S.allDay ? '🟢 24시간 교통' : '🟢 막차 여유'; }
     else if (pick.mode === 'train') { badgeCls = 't-warn'; badgeText = '🟡 막차 빠듯 ' + Math.max(0, Math.round(t.slack)) + '분'; }
-    else if (pick.mode === 'wait') { badgeCls = 't-warn'; badgeText = '🟡 첫차 대기'; }
+    else if (pick.mode === 'wait') { badgeCls = 't-warn'; badgeText = '🟡 첫차 대기 ' + dur(pick.waitMin); }
+    else if (pick.mode === 'bus' && isNight) { badgeCls = 't-warn'; badgeText = '🟠 심야 버스'; }
+    else if (pick.mode === 'bus') { badgeCls = 't-info'; badgeText = '🚌 리무진 버스'; }
     else if (pick.mode === 'taxi') { badgeCls = 't-warn'; badgeText = '🟠 심야 택시'; }
     else { badgeCls = 't-bad'; badgeText = '🔴 0.5박 필요'; }
 
     return {
-      key: k, pax, price, ticket, arrive, arriveTod, dayShift, bagIncl, leave, taxi, half, bagFee, bagFeePer,
-      exit, board, train: t, opts, pick, mode: pick.mode, modeLabel: pick.label, moveCost: pick.money,
+      key: k, pax, price, ticket, arrive, arriveTod, dayShift, bagIncl, leave, taxi: taxiUnit, taxiNight: S.taxiNight, half, bagFee, bagFeePer,
+      exit, board, train: t, opts, pick, skipped, mode: pick.mode, modeLabel: pick.label, moveCost: pick.money,
       lodge: pick.lodge, active: pick.active, lost: pick.lost, timeCost: pick.timeCost, leaveCost, real, hourly,
-      badgeCls, badgeText, S
+      badgeCls, badgeText, isNight, S
     };
   }
 
@@ -2719,6 +3373,35 @@
       return w > 0 ? '<span class="' + p[0] + '" style="width:' + w.toFixed(2) + '%" title="' + p[1] + ' ' + won(p[2]) + '"></span>' : '';
     }).join('') + '</div>' +
       '<div class="legend">' + parts.filter(p => p[2] > 0 || p[0] !== 'seg-leave').map(p => '<span><i class="' + p[0] + '"></i>' + p[1] + ' ' + won(p[2]) + '</span>').join('') + '</div>';
+  }
+
+  /* A1 — 출국편 역산: 호텔 출발 시각과 막차 안전 여부 */
+  function renderDeparture() {
+    const host = $('#dpOut');
+    if (!host) return;
+    const S = readFlightShared();
+    const flight = toMin($('#dpTime').value, 1410);
+    const lead = clamp(Math.round(num($('#dpLead').value, 150)), 60, 300);
+    const move = Math.max(0, num($('#dpMove').value, 75));
+    const pack = Math.max(0, num($('#dpPack').value, 30));
+    const airportAt = flight - lead;
+    const leaveHotel = airportAt - move;
+    const leave = leaveHotel - pack;
+    const t = trainAt(leave, S);
+    let cls, text;
+    if (leave < 0) { cls = 'bad'; text = '전날 밤에 출발해야 합니다. 공항 호텔·심야 택시를 미리 예약하세요.'; }
+    else if (S.allDay) { cls = 'good'; text = '24시간 교통 가능 · 막차 걱정 없이 출발할 수 있습니다.'; }
+    else if (t.now && t.slack >= 30) { cls = 'good'; text = '막차 여유 ' + dur(t.slack) + '. 이 시각에 나서면 철도로 갈 수 있습니다.'; }
+    else if (t.now) { cls = 'warn'; text = '막차까지 ' + dur(Math.max(0, t.slack)) + '뿐입니다. 한 편 앞당기거나 택시를 준비하세요.'; }
+    else { cls = 'warn'; text = '막차가 끊긴 시각입니다. 택시 또는 공항 대기를 선택하세요.'; }
+    host.innerHTML = '<div class="kv-grid">' +
+      '<div class="kv">짐 픽업<b>' + hhmm(leave) + '</b></div>' +
+      '<div class="kv">호텔 출발<b>' + hhmm(leaveHotel) + '</b></div>' +
+      '<div class="kv">공항 도착<b>' + hhmm(airportAt) + '</b></div>' +
+      '<div class="kv">출국편<b>' + hhmm(flight) + '</b></div>' +
+      '<div class="kv">공항 여유<b>' + dur(lead) + '</b></div>' +
+      '<div class="kv">이동<b>' + dur(move + pack) + '</b></div></div>' +
+      '<div class="note ' + cls + ' mt-8"><b>' + (cls === 'good' ? '여유 있음' : '주의') + '</b> · ' + text + '</div>';
   }
 
   let lastFlight = null;
@@ -2804,8 +3487,11 @@
       const trainLine = S.allDay ? '24시간 교통 <span class="ok">가능</span>'
         : tl.now ? '막차 ' + hhmm(S.last) + ' <span class="ok">탑승 가능</span> (여유 ' + Math.round(tl.slack) + '분)'
           : '막차 ' + hhmm(S.last) + ' <span class="bad">불가</span> · 첫차 ' + clock(tl.next);
-      const alts = P.opts.length > 1 ? '<div class="alt-list">' + P.opts.map((o, i) =>
-        '<span' + (i === 0 ? ' class="pick"' : '') + '>' + (i === 0 ? '✓ ' : '· ') + o.label + ' — 돈 <b>' + won(o.money) + '</b> · 숙소 <b>' + clock(o.lodge) + '</b>' + (S.timeValue > 0 ? ' · 합계 <b>' + won(o.score) + '</b>' : '') + '</span>').join('') + '</div>' : '';
+      const realOpts = P.opts.filter(o => !o.skip);
+      const skipped = P.opts.filter(o => o.skip);
+      const alts = (realOpts.length > 1 || skipped.length) ? '<div class="alt-list" aria-label="이동 수단 비교">' + realOpts.map((o, i) =>
+        '<span' + (i === 0 ? ' class="pick"' : '') + '>' + (i === 0 ? '✓ ' : '· ') + escapeHtml(o.label) + ' — 돈 <b>' + won(o.money) + '</b> · 숙소 <b>' + clock(o.lodge) + '</b>' + (S.timeValue > 0 ? ' · 합계 <b>' + won(o.score) + '</b>' : '') + '</span>').join('') +
+        skipped.map(o => '<span class="muted">✕ ' + escapeHtml(o.label) + '</span>').join('') + '</div>' : '';
       return '<article class="result-card' + (isWinner ? ' is-winner' : '') + '">' +
         '<div class="rc-head"><span class="key">' + P.key.toUpperCase() + '</span><h3>' + label + '</h3><span class="badge ' + P.badgeCls + '">' + P.badgeText + '</span></div>' +
         '<div class="rc-total">' + won(P.real) + '<small>' + kind + '</small></div>' +
@@ -2856,9 +3542,11 @@
     }
     $('#leaveCard').innerHTML = lh;
 
-    $('#flightAssumptions').innerHTML = '<b>계산 가정:</b> 도어이탈+세관 ' + Math.round(S.door) + '분 · 입국심사 ' + Math.round(S.imm) + '분 · 수하물 ' + (S.bags > 0 ? Math.round(S.bagWait) + '분' : '없음(위탁 0개)') + ' · 승강장까지 ' + Math.round(S.toPlatform) + '분 · 숙소까지 ' + Math.round(S.transfer) + '분 · 택시 1대 ' + S.taxiCap + '명 · 첫차 대기 최대 ' + dur(S.waitMax) + '. ' +
+    $('#flightAssumptions').innerHTML = '<b>계산 가정:</b> 도어이탈+세관 ' + Math.round(S.door) + '분 · 입국심사 ' + Math.round(S.imm) + '분 · 수하물 ' + (S.bags > 0 ? Math.round(S.bagWait) + '분' : '없음(위탁 0개)') + ' · 승강장까지 ' + Math.round(S.toPlatform) + '분 · 숙소까지 철도 ' + Math.round(S.transfer) + '분/리무진 ' + Math.round(S.busMin) + '분/택시 ' + Math.round(S.taxiMin) + '분 · 택시 1대 ' + S.taxiCap + '명 · 심야할증 ' + S.taxiNight + '% · 첫차 대기 최대 ' + dur(S.waitMax) + '. ' +
+      '이동 수단은 <b>철도·리무진·택시·0.5박</b>을 (돈 + 잃는 시간 × 시간가치)로 비교해 가장 싼 쪽을 고릅니다. ' +
       '실가동은 도착일부터 ' + S.fullDays + '일 뒤까지 하루 09–22시 중 최대 10시간, 숙소 도착이 00–08시면 회복 4시간·그 외 1시간(첫차 대기 3시간, 0.5박 1시간). ' +
       (S.timeValue === 0 ? '시간가치가 0원이라 <b>지출만</b> 비교합니다.' : '시간가치 ' + won(S.timeValue) + '/h를 반영했습니다.') + ' 결제 화면의 최종 금액이 우선입니다.';
+    renderDeparture();
   }
 
   /* =====================================================================
@@ -2915,10 +3603,14 @@
     const extraH = viaH - dirH;
     const L = calcLayover();
     const cityH = Math.max(0, L.cityMin) / 60;
+    const cityThreshold = Math.max(0, num($('#viaCityMin').value, 2)) * 60;
+    const cityEligible = L.cityMin >= cityThreshold && cityThreshold > 0;
+    const cityCostPer = Math.max(0, num($('#viaCityCost').value, 0));
+    const cityCost = cityEligible ? cityCostPer * pax : 0;
     const perH = extraH > 0 ? save / extraH : null;
-    const netExtra = Math.max(0, extraH - (L.cityMin >= 120 ? cityH : 0));
+    const netExtra = Math.max(0, extraH - (cityEligible ? cityH : 0));
     const timeCost = netExtra * tv * pax;
-    return { dir, dirH, via, fly, pax, tv, wait, viaH, save, extraH, perH, cityH, netExtra, timeCost, net: save - timeCost };
+    return { dir, dirH, via, fly, pax, tv, wait, viaH, save, extraH, perH, cityH, netExtra, timeCost, cityCost, cityEligible, net: save - timeCost - cityCost };
   }
 
   function renderLayover() {
@@ -2998,12 +3690,35 @@
     else if (V.extraH <= 0) vh = '<div class="note good"><b>경유가 싸고 빠릅니다.</b> ' + won(V.save) + ' 절약, 시간 손해 없음.</div>';
     else {
       vh = '<div class="stat-grid">' + stat('경유로 아낀 돈', won(V.save), V.pax + '인 합계', true) + stat('더 쓰는 시간', V.extraH.toFixed(1) + 'h', '경유 총 ' + V.viaH.toFixed(1) + 'h vs 직항 ' + V.dirH.toFixed(1) + 'h', false) +
-        stat('1시간당 절약', won(V.perH), '아낀 돈 ÷ 더 쓰는 시간', false) + stat('시간가치 반영 순이익', won(V.net), (V.cityH > 0 && L.cityMin >= 120 ? '시내 ' + V.cityH.toFixed(1) + 'h는 여행 시간으로 인정' : '시내 체류 없음'), V.net > 0) + '</div>';
-      vh += '<div class="note ' + (V.net > 0 ? 'good' : 'warn') + ' mt-8">' + (V.net > 0 ? '시간가치 ' + won(V.tv) + '/h를 넣어도 <b>경유가 ' + won(V.net) + ' 이득</b>입니다.' : '시간가치 ' + won(V.tv) + '/h 기준이면 <b>직항이 ' + won(-V.net) + ' 이득</b>입니다.') + ' 대기 ' + V.wait + '시간은 위 경유 조건과 연동됩니다.</div>';
+        stat('1시간당 절약', won(V.perH), '아낀 돈 ÷ 더 쓰는 시간', false) + stat('시간가치 반영 순이익', won(V.net), (V.cityEligible ? '시내 ' + V.cityH.toFixed(1) + 'h 여행 인정 · 비용 ' + won(V.cityCost) : '시내 체류 없음'), V.net > 0) + '</div>';
+      vh += '<div class="note ' + (V.net > 0 ? 'good' : 'warn') + ' mt-8">' + (V.net > 0 ? '시간가치 ' + won(V.tv) + '/h' + (V.cityCost ? '와 시내 비용 ' + won(V.cityCost) : '') + '를 넣어도 <b>경유가 ' + won(V.net) + ' 이득</b>입니다.' : '시간가치 ' + won(V.tv) + '/h' + (V.cityCost ? '와 시내 비용 ' + won(V.cityCost) : '') + ' 기준이면 <b>직항이 ' + won(-V.net) + ' 이득</b>입니다.') + ' 대기 ' + V.wait + '시간은 위 경유 조건과 연동됩니다.</div>';
     }
     $('#viaResult').innerHTML = vh;
 
     renderShowers();
+    renderBackup();
+  }
+
+  function renderBackup() {
+    const host = $('#backupOut');
+    if (!host) return;
+    const mct = clamp(Math.round(num($('#bkMct').value, 60)), 20, 240);
+    const slack = Math.max(0, num($('#bkSlack').value, 90));
+    const sep = $('#bkSep').checked;
+    const checked = $('#bkChecked').checked;
+    const tight = slack < mct + 20;
+    let cls, badgeText, headline;
+    if (!checked) { cls = 't-good'; badgeText = '기내만'; headline = '위탁 짐이 없어 기내 가방 하나로 끝납니다.'; }
+    else if (sep) { cls = 't-bad'; badgeText = '재수속 필수'; headline = '별도 발권이면 짐을 찾아 다시 부쳐야 합니다. ' + dur(Math.max(0, slack)) + ' 안에는 빠듯합니다.'; }
+    else if (slack < mct) { cls = 't-bad'; badgeText = '연결 위험'; headline = '환승 여유 ' + dur(slack) + '가 최소 연결 ' + dur(mct) + '보다 짧습니다. 기내만으로 바꾸세요.'; }
+    else if (tight) { cls = 't-warn'; badgeText = '빠듯'; headline = '여유 ' + dur(slack) + '는 최소 연결 ' + dur(mct) + '에 20분을 더한 수준입니다.'; }
+    else { cls = 't-good'; badgeText = 'A안 가능'; headline = '여유 ' + dur(slack) + '. 위탁 가능, 기내에 하루치를 백업하세요.'; }
+    const cabin = ['여권·탑승권(2구간)', '상비약·복용약 2일분(원래 포장)', '보조배터리(단자 절연)', '속옷·양말·얇은 상의 1벌', '충전기·멀티어댑터', '귀중품·현금·카드'];
+    host.innerHTML = '<div class="note ' + (cls === 't-good' ? 'good' : cls === 't-warn' ? 'warn' : 'bad') + '"><b>' + badgeText + ' · ' + headline + '</b></div>' +
+      '<div class="kv-grid">' + '<div class="kv">최소 연결<b>' + dur(mct) + '</b></div><div class="kv">이번 여유<b>' + dur(slack) + '</b></div><div class="kv">필요 여유<b>' + dur(mct + 20) + '</b></div></div>' +
+      '<h3 class="mt-12" style="font-size:12px;font-weight:900">기내로 옮길 것 (짐 2단 백업 B안)</h3>' +
+      '<ul class="doc-list">' + cabin.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>' +
+      '<p class="hint mt-8">위탁 가방에는 <b>찾을 때 입을 겉옷 한 벌</b>까지. 짐이 늦어도 하루는 버틸 수 있게 나누는 것이 목적입니다.</p>';
   }
 
   function renderShowers() {
@@ -3420,7 +4135,7 @@
   /* =====================================================================
      TAB 4 — 숙소 숨은 이동비 (A5)
      ===================================================================== */
-  const STAY_FIELDS = ['Name', 'Price', 'Fare', 'Min', 'Air', 'AirMin', 'Xfer', 'Bf'];
+  const STAY_FIELDS = ['Name', 'Price', 'Fare', 'Min', 'Air', 'AirMin', 'Xfer', 'Bf', 'Pass', 'Taxi', 'LugFee'];
   function setStayPreset(key, silent) {
     const p = STAY[key] || STAY.CUSTOM;
     state.stay = STAY[key] ? key : 'CUSTOM';
@@ -3453,15 +4168,22 @@
     const airMin = Math.max(0, num(g('AirMin').value, 0));
     const xfer = clamp(Math.round(num(g('Xfer').value, 0)), 0, 5);
     const bfIncl = g('Bf').checked;
+    const pass = Math.max(0, num(g('Pass').value, 0));
+    const taxiAir = Math.max(0, num(g('Taxi').value, 0));
+    const lugFee = Math.max(0, num(g('LugFee').value, 0));
     const stay = price * nights;
-    const move = fare * legs * pax * nights;
-    const airport = air * 2 * pax;
+    /* 1일권이 편도×횟수보다 싸면 1일권으로 계산 */
+    const perDay = pass > 0 ? Math.min(fare * legs, pass) : fare * legs;
+    const move = perDay * pax * nights;
+    /* 공항은 대중교통 왕복 vs 택시 왕복 중 싼 쪽 */
+    const airport = taxiAir > 0 ? Math.min(air * 2 * pax, taxiAir * 2) : air * 2 * pax;
+    const luggage = lugFee * 2;
     const moveMin = minutes * legs * nights + airMin * 2 + lug * xfer * 2;
     const timeCost = (moveMin / 60) * tv;
     const bf = bfIncl ? 0 : bfVal * pax * nights;
-    const total = stay + move + airport + timeCost + bf;
+    const total = stay + move + airport + timeCost + bf + luggage;
     const lugBadge = xfer >= 2 ? ['t-bad', '🔴 큰 짐 환승 ' + xfer + '회'] : xfer === 1 ? ['t-warn', '🟡 환승 1회'] : ['t-good', '🟢 환승 없음'];
-    return { k, name, nights, pax, legs, tv, price, stay, move, airport, moveMin, timeCost, bf, bfIncl, total, xfer, lugBadge };
+    return { k, name, nights, pax, legs, tv, price, stay, move, airport, moveMin, timeCost, bf, bfIncl, total, xfer, lugBadge, pass, perDay, taxiAir, luggage };
   }
   function renderStay() {
     const A = calcStay('a'), B = calcStay('b');
@@ -3491,23 +4213,24 @@
     const maxT = Math.max(A.total, B.total, 1);
     const card = (P, other) => {
       const d = P.total - other.total;
-      const parts = [['seg-ticket', '숙박', P.stay], ['seg-move', '시내 이동', P.move], ['seg-bag', '공항 왕복', P.airport], ['seg-time', '시간', P.timeCost], ['seg-leave', '조식', P.bf]];
+      const parts = [['seg-ticket', '숙박', P.stay], ['seg-move', '시내 이동', P.move], ['seg-bag', '공항 왕복', P.airport], ['seg-time', '시간', P.timeCost], ['seg-leave', '조식·짐', P.bf + P.luggage]];
       return '<article class="result-card' + (P === win ? ' is-winner' : '') + '"><div class="rc-head"><span class="key">' + P.k.toUpperCase() + '</span><h3>' + escapeHtml(P.name) + '</h3><span class="badge ' + P.lugBadge[0] + '">' + P.lugBadge[1] + '</span></div>' +
         '<div class="rc-total">' + won(P.total) + '<small>실질</small></div>' +
         '<div class="stack-bar" role="img" aria-label="' + parts.map(x => x[1] + ' ' + won(x[2])).join(', ') + '">' + parts.map(x => x[2] > 0 ? '<span class="' + x[0] + '" style="width:' + (x[2] / maxT * 100).toFixed(2) + '%"></span>' : '').join('') + '</div>' +
         '<div class="rc-rows">' +
           '<div class="rc-row"><span>숙박 ' + won(P.price) + ' × ' + P.nights + '박</span><b>' + won(P.stay) + '</b></div>' +
-          '<div class="rc-row"><span>시내 이동 ' + P.legs + '회 × ' + P.pax + '인 × ' + P.nights + '일</span><b>' + won(P.move) + '</b></div>' +
-          '<div class="rc-row"><span>공항 왕복 × ' + P.pax + '인</span><b>' + won(P.airport) + '</b></div>' +
+          '<div class="rc-row"><span>시내 이동 ' + (P.pass > 0 ? '1일권 ' + won(P.perDay) : '편도 ' + won(P.perDay / Math.max(1, P.legs)) + ' × ' + P.legs + '회') + ' × ' + P.pax + '인 × ' + P.nights + '일</span><b>' + won(P.move) + '</b></div>' +
+          '<div class="rc-row"><span>공항 왕복 ' + (P.taxiAir > 0 ? '대중교통·택시 중 싼 쪽' : '대중교통') + ' × ' + P.pax + '인</span><b>' + won(P.airport) + '</b></div>' +
           '<div class="rc-row"><span>이동 시간 ' + dur(P.moveMin) + '</span><b>' + won(P.timeCost) + '</b></div>' +
           '<div class="rc-row"><span>조식 ' + (P.bfIncl ? '포함' : '별도') + '</span><b>' + won(P.bf) + '</b></div>' +
+          '<div class="rc-row"><span>짐 보관 2회</span><b>' + won(P.luggage) + '</b></div>' +
           '<div class="rc-row time"><span>상대 대비</span><b>' + (Math.abs(d) < 1 ? '동일' : (d > 0 ? '+' : '−') + won(Math.abs(d))) + '</b></div>' +
         '</div>' +
         '<div class="tool-row"><a class="btn btn-sm" href="' + mapSearch(P.name) + '" target="_blank" rel="noopener noreferrer">지도</a><a class="btn btn-sm" href="' + mapDir(P.name) + '" target="_blank" rel="noopener noreferrer">길찾기</a></div>' +
       '</article>';
     };
     $('#stayResults').innerHTML = card(A, B) + card(B, A);
-    $('#stayAssumptions').innerHTML = '<b>계산 가정:</b> 시내 이동 = 편도 요금 × 하루 ' + A.legs + '회 × 인원 × 박 수 · 공항 = 편도 × 2 × 인원 · 큰 짐 환승 1회당 ' + Math.round(num($('#stLug').value, 15)) + '분(공항 왕복 2회) · 조식 미포함 시 1인 1식 ' + won(num($('#stBf').value, 0)) + ' · 시간가치 ' + won(A.tv) + '/h(1인 기준). 도보 거리·경사·계단은 반영하지 않으니 지도 길찾기로 확인하세요.';
+    $('#stayAssumptions').innerHTML = '<b>계산 가정:</b> 시내 이동 = ' + (A.pass > 0 ? 'min(편도×횟수, 1일권)' : '편도 요금 × 하루 ' + A.legs + '회') + ' × 인원 × 박 수 · 공항 = ' + (A.taxiAir > 0 ? 'min(대중교통 왕복, 택시 왕복)' : '편도 × 2 × 인원') + ' · 큰 짐 환승 1회당 ' + Math.round(num($('#stLug').value, 15)) + '분(공항 왕복 2회) · 조식 미포함 시 1인 1식 ' + won(num($('#stBf').value, 0)) + ' · 짐 보관 2회(도착·출발) 반영 · 시간가치 ' + won(A.tv) + '/h(1인 기준). “숨은 이동비”는 택시·1일권·짐 보관·조식까지 포함하며, 도보 거리·경사·계단은 반영하지 않으니 지도 길찾기로 확인하세요.';
   }
 
   /* =====================================================================
@@ -3517,7 +4240,12 @@
   function cleanItem(it) {
     const s = v => String(v == null ? '' : v).slice(0, 80);
     const t = toMin(it && it.t, null);
-    return { t: t == null ? '12:00' : hhmm(t), title: s(it && it.title) || '일정', place: s(it && it.place), note: s(it && it.note), hot: !!(it && it.hot) };
+    return {
+      t: t == null ? '12:00' : hhmm(t), title: s(it && it.title) || '일정', place: s(it && it.place), note: s(it && it.note),
+      hot: !!(it && it.hot),
+      dur: clamp(Math.round(num(it && it.dur, 45)), 0, 600),
+      pri: clamp(Math.round(num(it && it.pri, 2)), 1, 3)
+    };
   }
   function loadDay() {
     const saved = store.getJSON('day', null);
@@ -3539,12 +4267,20 @@
       '<div class="it-row' + (it.hot ? ' is-hot' : '') + '" data-i="' + i + '">' +
         '<input class="it-t time-input" data-f="t" type="text" inputmode="numeric" maxlength="5" value="' + escapeHtml(it.t) + '" data-fallback="' + escapeHtml(it.t) + '" aria-label="' + (i + 1) + '번째 일정 시각" autocomplete="off">' +
         '<div class="it-main">' +
-          '<input data-f="title" type="text" maxlength="40" value="' + escapeHtml(it.title) + '" aria-label="일정 제목" placeholder="무엇을" autocomplete="off">' +
-          '<input class="sub" data-f="place" type="text" maxlength="60" value="' + escapeHtml(it.place) + '" aria-label="장소(지도 검색어)" placeholder="장소 (지도 검색어)" autocomplete="off">' +
-          '<input class="sub" data-f="note" type="text" maxlength="80" value="' + escapeHtml(it.note) + '" aria-label="메모" placeholder="메모 (예약·마감 등)" autocomplete="off">' +
+          '<input data-f="title" type="text" maxlength="40" value="' + escapeHtml(it.title) + '" aria-label="' + (i + 1) + '번째 일정 제목" placeholder="무엇을" autocomplete="off">' +
+          '<input class="sub" data-f="place" type="text" maxlength="60" value="' + escapeHtml(it.place) + '" aria-label="' + (i + 1) + '번째 일정 장소(지도 검색어)" placeholder="장소 (지도 검색어)" autocomplete="off">' +
+          '<input class="sub" data-f="note" type="text" maxlength="80" value="' + escapeHtml(it.note) + '" aria-label="' + (i + 1) + '번째 일정 메모" placeholder="메모 (예약·마감 등)" autocomplete="off">' +
+          '<div class="it-meta">' +
+            '<label>소요(분)<input type="number" min="0" max="600" step="5" data-f="dur" value="' + it.dur + '" inputmode="numeric" aria-label="' + (i + 1) + '번째 일정 소요 분"></label>' +
+            '<label>중요도<select data-f="pri" aria-label="' + (i + 1) + '번째 일정 중요도">' +
+              '<option value="1"' + (it.pri === 1 ? ' selected' : '') + '>1 · 먼저 버림</option>' +
+              '<option value="2"' + (it.pri === 2 ? ' selected' : '') + '>2 · 보통</option>' +
+              '<option value="3"' + (it.pri === 3 ? ' selected' : '') + '>3 · 꼭 지킴</option>' +
+            '</select></label>' +
+          '</div>' +
           '<label class="hot-toggle"><input type="checkbox" data-f="hot"' + (it.hot ? ' checked' : '') + '> 주의 표시</label>' +
         '</div>' +
-        '<div class="it-ctl"><button type="button" data-act="del" class="del" aria-label="' + escapeHtml(it.title) + ' 삭제">✕</button></div>' +
+        '<div class="it-ctl"><button type="button" data-act="up" aria-label="' + escapeHtml(it.title) + ' 위로">↑</button><button type="button" data-act="down" aria-label="' + escapeHtml(it.title) + ' 아래로">↓</button><button type="button" data-act="del" class="del" aria-label="' + escapeHtml(it.title) + ' 삭제">✕</button></div>' +
       '</div>').join('') || '<p class="hint">일정이 없습니다. 아래 버튼으로 추가하세요.</p>';
   }
   function renderWeekdayChips() {
@@ -3557,16 +4293,20 @@
   function lockerStatus(k, wd, drop, pick) {
     const K = k.toUpperCase();
     const open = toMin($('#lk' + K + 'Open').value, 420);
-    const close = toMin($('#lk' + K + 'Close').value, 1200);
+    const close0 = toMin($('#lk' + K + 'Close').value, 1200);
+    /* 자정 넘김 운영·픽업 보정 (v0.2는 모두 같은 날로 가정해 오판정) */
+    const close = close0 <= open ? close0 + 1440 : close0;
+    const pickAdj = pick < drop ? pick + 1440 : pick;
+    const dropAdj = drop;
     const closedDay = dayData.lockers[k].indexOf(wd) >= 0;
     const name = $('#lk' + K + 'Name').value || (k === 'a' ? 'A안' : 'B안');
     let st;
     if (closedDay) st = { ok: false, cls: 't-bad', text: WEEKDAYS[wd] + '요일 휴무', why: WEEKDAYS[wd] + '요일 휴무' };
-    else if (drop < open) st = { ok: false, cls: 't-bad', text: '오픈 전', why: '오픈 ' + hhmm(open) + ' 전에 맡겨야 함' };
-    else if (pick > close) st = { ok: false, cls: 't-bad', text: '마감 후 픽업', why: '마감 ' + hhmm(close) + '보다 늦게 찾음' };
-    else if (close - pick < 30) st = { ok: true, cls: 't-warn', text: '빠듯 ' + (close - pick) + '분', why: '마감까지 ' + (close - pick) + '분' };
-    else st = { ok: true, cls: 't-good', text: '가능 · 여유 ' + dur(close - pick), why: '마감 ' + hhmm(close) };
-    return Object.assign(st, { name, open, close });
+    else if (dropAdj < open) st = { ok: false, cls: 't-bad', text: '오픈 전', why: '오픈 ' + hhmm(open) + ' 전에 맡겨야 함' };
+    else if (pickAdj > close) st = { ok: false, cls: 't-bad', text: '마감 후 픽업', why: '마감 ' + hhmm(close0) + '보다 늦게 찾음' };
+    else if (close - pickAdj < 30) st = { ok: true, cls: 't-warn', text: '빠듯 ' + (close - pickAdj) + '분', why: '마감까지 ' + (close - pickAdj) + '분' };
+    else st = { ok: true, cls: 't-good', text: '가능 · 여유 ' + dur(close - pickAdj), why: '마감 ' + hhmm(close0) };
+    return Object.assign(st, { name, open, close: close0 });
   }
 
   function renderDay() {
@@ -3607,7 +4347,7 @@
 
     $('#dayTimeline').innerHTML = items.map(r => '<div class="dt-row' + (r.hot ? ' hot' : '') + '"><div class="dt-time">' + escapeHtml(r.t) + '</div><div class="dt-rail"><span class="dt-dot"></span></div><div class="dt-body"><b>' + escapeHtml(r.title) + '</b><p>' + escapeHtml([r.place, r.note].filter(Boolean).join(' · ')) + '</p></div></div>').join('') || '<p class="hint">일정이 없습니다.</p>';
 
-    renderP({ date: parsed, city: city, prep: $('#dayPrep').value, items: items }, false);
+    renderP({ date: parsed, city: city, prep: $('#dayPrep').value, pick: $('#pickTime').value, items: items }, false);
   }
 
   let helpDirty = false;
@@ -3628,7 +4368,8 @@
     $('#pDate').textContent = date ? date.mo + '.' + date.d + ' (' + WEEKDAYS[date.wd] + ') · ' + P.city : P.city;
     const left = idx >= 0 ? items.length - idx : 0;
     $('#pHeadline').textContent = !items.length ? '오늘 일정 없음' : left === 0 ? '오늘 일정 끝. 수고했어요.' : '오늘 남은 일정 ' + left + '개.';
-    $('#pNowLine').innerHTML = '<span class="live-dot" aria-hidden="true"></span>' + (now < 0 ? '여행 당일이 아니어서 첫 일정부터 보여 줍니다' : (isToday ? '지금 ' : '기준 ') + hhmm(now) + (next ? ' · 다음 일정까지 ' + dur(toMin(next.t, 0) - now) : ''));
+    $('#pNowLine').innerHTML = '<span class="live-dot" aria-hidden="true"></span>' + (now < 0 ? '여행 당일이 아니어서 첫 일정부터 보여 줍니다' : (isToday ? '지금 ' : '기준 ') + hhmm(now) + (next ? ' · 다음 일정까지 ' + dur(toMin(next.t, 0) - now) : '')) +
+      (P.pick ? ' · 짐 찾기 <b>' + escapeHtml(P.pick) + '</b>' : '');
     const q = it => (it.place || it.title) + ' ' + P.city;
     $('#pHero').innerHTML = next
       ? '<div class="p-next-label"><span>다음 일정</span>' + (next.hot ? '<span class="badge t-warn">주의</span>' : '') + '</div>' +
@@ -3637,11 +4378,14 @@
         '<div class="p-move">' + escapeHtml(next.title + (next.note ? ' · ' + next.note : '')) + '</div>' +
         '<div class="p-actions"><a class="btn btn-primary" href="' + mapDir(q(next)) + '" target="_blank" rel="noopener noreferrer">지금 출발</a><a class="btn" href="' + mapSearch(q(next)) + '" target="_blank" rel="noopener noreferrer">지도</a></div>'
       : '<div class="p-next-label"><span>다음 일정</span></div><div class="p-place">남은 일정이 없습니다</div>';
-    $('#pList').innerHTML = rest.map(r => '<div class="p-item"><div class="t">' + escapeHtml(r.t) + '</div><div class="b"><b>' + escapeHtml(r.place || r.title) + '</b><span>' + escapeHtml(r.title + (r.note ? ' · ' + r.note : '')) + '</span></div></div>').join('');
+    $('#pList').innerHTML = rest.map(r => '<div class="p-item"><div class="t">' + escapeHtml(r.t) + '</div><div class="b"><b>' + escapeHtml(r.place || r.title) + (r.hot ? ' <span class="badge t-warn">주의</span>' : '') + '</b><span>' + escapeHtml(r.title + (r.note ? ' · ' + r.note : '')) + '</span></div></div>').join('') ||
+      '<p class="hint" style="padding:10px 0">이후 일정이 없습니다.</p>';
     const prep = String(P.prep || '').split(/[,，]/).map(s => s.trim()).filter(Boolean).slice(0, 8);
     $('#pPrep').innerHTML = prep.length ? prep.map(s => '<span>' + escapeHtml(s) + '</span>').join('') : '<span>없음</span>';
+    const helpKey = 'phelp-' + (date ? date.iso : 'x');
     if (!helpDirty) {
-      $('#pHelpText').value = next ? '지금 ' + (prev ? (prev.place || prev.title) : P.city) + '인데 ' + (next.place || next.title) + ' 어떻게 가? (' + next.t + ' 일정)' : '오늘 일정 다 끝났어. 지금 어디로 가면 돼?';
+      const saved = store.get(helpKey);
+      $('#pHelpText').value = saved != null ? saved : (next ? '지금 ' + (prev ? (prev.place || prev.title) : P.city) + '인데 ' + (next.place || next.title) + ' 어떻게 가? (' + next.t + ' 일정)' : '오늘 일정 다 끝났어. 지금 어디로 가면 돼?');
     }
   }
 
@@ -3661,7 +4405,11 @@
   }
   function makePLink() {
     const d = parseDateStr($('#dayDate').value);
-    const payload = { v: 1, d: d ? d.iso : '', c: ($('#dayCity').value || '').slice(0, 20), p: ($('#dayPrep').value || '').slice(0, 80), i: dayData.items.slice(0, 20).map(i => [i.t, i.title, i.place, i.note, i.hot ? 1 : 0]) };
+    const payload = {
+      v: 2, d: d ? d.iso : '', c: ($('#dayCity').value || '').slice(0, 20), p: ($('#dayPrep').value || '').slice(0, 80),
+      lc: ($('#pickTime').value || '').slice(0, 5),
+      i: dayData.items.slice(0, 30).map(i => [i.t, i.title, i.place, i.note, i.hot ? 1 : 0])
+    };
     return location.href.split('#')[0] + '#p=' + b64enc(JSON.stringify(payload));
   }
   function readPLink(hash) {
@@ -3669,12 +4417,13 @@
     if (!m) return null;
     try {
       const o = JSON.parse(b64dec(m[1]));
-      if (!o || o.v !== 1 || !Array.isArray(o.i)) return null;
+      if (!o || (o.v !== 1 && o.v !== 2) || !Array.isArray(o.i)) return null;
       return {
         date: parseDateStr(o.d),
         city: String(o.c || '여행지').slice(0, 20),
         prep: String(o.p || '').slice(0, 80),
-        items: o.i.slice(0, 20).map(a => cleanItem({ t: a[0], title: a[1], place: a[2], note: a[3], hot: a[4] }))
+        pick: String(o.lc || '').slice(0, 5),
+        items: o.i.slice(0, 30).map(a => cleanItem({ t: a[0], title: a[1], place: a[2], note: a[3], hot: a[4] }))
       };
     } catch (e) { return null; }
   }
@@ -3689,20 +4438,33 @@
 
   function renderMeds() {
     const country = $('#medCountry').value;
-    const jp = country === 'JP';
-    $('#medCountryBadge').textContent = jp ? '일본 기준' : '확인 필요';
+    const C = MED_COUNTRIES[country] || MED_COUNTRIES.OTHER;
+    const jp = !!C.detail;
+    $('#medCountryBadge').textContent = C.clinch;
     $('#medCountryBadge').className = 'badge ' + (jp ? 't-bad' : 't-warn');
     const trustTag = t => t === 'confirmed' ? '<span class="trust confirmed">공식 확인</span>' : '<span class="trust check">확인 필요</span>';
-    $('#medList').innerHTML = MEDS_JP.map(m => {
+    const q = String(($('#medQuery') && $('#medQuery').value) || '').trim().toLowerCase();
+    const filter = state.medFilter || 'all';
+    const rows = MEDS_JP.filter(m => {
+      const lv = jp ? m.lv : 'warn';
+      if (filter !== 'all' && lv !== filter) return false;
+      if (q && (m.name + ' ' + m.sub + ' ' + m.body + ' ' + m.tag).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    const head = jp ? '' : '<div class="note warn mt-12">' + C.note + '</div>';
+    $('#medList').innerHTML = head + (rows.length ? rows.map(m => {
       const lv = jp ? m.lv : 'warn';
       const tag = jp ? m.tag : '🟡 확인 필요';
-      const body = jp ? m.body : '이 국가 기준은 아직 검증되지 않았습니다. 해당국 대사관·세관과 외교부 해외안전여행에서 성분명으로 확인하세요. 일본 기준을 그대로 적용하지 마세요.';
-      const checked = store.get('med-' + m.id) === '1';
+      const body = jp ? m.body : (INTL_NOTE[m.id] || C.note);
+      const key = jp ? 'med-' + m.id : 'med-' + country + '-' + m.id;
+      const checked = store.get(key) === '1';
       return '<article class="med' + (checked ? ' is-checked' : '') + '" data-med="' + m.id + '">' +
         '<div class="med-head"><span class="badge t-' + lv + '">' + tag + '</span><div><h3>' + m.name + (jp ? trustTag(m.trust) : '') + '</h3><div class="sub">' + m.sub + '</div></div>' +
-        '<label class="med-check"><input type="checkbox" data-medcheck="' + m.id + '"' + (checked ? ' checked' : '') + '>확인</label></div>' +
+        '<label class="med-check"><input type="checkbox" data-medcheck="' + m.id + '"' + (checked ? ' checked' : '') + ' aria-label="' + m.name + ' 확인">확인</label></div>' +
         '<p>' + body + '</p></article>';
-    }).join('');
+    }).join('') : '<p class="hint mt-12">검색·필터에 맞는 성분이 없습니다. 전체로 돌아가세요.</p>');
+    const ph = document.querySelector('#medCard .print-head p');
+    if (ph) ph.textContent = C.label + ' 기준 · 출력일 ' + todayIso() + ' · 파워J 여행 콘솔 v0.3 · 약사 상담 보조용';
     updateMed();
   }
   function updateMed() {
@@ -3735,13 +4497,254 @@
   }
 
   /* =====================================================================
+     TAB 6 — 돌발 재편 · 무료 취소 데드라인 (B9)
+     ===================================================================== */
+  function applyB9Preset(key, silent) {
+    const p = B9_PRESETS[key] || B9_PRESETS.DELAY60;
+    state.disrupt = B9_PRESETS[key] ? key : 'DELAY60';
+    chipsSelect('#b9Presets', 'b9', state.disrupt);
+    const set = (id, v) => { const el = $('#' + id); if (el) { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; } };
+    set('b9At', p.at); set('b9Delay', p.delay); set('b9Energy', p.energy); set('b9Move', p.move);
+    saveState();
+    if (!silent) { savePanelFields('disrupt'); scheduleRender('disrupt'); toast(p.label + ' 기준으로 다시 계산했습니다'); }
+  }
+
+  function b9Inputs() {
+    return {
+      at: toMin($('#b9At').value, 850),
+      delay: clamp(Math.round(num($('#b9Delay').value, 0)), 0, 720),
+      flight: toMin($('#b9Flight').value, 1410),
+      airLead: clamp(Math.round(num($('#b9AirLead').value, 180)), 30, 360),
+      airBuffer: clamp(Math.round(num($('#b9AirBuffer').value, 30)), 0, 180),
+      energy: clamp(Math.round(num($('#b9Energy').value, 70)), 0, 100),
+      move: clamp(Math.round(num($('#b9Move').value, 15)), 0, 120),
+      restPer: clamp(Math.round(num($('#b9RestPer').value, 6)), 0, 30),
+      reorder: $('#b9Reorder').checked,
+      avoidFee: $('#b9AvoidFee').checked
+    };
+  }
+  function b9Items() {
+    return dayData.items.slice().sort((a, b) => toMin(a.t, 0) - toMin(b.t, 0)).map((it, i) => ({
+      i: i, t: toMin(it.t, 0), title: it.title || '일정', place: it.place || '', note: it.note || '',
+      dur: clamp(Math.round(num(it.dur, 45)), 0, 600),
+      pri: clamp(Math.round(num(it.pri, 2)), 1, 3),
+      hot: !!it.hot
+    }));
+  }
+  /* 남은 일정 재배치. mode: keep(순서 유지) / compress(압축) / core(핵심만) */
+  function b9Plan(items, B, mode) {
+    const deadline = B.flight >= B.at ? B.flight - B.airLead - B.airBuffer : B.flight + 1440 - B.airLead - B.airBuffer;
+    const rest = B.energy < 50 ? Math.round((100 - B.energy) / 10) * B.restPer : 0;
+    let cursor = B.at + B.delay + rest;
+    const kept = [], dropped = [];
+    let feeRisk = 0;
+    items.forEach(it => {
+      if (it.t + it.dur <= B.at) return; /* 이미 끝난 일정은 대상이 아님 */
+      let dur = it.dur, pri = it.pri, gap = B.move;
+      if (mode === 'compress') { dur = Math.round(it.dur * 0.7); gap = Math.round(B.move * 0.7); }
+      if (mode === 'core' && pri < 3) { dropped.push(it); if (/예약|마감|픽업|출국/.test(it.note + it.title)) feeRisk += 1; return; }
+      if (mode === 'compress' && pri === 1 && it.t + it.dur > B.at + 30) { dropped.push(it); return; }
+      const start = cursor;
+      const end = start + dur;
+      if (end <= deadline) {
+        kept.push(Object.assign({}, it, { start: start, end: end }));
+        cursor = end + gap;
+      } else {
+        dropped.push(it);
+        if (/예약|마감|픽업|출국/.test(it.note + it.title)) feeRisk += 1;
+      }
+    });
+    const last = kept.length ? kept[kept.length - 1].end : B.at + B.delay;
+    const score = kept.reduce((a, k) => a + k.pri * 10, 0) - dropped.length * 4 - (B.avoidFee ? feeRisk * 12 : 0);
+    return {
+      mode: mode, kept: kept, dropped: dropped, end: last, rest: rest,
+      slack: deadline - last, deadline: deadline, feeRisk: feeRisk, score: score
+    };
+  }
+
+  let b9State = null;
+  function renderB9() {
+    const B = b9Inputs();
+    const items = b9Items();
+    const plans = [b9Plan(items, B, 'keep')];
+    if (B.reorder) { plans.push(b9Plan(items, B, 'compress')); plans.push(b9Plan(items, B, 'core')); }
+    plans.sort((a, b) => b.score - a.score);
+    const pick = plans[0];
+    b9State = { B: B, plans: plans, pick: pick };
+
+    const remain = Math.max(0, items.filter(it => it.t + it.dur > B.at).length);
+    const urgent = countStatus().filter(c => !c.over && c.ms <= 24 * HOUR).length;
+    const v = $('#b9Verdict');
+    const late = pick.slack < 30;
+    v.className = 'verdict ' + (pick.kept.length === 0 ? 'is-bad' : late ? 'is-warn' : 'is-good');
+    v.innerHTML = '<div class="v-eyebrow"><span class="tag">' + escapeHtml((B9_PRESETS[state.disrupt] || {}).label || '돌발') + '</span> 남은 일정 ' + remain + '개 · 데드라인 ' + clockAt(pick.deadline) + '</div>' +
+      '<h2>' + (pick.mode === 'keep' ? '순서를 유지하면 <span class="num">' + pick.kept.length + '개</span>까지 가능' : pick.mode === 'compress' ? '압축하면 <span class="num">' + pick.kept.length + '개</span>를 살립니다' : '핵심 <span class="num">' + pick.kept.length + '개</span>만 지킵니다') + '</h2>' +
+      '<p>' + (pick.dropped.length ? '버려야 하는 일정 <b>' + pick.dropped.length + '개</b>(' + pick.dropped.slice(0, 3).map(x => escapeHtml(x.title)).join(', ') + (pick.dropped.length > 3 ? ' 외' : '') + '). ' : '남은 일정을 모두 지킬 수 있습니다. ') +
+      '공항 데드라인 ' + clockAt(pick.deadline) + '까지 <b>' + dur(Math.max(0, pick.slack)) + '</b> 여유.' + (urgent ? ' 무료 취소 임박 <b>' + urgent + '건</b>을 먼저 처리하세요.' : '') + '</p>' +
+      '<div class="v-badges">' + badge('데드라인 ' + clockAt(pick.deadline), late ? 't-bad' : 't-accent') + badge(pick.kept.length + '개 유지', 't-good') + (pick.dropped.length ? badge(pick.dropped.length + '개 포기', 't-warn') : '') + (pick.rest ? badge('휴식 ' + dur(pick.rest), 't-info') : '') + '</div>' +
+      '<div class="v-foot"><span>돌발 <b>' + clockAt(B.at) + '</b></span><span>지연 <b>' + dur(B.delay) + '</b></span><span>출국편 <b>' + clockAt(B.flight) + '</b></span><span>이동+수속 <b>' + dur(B.airLead + B.airBuffer) + '</b></span></div>';
+
+    $('#b9Stats').innerHTML =
+      stat('공항 데드라인', clockAt(pick.deadline), '출국편 ' + dur(B.airLead + B.airBuffer) + ' 전', late) +
+      stat('지킬 수 있는 일정', pick.kept.length + ' / ' + remain, '선택한 안 기준', pick.kept.length >= remain) +
+      stat('남은 여유', dur(Math.max(0, pick.slack)), pick.slack < 0 ? '데드라인 초과' : '데드라인 대비', pick.slack >= 60) +
+      stat('무료 취소 임박', urgent + '건', '24시간 이내', urgent > 0);
+
+    $('#b9Break').innerHTML = pick.feeRisk
+      ? '<b>위약금 위험 ' + pick.feeRisk + '건</b> · 예약·마감이 걸린 일정을 버리는 안입니다. 무료 취소 마감을 먼저 확인하세요.'
+      : '<b>위약금 위험 없음</b> · 예약·마감 일정은 모두 살아 있습니다. 대신 이동 시간·체력 여유를 확인하세요.';
+
+    const labelOf = { keep: '순서 유지', compress: '압축', core: '핵심만' };
+    $('#b9Plans').innerHTML = plans.map((p, idx) => {
+      const isPick = p === pick;
+      return '<article class="replan' + (isPick ? ' is-pick' : '') + '">' +
+        '<h4>' + (idx === 0 ? '★ ' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">추천</span>' : '') + '</h4>' +
+        '<div class="big">' + p.kept.length + '개 <span style="font-size:10px;font-weight:700;color:var(--muted)">· 끝 ' + clockAt(p.end) + '</span></div>' +
+        '<div class="mini-bar" aria-hidden="true"><span style="width:' + (remain ? (p.kept.length / remain * 100) : 0) + '%"></span></div>' +
+        '<ul>' + p.kept.map(k => '<li class="kept">' + clockAt(k.start) + ' ' + escapeHtml(k.title) + '</li>').join('') +
+        p.dropped.map(d => '<li class="dropped">' + escapeHtml(d.title) + '</li>').join('') + '</ul>' +
+        '<p class="hint">여유 ' + dur(Math.max(0, p.slack)) + (p.rest ? ' · 휴식 ' + dur(p.rest) : '') + (p.feeRisk ? ' · 위약금 위험 ' + p.feeRisk : '') + '</p>' +
+        '<button class="btn btn-sm ' + (isPick ? 'btn-soft' : 'btn-ghost') + ' pick" type="button" data-b9mode="' + p.mode + '">' + (isPick ? '이 안으로 확정' : '이 안 보기') + '</button>' +
+        '</article>';
+    }).join('');
+    $$('#b9Plans [data-b9mode]').forEach(b => b.addEventListener('click', () => { state.b9Pick = b.dataset.b9mode; saveState(); toast(labelOf[b.dataset.b9mode] + ' 안을 골랐습니다'); }));
+
+    const next = items.filter(it => it.t + it.dur > B.at).sort((a, b) => a.t - b.t)[0];
+    const todo = [];
+    const urg = countStatus().filter(c => !c.over).sort((a, b) => a.ms - b.ms)[0];
+    if (urg && urg.ms <= 48 * HOUR) todo.push('<li><b>' + escapeHtml(urg.name) + '</b> 무료 취소 마감 ' + hmAt(urg.at) + ' — 남은 ' + fmtLeft(urg.ms) + '. 지금 취소/연장을 결정하세요.</li>');
+    if (next) todo.push('<li><b>' + clockAt(next.t) + ' ' + escapeHtml(next.title) + '</b> — 지금 위치에서 ' + (next.place ? escapeHtml(next.place) + '까지 ' : '') + '이동 ' + dur(B.move) + '.</li>');
+    todo.push('<li><b>' + clockAt(pick.deadline) + '</b>까지 공항 — 늦으면 리무진 대신 택시, 위탁 짐은 미리 부치세요.</li>');
+    if (B.energy < 50) todo.push('<li><b>체력 ' + B.energy + '%</b> — 20~30분 앉아 물·간식. 다음 일정 하나를 버리는 판단도 지금 하세요.</li>');
+    if (pick.dropped.length) todo.push('<li>포기할 일정: ' + pick.dropped.map(x => escapeHtml(x.title)).join(', ') + ' — 예약이면 지금 취소하세요.</li>');
+    $('#b9Now').innerHTML = '<ol class="doc-list">' + todo.join('') + '</ol>' +
+      '<p class="hint mt-8">링크·지도: 다음 일정 장소를 누르면 길찾기가 열립니다. ' + (next && next.place ? '<a href="' + mapDir(next.place + ' ' + ($('#dayCity').value || '')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(next.place) + ' 길찾기</a>' : '') + '</p>';
+
+    $('#b9Sum').textContent = '지연 ' + dur(B.delay) + ' · 이동 ' + B.move + '분';
+    $('#b9Assumptions').innerHTML = '<b>재편 가정:</b> 돌발 ' + clockAt(B.at) + ' · 지연 ' + dur(B.delay) + ' · 일정 사이 이동 ' + B.move + '분 · 공항 이동+수속 ' + dur(B.airLead) + ' + 여유 ' + dur(B.airBuffer) + '. ' +
+      '일정 소요·중요도는 ‘당일 카드’ 탭에서 정합니다(중요도 1 = 먼저 버림, 3 = 지킴). 압축안은 소요를 30% 줄이고 중요도 1을 버립니다. 이동·체력은 추정이며 현장 판단이 우선입니다.';
+    renderCounts();
+  }
+
+  /* ---------- 무료 취소 카운트다운 ---------- */
+  function countStatus() {
+    const now = Date.now();
+    return (state.counts || []).map((c, i) => {
+      const at = c.at ? new Date(c.at).getTime() : NaN;
+      const ms = Number.isFinite(at) ? at - now : null;
+      return { i: i, name: c.name || '예약', at: Number.isFinite(at) ? at : null, fee: Math.max(0, Number(c.fee) || 0), ms: ms, over: ms != null && ms < 0 };
+    });
+  }
+  function fmtLeft(ms) {
+    if (ms == null) return '일시 미입력';
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    if (d > 0) return d + '일 ' + pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
+  }
+  function fmtShort(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return pad2(Math.floor((s % 86400) / 3600)) + ':' + pad2(Math.floor((s % 3600) / 60)) + ':' + pad2(s % 60);
+  }
+  /* 분 단위 시각 → HH:MM (기존 clock()을 그대로 쓴다) */
+  function clockAt(min) { return clock(min); }
+  /* 에폭 ms → 현지 HH:MM */
+  function hmAt(ms) {
+    const d = new Date(ms);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function renderCounts() {
+    const host = $('#b9Counts');
+    if (!host) return;
+    const list = state.counts || [];
+    host.innerHTML = list.length ? list.map((c, i) =>
+      '<div class="count-row" data-ci="' + i + '">' +
+        '<div class="count-head"><b>' + escapeHtml(c.name || '예약') + '</b><span class="badge t-muted" data-cbadge>' + (c.at ? '계산 중' : '일시 없음') + '</span></div>' +
+        '<div class="count-timer" data-ctimer aria-live="off">—</div>' +
+        '<div class="count-sub" data-csub>' + (c.at ? '마감 ' + c.at.replace('T', ' ') : '마감 일시를 넣어 주세요') + (c.fee ? ' · 위약금 ' + won(c.fee) : '') + '</div>' +
+        '<div class="count-edit">' +
+          '<label class="field">이름<input type="text" maxlength="30" value="' + escapeHtml(c.name || '') + '" data-cf="name" aria-label="' + (i + 1) + '번째 예약 이름" autocomplete="off"></label>' +
+          '<label class="field">위약금(원)<input type="number" min="0" step="10000" value="' + (c.fee || 0) + '" data-cf="fee" inputmode="numeric" aria-label="' + (i + 1) + '번째 위약금"></label>' +
+          '<label class="field" style="grid-column:1/-1">무료 취소 마감 (현지 시각)<input type="datetime-local" value="' + escapeHtml(c.at || '') + '" data-cf="at" aria-label="' + (i + 1) + '번째 무료 취소 마감"></label>' +
+          '<button class="btn btn-sm btn-danger" type="button" data-cdel="' + i + '">삭제</button>' +
+        '</div>' +
+      '</div>').join('') : '<p class="hint">예약이 없으면 ‘+ 예약 추가’로 숙소·투어·렌터카의 무료 취소 마감을 넣으세요.</p>';
+    const st = countStatus();
+    $('#b9CountBadge').textContent = st.length + '건';
+    tickCounts();
+  }
+  function tickCounts() {
+    const st = countStatus();
+    st.forEach(c => {
+      const row = $('#b9Counts .count-row[data-ci="' + c.i + '"]');
+      if (!row) return;
+      const timer = $('[data-ctimer]', row), badgeEl = $('[data-cbadge]', row);
+      let cls = 'count-row', text, bcls, btext;
+      if (c.at == null) { text = '일시 미입력'; bcls = 't-muted'; btext = '미입력'; }
+      else if (c.over) { text = '마감 지남 · 위약금 ' + won(c.fee); bcls = 't-bad'; btext = '마감'; cls += ' is-over'; }
+      else if (c.ms <= 6 * HOUR) { text = fmtShort(c.ms); bcls = 't-bad'; btext = '6시간 이내'; cls += ' is-urgent'; }
+      else if (c.ms <= 24 * HOUR) { text = fmtShort(c.ms); bcls = 't-warn'; btext = '24시간 이내'; cls += ' is-soon'; }
+      else if (c.ms <= 72 * HOUR) { text = 'D-' + Math.ceil(c.ms / DAY) + ' · ' + fmtShort(c.ms); bcls = 't-warn'; btext = '3일 이내'; cls += ' is-soon'; }
+      else { text = 'D-' + Math.ceil(c.ms / DAY) + ' · ' + fmtShort(c.ms); bcls = 't-good'; btext = '여유'; }
+      timer.textContent = text;
+      if (badgeEl) { badgeEl.className = 'badge ' + bcls; badgeEl.textContent = btext; }
+      if (row.className !== cls) row.className = cls;
+    });
+  }
+  function addCount() {
+    state.counts = (state.counts || []).concat([{ name: '숙소 무료 취소', at: '', fee: 0 }]);
+    saveState();
+    renderCounts();
+    const rows = $$('#b9Counts .count-row');
+    const inp = rows.length && $('input[data-cf="name"]', rows[rows.length - 1]);
+    if (inp) { inp.focus(); inp.select(); }
+    scheduleRender('disrupt');
+  }
+  function b9Ics() {
+    const st = countStatus().filter(c => c.at != null);
+    if (!st.length) { toast('무료 취소 마감 일시를 먼저 넣어 주세요', 'bad'); return; }
+    const stamp = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PowerJ Travel Console//KO', 'CALSCALE:GREGORIAN'];
+    st.forEach(c => {
+      lines.push('BEGIN:VEVENT', 'UID:pjtc-' + c.at + '-' + c.i + '@travel-console', 'DTSTAMP:' + stamp(Date.now()),
+        'DTSTART:' + stamp(c.at - 30 * MIN), 'DTEND:' + stamp(c.at),
+        'SUMMARY:' + (c.name + ' 무료 취소 마감'),
+        'DESCRIPTION:30분 전 알림. 위약금 ' + won(c.fee) + '. 파워J 여행 콘솔', 'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    const text = lines.join('\r\n');
+    try {
+      const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'pjtc-cancel-deadlines.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('캘린더 파일을 만들었습니다 (마감 30분 전 알림)');
+    } catch (e) { copyText(text); }
+  }
+
+  /* =====================================================================
      입력 저장 · 공유 · 초기화
      ===================================================================== */
   const NO_PERSIST = { pHelpText: 1 };
+  const fieldCache = {};
   function panelFields(name) {
+    if (fieldCache[name]) return fieldCache[name];
     const p = PANELS[name];
     if (!p) return [];
-    return $$('input[id], select[id]', p).filter(el => !NO_PERSIST[el.id] && !el.closest('.it-list') && !el.dataset.check && !el.dataset.medcheck);
+    const list = $$('input[id], select[id]', p).filter(el => !NO_PERSIST[el.id] && !el.closest('.it-list') && !el.dataset.check && !el.dataset.medcheck);
+    fieldCache[name] = list;
+    return list;
+  }
+  let panelSaveTimer = 0;
+  function savePanelFieldsLater(name) {
+    clearTimeout(panelSaveTimer);
+    panelSaveTimer = setTimeout(() => savePanelFields(name), 250);
+  }
+  let stateSaveTimer = 0;
+  function debouncedSaveState() {
+    clearTimeout(stateSaveTimer);
+    stateSaveTimer = setTimeout(saveState, 250);
   }
   function fieldVal(el) { return el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value; }
   function setFieldVal(el, v) {
@@ -3760,7 +4763,7 @@
     if (!o || typeof o !== 'object') return;
     panelFields(name).forEach(el => { if (Object.prototype.hasOwnProperty.call(o, el.id)) setFieldVal(el, o[el.id]); });
   }
-  const PRESET_KEY = { flight: 'flight', layover: 'layover', stay: 'stay' };
+  const PRESET_KEY = { flight: 'flight', layover: 'layover', stay: 'stay', disrupt: 'disrupt' };
   function shareLink(name) {
     const o = { _p: PRESET_KEY[name] ? state[PRESET_KEY[name]] : undefined };
     panelFields(name).forEach(el => { o[el.id] = fieldVal(el); });
@@ -3774,6 +4777,7 @@
       if (name === 'flight' && FLIGHT[o._p]) setFlightPreset(o._p, true);
       if (name === 'layover' && LAYOVER[o._p]) setLayoverPreset(o._p, true);
       if (name === 'stay' && STAY[o._p]) setStayPreset(o._p, true);
+      if (name === 'disrupt' && B9_PRESETS[o._p]) applyB9Preset(o._p, true);
       if (name === 'sun' && ['shade', 'view', 'any'].indexOf(o._pref) >= 0) setSeatPref(o._pref);
       panelFields(name).forEach(el => { if (Object.prototype.hasOwnProperty.call(o, el.id)) setFieldVal(el, o[el.id]); });
       savePanelFields(name);
@@ -3801,6 +4805,7 @@
     if (name === 'layover') { setLayoverPreset('DOH'); $$('#pouchCard [data-check]').forEach(b => { b.checked = false; store.del(b.dataset.check); }); updatePouch(); }
     if (name === 'sun') { setSeatPref('shade'); $('#seatLayout').value = '343'; $('#sunDate').value = '2026-12-04'; applySunPreset('CDG'); }
     if (name === 'stay') { $('#stTv').value = 25000; $('#stBf').value = 8000; $('#stLug').value = 15; setStayPreset('TYO'); }
+    if (name === 'disrupt') { state.counts = []; saveState(); renderCounts(); applyB9Preset('DELAY60'); }
     if (name === 'day') {
       store.del('day'); MEDS_JP.forEach(m => store.del('med-' + m.id));
       $('#dayDate').value = '2026-12-06'; $('#dayCity').value = DAY_DEFAULT.city; $('#dayPrep').value = DAY_DEFAULT.prep;
@@ -3811,7 +4816,7 @@
   }
 
   /* ---------- 렌더 스케줄러 (입력마다 1프레임 1회) ---------- */
-  const RENDER = { flight: renderFlight, layover: renderLayover, sun: renderSun, stay: renderStay, day: renderDay };
+  const RENDER = { flight: renderFlight, layover: renderLayover, sun: renderSun, stay: renderStay, day: renderDay, disrupt: renderB9 };
   const pending = new Set();
   let rafId = 0;
   function scheduleRender(name) {
@@ -3867,7 +4872,12 @@
       const cleaned = t.value.replace(/[^\d.\-/]/g, '').slice(0, 10);
       if (cleaned !== t.value) t.value = cleaned;
     }
-    if (t.id === 'pHelpText') { helpDirty = true; return; }
+    if (t.id === 'pHelpText') {
+      helpDirty = true;
+      const d = parseDateStr($('#dayDate').value);
+      store.set('phelp-' + (d ? d.iso : 'x'), String(t.value).slice(0, 300));
+      return;
+    }
     if (t.matches('[data-won]')) updateEchoes(t.parentElement);
     const row = t.closest('.it-row');
     if (row) {
@@ -3894,14 +4904,15 @@
       saveDay(); scheduleRender('day');
       return;
     }
+    if (t.dataset.cf) return; /* 예약 카운트다운 입력은 자체 핸들러가 처리(포커스 유지) */
     if (t.dataset.check || t.dataset.medcheck) return;
     const panel = t.closest('.panel');
     if (!panel) return;
     const name = panel.id.replace('panel-', '');
     if (t.id === 'sunOrigin' || t.id === 'sunDest' || t.id === 'sunTime' || t.id === 'useCustom') markSunPreset();
     if (t.id === 'medCountry') { renderMeds(); }
-    savePanelFields(name);
-    if (name === 'day' && t.id === 'pNow') { renderDay(); return; }
+    if (t.id === 'medQuery') { renderMeds(); }
+    savePanelFieldsLater(name);
     scheduleRender(name);
   }
 
@@ -3921,13 +4932,51 @@
       TABS[next].focus();
     });
 
-    $$('#airportChips .chip').forEach(c => c.addEventListener('click', () => setFlightPreset(c.dataset.airport)));
-    $$('#layoverChips .chip').forEach(c => c.addEventListener('click', () => setLayoverPreset(c.dataset.layover)));
-    $$('#sunPresets .chip').forEach(c => c.addEventListener('click', () => applySunPreset(c.dataset.sunpreset)));
-    $$('#stayChips .chip').forEach(c => c.addEventListener('click', () => setStayPreset(c.dataset.stay)));
     $$('[data-step]').forEach(b => b.addEventListener('click', () => stepValue(b.dataset.step, Number(b.dataset.dir))));
     $$('[data-share]').forEach(b => b.addEventListener('click', () => shareTab(b.dataset.share)));
     $$('[data-reset]').forEach(b => b.addEventListener('click', () => resetTab(b.dataset.reset)));
+
+    /* B9 — 예약 카운트다운 */
+    $('#b9AddCount').addEventListener('click', addCount);
+    $('#b9Ics').addEventListener('click', b9Ics);
+    $('#b9Counts').addEventListener('click', e => {
+      const b = e.target.closest('[data-cdel]');
+      if (!b) return;
+      const i = Number(b.dataset.cdel);
+      const removed = (state.counts || [])[i];
+      state.counts.splice(i, 1);
+      saveState(); renderCounts(); scheduleRender('disrupt');
+      toast('‘' + ((removed && removed.name) || '예약') + '’ 삭제');
+    });
+    $('#b9Counts').addEventListener('input', e => {
+      const f = e.target.closest('[data-cf]');
+      if (!f) return;
+      const row = f.closest('.count-row');
+      const i = Number(row.dataset.ci);
+      if (!state.counts[i]) return;
+      state.counts[i][f.dataset.cf] = f.dataset.cf === 'fee' ? Math.max(0, Number(f.value) || 0) : f.value;
+      debouncedSaveState();
+      tickCounts();
+    });
+    $('#b9Counts').addEventListener('change', e => {
+      const f = e.target.closest('[data-cf]');
+      if (!f) return;
+      saveState(); renderCounts(); scheduleRender('disrupt');
+    });
+    /* 약 성분 필터·검색 */
+    if ($('#medFilter')) {
+      $('#medFilter').addEventListener('click', e => {
+        const b = e.target.closest('button[data-medfilter]');
+        if (!b) return;
+        state.medFilter = b.dataset.medfilter;
+        saveState();
+        $$('#medFilter .chip').forEach(c => {
+          const on = c.dataset.medfilter === state.medFilter;
+          c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderMeds();
+      });
+    }
 
     $('#seatPref').addEventListener('click', e => {
       const b = e.target.closest('button[data-pref]');
@@ -3963,7 +5012,8 @@
     $('#medList').addEventListener('change', e => {
       const box = e.target.closest('[data-medcheck]');
       if (!box) return;
-      const key = 'med-' + box.dataset.medcheck;
+      const country = $('#medCountry').value;
+      const key = country === 'JP' ? 'med-' + box.dataset.medcheck : 'med-' + country + '-' + box.dataset.medcheck;
       if (box.checked) store.set(key, '1'); else store.del(key);
       updateMed();
     });
@@ -3978,17 +5028,36 @@
       if (inp) { inp.focus(); inp.select(); }
     });
     $('#itList').addEventListener('click', e => {
-      const b = e.target.closest('button[data-act="del"]');
+      const b = e.target.closest('button[data-act]');
       if (!b) return;
-      const i = Number(b.closest('.it-row').dataset.i);
-      const removed = dayData.items.splice(i, 1)[0];
+      const row = b.closest('.it-row');
+      const i = Number(row.dataset.i);
+      const act = b.dataset.act;
+      if (act === 'del') {
+        const removed = dayData.items.splice(i, 1)[0];
+        saveDay(); renderItemEditor(); scheduleRender('day');
+        toast('‘' + (removed ? removed.title : '일정') + '’ 삭제');
+        return;
+      }
+      const j = act === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= dayData.items.length) { toast('더 움직일 수 없습니다'); return; }
+      const tmp = dayData.items[i];
+      dayData.items[i] = dayData.items[j];
+      dayData.items[j] = tmp;
       saveDay(); renderItemEditor(); scheduleRender('day');
-      toast('‘' + (removed ? removed.title : '일정') + '’ 삭제');
+      toast('일정 순서를 바꿨습니다');
+    });
+    $('#dayExport').addEventListener('click', () => {
+      const d = parseDateStr($('#dayDate').value);
+      const head = '[' + (d ? d.mo + '.' + d.d : '날짜 미정') + ' ' + ($('#dayCity').value || '여행지') + ' 일정]';
+      const lines = dayData.items.map(i => i.t + ' ' + i.title + (i.place ? ' @' + i.place : '') + (i.note ? ' (' + i.note + ')' : '')).join('\n');
+      copyText(head + '\n' + lines + '\n준비: ' + ($('#dayPrep').value || '—'));
     });
 
     $('#pHelpBtn').addEventListener('click', () => setPHelp($('#pHelpBox').hidden));
     $('#pHelpClose').addEventListener('click', () => setPHelp(false));
     $('#pCopyBtn').addEventListener('click', () => copyText($('#pHelpText').value, $('#pCopyBtn')));
+    if ($('#pHelpReset')) $('#pHelpReset').addEventListener('click', () => { helpDirty = false; store.del('phelp-' + (parseDateStr($('#dayDate').value) || { iso: 'x' }).iso); const p = pOnly || { date: parseDateStr($('#dayDate').value), city: $('#dayCity').value, prep: $('#dayPrep').value, pick: $('#pickTime').value, items: dayData.items }; renderP(p, !!pOnly); toast('문구를 다시 만들었습니다'); });
     $('#pLinkBtn').addEventListener('click', async () => {
       const url = makePLink();
       if (navigator.share) {
@@ -3998,25 +5067,72 @@
       if (ok) copyText(url);
     });
     $('#printBtn').addEventListener('click', () => { setDayView('j'); window.print(); });
+    $('#dataExportBtn').addEventListener('click', async () => {
+      const dump = {};
+      store.keys().forEach(k => { dump[k] = store.get(k); });
+      const text = JSON.stringify(dump);
+      const ok = await openSheet({ title: '저장 데이터 내보내기', body: '이 기기에 저장된 값입니다. 복사해 두면 다른 기기·브라우저에서 가져올 수 있습니다. 서버에는 아무것도 보내지 않습니다.', text: text, ok: '복사', cancel: '닫기' });
+      if (ok) copyText(text);
+    });
+    $('#dataImportBtn').addEventListener('click', async () => {
+      const ok = await openSheet({ title: '저장 데이터 가져오기', body: '내보낸 JSON을 붙여넣고 ‘가져오기’를 누르세요. 기존 값 위에 덮어씁니다.', text: '', editable: true, ok: '가져오기', cancel: '취소' });
+      if (!ok) return;
+      const raw = $('#sheetText').value;
+      try {
+        const o = JSON.parse(raw);
+        let n = 0;
+        Object.keys(o).slice(0, 200).forEach(k => {
+          if (typeof o[k] === 'string' && k.length <= 40) { store.set(k, o[k].slice(0, 20000)); n++; }
+        });
+        toast(n + '개 값을 가져왔습니다');
+        setTimeout(() => location.reload(), 600);
+      } catch (e) { toast('JSON을 읽지 못했습니다', 'bad'); }
+    });
+    $('#keysBtn').addEventListener('click', () => openSheet({ title: '키보드 단축키', body: '1–6 탭 이동 · ←/→ 탭 이동 · Esc 창 닫기 · Tab 포커스 이동. 입력 중에는 숫자가 값으로 들어갑니다.', ok: '닫기', single: true }));
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+      if (/^[1-6]$/.test(e.key)) {
+        const t = TABS[Number(e.key) - 1];
+        if (t) { activateTab(t.dataset.tab, true); t.focus(); }
+      }
+    });
 
     $('#sheetOk').addEventListener('click', () => closeSheet(true));
     $('#sheetCancel').addEventListener('click', () => closeSheet(false));
     $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(false); });
+    document.addEventListener('keydown', trapSheetFocus);
 
     document.addEventListener('input', onInput);
     document.addEventListener('change', onInput);
     document.addEventListener('focusout', e => {
       const t = e.target;
       if (!t || !t.classList) return;
+      if (t.type === 'number') {
+        const min = t.min === '' ? -Infinity : Number(t.min);
+        const max = t.max === '' ? Infinity : Number(t.max);
+        const v = Number(t.value);
+        if (t.value !== '' && Number.isFinite(v) && (v < min || v > max)) {
+          t.value = String(clamp(v, min, max));
+          t.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
       if (t.classList.contains('time-input')) { normalizeTimeInput(t); onInput({ target: t, type: 'focusout' }); }
       else if (t.classList.contains('date-input')) { normalizeDateInput(t); onInput({ target: t, type: 'focusout' }); }
     });
     window.addEventListener('hashchange', () => routeHash(false));
+    /* P 카드는 30초, 무료 취소 카운트다운은 1초마다. 화면이 꺼져 있으면 건너뛴다. */
     setInterval(() => {
+      if (document.hidden) return;
       if (pOnly) renderP(pOnly, true);
       else if (!PANELS.day.hidden && state.dayView === 'p') renderDay();
     }, 30000);
+    setInterval(() => {
+      if (document.hidden || PANELS.disrupt.hidden) return;
+      tickCounts();
+    }, 1000);
   }
 
   function routeHash(initial) {
@@ -4026,7 +5142,7 @@
       if (P) { enterPOnly(P); return; }
       toast('링크가 손상되어 열 수 없습니다', 'bad');
     }
-    const m = /^#(flight|layover|sun|stay|day)(?:\?s=([A-Za-z0-9_-]{2,8000}))?$/.exec(h);
+    const m = /^#(flight|layover|sun|stay|day|disrupt)(?:\?s=([A-Za-z0-9_-]{2,8000}))?$/.exec(h);
     if (m) {
       if (m[2]) {
         if (applyShared(m[1], m[2])) { toast('공유된 입력값을 불러왔습니다'); updateEchoes(document); }
@@ -4044,6 +5160,11 @@
   function init() {
     state.theme = applyTheme(state.theme);
     fillAirportSelects();
+    renderAirportChips();
+    renderLayoverChips();
+    renderSunChips();
+    renderStayChips();
+    renderB9Chips();
     loadDay();
     renderWeekdayChips();
     bind();
@@ -4057,11 +5178,19 @@
     markSunPreset();
     setStayPreset(STAY[state.stay] ? state.stay : 'TYO', true);
     restorePanelFields('stay');
+    applyB9Preset(B9_PRESETS[state.disrupt] ? state.disrupt : 'DELAY60', true);
+    restorePanelFields('disrupt');
+    /* 국가·체크 상태를 먼저 복원한 뒤 약 목록을 그린다(v0.2는 순서가 반대였다) */
     restorePanelFields('day');
     $$('#pouchCard [data-check]').forEach(box => { box.checked = store.get(box.dataset.check) === '1'; });
     setPouch(!!state.pouch);
     renderItemEditor();
     renderMeds();
+    $$('#medFilter .chip').forEach(c => {
+      const on = c.dataset.medfilter === (state.medFilter || 'all');
+      c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderCounts();
     setDayView(state.dayView);
     setPHelp(false);
     updateEchoes(document);
@@ -4071,9 +5200,11 @@
 
   /* 테스트·디버그용 읽기 전용 훅 */
   window.PJTC = Object.freeze({
-    version: '0.2',
+    version: '0.3',
     calcFlight: k => calcFlight(k), calcLayover, calcVia, calcSun, calcStay: k => calcStay(k),
-    offsetAt, localToUtc, toDuration, activeMinutes, AIRPORTS, readPLink, makePLink: () => makePLink()
+    calcB9: () => renderB9(), b9Inputs, b9Items, b9Plan, countStatus, fmtLeft,
+    offsetAt, localToUtc, toDuration, toMin, activeMinutes, AIRPORTS, FLIGHT, LAYOVER,
+    readPLink, makePLink: () => makePLink()
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

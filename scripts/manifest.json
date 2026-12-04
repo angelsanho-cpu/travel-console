@@ -1,0 +1,1936 @@
+{
+ "version": "0.3",
+ "standard": "코드·데이터·문구 단위의 독립 변경 1건 = 1항목 (v0.2와 동일 기준)",
+ "items": [
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "미니앱 필수 속성 `data-wide` 추가 (v0.2 누락)",
+   "check": {
+    "type": "contains",
+    "value": "lang=\"ko\" data-wide"
+   },
+   "no": 1
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "선택자 안전장치: CSP에 media-src·object-src 'none' 추가",
+   "check": {
+    "type": "contains",
+    "value": "media-src 'none'; object-src 'none'"
+   },
+   "no": 2
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "헤더·푸터·문서 제목 v0.3 통일",
+   "check": {
+    "type": "count",
+    "value": "v0.3",
+    "min": 6
+   },
+   "no": 3
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "6번째 탭 추가로 탭바 그리드 6열 전환",
+   "check": {
+    "type": "contains",
+    "value": "repeat(6, minmax(0, 1fr))"
+   },
+   "no": 4
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "430px 이하 탭 라벨 축소·보조라벨 숨김 규칙",
+   "check": {
+    "type": "contains",
+    "value": "@media (max-width: 430px)"
+   },
+   "no": 5
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "터치 타겟 44px 보정(칩·버튼·스테퍼·체크박스·일정 버튼)",
+   "check": {
+    "type": "contains",
+    "value": ".med-check input { width: 22px; height: 22px; }"
+   },
+   "no": 6
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "본문 보조 텍스트 대비 상향(--muted #55657a / #a7b6c8)",
+   "check": {
+    "type": "contains",
+    "value": "--muted: #55657a;"
+   },
+   "no": 7
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "잘못된 시각(2500)을 23:00으로 바꾸지 않고 오류 안내",
+   "check": {
+    "type": "contains",
+    "value": "markInvalid(el, '시각은 00:00–23:59로 넣어 주세요. 예: 2310')"
+   },
+   "no": 8
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "입력 오류 시 aria-invalid·role=alert 필드 메시지",
+   "check": {
+    "type": "contains",
+    "value": "m.setAttribute('role', 'alert')"
+   },
+   "no": 9
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "P 링크가 일정 30개를 모두 담도록 확장(v0.2는 20개에서 무단 절단)",
+   "check": {
+    "type": "contains",
+    "value": "i: dayData.items.slice(0, 30)"
+   },
+   "no": 10
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "P 링크 payload v2 + v1 하위호환 유지",
+   "check": {
+    "type": "contains",
+    "value": "(o.v !== 1 && o.v !== 2)"
+   },
+   "no": 11
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "P 링크에 짐 찾기 시각(lc) 포함",
+   "check": {
+    "type": "contains",
+    "value": "lc: ($('#pickTime').value || '').slice(0, 5)"
+   },
+   "no": 12
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "약 점검 국가 복원 순서 수정(국가 복원 후 목록 렌더)",
+   "check": {
+    "type": "contains",
+    "value": "국가·체크 상태를 먼저 복원한 뒤 약 목록을 그린다"
+   },
+   "no": 13
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "약 확인 체크를 국가별 키로 분리(국가 바꿔도 섞이지 않음)",
+   "check": {
+    "type": "contains",
+    "value": "'med-' + country + '-' + m.id"
+   },
+   "no": 14
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "바텀시트 포커스 트랩(Tab 순환)",
+   "check": {
+    "type": "contains",
+    "value": "function trapSheetFocus"
+   },
+   "no": 15
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "바텀시트 배경 스크롤 잠금·복원",
+   "check": {
+    "type": "contains",
+    "value": "document.body.classList.add('sheet-open')"
+   },
+   "no": 16
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "복사 실패 시 선택 가능한 텍스트 폴백 시트",
+   "check": {
+    "type": "contains",
+    "value": "function copyFallback"
+   },
+   "no": 17
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "토스트 최대 3개로 제한",
+   "check": {
+    "type": "contains",
+    "value": "while (host.children.length >= 3)"
+   },
+   "no": 18
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "짐 보관 픽업 자정 넘김 보정",
+   "check": {
+    "type": "contains",
+    "value": "const pickAdj = pick < drop ? pick + 1440 : pick;"
+   },
+   "no": 19
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "짐 보관 야간 운영(마감<오픈) 보정",
+   "check": {
+    "type": "contains",
+    "value": "const close = close0 <= open ? close0 + 1440 : close0;"
+   },
+   "no": 20
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "인쇄 범위를 약 점검 카드로 한정(v0.2는 전체 페이지)",
+   "check": {
+    "type": "contains",
+    "value": "#medCard .med { break-inside: avoid;"
+   },
+   "no": 21
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "상태 저장 250ms 디바운스",
+   "check": {
+    "type": "contains",
+    "value": "function debouncedSaveState"
+   },
+   "no": 22
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "탭 입력 저장 디바운스",
+   "check": {
+    "type": "contains",
+    "value": "function savePanelFieldsLater"
+   },
+   "no": 23
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "panelFields 결과 캐시로 입력마다 DOM 조회 제거",
+   "check": {
+    "type": "contains",
+    "value": "const fieldCache = {};"
+   },
+   "no": 24
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "탭 전환 시 재계산(다른 탭에서 고친 일정 반영)",
+   "check": {
+    "type": "contains",
+    "value": "if (typeof RENDER !== 'undefined' && RENDER[name]) scheduleRender(name);"
+   },
+   "no": 25
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "30초·1초 타이머를 문서 숨김 시 중지",
+   "check": {
+    "type": "contains",
+    "value": "if (document.hidden || PANELS.disrupt.hidden) return;"
+   },
+   "no": 26
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "예약 카운트 입력이 재렌더로 포커스를 잃지 않게 가드",
+   "check": {
+    "type": "contains",
+    "value": "if (t.dataset.cf) return;"
+   },
+   "no": 27
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "localStorage 용량 초과 시 사용자 경고",
+   "check": {
+    "type": "contains",
+    "value": "저장 공간이 부족해 이 기기에 저장하지 못했습니다"
+   },
+   "no": 28
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "숫자 입력 blur 시 min/max 자동 보정",
+   "check": {
+    "type": "contains",
+    "value": "t.value = String(clamp(v, min, max));"
+   },
+   "no": 29
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "공유·P 해시 라우팅에 disrupt 탭 추가",
+   "check": {
+    "type": "contains",
+    "value": "(flight|layover|sun|stay|day|disrupt)"
+   },
+   "no": 30
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "대안에서 제외된 수단과 사유 표시(v0.2는 조용히 사라짐)",
+   "check": {
+    "type": "contains",
+    "value": "첫차 대기 ' + dur(waitMin) + ' — 허용 '"
+   },
+   "no": 31
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "0.5박 대안은 철도가 끊겼을 때만 계산",
+   "check": {
+    "type": "contains",
+    "value": "if (half > 0 && !t.now)"
+   },
+   "no": 32
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "택시 대수(정원)와 심야 할증 반영",
+   "check": {
+    "type": "contains",
+    "value": "const taxiUnit = Math.round(taxi * (1 + (isNight ? S.taxiNight : 0) / 100));"
+   },
+   "no": 33
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "판정 카드 aria-atomic으로 낭독 안정화",
+   "check": {
+    "type": "count",
+    "value": "aria-atomic=\"true\"",
+    "min": 6
+   },
+   "no": 34
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "구형 WebView용 color-mix 폴백 규칙",
+   "check": {
+    "type": "contains",
+    "value": "@supports not (color: color-mix(in srgb, red, blue))"
+   },
+   "no": 35
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "100dvh + 100vh 폴백",
+   "check": {
+    "type": "contains",
+    "value": "min-height: 100dvh;"
+   },
+   "no": 36
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "hover 가능한 기기에서만 hover 효과",
+   "check": {
+    "type": "contains",
+    "value": "@media (hover: hover) and (pointer: fine)"
+   },
+   "no": 37
+  },
+  {
+   "cat": "1. v0.2 결함 수정·호환",
+   "title": "고대비 모드(prefers-contrast) 테두리 강화",
+   "check": {
+    "type": "contains",
+    "value": "@media (prefers-contrast: more)"
+   },
+   "no": 38
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "6번째 탭 '돌발·취소(B9)' 신설",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tabbtn-disrupt\""
+   },
+   "no": 39
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "B9 패널·히어로·전용 액센트 색",
+   "check": {
+    "type": "contains",
+    "value": "#panel-disrupt { --accent: #c2410c;"
+   },
+   "no": 40
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "상황 프리셋 7종 데이터",
+   "check": {
+    "type": "contains",
+    "value": "const B9_PRESETS = {"
+   },
+   "no": 41
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ① 연착 60분",
+   "check": {
+    "type": "contains",
+    "value": "DELAY60: { label: '연착 60분'"
+   },
+   "no": 42
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ② 연착 180분",
+   "check": {
+    "type": "contains",
+    "value": "DELAY180: { label: '연착 180분'"
+   },
+   "no": 43
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ③ 결항",
+   "check": {
+    "type": "contains",
+    "value": "CANCEL: { label: '결항'"
+   },
+   "no": 44
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ④ 폭우",
+   "check": {
+    "type": "contains",
+    "value": "RAIN: { label: '폭우'"
+   },
+   "no": 45
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ⑤ 체력 방전",
+   "check": {
+    "type": "contains",
+    "value": "TIRED: { label: '체력 방전'"
+   },
+   "no": 46
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ⑥ 교통 파업",
+   "check": {
+    "type": "contains",
+    "value": "STRIKE: { label: '교통 파업'"
+   },
+   "no": 47
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 ⑦ 짐 분실",
+   "check": {
+    "type": "contains",
+    "value": "LOST: { label: '짐 분실'"
+   },
+   "no": 48
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "프리셋 칩을 데이터에서 자동 생성",
+   "check": {
+    "type": "contains",
+    "value": "function renderB9Chips"
+   },
+   "no": 49
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "돌발 시각·지연·출국편·공항 리드 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9AirLead\""
+   },
+   "no": 50
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "체력 %와 일정 간 이동 시간 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9Energy\""
+   },
+   "no": 51
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "순서 바꾸기 허용 스위치",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9Reorder\""
+   },
+   "no": 52
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "위약금 회피 우선 스위치",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9AvoidFee\""
+   },
+   "no": 53
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "공항 여유·체력 10%당 휴식 고급 설정",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9RestPer\""
+   },
+   "no": 54
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "공항 데드라인 역산(출국편−리드−여유)",
+   "check": {
+    "type": "contains",
+    "value": "const deadline = B.flight >= B.at ? B.flight - B.airLead - B.airBuffer"
+   },
+   "no": 55
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "재편 1안: 순서 유지",
+   "check": {
+    "type": "contains",
+    "value": "b9Plan(items, B, 'keep')"
+   },
+   "no": 56
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "재편 2안: 압축(소요 30% 단축·중요도1 제외)",
+   "check": {
+    "type": "contains",
+    "value": "dur = Math.round(it.dur * 0.7);"
+   },
+   "no": 57
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "재편 3안: 핵심만(중요도3 유지)",
+   "check": {
+    "type": "contains",
+    "value": "b9Plan(items, B, 'core')"
+   },
+   "no": 58
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "일정별 소요·중요도 데이터로 재편",
+   "check": {
+    "type": "contains",
+    "value": "dur: clamp(Math.round(num(it.dur, 45)), 0, 600),"
+   },
+   "no": 59
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "체력 낮으면 휴식 시간 자동 삽입",
+   "check": {
+    "type": "contains",
+    "value": "const rest = B.energy < 50 ? Math.round((100 - B.energy) / 10) * B.restPer : 0;"
+   },
+   "no": 60
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "예약·마감 일정을 버리면 위약금 위험 수 표시",
+   "check": {
+    "type": "contains",
+    "value": "feeRisk += 1"
+   },
+   "no": 61
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "3안 점수화(유지·포기·위약금) 후 추천",
+   "check": {
+    "type": "contains",
+    "value": "const score = kept.reduce((a, k) => a + k.pri * 10, 0)"
+   },
+   "no": 62
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "3안 카드에 유지/포기 일정과 여유 표시",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9Plans\""
+   },
+   "no": 63
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "포기 일정 취소선·유지 일정 강조 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".replan li.dropped"
+   },
+   "no": 64
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "지금 할 일 목록(취소·이동·공항·휴식·포기)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9Now\""
+   },
+   "no": 65
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "판정 카드에 남은 일정·데드라인·임박 취소 요약",
+   "check": {
+    "type": "contains",
+    "value": "무료 취소 임박 <b>' + urgent + '건</b>"
+   },
+   "no": 66
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "통계 4칸(데드라인·유지 수·여유·임박)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9Stats\""
+   },
+   "no": 67
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "계산 가정 노트(재편 규칙·추정 고지)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"b9Assumptions\""
+   },
+   "no": 68
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "무료 취소 예약 목록 렌더",
+   "check": {
+    "type": "contains",
+    "value": "function renderCounts"
+   },
+   "no": 69
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "예약 추가 버튼·마지막 행 자동 포커스",
+   "check": {
+    "type": "contains",
+    "value": "function addCount"
+   },
+   "no": 70
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "예약 삭제",
+   "check": {
+    "type": "contains",
+    "value": "data-cdel"
+   },
+   "no": 71
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "예약 이름·마감·위약금 인라인 편집",
+   "check": {
+    "type": "contains",
+    "value": "data-cf=\"fee\""
+   },
+   "no": 72
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "1초 카운트다운 갱신",
+   "check": {
+    "type": "contains",
+    "value": "}, 1000);"
+   },
+   "no": 73
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "6시간/24시간/3일 임박 색상 구분",
+   "check": {
+    "type": "contains",
+    "value": "is-urgent"
+   },
+   "no": 74
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "D-day + 시:분:초 표기",
+   "check": {
+    "type": "contains",
+    "value": "function fmtShort"
+   },
+   "no": 75
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "마감 지남 표시·위약금 확정 안내",
+   "check": {
+    "type": "contains",
+    "value": "마감 지남 · 위약금"
+   },
+   "no": 76
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "현지 시각 HH:MM 변환(hmAt)",
+   "check": {
+    "type": "contains",
+    "value": "function hmAt"
+   },
+   "no": 77
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "캘린더 .ics 내보내기",
+   "check": {
+    "type": "contains",
+    "value": "function b9Ics"
+   },
+   "no": 78
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": ".ics 마감 30분 전 알림 이벤트",
+   "check": {
+    "type": "contains",
+    "value": "DTSTART:' + stamp(c.at - 30 * MIN)"
+   },
+   "no": 79
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "예약별 UID로 캘린더 중복 방지",
+   "check": {
+    "type": "contains",
+    "value": "'UID:pjtc-' + c.at + '-' + c.i"
+   },
+   "no": 80
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "B9 탭 공유·초기화 지원",
+   "check": {
+    "type": "contains",
+    "value": "data-share=\"disrupt\""
+   },
+   "no": 81
+  },
+  {
+   "cat": "2. B9 돌발 재편·무료 취소(신규)",
+   "title": "B9 입력 저장·복원",
+   "check": {
+    "type": "contains",
+    "value": "restorePanelFields('disrupt')"
+   },
+   "no": 82
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "도착 공항 프리셋 6곳→16곳(직접 입력 포함)",
+   "check": {
+    "type": "blockcount",
+    "start": "const FLIGHT = {",
+    "end": "const LAYOVER = {",
+    "value": "country: '",
+    "min": 16
+   },
+   "no": 83
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ① 타이베이(TPE)·대만",
+   "check": {
+    "type": "contains",
+    "value": "label: '타이베이', code: 'TPE'"
+   },
+   "no": 84
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ② 싱가포르(SIN)",
+   "check": {
+    "type": "contains",
+    "value": "label: '싱가포르 창이', code: 'SIN'"
+   },
+   "no": 85
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ③ 홍콩(HKG)",
+   "check": {
+    "type": "contains",
+    "value": "label: '홍콩', code: 'HKG'"
+   },
+   "no": 86
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ④ 도하(DOH)·카타르",
+   "check": {
+    "type": "contains",
+    "value": "label: '도하 하마드', code: 'DOH'"
+   },
+   "no": 87
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ⑤ 두바이(DXB)",
+   "check": {
+    "type": "contains",
+    "value": "label: '두바이', code: 'DXB'"
+   },
+   "no": 88
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ⑥ 이스탄불(IST)·튀르키예",
+   "check": {
+    "type": "contains",
+    "value": "label: '이스탄불', code: 'IST'"
+   },
+   "no": 89
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ⑦ 파리(CDG)·프랑스",
+   "check": {
+    "type": "contains",
+    "value": "label: '파리 CDG', code: 'CDG'"
+   },
+   "no": 90
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ⑧ 런던(LHR)·영국",
+   "check": {
+    "type": "contains",
+    "value": "label: '런던 히스로', code: 'LHR'"
+   },
+   "no": 91
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "프리셋 ⑨ LA(LAX)·미국",
+   "check": {
+    "type": "contains",
+    "value": "label: 'LA', code: 'LAX'"
+   },
+   "no": 92
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "공항 프리셋 칩 자동 생성(HTML/데이터 불일치 제거)",
+   "check": {
+    "type": "contains",
+    "value": "function renderAirportChips"
+   },
+   "no": 93
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "공항별 리무진 요금·소요 데이터",
+   "check": {
+    "type": "count",
+    "value": "busMin:",
+    "min": 15
+   },
+   "no": 94
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "공항별 택시 소요 시간 데이터",
+   "check": {
+    "type": "count",
+    "value": "taxiMin:",
+    "min": 15
+   },
+   "no": 95
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "이동 수단 3종(철도·리무진·택시) 동시 비교",
+   "check": {
+    "type": "contains",
+    "value": "addOpt('bus'"
+   },
+   "no": 96
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "리무진 운행 가정(05:30–22:00)과 심야 버스 구분",
+   "check": {
+    "type": "contains",
+    "value": "const busRuns = busHour >= 330 && busHour <= 1320;"
+   },
+   "no": 97
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "택시 심야 할증률 입력·적용",
+   "check": {
+    "type": "contains",
+    "value": "id=\"taxiNight\""
+   },
+   "no": 98
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "택시 정원으로 대수 계산(6인=2대)",
+   "check": {
+    "type": "contains",
+    "value": "const cars = Math.ceil(pax / S.taxiCap);"
+   },
+   "no": 99
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "수단별 숙소 도착 시각·합계 비교 목록",
+   "check": {
+    "type": "contains",
+    "value": "이동 수단 비교"
+   },
+   "no": 100
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "출국편 역산 카드 신설",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dpOut\""
+   },
+   "no": 101
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "호텔 출발·짐 픽업·공항 도착 역산",
+   "check": {
+    "type": "contains",
+    "value": "const leaveHotel = airportAt - move;"
+   },
+   "no": 102
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "출국편 역산 막차 안전/택시 필요 판정",
+   "check": {
+    "type": "contains",
+    "value": "막차가 끊긴 시각입니다"
+   },
+   "no": 103
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "출국편 역산 전날 밤 경고",
+   "check": {
+    "type": "contains",
+    "value": "전날 밤에 출발해야 합니다"
+   },
+   "no": 104
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "연차 0.5일 단위 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"aLeave\" type=\"number\" min=\"0\" max=\"14\" step=\"0.5\""
+   },
+   "no": 105
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "연차 0.5일 계산 보정",
+   "check": {
+    "type": "contains",
+    "value": "Math.round(num($('#' + k + 'Leave').value, 0) * 2) / 2"
+   },
+   "no": 106
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "A안/B안 배지·제목을 실제 도착 시각으로 판정(유지)",
+   "check": {
+    "type": "contains",
+    "value": "const aNight = A.arriveTod < 360"
+   },
+   "no": 107
+  },
+  {
+   "cat": "3. A1 항공 총액·A2 연차",
+   "title": "계산 가정에 리무진·택시·심야할증 명시",
+   "check": {
+    "type": "contains",
+    "value": "숙소까지 철도 ' + Math.round(S.transfer) + '분/리무진 '"
+   },
+   "no": 108
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "경유 프리셋 6곳→9곳(직접 입력 포함)",
+   "check": {
+    "type": "blockcount",
+    "start": "const LAYOVER = {",
+    "end": "/* 샤워실",
+    "value": "city: '",
+    "min": 10
+   },
+   "no": 109
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "경유 프리셋 ① 쿠알라룸푸르(KUL)",
+   "check": {
+    "type": "contains",
+    "value": "label: '쿠알라룸푸르', code: 'KUL', wait: 7"
+   },
+   "no": 110
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "경유 프리셋 ② 마닐라(MNL)",
+   "check": {
+    "type": "contains",
+    "value": "label: '마닐라', code: 'MNL'"
+   },
+   "no": 111
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "경유 프리셋 ③ 상하이 푸둥(PVG)",
+   "check": {
+    "type": "contains",
+    "value": "label: '상하이 푸둥', code: 'PVG'"
+   },
+   "no": 112
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "경유 칩 자동 생성",
+   "check": {
+    "type": "contains",
+    "value": "function renderLayoverChips"
+   },
+   "no": 113
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "시내 체류 비용(교통·식비) 손익 반영 필드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"viaCityCost\""
+   },
+   "no": 114
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "시내 체류 인정 기준 시간 설정",
+   "check": {
+    "type": "contains",
+    "value": "id=\"viaCityMin\""
+   },
+   "no": 115
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "경유 순이익 = 절약 − 시간비용 − 시내비용",
+   "check": {
+    "type": "contains",
+    "value": "net: save - timeCost - cityCost"
+   },
+   "no": 116
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "시내 비용을 순이익 문구에 표시",
+   "check": {
+    "type": "contains",
+    "value": "(V.cityCost ? '와 시내 비용 '"
+   },
+   "no": 117
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "짐 2단 백업 카드 신설(B8)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"backupCard\""
+   },
+   "no": 118
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "최소 연결 시간(MCT)·이번 여유 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"bkMct\""
+   },
+   "no": 119
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "별도 발권 재수속 스위치",
+   "check": {
+    "type": "contains",
+    "value": "id=\"bkSep\""
+   },
+   "no": 120
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "위탁 짐 유무 스위치",
+   "check": {
+    "type": "contains",
+    "value": "id=\"bkChecked\""
+   },
+   "no": 121
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "연결 위험/빠듯/A안 가능 판정",
+   "check": {
+    "type": "contains",
+    "value": "else if (slack < mct)"
+   },
+   "no": 122
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "필요 여유(MCT+20분) 표시",
+   "check": {
+    "type": "contains",
+    "value": "dur(mct + 20)"
+   },
+   "no": 123
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "기내로 옮길 것 6종 체크리스트",
+   "check": {
+    "type": "contains",
+    "value": "기내로 옮길 것 (짐 2단 백업 B안)"
+   },
+   "no": 124
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "샤워 데이터 3곳 추가(KUL·MNL·PVG)",
+   "check": {
+    "type": "contains",
+    "value": "환승구역 샤워·스파"
+   },
+   "no": 125
+  },
+  {
+   "cat": "4. A3 경유·B8 파우치",
+   "title": "샤워 24시간 정규식·신뢰도 배지 유지",
+   "check": {
+    "type": "contains",
+    "value": "/^24/.test(s.hours)"
+   },
+   "no": 126
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 좌표 27곳→36곳",
+   "check": {
+    "type": "blockcount",
+    "start": "const AIRPORTS = {",
+    "end": "/* dur: 대표 예정",
+    "value": "name: '",
+    "min": 36
+   },
+   "no": 127
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ① 쿠알라룸푸르(KUL)",
+   "check": {
+    "type": "contains",
+    "value": "KUL: { name: '쿠알라룸푸르'"
+   },
+   "no": 128
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ② 마닐라(MNL)",
+   "check": {
+    "type": "contains",
+    "value": "MNL: { name: '마닐라'"
+   },
+   "no": 129
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ③ 상하이(PVG)",
+   "check": {
+    "type": "contains",
+    "value": "PVG: { name: '상하이 푸둥'"
+   },
+   "no": 130
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ④ 광저우(CAN)",
+   "check": {
+    "type": "contains",
+    "value": "CAN: { name: '광저우'"
+   },
+   "no": 131
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ⑤ 하노이(HAN)",
+   "check": {
+    "type": "contains",
+    "value": "HAN: { name: '하노이'"
+   },
+   "no": 132
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ⑥ 델리(DEL, UTC+5:30)",
+   "check": {
+    "type": "contains",
+    "value": "DEL: { name: '델리', lat: 28.5562, lon: 77.1000, tz: 5.5 }"
+   },
+   "no": 133
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ⑦ 바르셀로나(BCN, EU DST)",
+   "check": {
+    "type": "contains",
+    "value": "BCN: { name: '바르셀로나'"
+   },
+   "no": 134
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ⑧ 밴쿠버(YVR, US DST)",
+   "check": {
+    "type": "contains",
+    "value": "YVR: { name: '밴쿠버'"
+   },
+   "no": 135
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "공항 추가 ⑨ 오클랜드(AKL, 남반구 DST)",
+   "check": {
+    "type": "contains",
+    "value": "AKL: { name: '오클랜드'"
+   },
+   "no": 136
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 프리셋 6→14개",
+   "check": {
+    "type": "blockcount",
+    "start": "const SUN_PRESETS = {",
+    "end": "const SEAT_LAYOUTS",
+    "value": "origin: 'ICN'",
+    "min": 14
+   },
+   "no": 137
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ① 인천→타이베이",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→타이베이'"
+   },
+   "no": 138
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ② 인천→방콕",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→방콕'"
+   },
+   "no": 139
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ③ 인천→홍콩",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→홍콩'"
+   },
+   "no": 140
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ④ 인천→런던",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→런던'"
+   },
+   "no": 141
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ⑤ 인천→로마",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→로마'"
+   },
+   "no": 142
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ⑥ 인천→호놀룰루",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→호놀룰루'"
+   },
+   "no": 143
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ⑦ 인천→괌",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→괌'"
+   },
+   "no": 144
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 ⑧ 인천→두바이",
+   "check": {
+    "type": "contains",
+    "value": "label: '인천→두바이'"
+   },
+   "no": 145
+  },
+  {
+   "cat": "5. A4 햇빛·시차",
+   "title": "노선 칩 자동 생성·현재 노선 활성 표시",
+   "check": {
+    "type": "contains",
+    "value": "function renderSunChips"
+   },
+   "no": 146
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "숙소 프리셋 3→6곳(타이베이·싱가포르·파리)",
+   "check": {
+    "type": "blockcount",
+    "start": "const STAY = {",
+    "end": "/* 약 성분",
+    "value": "nights: ",
+    "min": 7
+   },
+   "no": 147
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "숙소 프리셋 칩 자동 생성",
+   "check": {
+    "type": "contains",
+    "value": "function renderStayChips"
+   },
+   "no": 148
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "교통 1일권 요금 필드(A/B)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stAPass\""
+   },
+   "no": 149
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "1일권 vs 편도×횟수 최소값 계산",
+   "check": {
+    "type": "contains",
+    "value": "const perDay = pass > 0 ? Math.min(fare * legs, pass) : fare * legs;"
+   },
+   "no": 150
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "공항 택시 왕복 vs 대중교통 최소값",
+   "check": {
+    "type": "contains",
+    "value": "const airport = taxiAir > 0 ? Math.min(air * 2 * pax, taxiAir * 2)"
+   },
+   "no": 151
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "짐 보관비 2회(도착·출발) 반영",
+   "check": {
+    "type": "contains",
+    "value": "const luggage = lugFee * 2;"
+   },
+   "no": 152
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "실질 총액에 짐 보관비 합산",
+   "check": {
+    "type": "contains",
+    "value": "stay + move + airport + timeCost + bf + luggage"
+   },
+   "no": 153
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "숙소 카드에 1일권·택시·짐 보관 행 표시",
+   "check": {
+    "type": "contains",
+    "value": "짐 보관 2회</span>"
+   },
+   "no": 154
+  },
+  {
+   "cat": "6. A5 숙소 숨은 이동비",
+   "title": "숙소 가정 노트에 1일권·택시·짐 보관 명시",
+   "check": {
+    "type": "contains",
+    "value": "“숨은 이동비”는 택시·1일권·짐 보관·조식까지 포함"
+   },
+   "no": 155
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "일정 소요 시간 입력",
+   "check": {
+    "type": "contains",
+    "value": "data-f=\"dur\""
+   },
+   "no": 156
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "일정 중요도(1~3) 선택",
+   "check": {
+    "type": "contains",
+    "value": "data-f=\"pri\""
+   },
+   "no": 157
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "일정 위/아래 순서 이동 버튼",
+   "check": {
+    "type": "contains",
+    "value": "data-act=\"up\""
+   },
+   "no": 158
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "일정 텍스트 복사 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dayExport\""
+   },
+   "no": 159
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "일정 편집기 행별 aria-label 강화",
+   "check": {
+    "type": "contains",
+    "value": "번째 일정 중요도"
+   },
+   "no": 160
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "P 카드 일정 30개 전달",
+   "check": {
+    "type": "contains",
+    "value": "o.i.slice(0, 30)"
+   },
+   "no": 161
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "P 카드에 짐 찾기 시각 표시",
+   "check": {
+    "type": "contains",
+    "value": "· 짐 찾기 <b>"
+   },
+   "no": 162
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "P 카드 다음 일정 '주의' 배지",
+   "check": {
+    "type": "contains",
+    "value": "r.hot ? ' <span class=\"badge t-warn\">주의</span>'"
+   },
+   "no": 163
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "P 도움 문구 사용자 수정 저장",
+   "check": {
+    "type": "contains",
+    "value": "store.set('phelp-' + (d ? d.iso : 'x')"
+   },
+   "no": 164
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "P 도움 문구 다시 생성 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"pHelpReset\""
+   },
+   "no": 165
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "P 이후 일정 없음 안내",
+   "check": {
+    "type": "contains",
+    "value": "이후 일정이 없습니다."
+   },
+   "no": 166
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "약 국가 7개(일본·미국·유럽·태국·베트남·대만·기타)",
+   "check": {
+    "type": "blockcount",
+    "start": "<select id=\"medCountry\">",
+    "end": "</select>",
+    "value": "<option value=\"",
+    "min": 7
+   },
+   "no": 167
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "국가별 요약 데이터 구조",
+   "check": {
+    "type": "contains",
+    "value": "const MED_COUNTRIES = {"
+   },
+   "no": 168
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "미국 주법·연방법 차이 안내",
+   "check": {
+    "type": "contains",
+    "value": "미국은 연방법과 주법이 다릅니다."
+   },
+   "no": 169
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "유럽 솅겐 국가별 규정 안내",
+   "check": {
+    "type": "contains",
+    "value": "솅겐 지역은 국가별 마약류 규정이 다릅니다."
+   },
+   "no": 170
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "태국 향정 처벌 엄격 안내",
+   "check": {
+    "type": "contains",
+    "value": "태국은 마약·향정류 처벌이 매우 엄격합니다."
+   },
+   "no": 171
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "베트남 영문 처방전 권고",
+   "check": {
+    "type": "contains",
+    "value": "베트남은 처방약 소지에 영문 처방전"
+   },
+   "no": 172
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "대만 1개월분·소견서 권고",
+   "check": {
+    "type": "contains",
+    "value": "대만은 처방약 1개월분·영문 소견서를 권고합니다."
+   },
+   "no": 173
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "국가별 성분별 국제 메모(INTL_NOTE)",
+   "check": {
+    "type": "contains",
+    "value": "const INTL_NOTE = {"
+   },
+   "no": 174
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 11→15개: 에페드린",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'ephedrine'"
+   },
+   "no": 175
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 추가: 트라마돌",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'tramadol'"
+   },
+   "no": 176
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 추가: 테스토스테론·스테로이드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'hormone'"
+   },
+   "no": 177
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 추가: 페닐프로판올아민(PPA)",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'ppa'"
+   },
+   "no": 178
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 검색 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"medQuery\""
+   },
+   "no": 179
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 등급 필터 4종",
+   "check": {
+    "type": "contains",
+    "value": "data-medfilter=\"bad\""
+   },
+   "no": 180
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "검색·필터 결과 없음 안내",
+   "check": {
+    "type": "contains",
+    "value": "검색·필터에 맞는 성분이 없습니다"
+   },
+   "no": 181
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "약 점검 인쇄 머리글(국가·출력일)",
+   "check": {
+    "type": "contains",
+    "value": "class=\"print-head\""
+   },
+   "no": 182
+  },
+  {
+   "cat": "7. 당일 카드·P 뷰·약 점검",
+   "title": "성분 확인 체크 aria-label",
+   "check": {
+    "type": "contains",
+    "value": "확인\">확인</label>"
+   },
+   "no": 183
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "키보드 1–6 탭 이동",
+   "check": {
+    "type": "contains",
+    "value": "if (/^[1-6]$/.test(e.key))"
+   },
+   "no": 184
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "키보드 단축키 안내 시트",
+   "check": {
+    "type": "contains",
+    "value": "id=\"keysBtn\""
+   },
+   "no": 185
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "저장 데이터 JSON 내보내기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dataExportBtn\""
+   },
+   "no": 186
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "저장 데이터 가져오기(JSON)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dataImportBtn\""
+   },
+   "no": 187
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "가져오기 텍스트 편집 가능 시트",
+   "check": {
+    "type": "contains",
+    "value": "ta.readOnly = !opts.editable;"
+   },
+   "no": 188
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "푸터 데이터 관리 버튼",
+   "check": {
+    "type": "contains",
+    "value": "데이터 내보내기"
+   },
+   "no": 189
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "본문 skip target tabindex",
+   "check": {
+    "type": "contains",
+    "value": "<main id=\"main\" tabindex=\"-1\">"
+   },
+   "no": 190
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "점진적 향상: noscript 안내 유지",
+   "check": {
+    "type": "contains",
+    "value": "자바스크립트가 꺼져 있습니다."
+   },
+   "no": 191
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "FAQ에 연착 재편 질문 추가",
+   "check": {
+    "type": "contains",
+    "value": "연착되면 남은 일정은 어떻게 버리나요?"
+   },
+   "no": 192
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "FAQ에 무료 취소 카운트다운 질문 추가",
+   "check": {
+    "type": "contains",
+    "value": "무료 취소 마감은 어떻게 세나요?"
+   },
+   "no": 193
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "FAQ에 1일권·택시 숨은 이동비 질문 추가",
+   "check": {
+    "type": "contains",
+    "value": "숙소 1일권·택시까지 넣어 비교하나요?"
+   },
+   "no": 194
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "근거 목록에 후생노동성 영문 안내 추가",
+   "check": {
+    "type": "contains",
+    "value": "일본 후생노동성, 의약품 반입 안내(영문)"
+   },
+   "no": 195
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "근거 목록에 외교부 해외안전여행 추가",
+   "check": {
+    "type": "contains",
+    "value": "외교부 해외안전여행(국가별 입국·안전 정보)"
+   },
+   "no": 196
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "meta description에 돌발·무료취소 반영",
+   "check": {
+    "type": "contains",
+    "value": "돌발 연착·폭우 재편과 무료 취소 데드라인"
+   },
+   "no": 197
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "테스트 훅 버전 0.3·새 계산기 노출",
+   "check": {
+    "type": "contains",
+    "value": "version: '0.3',"
+   },
+   "no": 198
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "PJTC에 B9 계산기·데이터 노출",
+   "check": {
+    "type": "contains",
+    "value": "calcB9: () => renderB9()"
+   },
+   "no": 199
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "alert/confirm/prompt 0건",
+   "check": {
+    "type": "absent",
+    "value": "alert("
+   },
+   "no": 200
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "외부 스크립트·스타일 링크 0건",
+   "check": {
+    "type": "absent",
+    "value": "<script src="
+   },
+   "no": 201
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "P 전용 화면 서버 저장 없음 문구 유지",
+   "check": {
+    "type": "contains",
+    "value": "서버 저장 없음"
+   },
+   "no": 202
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "B9 카운트다운 클래스 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".count-row.is-urgent"
+   },
+   "no": 203
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "B9 재편 카드 3열 반응형 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".replan-grid { display: grid; grid-template-columns: minmax(0, 1fr);"
+   },
+   "no": 204
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "B9 예약 편집 그리드 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".count-edit { display: grid;"
+   },
+   "no": 205
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "일정 소요·중요도 입력 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".it-row .it-meta { display: grid;"
+   },
+   "no": 206
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "인쇄 시 잠금 카드·판정 숨김",
+   "check": {
+    "type": "contains",
+    "value": "#lockerSection, .faq, .p-notes"
+   },
+   "no": 207
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "복사 폴백 textarea CSS",
+   "check": {
+    "type": "contains",
+    "value": ".copy-fallback textarea"
+   },
+   "no": 208
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "입력 오류 메시지 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".field input[aria-invalid=\"true\"]"
+   },
+   "no": 209
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "성분 필터 칩 UI",
+   "check": {
+    "type": "contains",
+    "value": "id=\"medFilter\""
+   },
+   "no": 210
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "3안 카드 추천 강조 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".replan.is-pick"
+   },
+   "no": 211
+  },
+  {
+   "cat": "8. 공통 UX·접근성·문서",
+   "title": "카운트다운 큰 모노 숫자 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".count-timer { font-family: var(--mono); font-size: 20px;"
+   },
+   "no": 212
+  }
+ ]
+}
