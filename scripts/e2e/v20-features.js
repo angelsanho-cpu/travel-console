@@ -386,6 +386,23 @@ async function newPage(b, opts) {
     await ctx.close();
   }
 
+
+  /* ---------- I. 근거 목록 접기·펼치기 ---------- */
+  {
+    const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
+    ok(await p.evaluate(() => !document.getElementById('srcBox').open) && !(await p.isVisible('.src-list')), 'I1 근거 목록 기본 접힘');
+    ok(/19개 · 눌러서 펼치기/.test(await p.textContent('#srcBox summary')), 'I2 접힌 상태에 개수 표시', await p.textContent('#srcBox summary'));
+    await p.click('#srcBox summary'); await p.waitForTimeout(150);
+    ok(await p.isVisible('.src-list') && /눌러서 접기/.test(await p.textContent('#srcBox summary')), 'I3 눌러서 펼치기·문구 전환');
+    await p.click('#srcBox summary'); await p.waitForTimeout(150);
+    ok(!(await p.isVisible('.src-list')), 'I4 다시 누르면 접힘');
+    await p.click('.nav-btn[data-tab="safe"]'); await p.waitForTimeout(200);
+    await p.click('#symNote a[href="#src-redflag"]'); await p.waitForTimeout(300);
+    ok(await p.isVisible('#src-redflag') && await p.evaluate(() => document.getElementById('src-redflag').classList.contains('src-hit')), 'I5 본문 [근거] 링크 → 자동 펼침 + 해당 항목 강조');
+    ok(await p.isVisible('#panel-safe'), 'I6 [근거] 눌러도 현재 탭 유지');
+    ok(st.errs.length === 0, 'I7 콘솔 오류 0', st.errs);
+  }
+
   /* ---------- G. 360px · 버튼 크기 · 가로 넘침 ---------- */
   {
     const { p, st } = await newPage(b, { w: 360, trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });

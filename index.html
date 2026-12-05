@@ -1920,6 +1920,15 @@
   .bk-nag .link-btn { min-height: 44px; }
   .mk-fix { margin-top: 8px; }
   .mk-fix > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; color: var(--text-2); font-weight: 700; }
+  .src-box { margin-top: 8px; }
+  .src-box > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+  .src-box > summary::-webkit-details-marker { display: none; }
+  .src-box > summary::after { content: '▾'; color: var(--muted); margin-left: auto; transition: transform .15s; }
+  .src-box[open] > summary::after { transform: rotate(180deg); }
+  .src-box .src-n { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .src-box[open] .src-n::after { content: ''; }
+  .src-list li.src-hit { background: var(--warn-soft); border-radius: 6px; }
+  @media print { .src-box > .src-list { display: block !important; } }
 </style>
 </head>
 <body>
@@ -3746,7 +3755,8 @@
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v2.0 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
-      <div><b>근거 목록</b></div>
+      <details class="src-box" id="srcBox">
+        <summary><b>근거 목록</b> <span class="src-n">19개 · 눌러서 펼치기</span></summary>
       <ol class="src-list">
         <li id="src-med">일본 후생노동성(MHLW), Information for those who are bringing medicines for personal use into Japan — <a href="https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html" target="_blank" rel="noopener noreferrer">mhlw.go.jp</a></li>
         <li>후생노동성 지방후생국 Q&amp;A(슈도에페드린 10% 초과 = 각성제 원료, 반입 불가) — <a href="https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/documents/qa.pdf" target="_blank" rel="noopener noreferrer">kouseikyoku.mhlw.go.jp</a></li>
@@ -3768,6 +3778,7 @@
         <li id="src-tr">번역: 기기 내장 번역(Chrome Translator API, 기기 안에서 처리) → 사용자가 켠 경우에만 MyMemory 번역 API(api.mymemory.translated.net) — <a href="https://mymemory.translated.net/doc/spec.php" target="_blank" rel="noopener noreferrer">mymemory.translated.net</a></li>
         <li id="src-redflag">증상별 병원 가야 하는 신호: CDC Travelers' Diarrhea · NHS 발열·두통 안내 — <a href="https://wwwnc.cdc.gov/travel/yellowbook/2024/preparing/travelers-diarrhea" target="_blank" rel="noopener noreferrer">cdc.gov</a> · <a href="https://www.nhs.uk/conditions/fever-in-adults/" target="_blank" rel="noopener noreferrer">nhs.uk</a></li>
       </ol>
+      </details>
     </div>
   </footer>
 </div>
@@ -10021,6 +10032,19 @@
     el.hidden = !show;
     if (show) el.innerHTML = '💾 <b>' + (days == null ? '아직 백업한 적이 없습니다' : '마지막 백업 ' + days + '일 전') + '</b> · 예약·QR·지출 ' + n + '건이 이 기기에만 있습니다. <button type="button" class="link-btn" data-bknow="1">지금 백업</button>';
   }
+  /* v2.0: 근거 목록은 접어 두고, 본문 [근거] 링크를 누르면 펼쳐서 해당 항목으로 이동 */
+  function v20SrcLink(e) {
+    const a = e.target.closest && e.target.closest('a[href^="#src-"]');
+    if (!a) return;
+    const li = document.getElementById(a.getAttribute('href').slice(1));
+    const box = $('#srcBox');
+    if (!li || !box) return;
+    e.preventDefault();
+    box.open = true;
+    $$('.src-list li.src-hit').forEach(x => x.classList.remove('src-hit'));
+    li.classList.add('src-hit');
+    try { li.scrollIntoView({ block: 'center' }); } catch (er) { li.scrollIntoView(); }
+  }
   function v20Init() {
     RENDER.safe = v20RenderSafe;
     const talkR = RENDER.talk;
@@ -10039,6 +10063,8 @@
     const talkOwn = OWN.talk;
     OWN.talk = function (t, ev) { if (v20OnInput(t, ev)) return; talkOwn(t, ev); };
     document.addEventListener('click', v20Click);
+    document.addEventListener('click', v20SrcLink);
+    $('#srcBox') && $('#srcBox').addEventListener('toggle', () => { const n = $('#srcBox .src-n'); if (n) n.textContent = n.textContent.replace(/눌러서 (펼치기|접기)/, $('#srcBox').open ? '눌러서 접기' : '눌러서 펼치기'); });
     const mk = $('#mkName'); if (mk) mk.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkAdd(mk.value); } });
     const st = $('#stName'); if (st) st.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#stAdd').click(); } });
     const ta = $('#trText'); if (ta) ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); v20Translate(); } });

@@ -60,7 +60,7 @@
 python3 scripts/verify_manifest_v20.py    # v2.0 변경 662/662
 python3 scripts/verify_manifest_v10.py    # v1.0 313/313 (의도적으로 바뀐 8항목은 대체 검사, scripts/superseded_v20.json)
 python3 scripts/verify_manifest.py        # v0.3 212/212 (대체 검사 2항목)
-node scripts/e2e/v20-features.js          # v2.0 기능 150 PASS (번역 서버는 모의 응답, 실제 요청 0)
+node scripts/e2e/v20-features.js          # v2.0 기능 157 PASS (번역 서버는 모의 응답, 실제 요청 0)
 node scripts/e2e/v10-features.js          # 75 PASS
 node scripts/e2e/v041-features.js         # 34 PASS
 node scripts/e2e/v04-scenarios.js         # 46 PASS
