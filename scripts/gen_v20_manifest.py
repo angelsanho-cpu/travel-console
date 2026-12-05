@@ -271,7 +271,7 @@ for t, v in [("번역은 버튼을 누를 때만 · 동의 전 요청 0", "if (!
 # ---------------------------------------------------------------- 14
 c = "14. 테스트·검증·문서"
 for t, p, v in [
-    ("v2.0 기능 테스트 200개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
+    ("v2.0 기능 테스트 211개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
     ("기기 내장 번역 모의", "scripts/e2e/v20-features.js", "window.Translator = { availability: async () => 'available'"), ("번역 한도 초과 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'quota'"),
     ("번역 연결 실패 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'fail'"), ("정산 금액 검산", "scripts/e2e/v20-features.js", "F7 최소 송금 2번"), ("인천 출발 시간대 회귀", "scripts/e2e/v20-features.js", "H4 인천 20:00 출발"),
     ("연속 붙여넣기 회귀", "scripts/e2e/v20-features.js", "H6 S13"), ("카톡 UA 회귀", "scripts/e2e/v20-features.js", "KAKAOTALK 10.4.0"), ("360px 터치 44px 전수", "scripts/e2e/v20-features.js", "터치 대상 44px 이상"),
@@ -356,6 +356,48 @@ for t, v in [("테스트: 지킨 돈 J1~J15", "J6 취소 기록 → 지갑에서
              ("테스트: 여행 저장 K1~K19", "K12 지난 여행 불러오기: 예약·지출·동행·지킨 돈 복원"), ("테스트: 첨부 보호", "K9 지난 여행이 쓰는 QR 첨부는 남김"),
              ("테스트: 백업에 저장한 여행 포함", "K17 전체 백업에 저장한 여행 포함"), ("테스트: FAQ 접기", "L1 FAQ 기본 접힘"), ("테스트: 홈 모든 글씨 13px 이상", "L6 홈 화면 모든 글씨 13px 이상")]:
     add(c, t, F("scripts/e2e/v20-features.js", v))
+
+# ---------------------------------------------------------------- 16
+c = "16. 디자인 리프레시(v2.1 화면)"
+for t, v in [
+    ("리프레시 레이어 표시", "v2.1 디자인 리프레시 — 중립 회색 바탕 · 한 가지 브랜드 색 · 테두리 없는 카드 · 선 아이콘"),
+    ("한글 글꼴 우선순위(웹폰트 없음)", '--font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic"'),
+    ("본문에 글꼴 변수 적용·글자 다듬기", "body { font-family: var(--font); background: var(--bg); letter-spacing: -.01em; -webkit-font-smoothing: antialiased;"),
+    ("중립 회색 바탕", "--bg: #f4f5f7; --bg-2: #f4f5f7;"),
+    ("본문 글자색", "--text: #191f28; --text-2: #4e5968; --muted: #5f6b78;"),
+    ("브랜드 파랑(대비 4.5:1 이상)", "--brand: #2557e0; --brand-2: #3a6cf0;"),
+    ("상태 색 대비 보정", "--good: #0b7a52; --good-soft: #e6f6ef;"),
+    ("다크 모드 팔레트", "--bg: #101216; --bg-2: #101216;"),
+    ("다크 모드 빨강", "--bad: #ff6b6b; --bad-soft: rgba(255, 107, 107, .13);"),
+    ("탭마다 다르던 색을 한 색으로", "--accent: var(--brand); --accent-soft: var(--brand-soft); }"),
+    ("카드 테두리 없이 그림자", ".card { border: 0; box-shadow: var(--shadow); border-radius: var(--radius); }"),
+    ("버튼: 테두리 없는 면 버튼", ".btn { border: 0; background: var(--surface-3); color: var(--text); border-radius: 12px; font-weight: 600;"),
+    ("보조 버튼: 옅은 선", ".btn-ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }"),
+    ("입력칸: 면 + 포커스 링", ".field input:focus, .field select:focus, .num-input:focus, textarea:focus { background: var(--surface); border-color: var(--accent);"),
+    ("배지·칩 테두리 제거", ".chip { border: 0; background: var(--surface-3); color: var(--text-2); font-weight: 600; }"),
+    ("홈 여행 카드 새 그라데이션", "linear-gradient(135deg, #2557e0 0%, #4a78f0 100%)"),
+    ("오늘 한 장 행: 상태별 옅은 면", ".td-row.bad { background: var(--bad-soft) !important; }"),
+    ("하단 내비 선 아이콘 스타일", ".nav-btn .ni svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8;"),
+    ("하단 내비 선택: 브랜드 색 + 굵은 선", ".nav-btn[aria-current=\"page\"] .ni svg { stroke-width: 2.2; }"),
+    ("하단 내비 아이콘: 오늘", 'data-tab="home"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/>'),
+    ("하단 내비 아이콘: 예약 지갑(티켓)", 'data-tab="wallet"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24">'),
+    ("하단 내비 아이콘: 약사 안전(알약)", 'data-tab="safe"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24">'),
+    ("하단 내비 아이콘: 번역(말풍선)", 'data-tab="talk"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24">'),
+    ("하단 내비 아이콘: 돈", 'data-tab="fx"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24">'),
+    ("헤더 도구·테마 선 아이콘", '<svg class="hi" viewBox="0 0 24 24" aria-hidden="true">'),
+    ("헤더 한 줄(좁은 화면은 아이콘만, 이름은 화면 읽기용)", ".icon-btn .ib-l, #themeLabel, #netLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);"),
+    ("파비콘·주소창 색 새 브랜드", "fill='%232557e0'/%3E%3Ctext"),
+    ("주소창 색 다크/라이트", "m.setAttribute('content', dark ? '#101216' : '#f4f5f7')"),
+    ("모바일 시트 위쪽만 둥글게", "@media (max-width: 639px) { .sheet { border-radius: 24px 24px 0 0; } }"),
+]:
+    add(c, t, C(v))
+add(c, "굵기 900 제거(→700)", A("font-weight: 900"))
+add(c, "굵기 800 제거(→600)", A("font-weight: 800"))
+add(c, "자간 -.05em 제거(→-.03em)", A("letter-spacing: -.05em"))
+for t, v in [("테스트: 글꼴 우선순위", "M1 기기 한글 글꼴 우선순위(웹폰트 없음)"), ("테스트: 브랜드 색 통일", "M2 다섯 탭 브랜드 색 하나로 통일"), ("테스트: 선 아이콘", "M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음)"),
+             ("테스트: 웹폰트·외부 CSS 없음", "M8 웹폰트·외부 CSS 없음"), ("테스트: 헤더 한 줄", "M9 390px 헤더 한 줄")]:
+    add(c, t, F("scripts/e2e/v20-features.js", v))
+add(c, "테스트: 라이트·다크 상태 색 대비 4.5:1", F("scripts/e2e/v10-features.js", "라이트모드 상태 색 대비 4.5:1 이상"))
 
 # ---------------------------------------------------------------- write
 cats = []

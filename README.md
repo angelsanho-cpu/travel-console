@@ -9,7 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
-- 변경 733항목: [docs/V20_CHANGES.md](docs/V20_CHANGES.md) (후속 업데이트 71항목 포함)
+- 변경 771항목: [docs/V20_CHANGES.md](docs/V20_CHANGES.md) (후속 업데이트 71항목 · 디자인 리프레시 38항목 포함)
   - 코드와 1:1로 대조합니다: `python3 scripts/verify_manifest_v20.py`
 - 차별점 112개 평가: [docs/V20_차별점-평가.md](docs/V20_차별점-평가.md)
 - v2.0 리포트 (피클 v1.0 검토 포함): [docs/V20_리포트.md](docs/V20_리포트.md)
@@ -74,16 +74,24 @@
 ## 검증
 
 ```bash
-python3 scripts/verify_manifest_v20.py    # v2.0 변경 733/733
+python3 scripts/verify_manifest_v20.py    # v2.0 변경 771/771
 python3 scripts/verify_manifest_v10.py    # v1.0 313/313 (의도적으로 바뀐 12항목은 대체 검사, scripts/superseded_v20.json)
 python3 scripts/verify_manifest.py        # v0.3 212/212 (대체 검사 3항목)
-node scripts/e2e/v20-features.js          # v2.0 기능 200 PASS (번역 서버는 모의 응답, 실제 요청 0)
-node scripts/e2e/v10-features.js          # 75 PASS
+node scripts/e2e/v20-features.js          # v2.0 기능 211 PASS (번역 서버는 모의 응답, 실제 요청 0)
+node scripts/e2e/v10-features.js          # 76 PASS
 node scripts/e2e/v041-features.js         # 34 PASS
 node scripts/e2e/v04-scenarios.js         # 46 PASS
 node scripts/e2e/v032-fixes.js            # 25 PASS (기기 시간대 UTC·파리·LA·서울에서 모두 통과)
 node scripts/e2e/parser-accuracy.js [--holdout]
 ```
+
+## 화면 디자인 (v2.1 리프레시)
+
+- 바탕은 중립 회색, 브랜드 색은 파랑 하나입니다(예전에는 탭마다 색이 달랐습니다). 카드는 테두리 없이 옅은 그림자만 씁니다.
+- 글꼴은 웹폰트를 내려받지 않고 기기에 있는 한글 글꼴을 씁니다. 순서: Pretendard(설치돼 있으면) → 애플 SD 산돌고딕 Neo(iPhone·Mac) → Noto Sans KR(안드로이드) → 맑은 고딕(Windows).
+- 굵기 900·800을 700·600으로 낮추고 자간을 덜 좁혔습니다.
+- 하단 내비와 헤더 아이콘은 이모지 대신 선 아이콘(SVG)입니다. 좁은 화면의 헤더는 한 줄입니다.
+- 라이트·다크 모두 상태 색(빨강·초록·주황·파랑·흐린 글자)이 바탕과 4.5:1 이상 대비됩니다(WCAG AA). 테스트로 확인합니다.
 
 ## 원칙
 
@@ -98,7 +106,7 @@ node scripts/e2e/parser-accuracy.js [--holdout]
 
 ```
 index.html                   배포되는 단일 파일
-docs/V20_CHANGES.md          v2.0 변경 733항목
+docs/V20_CHANGES.md          v2.0 변경 771항목
 docs/V20_차별점-평가.md       차별점 112개 평가(작심삼공일·안심핑 세션 의견 포함)
 docs/V20_리포트.md            v2.0 리포트 · 피클 v1.0 검토
 scripts/gen_v20_manifest.py  v2.0 항목·앵커 정의 → manifest_v20.json · V20_CHANGES.md

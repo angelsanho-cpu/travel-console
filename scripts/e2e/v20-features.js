@@ -551,6 +551,30 @@ async function newPage(b, opts) {
     ok(st.errs.length === 0, 'L8 콘솔 오류 0', st.errs);
   }
 
+  /* ---------- M. v2.1 디자인 리프레시 ---------- */
+  {
+    const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });
+    const d = await p.evaluate(() => {
+      const ff = getComputedStyle(document.body).fontFamily;
+      const acc = [...document.querySelectorAll('#panel-home, #panel-wallet, #panel-safe, #panel-talk, #panel-fx')].map(el => getComputedStyle(el).getPropertyValue('--accent').trim());
+      const card = getComputedStyle(document.querySelector('#todayCard'));
+      return { ff, acc, svg: document.querySelectorAll('.nav-btn .ni svg').length, emoji: [...document.querySelectorAll('.nav-btn .ni')].some(x => /\p{Extended_Pictographic}/u.test(x.textContent)),
+        hsvg: document.querySelectorAll('#toolsBtn svg, #themeBtn svg').length, cardBorder: card.borderTopWidth, h2w: getComputedStyle(document.querySelector('#todayTitle')).fontWeight, bg: getComputedStyle(document.body).backgroundColor };
+    });
+    ok(/Apple SD Gothic Neo/.test(d.ff) && /Noto Sans KR/.test(d.ff) && /Malgun Gothic/.test(d.ff), 'M1 기기 한글 글꼴 우선순위(웹폰트 없음)', d.ff);
+    ok(new Set(d.acc).size === 1, 'M2 다섯 탭 브랜드 색 하나로 통일', d.acc);
+    ok(d.svg === 5 && !d.emoji, 'M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음)', d);
+    ok(d.hsvg === 2, 'M4 헤더 도구·테마 선 아이콘');
+    ok(d.cardBorder === '0px', 'M5 카드 테두리 없이 그림자', d.cardBorder);
+    ok(Number(d.h2w) <= 700, 'M6 제목 굵기 700 이하(900 → 700)', d.h2w);
+    ok(await p.evaluate(() => [...document.querySelectorAll('style')].every(s => !/font-weight:\s*(900|850|800)\b/.test(s.textContent.split('v2.1 디자인 리프레시')[0]))), 'M7 지나치게 굵은 글씨(800·900) 제거');
+    ok(await p.evaluate(() => !document.querySelector('link[rel=stylesheet], link[as=font], link[href*="fonts."]') && ![...document.querySelectorAll('style')].some(s => /@font-face|@import/.test(s.textContent))), 'M8 웹폰트·외부 CSS 없음');
+    const hb = await p.evaluate(() => { const r = document.querySelector('.brand-row').getBoundingClientRect(); return r.height; });
+    ok(hb <= 56, 'M9 390px 헤더 한 줄', hb);
+    ok(/도구/.test(await p.textContent('#toolsBtn')) && /자동|라이트|다크/.test(await p.textContent('#themeBtn')), 'M10 좁은 화면에서도 버튼 이름은 화면 읽기용으로 유지');
+    ok(st.ext.length === 0 && st.errs.length === 0, 'M11 외부 요청·콘솔 오류 0', [st.ext, st.errs]);
+  }
+
   /* ---------- G. 360px · 버튼 크기 · 가로 넘침 ---------- */
   {
     const { p, st } = await newPage(b, { w: 360, trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });

@@ -177,7 +177,21 @@ const seed = async (p, opt) => {
   }
   await p.setViewportSize({ width: 390, height: 844 });
   await p.evaluate(() => document.documentElement.dataset.theme = 'dark'); await p.waitForTimeout(200);
-  ok(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bad').trim() === '#f87171'), '다크모드 빨강 대비 색');
+  /* v2.1 디자인 리프레시: 색 코드 대신 실제 대비(WCAG AA 4.5:1)로 확인 */
+  const crs = async () => p.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
+    const L = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+    const cr = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    let min = 99, who = '';
+    ['--bad', '--good', '--warn', '--accent', '--muted', '--text-2'].forEach(f => ['--bg', '--surface', '--surface-3'].forEach(bg => { const r = cr(v(f), v(bg)); if (r < min) { min = r; who = f + '/' + bg; } }));
+    return { min: Math.round(min * 100) / 100, who };
+  });
+  const crD = await crs();
+  ok(crD.min >= 4.5, '다크모드 빨강 등 상태 색 대비 4.5:1 이상', crD);
+  await p.evaluate(() => document.documentElement.dataset.theme = 'light'); await p.waitForTimeout(150);
+  const crL = await crs();
+  ok(crL.min >= 4.5, '라이트모드 상태 색 대비 4.5:1 이상', crL);
+  await p.evaluate(() => document.documentElement.dataset.theme = 'dark'); await p.waitForTimeout(150);
   ok(errs.length === 0, 'JS 오류 0', errs.slice(0, 3));
   ok(ext === 0, '외부 요청 0', ext);
 
