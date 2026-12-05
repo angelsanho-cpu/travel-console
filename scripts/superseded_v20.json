@@ -1,0 +1,122 @@
+{
+ "note": "v2.0에서 의도적으로 바뀐 이전 manifest 항목. 원래 검사 대신 'now' 검사를 통과해야 한다(대체 항목도 1:1로 확인).",
+ "items": [
+  {
+   "manifest": "v03",
+   "no": 197,
+   "reason": "meta description을 v2.0 소구점(약사가 만든 여행 지갑)으로 재작성",
+   "now": {
+    "type": "regex",
+    "value": "<meta name=\"description\" content=\"[^\"]*무료 취소 마감[^\"]*15개국"
+   }
+  },
+  {
+   "manifest": "v03",
+   "no": 198,
+   "reason": "테스트 훅 버전 2.0",
+   "now": {
+    "type": "contains",
+    "value": "version: '2.0',"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 1,
+   "reason": "제목 v2.0",
+   "now": {
+    "type": "contains",
+    "value": "<title>파워J 여행 콘솔 v2.0"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 4,
+   "reason": "OG 제목 v2.0",
+   "now": {
+    "type": "contains",
+    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v2.0"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 268,
+   "reason": "첫 실행 안내를 새 소구점 문구로",
+   "now": {
+    "type": "contains",
+    "value": "예약은 한 화면에, 약 걱정은 약사에게."
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 294,
+   "reason": "사용자 결정(외부 번역 서버 허용): connect-src를 번역 서버 한 곳으로만 연다. 동의 전에는 요청 0",
+   "now": {
+    "type": "contains",
+    "value": "connect-src https://api.mymemory.translated.net;"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 301,
+   "reason": "테스트 훅 버전 2.0",
+   "now": {
+    "type": "contains",
+    "value": "version: '2.0',"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 306,
+   "reason": "푸터 v2.0",
+   "now": {
+    "type": "contains",
+    "value": "<b>파워J 여행 콘솔 v2.0</b>"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 248,
+   "reason": "작심 S1: 예약별 시각 기준(인천 출발=한국 시각, 귀국 도착=한국 시각). 여행지 시간대는 기본값으로 유지",
+   "now": {
+    "type": "contains",
+    "value": "return zonedEpoch(p.iso, m == null ? hhmm(defMin) : hhmm(m), zone || tripZone());"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 252,
+   "reason": "ICS도 예약별 시간대로 UTC 변환",
+   "now": {
+    "type": "contains",
+    "value": "function icsUtc(iso, t, zone) { const ms = zonedEpoch(iso, t, zone || tripZone());"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 36,
+   "reason": "인쇄 머리말 버전 v2.0",
+   "now": {
+    "type": "contains",
+    "value": "파워J 여행 콘솔 v2.0 · 약사 상담 보조용"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 99,
+   "reason": "백업 포맷 v: '2.0' (v1.0 백업은 복원 호환 유지)",
+   "now": {
+    "type": "contains",
+    "value": "v: '2.0', at: new Date().toISOString(), mk: 'full'"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 305,
+   "reason": "새 기능 안내를 v2.0 내용으로",
+   "now": {
+    "type": "contains",
+    "value": "v2.0 · 약사가 만든 여행 지갑 · 새 기능"
+   }
+  }
+ ]
+}

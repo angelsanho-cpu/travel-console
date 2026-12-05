@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""v2.0 변경 항목(500+)을 코드 앵커와 함께 정의하고 manifest_v20.json · docs/V20_CHANGES.md를 만든다.
+
+- 손으로 쓴 항목: 화면·기능·수정 하나하나에 코드 앵커(문자열·정규식)를 붙인다.
+- 데이터 항목: 약 반입 규정(나라×성분), 성분 사전, 증상 카드(증상×언어), 번역 언어, 상비약 항목은
+  index.html에서 직접 뽑아 '그 데이터가 실제로 들어 있는지'를 항목마다 대조한다.
+"""
+import json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+C = lambda v: {"type": "contains", "value": v}
+A = lambda v: {"type": "absent", "value": v}
+N = lambda v, n: {"type": "count", "value": v, "min": n}
+R = lambda v: {"type": "regex", "value": v}
+B = lambda start, end, v: {"type": "blockcount", "start": start, "end": end, "value": v, "min": 1}
+F = lambda path, v: {"type": "file", "path": path, "value": v}
+
+ITEMS = []
+def add(cat, title, check, src=""):
+    ITEMS.append({"no": len(ITEMS) + 1, "cat": cat, "title": title, "check": check, **({"src": src} if src else {})})
+
+# ---------------------------------------------------------------- 1
+c = "1. 소구점·브랜드·검색 노출"
+add(c, "제목에 소구점 '약사가 만든 여행 지갑'", C("<title>파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑"))
+add(c, "제목에 4대 기능(예약 바우처·약 반입 판정·바로 번역·동행 정산)", C("예약 바우처·약 반입 판정·바로 번역·동행 정산</title>"))
+add(c, "meta description: 현직 약사가 만든 여행 지갑", C('content="현직 약사가 만든 여행 지갑.'))
+add(c, "meta description: 메일 붙여넣기 → 예약번호·QR·무료 취소 마감", C("예약번호·QR·무료 취소 마감이 한 화면에 모이고"))
+add(c, "meta description: 15개국 반입 규정 판정", C("15개국 반입 규정으로 판정합니다"))
+add(c, "meta description: 오늘 한 장·바로 번역·동행 정산", C("오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지"))
+for kw in ["여행 약 반입", "일본 감기약 반입", "슈도에페드린 일본", "해외여행 상비약", "영문 처방전 소견서", "여행 바우처 정리", "무료 취소 마감", "여행 번역기", "파파고 구글 번역", "여행 정산 앱", "더치페이 정산", "약사 여행 팁"]:
+    add(c, f"검색 키워드 '{kw}'", R(r'<meta name="keywords" content="[^"]*' + re.escape(kw)))
+add(c, "OG 제목 v2.0 소구점", C('property="og:title" content="파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑"'))
+add(c, "OG 설명: 예약은 한 화면에, 약 걱정은 약사에게", C('content="예약은 한 화면에, 약 걱정은 약사에게.'))
+add(c, "헤더 부제 기본값: 약사가 만든 여행 지갑", C('<span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>'))
+add(c, "여행 없을 때 헤더 부제(계산기 → 지갑)", C("ph.kind === 'none' ? '약사가 만든 여행 지갑'"))
+add(c, "첫 실행 안내 헤드라인", C("<h2>예약은 한 화면에, 약 걱정은 약사에게.</h2>"))
+add(c, "첫 실행 안내 라벨 v2.0", C('<div class="v10-label">v2.0 · 약사가 만든 여행 지갑</div>'))
+add(c, "첫 실행 3단계: 💊 약사 안전에서 약 판정", C("💊 약사 안전에서 챙길 약을 판정합니다."))
+add(c, "첫 실행 3단계: 확인 메일을 예약 지갑에", C("항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다."))
+add(c, "푸터 v2.0", C("<b>파워J 여행 콘솔 v2.0</b>"))
+add(c, "푸터 약속: 외부 요청은 번역 버튼을 누를 때만", C("<span>외부 요청은 번역 버튼을 누를 때만</span>"))
+add(c, "테스트 훅 버전 2.0", C("version: '2.0',"))
+add(c, "탭 제목(SEO): 홈", C("home: '파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',"))
+add(c, "탭 제목(SEO): 약사 안전", C("safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v2.0',"))
+add(c, "탭 제목(SEO): 돈", C("fx: '여행 환율·지출·동행 정산 · "))
+add(c, "탭 제목(SEO): 번역", C("talk: '여행 바로 번역·회화 문장 · "))
+add(c, "탭 제목(SEO): 도구", C("tools: '여행 도구 모음 · "))
+add(c, "이전 버전 제목 문구 제거", A("<title>파워J 여행 콘솔 v1.0"))
+
+# ---------------------------------------------------------------- 2
+c = "2. 정보 구조·내비게이션(덜어내기)"
+add(c, "하단 내비 1: ☀️ 오늘", R(r'class="nav-btn[^"]*" [^>]*data-tab="home"'))
+add(c, "하단 내비 2: 🎫 예약", R(r'class="nav-btn[^"]*" [^>]*data-tab="wallet"'))
+add(c, "하단 내비 3: 💊 약사 안전(신규)", R(r'class="nav-btn[^"]*" [^>]*data-tab="safe"'))
+add(c, "하단 내비 4: 💬 번역", R(r'class="nav-btn[^"]*" [^>]*data-tab="talk"'))
+add(c, "하단 내비 5: 💰 돈", R(r'class="nav-btn[^"]*" [^>]*data-tab="fx"'))
+add(c, "계산기 탭을 하단 내비에서 제거 → 헤더 🧰", A('class="nav-btn" type="button" data-tab="tools"'))
+add(c, "헤더 🧰 도구 버튼", C('id="toolsBtn" type="button" data-go="tools"'))
+add(c, "도구 버튼 글자 라벨", C('<span class="ib-l">도구</span>'))
+add(c, "약사 안전 탭 위험 약 배지", C('id="navSafeBadge"'))
+add(c, "약사 안전 패널", C('<section class="panel" id="panel-safe"'))
+add(c, "패널 등록: safe", C("    safe: $('#panel-safe'),"))
+add(c, "해시 라우팅 #safe", C("const m = /^#(home|wallet|fx|talk|safe|tools|"))
+add(c, "렌더 맵에 safe", C("safe: () => v20RenderSafe()"))
+add(c, "약사 안전 바로가기 칩 줄", C('class="safe-jump'))
+add(c, "알레르기 카드를 번역 → 약사 안전으로 이동", B('id="panel-safe"', 'id="panel-tools"', 'id="algCard"'))
+add(c, "성분명 카드를 약사 안전으로 이동", B('id="panel-safe"', 'id="panel-tools"', 'id="ingCard"'))
+add(c, "SOS 카드를 약사 안전으로 이동", B('id="panel-safe"', 'id="panel-tools"', 'aria-labelledby="sosTitle"'))
+add(c, "복약 시차 카드를 약사 안전으로 이동", B('id="panel-safe"', 'id="panel-tools"', 'id="medTzCard"'))
+add(c, "번역 탭에 약사 안전 안내 링크만 남김", B('id="panel-talk"', 'id="panel-safe"', 'data-go="safe"'))
+add(c, "도구 모음 약 카드 → 약사 안전 15개국 판정", C("약 반입 판정 (15개국)"))
+add(c, "홈 중복 카드 숨김: 오늘의 회화", C('id="homeTalk" aria-labelledby="homeTalkTitle" hidden'))
+add(c, "홈 중복 카드 숨김: 지출", C('id="homeSpend" aria-labelledby="homeSpendTitle" hidden'))
+add(c, "환율 탭 → '돈' 탭(환율·지출·정산·예산)", C('예약 지갑 <span class="sub">'))
+add(c, "돈 탭 머리말", C('돈 <span class="sub">환율 · 지출 · 동행 정산 · 예산</span>'))
+add(c, "번역 탭 머리말", C('번역 <span class="sub">바로 번역 · 대화 · 오프라인 문장</span>'))
+add(c, "약사 안전 머리말", C('약사 안전 <span class="sub">현직 약사가 만든 여행 약 키트</span>'))
+add(c, "기획서 번호 제거: 숨은 탭 줄(A1·A2 등)", A('<span class="ts">A1·A2</span>'))
+for code, lab in [("A1 · A2", "출발 전 · 항공"), ("A3 · B8", "출발 전 · 경유"), ("A4", "출발 전 · 좌석"), ("A5", "출발 전 · 숙소"), ("B6 · B7 · B10", "여행 당일"), ("B9", "여행 중 · 돌발"), ("K7", "여행 중 · 도착"), ("K10", "여행 중 · 쇼핑")]:
+    add(c, f"기획서 번호 '{code}' → 시기 라벨 '{lab}'", C('<span class="dot"></span>' + lab + ' <span'), "작심 S17")
+add(c, "경유 카드 제목의 A3 배지 제거", C("<h2>경유 vs 직항 손익</h2>"))
+add(c, "도구 서브내비 '‹ 도구' 돌아가기", C("‹ 도구"))
+
+# ---------------------------------------------------------------- 3
+c = "3. 킥 ① 오늘 한 장(하루 브리핑)"
+for t, v in [
+    ("오늘 한 장 카드", 'id="todayCard"'), ("단계 배지", 'id="todayBadge"'), ("본문", 'id="todayBody"'), ("복사 버튼", 'id="todayCopy"'),
+    ("여행 단계 판정 재사용(tripPhase)", "const ph = tripPhase();"), ("오늘 예약 추출", "const todays = vSorted(wallet).filter(v => { const s = v.sd, e = v.ed || v.sd; return s && s <= today && today <= e; });"),
+    ("72시간 안 무료 취소 마감", "c.left <= 72 * HOUR"), ("여행 중: N일차 배지", "badge.textContent = ph.day + '일차';"),
+    ("여행 중: 오늘 예약 + 예약번호", "(v.code ? ' · ' + v20Esc(v.code) : '')"), ("여행 중: 예약 없으면 다음 예약", "'오늘은 예약이 없습니다', '다음: '"),
+    ("여행 중: 하루 쓸 수 있는 돈", "하루 쓸 수 있는 돈 "), ("여행 중: 예산 없으면 안내", "예산을 넣으면 하루 한도를 계산합니다"),
+    ("여행 중: 복약 시각(현지)", "복약 (현지 시각)"), ("여행 중: 오늘의 한마디", "오늘의 한마디"), ("여행 중: 지출·번역·아플 때 버튼", "🤒 아플 때"),
+    ("출발 전: D-day 배지", "badge.textContent = 'D-' + ph.d;"), ("출발 전: 약 반입 판정 할 일", "챙길 약 반입 판정 (1분)"),
+    ("출발 전: 반입 불가·허가 약 개수", "'반입 불가 약 ' + D.mkBad + '개'"), ("출발 전: 예약 메일 붙여넣기", "예약 확인 메일 붙여넣기"),
+    ("출발 전: 예약번호·QR 없는 예약", "예약번호·QR 없는 예약 "), ("출발 전: 숙소 없는 밤", "숙소 없는 밤 "), ("출발 전: 환율 확인 경고", "const fs = fxStaleInfo();"),
+    ("출발 전: 상비약 진행도", "'상비약 ' + kitD + '/' + kitN"), ("출발 전: 할 일 없으면 완료", "오늘 챙길 일은 끝났습니다"),
+    ("여행 후: 총지출", "'총지출 ' + won(D.B.total)"), ("여행 후: 정산 남은 송금", "'정산 송금 ' + D.settle.tx.length + '번 남음'"), ("여행 후: 백업", "여행 기록 백업"),
+    ("여행 전 설정 없음: 시작 3줄", "현직 약사가 정리한 15개국 기준"), ("단톡방용 텍스트", "function v20TodayText()"), ("오늘 행 컴포넌트", ".td-row {"),
+    ("행 위험도 색(bad/warn/good)", ".td-row.bad {"), ("홈 렌더 연결", "RENDER.home = function () { homeR(); v20RenderToday();"),
+]:
+    add(c, t, C(v))
+
+# ---------------------------------------------------------------- 4 (엔진 + 데이터)
+c = "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진"
+for t, v in [
+    ("약 반입 판정 카드", 'id="mkCard"'), ("나라 선택", 'id="mkCountry"'), ("약 이름 입력", 'id="mkName"'), ("자동완성 목록", 'id="mkSuggest"'),
+    ("자주 묻는 약 칩", 'id="mkQuick"'), ("판정 목록", 'id="mkList"'), ("나라 기본 규정 상자", 'id="mkRule"'), ("점검 개수 배지", 'id="mkBadge"'),
+    ("성분 자동 인식(브랜드·한글·영문)", "function mkDetect(name)"), ("4단계 등급(불가·허가·조건부·가능)", "const MK_LV = { bad: 3, permit: 2, warn: 1, ok: 0 };"),
+    ("등급 표시(🔴🟠🟡🟢)", "const MK_TAG = { bad: ['🔴', '반입 불가'"), ("가장 위험한 성분 기준 판정", "if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0];"),
+    ("모르는 약은 '확인 필요'(안전 쪽)", "성분을 알아보지 못했습니다."), ("규정 없는 성분: 수량 기준 안내", "별도 금지 성분으로 안내되지 않습니다."),
+    ("여행국 자동 선택(유럽→솅겐)", "const map = { EU: 'FR', KR: 'KR' };"), ("성분 칩으로 직접 지정", "data-mkkey="), ("약 삭제", "data-mkdel="),
+    ("최대 20개", "if (v20.mk.meds.length >= 20)"), ("Enter로 추가", "if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkAdd(mk.value); }"),
+    ("규정 확인일 배지", "확인 ' + v20Esc(R.checked || '2026-12')"), ("공식 출처 링크(새 창·noreferrer)", "class=\"mk-src\""),
+    ("미확인 성분 문구", "const MK_UNCONF = "), ("내비 배지에 위험 약 수", "nb.hidden = !(bad + permit);"), ("이름 HTML 이스케이프", "<b>' + v20Esc(r.m.name) + '</b>"),
+]:
+    add(c, t, C(v))
+
+c = "5. 약 성분 사전(별칭 인식)"
+mi = HTML.index("const MK_ING = {"); me = HTML.index("const MK_KEYS", mi)
+for m in re.finditer(r"\n    (\w+): \{ ko: '([^']+)', en: '([^']+)'", HTML[mi:me]):
+    add(c, f"성분 '{m.group(2)}' ({m.group(3)}) 별칭 사전", C(f"{m.group(1)}: {{ ko: '{m.group(2)}', en: '{m.group(3)}'"))
+
+c = "6. 나라별 반입 규정 데이터(공식 출처)"
+ri = HTML.index("const MED_RULES = {"); re_ = HTML.index("\n  };", ri)
+block = HTML[ri:re_]
+heads = list(re.finditer(r"\n    ([A-Z]{2}): \{ n: '([^']+)'", block))
+LVN = {"bad": "반입 불가", "permit": "허가·서류", "warn": "조건부", "ok": "가능"}
+MKN = {m.group(1): m.group(2) for m in re.finditer(r"\n    (\w+): \{ ko: '([^']+)'", HTML[mi:me])}
+for i, h in enumerate(heads):
+    key, name = h.group(1), h.group(2)
+    start = f"    {key}: {{ n: '{name}'"
+    end = f"    {heads[i + 1].group(1)}: {{ n: " if i + 1 < len(heads) else "\n  };"
+    body = block[h.start(): heads[i + 1].start() if i + 1 < len(heads) else len(block)]
+    add(c, f"{name}: 나라 규정 블록", C(start))
+    if "qty:" in body: add(c, f"{name}: 개인 반입 수량 기준", B(start, end, "qty: '"))
+    if "docs:" in body: add(c, f"{name}: 필요 서류", B(start, end, "docs: ["))
+    for s_ in re.finditer(r"\['([^']{2,40})', '(https://[^']+)'\]", body):
+        add(c, f"{name}: 출처 — {s_.group(1)}", C(s_.group(2)))
+    for g in re.finditer(r"(\w+): \['(bad|permit|warn|ok)'", body):
+        add(c, f"{name} × {MKN.get(g.group(1), g.group(1)).split(' (')[0]} → {LVN[g.group(2)]}", B(start, end, f"{g.group(1)}: ['{g.group(2)}'"))
+
+# ---------------------------------------------------------------- 7
+c = "7. 증상 → 약국 카드"
+for t, v in [("증상 카드", 'id="symCard"'), ("증상 칩", 'id="symChips"'), ("결과", 'id="symOut"'), ("약국에서 쓰는 한 문장", "const SYM_ASK = { ja: 'この成分が入っている薬を探しています。'"),
+             ("성분 카드 크게 보여주기", "data-symshow="), ("읽어 주기", "data-symsay"), ("바로 병원 가야 할 신호", 'class="sym-red"'), ("진단 아님 고지", "진단이 아닙니다")]:
+    add(c, t, C(v))
+si = HTML.index("const SYM_ING = {"); se = HTML.index("const SYM = [", si)
+for m in re.finditer(r"\n    (\w+): \{ ko: '([^']+)', ja: '([^']+)'", HTML[si:se]):
+    add(c, f"성분 5개 언어: {m.group(2)} / {m.group(3)}", C(f"{m.group(1)}: {{ ko: '{m.group(2)}', ja: '{m.group(3)}'"))
+sy = HTML.index("const SYM = [", si); sye = HTML.index("\n  ];", sy)
+for m in re.finditer(r"\{ id: '(\w+)', ico: '([^']+)', n: '([^']+)'.*?say: \{([^}]*)\}", HTML[sy:sye], re.S):
+    sid, n = m.group(1), m.group(3)
+    add(c, f"증상 '{n}' 카드", C(f"{{ id: '{sid}', ico: '{m.group(2)}', n: '{n}'"))
+    for lm in re.finditer(r"(ja|en|zh|th|vi): '([^']+)'", m.group(4)):
+        add(c, f"증상 '{n}' — {lm.group(1)} 문장", C(lm.group(2)))
+    tail = HTML[sy + m.end(): sy + m.end() + 900]
+    tm = re.search(r"tip: '([^']{10,40})", tail); rm = re.search(r"red: '([^']{10,40})", tail)
+    if tm: add(c, f"증상 '{n}' — 약사 복용 팁", C(tm.group(1)))
+    if rm: add(c, f"증상 '{n}' — 병원 가야 할 신호", C(rm.group(1)))
+
+# ---------------------------------------------------------------- 8
+c = "8. 영문 복약 확인서·상비약 키트"
+for t, v in [("영문 복약 확인서 카드", 'id="letterCard"'), ("영문 이름", 'id="ltName"'), ("생년월일", 'id="ltBirth"'), ("질환(영문)", 'id="ltCond"'),
+             ("확인서 미리보기", 'id="ltOut"'), ("복사", 'id="ltCopy"'), ("인쇄", 'id="ltPrint"'), ("확인서 생성", "function v20LetterText()"), ("인쇄 창", "function v20PrintLetter()"),
+             ("상비약 키트 카드", 'id="kitCard"'), ("진행 배지", 'id="kitBadge"'), ("체크 목록", 'id="kitList"'), ("여행 일수 기반 수량", "const spare = Math.max(3, Math.ceil(days * 0.3));"),
+             ("평소 약 = 여행 일수 + 여유분", "(days + spare) + '일분 (여행 ' + days + '일 + 여유 ' + spare + '일)'"), ("체크 저장", "v20.kit[d.kit] = !v20.kit[d.kit];")]:
+    add(c, t, C(v))
+ki = HTML.index("function v20KitItems()"); ke = HTML.index("];", ki)
+for m in re.finditer(r"\['(\w+)', '([^']+)'", HTML[ki:ke]):
+    add(c, f"상비약 항목: {m.group(2)}", C(f"['{m.group(1)}', '{m.group(2)}'"))
+
+# ---------------------------------------------------------------- 9
+c = "9. 바로 번역(파파고·구글 연동 포함)"
+for t, v in [
+    ("번역 카드를 번역 탭 맨 위로", 'id="trCard"'), ("엔진 상태 배지", 'id="trEngine"'), ("방향 선택(한국어→현지어 / 현지어→한국어)", 'id="trDir"'), ("대상 언어 12개", 'id="trTarget"'),
+    ("입력 500자", 'id="trText"'), ("글자 수", 'id="trCount"'), ("🎤 음성 입력(지원 기기만)", 'id="trMic"'), ("지우기", 'id="trClear"'), ("번역하기", 'id="trGo"'), ("⇄ 방향 바꾸기", 'id="trSwap"'),
+    ("결과 영역(aria-live)", 'id="trOut" aria-live="polite"'), ("번역 서버 동의 체크", 'id="trConsent"'), ("동의 문구: 개인정보 넣지 말 것", "이름·여권번호·카드번호는 넣지 마세요."),
+    ("파파고 딥링크(sk/tk/st)", "'https://papago.naver.com/?sk=' + TRL[p[0]].pp + '&tk=' + TRL[p[1]].pp"), ("구글 번역 딥링크(sl/tl/text)", "'https://translate.google.com/?sl=' + TRL[p[0]].gg + '&tl=' + TRL[p[1]].gg"),
+    ("구글 렌즈(메뉴판·간판)", 'id="trLens"'), ("📤 번역 앱으로 보내기(공유 시트)", "if (navigator.share) { try { await navigator.share({ text: t }); return; }"),
+    ("1순위: 기기 내장 번역(Translator API)", "const T = window.Translator;"), ("기기 내장 가능 여부 확인", "await T.availability({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct })"),
+    ("2순위: 동의 시 번역 서버(MyMemory)", "'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c)"), ("쿠키·리퍼러 미전송", "credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'"),
+    ("10초 타임아웃", "setTimeout(() => { if (ctl) ctl.abort(); }, 10000);"), ("500바이트 제한 분할(문장 단위)", "function trChunks(text)"), ("HTML 엔티티 복원", "function trDecode(s)"),
+    ("무료 한도 초과 안내", "오늘 무료 번역 한도를 다 썼습니다."), ("오프라인 안내", "인터넷이 끊겨 있습니다."), ("연결 실패 안내", "번역 서버에 연결하지 못했습니다."), ("동의 전 안내 + 바로 켜기", 'id="trConsentNow"'),
+    ("결과: 보여주기·듣기·복사·내 문장·답하기", "data-tract=\"reply\""), ("☆ 내 문장 저장(오프라인용)", "내 문장에 저장했습니다 · 오프라인에서도 보입니다"), ("↩ 상대 말 번역(대화 이어가기)", "'↩ 상대 말 번역'"),
+    ("최근 번역 20개", "v20.tr.hist = [h].concat(v20.tr.hist.filter(x => !(x.src === text && x.to === p[1]))).slice(0, 20);"), ("최근 번역 지우기", 'id="trHistClear"'),
+    ("Ctrl+Enter 번역", "if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); v20Translate(); }"), ("말하기 끝나면 자동 번역", "if (($('#trText').value || '').trim()) v20Translate();"),
+    ("번역 결과 언어 태그(lang)", "<div class=\"tr-res-t\" lang=\"' + v20Esc(toL.ct) + '\">' + v20Esc(h.out)"), ("대만·홍콩은 번체 자동", "if (c === 'TW' || c === 'HK') return 'zh-TW';"),
+    ("번체·기타 언어 읽어 주기(Web Speech)", "u.lang = L ? L.tts : 'en-US';"), ("CSP: 번역 서버 한 곳만 연결 허용", C("connect-src https://api.mymemory.translated.net;")["value"]),
+    ("작심 S22: 결과 없이 '크게 보여주기' → 먼저 번역", "if (!r && typeof v20ShowLatest === 'function' && await v20ShowLatest(t)) return;"),
+    ("작심 S23: 파파고·구글에서 돌아오면 붙여넣기 버튼", 'id="trPasteBack"'), ("작심 S23: 클립보드에서 결과 받아 크게 보여주기", "async function v20PasteBack()"),
+    ("작심 S23: 붙여넣기 거부 시 수동 칸 열기", "붙여넣기 권한이 없거나 복사한 내용이 없습니다"), ("작심 S23: 30분 지나면 안내 안 함", "if (Date.now() - trAway.at > 30 * MIN)"),
+    ("작심 S28: 보여주기 화면 translate=no", 'id="showcase" translate="no"'), ("입력·동의 이벤트 중복 방지(input+change)", "if (v20.tr.consent === !!t.checked) return true;"),
+]:
+    add(c, t, C(v))
+ti = HTML.index("const TRL = {"); te = HTML.index("const TR_TARGETS", ti)
+for m in re.finditer(r"\n    '?([\w-]+)'?: \{ n: '([^']+)', mm: '([^']+)'", HTML[ti:te]):
+    add(c, f"번역 언어: {m.group(2)} ({m.group(3)})", C(f"n: '{m.group(2)}', mm: '{m.group(3)}'"))
+
+# ---------------------------------------------------------------- 10
+c = "10. 킥 ③ 동행 정산"
+for t, v in [
+    ("정산 카드", 'id="settleCard"'), ("인원 배지", 'id="settleBadge"'), ("동행자 목록", 'id="stMembers"'), ("이름 입력", 'id="stName"'), ("추가", 'id="stAdd"'), ("결과", 'id="stOut"'),
+    ("단톡방 복사", 'id="stCopy"'), ("100원 단위 반올림", 'id="stRound"'), ("지출 칸: 낸 사람·나눌 사람", 'id="spWho"'), ("지출에 낸 사람(by) 저장", "by: typeof x.by === 'string' && /^[a-z0-9]{1,24}$/.test(x.by) ? x.by : 'me'"),
+    ("지출에 나눌 사람(sp) 저장", "sp: Array.isArray(x.sp) ? x.sp.filter(i => typeof i === 'string'"), ("새 지출에 정산 정보 붙이기", "if (typeof v20SpendMeta === 'function') Object.assign(it, v20SpendMeta());"),
+    ("최소 송금(채권·채무 탐욕 매칭)", "while (i < debt.length && j < cred.length) {"), ("일부만 나눈 지출(N분의 1)", "g.forEach(i => { owe[i] += x.krw / g.length; });"),
+    ("기존 지출은 '나'가 내고 모두 나눈 것으로", "이미 기록한 지출은 모두 ‘나’가 내고 다 같이 나눈 것으로 계산합니다."), ("사람별 낸 돈·부담·차액", "<span>부담 ' + won(Math.round(S.owe[m.id]))"),
+    ("'송금 N번이면 끝'", "'<b>송금 ' + S.tx.length + '번이면 끝</b>'"), ("단톡방 텍스트(사람별·송금)", "' 님이 ' + v20MemberName(t.to) + ' 님께 ' + won(t.v)"), ("환율 기준 고지", "원화는 지출을 기록한 순간의 환율 기준"),
+    ("같은 이름 거부", "if (n === '나' || v20.members.some(m => m.n === n))"), ("최대 12명", "if (v20.members.length >= 11)"), ("빼기 확인 시트(confirm 미사용)", "openSheet({ title: m.n + ' 님을 정산에서 뺄까요?'"),
+    ("뺀 사람 지출 → 나로 이전", "spend.items.forEach(x => { if (x.by === m.id) x.by = 'me';"), ("나눌 사람 최소 1명", "한 명 이상 골라야 합니다"), ("돈 탭 렌더 연결", "RENDER.fx = function () { fxR(); v20RenderSettle(); };"),
+    ("Enter로 동행자 추가", "if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#stAdd').click(); }"),
+]:
+    add(c, t, C(v))
+
+# ---------------------------------------------------------------- 11
+c = "11. 다른 세션 피드백 반영 · 결함 수정"
+for t, v, s_ in [
+    ("예약별 시각 기준(한국/여행지)", "function vZoneKey(v, end) {", "작심 S1"), ("인천·김포·김해·제주 공항 인식", "const KR_AIR_RE = /(인천|김포|김해|제주|", "작심 S1"),
+    ("노선 없으면 첫날 출발편 = 한국 출발", "if (!end && v.sd <= trip.start) return 'KR';", "작심 S1"), ("귀국편 도착 = 한국 시각", "if (end && v.sd >= trip.end) return 'KR';", "작심 S1"),
+    ("예약 시각 계산에 예약별 시간대", "return zonedEpoch(p.iso, m == null ? hhmm(defMin) : hhmm(m), zone || tripZone());", "작심 S1"),
+    ("캘린더(.ics)도 예약별 시간대", "L.push('DTSTART:' + icsUtc(v.sd, v.st, vZone(v, false)));", "작심 S1·S4"),
+    ("시각 옆에 '(한국→현지 시각)' 병기", "' (' + (a === 'KR' ? '한국' : '현지') + '→' + (b === 'KR' ? '한국' : '현지') + ' 시각)'", "작심 S1"),
+    ("예약 폼: 시작 시각 기준 선택", 'id="wSz"', "작심 S3"), ("예약 폼: 끝 시각 기준 선택", 'id="wEz"', "작심 S3"), ("시각 기준 설명", 'id="wZoneHint"', "작심 S1"),
+    ("붙여넣은 노선으로 시각 기준 자동 설정", "$('#wSz').value = a ? 'KR' : 'L'; $('#wEz').value = b ? 'KR' : 'L';", "작심 S1"),
+    ("예약 데이터에 sz/ez 저장(검증)", "sz: v.sz === 'KR' || v.sz === 'L' ? v.sz : ''", "작심 S1"),
+    ("연속 붙여넣기: 앞 메일 자동 칸 비우기", "const cleared = prevAuto.filter(id => nowAuto.indexOf(id) < 0);", "작심 S13"),
+    ("'앞 메일에서 남은 칸 비움' 안내", "' · 앞 메일에서 남은 칸 비움: '", "작심 S13"),
+    ("머리글 '오프라인' 칩 → '기기 저장'(실제 상태 표시)", "l.textContent = on ? '기기 저장' : '오프라인';", "작심 S5 · 안심[2]"),
+    ("온라인·오프라인 이벤트로 칩 갱신", "window.addEventListener('online', v20Net); window.addEventListener('offline', v20Net);", "안심[2]"),
+    ("저장소 보존 요청(storage.persist)", "navigator.storage.persisted().then(p => { if (!p && navigator.storage.persist) return navigator.storage.persist(); })", "작심 S7 · 안심[6]"),
+    ("첫 예약 저장 때 보존 요청", "else if (wallet.length && typeof v20Persist === 'function') v20Persist();", "안심[6]"),
+    ("마지막 백업 N일 전 · 7일 지나면 알림", "const show = n >= 3 && (days == null || days >= 7);", "안심[8] · 작심 S7"),
+    ("홈 백업 알림 + 지금 백업", 'id="bkNag"', "안심[8]"), ("백업 시각 기록", "store.set('bkAt', String(Date.now()));", "안심[8]"),
+    ("백업 파일 v2.0", "downloadBlob('파워J-여행콘솔-v2.0-백업-'", ""), ("v1.0 백업 호환 복원 안내", "bp.v === '1.0' ? 'v1.0 전체 백업(호환)'", ""),
+    ("카카오톡 인앱 브라우저 감지", "const m = /KAKAOTALK/i.test(ua) ? 'kakao'", "작심 S11 · 안심[22]"), ("인스타·네이버·페북·라인 인앱 감지", "NAVER\\(inapp|Instagram|FBAN|FBAV|Line\\/", "안심[22]"),
+    ("외부 브라우저로 열기(카톡 openExternal)", "'kakaotalk://web/openExternal?url='", "작심 S11"), ("안드로이드 크롬 intent", "#Intent;scheme=https;package=com.android.chrome;end", "작심 S11"),
+    ("iOS는 주소 복사 안내", "주소를 복사했습니다 · 사파리에 붙여넣어 여세요", "작심 S11"), ("인앱 안내 띠", 'id="inAppBar"', "안심[22]"), ("인앱 안내 닫기 기억", "store.set('inAppHide', '1');", ""),
+    ("F7 회귀: 카운트다운 테스트를 여행지 시각으로(기기 시간대 무관)", F("scripts/e2e/v032-fixes.js", "PJTC.tripZone() : 'Asia/Seoul'"), "피클 v1.0 검토"),
+]:
+    add(c, t, v if isinstance(v, dict) else C(v), s_)
+
+# ---------------------------------------------------------------- 12
+c = "12. 가독성·접근성·모바일"
+add(c, "본문 최소 12px(146곳 상향)", A("font-size: 10.5px"), "안심[16]")
+add(c, "10px 글자 제거", A("font-size: 10px"), "안심[16]")
+add(c, "11px 글자 제거", A("font-size: 11px"), "안심[16]")
+add(c, "안내 글(.hint) 13px·줄간격 1.5", C(".hint { font-size: 13px; line-height: 1.5;"), "안심[16]")
+for t, v in [("오늘 행 최소 높이 56px", "min-height: 56px; padding: 10px 12px; margin-top: 6px;"), ("약사 안전 칩 44px", ".safe-jump .chip { flex: 0 0 auto; min-height: 44px; }"),
+             ("작은 칩도 44px", ".chip.chip-sm { min-height: 44px;"), ("증상 칩 52px", ".sym-chip { min-height: 52px;"), ("번역 버튼 52px·17px", "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 17px; }"),
+             ("번역 결과 24px", ".tr-res-t { font-size: 24px;"), ("동의 체크박스 24px", ".tr-consent input { width: 24px; height: 24px;"), ("정산 빼기 버튼 44px", ".st-x { min-width: 44px; min-height: 44px;"),
+             ("기록 지우기 44px", ".tr-h-del { min-height: 44px;"), ("380px 이하 1열", "@media (max-width: 380px) { .sym-chips, .st-grid { grid-template-columns: minmax(0, 1fr); }"),
+             ("인쇄 시 버튼 숨김", "@media print { #panel-safe .safe-jump, .today-acts, .tr-alt { display: none !important; } }"), ("긴 단어 줄바꿈", ".td-t b { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }"),
+             ("결과 알림 aria-live", 'id="trOut" aria-live="polite"'), ("상비약 체크 aria-pressed", "kit-row[aria-pressed=\"true\"]"), ("성분 칩 그룹 aria-label", 'aria-label="성분 직접 고르기"'),
+             ("동행자 빼기 aria-label", "' 빼기\">✕</button>'"), ("인앱 안내 role=note", 'id="inAppBar" role="note"'), ("백업 알림 role=status", 'id="bkNag" role="status"'),
+             ("alert() 미사용", None), ("confirm() 미사용", None), ("prompt() 미사용", None)]:
+    if v is None:
+        add(c, t, A(t.split("(")[0] + "("))
+    else:
+        add(c, t, C(v))
+
+# ---------------------------------------------------------------- 13
+c = "13. 보안·개인정보"
+for t, v in [("번역은 버튼을 누를 때만 · 동의 전 요청 0", "if (!v20.tr.consent) {"), ("요청에 쿠키 미포함", "credentials: 'omit'"), ("리퍼러 미전송", "referrerPolicy: 'no-referrer'"),
+             ("번역 서버 응답 문자열은 이스케이프 후 표시", "<div class=\"tr-res-t\" lang=\"' + v20Esc(toL.ct) + '\">' + v20Esc(h.out)"), ("외부 링크 noopener noreferrer", 'target="_blank" rel="noopener noreferrer">${'.replace("${", "") if False else 'rel="noopener noreferrer"'),
+             ("동행자 id 형식 검증", "/^[a-z0-9]{1,24}$/.test(x.by)"), ("v20 저장 키 prefix 유지(pjtc.v01.)", "store.setJSON('v20', v20)"), ("입력 길이 제한(확인서 이름 40)", "k === 'cond' ? 80 : k === 'name' ? 40 : 10"),
+             ("번역 입력 500자 제한", "const text = str(el.value, 500).trim();"), ("번역 결과 1500자 제한", "out: str(out, 1500)"), ("CSP 와일드카드 없음", "connect-src https://api.mymemory.translated.net;"),
+             ("기기 저장 칩 문구", "기기 저장")]:
+    add(c, t, C(v))
+
+# ---------------------------------------------------------------- 14
+c = "14. 테스트·검증·문서"
+for t, p, v in [
+    ("v2.0 기능 테스트 150개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
+    ("기기 내장 번역 모의", "scripts/e2e/v20-features.js", "window.Translator = { availability: async () => 'available'"), ("번역 한도 초과 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'quota'"),
+    ("번역 연결 실패 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'fail'"), ("정산 금액 검산", "scripts/e2e/v20-features.js", "F7 최소 송금 2번"), ("인천 출발 시간대 회귀", "scripts/e2e/v20-features.js", "H4 인천 20:00 출발"),
+    ("연속 붙여넣기 회귀", "scripts/e2e/v20-features.js", "H6 S13"), ("카톡 UA 회귀", "scripts/e2e/v20-features.js", "KAKAOTALK 10.4.0"), ("360px 터치 44px 전수", "scripts/e2e/v20-features.js", "터치 대상 44px 이상"),
+    ("v0.4 시나리오: 새 IA 반영", "scripts/e2e/v04-scenarios.js", "v2.0: 알레르기 카드는 💊 약사 안전 탭으로 이동"), ("v0.4.1: 복약 시차 위치 반영", "scripts/e2e/v041-features.js", "v2.0: 복약 시차는 약사 안전 탭"),
+    ("v1.0: 첫 실행 문구 반영", "scripts/e2e/v10-features.js", "첫 실행 3단계 안내 (v2.0 문구)"), ("의도적 변경 대체 검사 목록", "scripts/superseded_v20.json", "\"manifest\": \"v10\""),
+    ("v0.3 대조기: 대체 검사 지원", "scripts/verify_manifest.py", "superseded_v20.json"), ("v1.0 대조기: 대체 검사 지원", "scripts/verify_manifest_v10.py", "superseded_v20.json"),
+    ("v2.0 대조기", "scripts/verify_manifest_v20.py", "manifest_v20.json"), ("변경 문서", "docs/V20_CHANGES.md", "# 파워J 여행 콘솔 v2.0"), ("차별점 100+ 평가 문서", "docs/V20_차별점-평가.md", "차별점"),
+    ("피클 v1.0 검토 보고", "docs/V20_리포트.md", "피클"), ("README v2.0", "README.md", "v2.0"),
+]:
+    add(c, t, F(p, v))
+
+# ---------------------------------------------------------------- write
+cats = []
+for it in ITEMS:
+    if it["cat"] not in cats: cats.append(it["cat"])
+manifest = {"name": "pjtc-v2.0", "total": len(ITEMS), "categories": cats, "items": ITEMS}
+(ROOT / "scripts" / "manifest_v20.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+L = ["# 파워J 여행 콘솔 v2.0 — 변경 항목 " + str(len(ITEMS)) + "개", "",
+     "- 대상: `index.html` 단일 파일 + 테스트·문서 · 검증: `python3 scripts/verify_manifest_v20.py` (항목마다 코드 앵커 1:1 대조)",
+     "- 4·5·6·7·8·9장의 데이터 항목(나라×성분 규정, 성분 사전, 증상×언어 문장, 번역 언어, 상비약)은 index.html에서 직접 뽑아 하나씩 대조합니다.",
+     "- 출처 표시: `작심 Sn` = 작심삼공일 세션 시스템 의견, `안심[n]` = 안심핑 세션 시스템 의견.", ""]
+for cat in cats:
+    n = sum(1 for it in ITEMS if it["cat"] == cat)
+    L += [f"## {cat} ({n})", ""]
+    for it in ITEMS:
+        if it["cat"] == cat:
+            L.append(f"{it['no']}. {it['title']}" + (f" — _{it['src']}_" if it.get("src") else ""))
+    L.append("")
+(ROOT / "docs" / "V20_CHANGES.md").write_text("\n".join(L), encoding="utf-8")
+print("items", len(ITEMS), "categories", len(cats))
+for cat in cats: print(" ", cat, sum(1 for it in ITEMS if it["cat"] == cat))

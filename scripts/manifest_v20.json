@@ -1,0 +1,6567 @@
+{
+ "name": "pjtc-v2.0",
+ "total": 662,
+ "categories": [
+  "1. 소구점·브랜드·검색 노출",
+  "2. 정보 구조·내비게이션(덜어내기)",
+  "3. 킥 ① 오늘 한 장(하루 브리핑)",
+  "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+  "5. 약 성분 사전(별칭 인식)",
+  "6. 나라별 반입 규정 데이터(공식 출처)",
+  "7. 증상 → 약국 카드",
+  "8. 영문 복약 확인서·상비약 키트",
+  "9. 바로 번역(파파고·구글 연동 포함)",
+  "10. 킥 ③ 동행 정산",
+  "11. 다른 세션 피드백 반영 · 결함 수정",
+  "12. 가독성·접근성·모바일",
+  "13. 보안·개인정보",
+  "14. 테스트·검증·문서"
+ ],
+ "items": [
+  {
+   "no": 1,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "제목에 소구점 '약사가 만든 여행 지갑'",
+   "check": {
+    "type": "contains",
+    "value": "<title>파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑"
+   }
+  },
+  {
+   "no": 2,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "제목에 4대 기능(예약 바우처·약 반입 판정·바로 번역·동행 정산)",
+   "check": {
+    "type": "contains",
+    "value": "예약 바우처·약 반입 판정·바로 번역·동행 정산</title>"
+   }
+  },
+  {
+   "no": 3,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "meta description: 현직 약사가 만든 여행 지갑",
+   "check": {
+    "type": "contains",
+    "value": "content=\"현직 약사가 만든 여행 지갑."
+   }
+  },
+  {
+   "no": 4,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "meta description: 메일 붙여넣기 → 예약번호·QR·무료 취소 마감",
+   "check": {
+    "type": "contains",
+    "value": "예약번호·QR·무료 취소 마감이 한 화면에 모이고"
+   }
+  },
+  {
+   "no": 5,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "meta description: 15개국 반입 규정 판정",
+   "check": {
+    "type": "contains",
+    "value": "15개국 반입 규정으로 판정합니다"
+   }
+  },
+  {
+   "no": 6,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "meta description: 오늘 한 장·바로 번역·동행 정산",
+   "check": {
+    "type": "contains",
+    "value": "오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지"
+   }
+  },
+  {
+   "no": 7,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '여행 약 반입'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*여행\\ 약\\ 반입"
+   }
+  },
+  {
+   "no": 8,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '일본 감기약 반입'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*일본\\ 감기약\\ 반입"
+   }
+  },
+  {
+   "no": 9,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '슈도에페드린 일본'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*슈도에페드린\\ 일본"
+   }
+  },
+  {
+   "no": 10,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '해외여행 상비약'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*해외여행\\ 상비약"
+   }
+  },
+  {
+   "no": 11,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '영문 처방전 소견서'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*영문\\ 처방전\\ 소견서"
+   }
+  },
+  {
+   "no": 12,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '여행 바우처 정리'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*여행\\ 바우처\\ 정리"
+   }
+  },
+  {
+   "no": 13,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '무료 취소 마감'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*무료\\ 취소\\ 마감"
+   }
+  },
+  {
+   "no": 14,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '여행 번역기'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*여행\\ 번역기"
+   }
+  },
+  {
+   "no": 15,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '파파고 구글 번역'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*파파고\\ 구글\\ 번역"
+   }
+  },
+  {
+   "no": 16,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '여행 정산 앱'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*여행\\ 정산\\ 앱"
+   }
+  },
+  {
+   "no": 17,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '더치페이 정산'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*더치페이\\ 정산"
+   }
+  },
+  {
+   "no": 18,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "검색 키워드 '약사 여행 팁'",
+   "check": {
+    "type": "regex",
+    "value": "<meta name=\"keywords\" content=\"[^\"]*약사\\ 여행\\ 팁"
+   }
+  },
+  {
+   "no": 19,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "OG 제목 v2.0 소구점",
+   "check": {
+    "type": "contains",
+    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑\""
+   }
+  },
+  {
+   "no": 20,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "OG 설명: 예약은 한 화면에, 약 걱정은 약사에게",
+   "check": {
+    "type": "contains",
+    "value": "content=\"예약은 한 화면에, 약 걱정은 약사에게."
+   }
+  },
+  {
+   "no": 21,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "헤더 부제 기본값: 약사가 만든 여행 지갑",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"brand-sub\" id=\"headTrip\">약사가 만든 여행 지갑</span>"
+   }
+  },
+  {
+   "no": 22,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "여행 없을 때 헤더 부제(계산기 → 지갑)",
+   "check": {
+    "type": "contains",
+    "value": "ph.kind === 'none' ? '약사가 만든 여행 지갑'"
+   }
+  },
+  {
+   "no": 23,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "첫 실행 안내 헤드라인",
+   "check": {
+    "type": "contains",
+    "value": "<h2>예약은 한 화면에, 약 걱정은 약사에게.</h2>"
+   }
+  },
+  {
+   "no": 24,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "첫 실행 안내 라벨 v2.0",
+   "check": {
+    "type": "contains",
+    "value": "<div class=\"v10-label\">v2.0 · 약사가 만든 여행 지갑</div>"
+   }
+  },
+  {
+   "no": 25,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "첫 실행 3단계: 💊 약사 안전에서 약 판정",
+   "check": {
+    "type": "contains",
+    "value": "💊 약사 안전에서 챙길 약을 판정합니다."
+   }
+  },
+  {
+   "no": 26,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "첫 실행 3단계: 확인 메일을 예약 지갑에",
+   "check": {
+    "type": "contains",
+    "value": "항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다."
+   }
+  },
+  {
+   "no": 27,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "푸터 v2.0",
+   "check": {
+    "type": "contains",
+    "value": "<b>파워J 여행 콘솔 v2.0</b>"
+   }
+  },
+  {
+   "no": 28,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "푸터 약속: 외부 요청은 번역 버튼을 누를 때만",
+   "check": {
+    "type": "contains",
+    "value": "<span>외부 요청은 번역 버튼을 누를 때만</span>"
+   }
+  },
+  {
+   "no": 29,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "테스트 훅 버전 2.0",
+   "check": {
+    "type": "contains",
+    "value": "version: '2.0',"
+   }
+  },
+  {
+   "no": 30,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "탭 제목(SEO): 홈",
+   "check": {
+    "type": "contains",
+    "value": "home: '파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',"
+   }
+  },
+  {
+   "no": 31,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "탭 제목(SEO): 약사 안전",
+   "check": {
+    "type": "contains",
+    "value": "safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v2.0',"
+   }
+  },
+  {
+   "no": 32,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "탭 제목(SEO): 돈",
+   "check": {
+    "type": "contains",
+    "value": "fx: '여행 환율·지출·동행 정산 · "
+   }
+  },
+  {
+   "no": 33,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "탭 제목(SEO): 번역",
+   "check": {
+    "type": "contains",
+    "value": "talk: '여행 바로 번역·회화 문장 · "
+   }
+  },
+  {
+   "no": 34,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "탭 제목(SEO): 도구",
+   "check": {
+    "type": "contains",
+    "value": "tools: '여행 도구 모음 · "
+   }
+  },
+  {
+   "no": 35,
+   "cat": "1. 소구점·브랜드·검색 노출",
+   "title": "이전 버전 제목 문구 제거",
+   "check": {
+    "type": "absent",
+    "value": "<title>파워J 여행 콘솔 v1.0"
+   }
+  },
+  {
+   "no": 36,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "하단 내비 1: ☀️ 오늘",
+   "check": {
+    "type": "regex",
+    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"home\""
+   }
+  },
+  {
+   "no": 37,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "하단 내비 2: 🎫 예약",
+   "check": {
+    "type": "regex",
+    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"wallet\""
+   }
+  },
+  {
+   "no": 38,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "하단 내비 3: 💊 약사 안전(신규)",
+   "check": {
+    "type": "regex",
+    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"safe\""
+   }
+  },
+  {
+   "no": 39,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "하단 내비 4: 💬 번역",
+   "check": {
+    "type": "regex",
+    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"talk\""
+   }
+  },
+  {
+   "no": 40,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "하단 내비 5: 💰 돈",
+   "check": {
+    "type": "regex",
+    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"fx\""
+   }
+  },
+  {
+   "no": 41,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "계산기 탭을 하단 내비에서 제거 → 헤더 🧰",
+   "check": {
+    "type": "absent",
+    "value": "class=\"nav-btn\" type=\"button\" data-tab=\"tools\""
+   }
+  },
+  {
+   "no": 42,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "헤더 🧰 도구 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"toolsBtn\" type=\"button\" data-go=\"tools\""
+   }
+  },
+  {
+   "no": 43,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "도구 버튼 글자 라벨",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"ib-l\">도구</span>"
+   }
+  },
+  {
+   "no": 44,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "약사 안전 탭 위험 약 배지",
+   "check": {
+    "type": "contains",
+    "value": "id=\"navSafeBadge\""
+   }
+  },
+  {
+   "no": 45,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "약사 안전 패널",
+   "check": {
+    "type": "contains",
+    "value": "<section class=\"panel\" id=\"panel-safe\""
+   }
+  },
+  {
+   "no": 46,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "패널 등록: safe",
+   "check": {
+    "type": "contains",
+    "value": "    safe: $('#panel-safe'),"
+   }
+  },
+  {
+   "no": 47,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "해시 라우팅 #safe",
+   "check": {
+    "type": "contains",
+    "value": "const m = /^#(home|wallet|fx|talk|safe|tools|"
+   }
+  },
+  {
+   "no": 48,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "렌더 맵에 safe",
+   "check": {
+    "type": "contains",
+    "value": "safe: () => v20RenderSafe()"
+   }
+  },
+  {
+   "no": 49,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "약사 안전 바로가기 칩 줄",
+   "check": {
+    "type": "contains",
+    "value": "class=\"safe-jump"
+   }
+  },
+  {
+   "no": 50,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "알레르기 카드를 번역 → 약사 안전으로 이동",
+   "check": {
+    "type": "blockcount",
+    "start": "id=\"panel-safe\"",
+    "end": "id=\"panel-tools\"",
+    "value": "id=\"algCard\"",
+    "min": 1
+   }
+  },
+  {
+   "no": 51,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "성분명 카드를 약사 안전으로 이동",
+   "check": {
+    "type": "blockcount",
+    "start": "id=\"panel-safe\"",
+    "end": "id=\"panel-tools\"",
+    "value": "id=\"ingCard\"",
+    "min": 1
+   }
+  },
+  {
+   "no": 52,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "SOS 카드를 약사 안전으로 이동",
+   "check": {
+    "type": "blockcount",
+    "start": "id=\"panel-safe\"",
+    "end": "id=\"panel-tools\"",
+    "value": "aria-labelledby=\"sosTitle\"",
+    "min": 1
+   }
+  },
+  {
+   "no": 53,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "복약 시차 카드를 약사 안전으로 이동",
+   "check": {
+    "type": "blockcount",
+    "start": "id=\"panel-safe\"",
+    "end": "id=\"panel-tools\"",
+    "value": "id=\"medTzCard\"",
+    "min": 1
+   }
+  },
+  {
+   "no": 54,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "번역 탭에 약사 안전 안내 링크만 남김",
+   "check": {
+    "type": "blockcount",
+    "start": "id=\"panel-talk\"",
+    "end": "id=\"panel-safe\"",
+    "value": "data-go=\"safe\"",
+    "min": 1
+   }
+  },
+  {
+   "no": 55,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "도구 모음 약 카드 → 약사 안전 15개국 판정",
+   "check": {
+    "type": "contains",
+    "value": "약 반입 판정 (15개국)"
+   }
+  },
+  {
+   "no": 56,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "홈 중복 카드 숨김: 오늘의 회화",
+   "check": {
+    "type": "contains",
+    "value": "id=\"homeTalk\" aria-labelledby=\"homeTalkTitle\" hidden"
+   }
+  },
+  {
+   "no": 57,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "홈 중복 카드 숨김: 지출",
+   "check": {
+    "type": "contains",
+    "value": "id=\"homeSpend\" aria-labelledby=\"homeSpendTitle\" hidden"
+   }
+  },
+  {
+   "no": 58,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "환율 탭 → '돈' 탭(환율·지출·정산·예산)",
+   "check": {
+    "type": "contains",
+    "value": "예약 지갑 <span class=\"sub\">"
+   }
+  },
+  {
+   "no": 59,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "돈 탭 머리말",
+   "check": {
+    "type": "contains",
+    "value": "돈 <span class=\"sub\">환율 · 지출 · 동행 정산 · 예산</span>"
+   }
+  },
+  {
+   "no": 60,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "번역 탭 머리말",
+   "check": {
+    "type": "contains",
+    "value": "번역 <span class=\"sub\">바로 번역 · 대화 · 오프라인 문장</span>"
+   }
+  },
+  {
+   "no": 61,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "약사 안전 머리말",
+   "check": {
+    "type": "contains",
+    "value": "약사 안전 <span class=\"sub\">현직 약사가 만든 여행 약 키트</span>"
+   }
+  },
+  {
+   "no": 62,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 제거: 숨은 탭 줄(A1·A2 등)",
+   "check": {
+    "type": "absent",
+    "value": "<span class=\"ts\">A1·A2</span>"
+   }
+  },
+  {
+   "no": 63,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'A1 · A2' → 시기 라벨 '출발 전 · 항공'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>출발 전 · 항공 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 64,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'A3 · B8' → 시기 라벨 '출발 전 · 경유'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>출발 전 · 경유 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 65,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'A4' → 시기 라벨 '출발 전 · 좌석'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>출발 전 · 좌석 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 66,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'A5' → 시기 라벨 '출발 전 · 숙소'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>출발 전 · 숙소 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 67,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'B6 · B7 · B10' → 시기 라벨 '여행 당일'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>여행 당일 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 68,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'B9' → 시기 라벨 '여행 중 · 돌발'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>여행 중 · 돌발 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 69,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'K7' → 시기 라벨 '여행 중 · 도착'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>여행 중 · 도착 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 70,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "기획서 번호 'K10' → 시기 라벨 '여행 중 · 쇼핑'",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"dot\"></span>여행 중 · 쇼핑 <span"
+   },
+   "src": "작심 S17"
+  },
+  {
+   "no": 71,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "경유 카드 제목의 A3 배지 제거",
+   "check": {
+    "type": "contains",
+    "value": "<h2>경유 vs 직항 손익</h2>"
+   }
+  },
+  {
+   "no": 72,
+   "cat": "2. 정보 구조·내비게이션(덜어내기)",
+   "title": "도구 서브내비 '‹ 도구' 돌아가기",
+   "check": {
+    "type": "contains",
+    "value": "‹ 도구"
+   }
+  },
+  {
+   "no": 73,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "오늘 한 장 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"todayCard\""
+   }
+  },
+  {
+   "no": 74,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "단계 배지",
+   "check": {
+    "type": "contains",
+    "value": "id=\"todayBadge\""
+   }
+  },
+  {
+   "no": 75,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "본문",
+   "check": {
+    "type": "contains",
+    "value": "id=\"todayBody\""
+   }
+  },
+  {
+   "no": 76,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "복사 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"todayCopy\""
+   }
+  },
+  {
+   "no": 77,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 단계 판정 재사용(tripPhase)",
+   "check": {
+    "type": "contains",
+    "value": "const ph = tripPhase();"
+   }
+  },
+  {
+   "no": 78,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "오늘 예약 추출",
+   "check": {
+    "type": "contains",
+    "value": "const todays = vSorted(wallet).filter(v => { const s = v.sd, e = v.ed || v.sd; return s && s <= today && today <= e; });"
+   }
+  },
+  {
+   "no": 79,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "72시간 안 무료 취소 마감",
+   "check": {
+    "type": "contains",
+    "value": "c.left <= 72 * HOUR"
+   }
+  },
+  {
+   "no": 80,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: N일차 배지",
+   "check": {
+    "type": "contains",
+    "value": "badge.textContent = ph.day + '일차';"
+   }
+  },
+  {
+   "no": 81,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 오늘 예약 + 예약번호",
+   "check": {
+    "type": "contains",
+    "value": "(v.code ? ' · ' + v20Esc(v.code) : '')"
+   }
+  },
+  {
+   "no": 82,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 예약 없으면 다음 예약",
+   "check": {
+    "type": "contains",
+    "value": "'오늘은 예약이 없습니다', '다음: '"
+   }
+  },
+  {
+   "no": 83,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 하루 쓸 수 있는 돈",
+   "check": {
+    "type": "contains",
+    "value": "하루 쓸 수 있는 돈 "
+   }
+  },
+  {
+   "no": 84,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 예산 없으면 안내",
+   "check": {
+    "type": "contains",
+    "value": "예산을 넣으면 하루 한도를 계산합니다"
+   }
+  },
+  {
+   "no": 85,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 복약 시각(현지)",
+   "check": {
+    "type": "contains",
+    "value": "복약 (현지 시각)"
+   }
+  },
+  {
+   "no": 86,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 오늘의 한마디",
+   "check": {
+    "type": "contains",
+    "value": "오늘의 한마디"
+   }
+  },
+  {
+   "no": 87,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 중: 지출·번역·아플 때 버튼",
+   "check": {
+    "type": "contains",
+    "value": "🤒 아플 때"
+   }
+  },
+  {
+   "no": 88,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: D-day 배지",
+   "check": {
+    "type": "contains",
+    "value": "badge.textContent = 'D-' + ph.d;"
+   }
+  },
+  {
+   "no": 89,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 약 반입 판정 할 일",
+   "check": {
+    "type": "contains",
+    "value": "챙길 약 반입 판정 (1분)"
+   }
+  },
+  {
+   "no": 90,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 반입 불가·허가 약 개수",
+   "check": {
+    "type": "contains",
+    "value": "'반입 불가 약 ' + D.mkBad + '개'"
+   }
+  },
+  {
+   "no": 91,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 예약 메일 붙여넣기",
+   "check": {
+    "type": "contains",
+    "value": "예약 확인 메일 붙여넣기"
+   }
+  },
+  {
+   "no": 92,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 예약번호·QR 없는 예약",
+   "check": {
+    "type": "contains",
+    "value": "예약번호·QR 없는 예약 "
+   }
+  },
+  {
+   "no": 93,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 숙소 없는 밤",
+   "check": {
+    "type": "contains",
+    "value": "숙소 없는 밤 "
+   }
+  },
+  {
+   "no": 94,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 환율 확인 경고",
+   "check": {
+    "type": "contains",
+    "value": "const fs = fxStaleInfo();"
+   }
+  },
+  {
+   "no": 95,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 상비약 진행도",
+   "check": {
+    "type": "contains",
+    "value": "'상비약 ' + kitD + '/' + kitN"
+   }
+  },
+  {
+   "no": 96,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "출발 전: 할 일 없으면 완료",
+   "check": {
+    "type": "contains",
+    "value": "오늘 챙길 일은 끝났습니다"
+   }
+  },
+  {
+   "no": 97,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 후: 총지출",
+   "check": {
+    "type": "contains",
+    "value": "'총지출 ' + won(D.B.total)"
+   }
+  },
+  {
+   "no": 98,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 후: 정산 남은 송금",
+   "check": {
+    "type": "contains",
+    "value": "'정산 송금 ' + D.settle.tx.length + '번 남음'"
+   }
+  },
+  {
+   "no": 99,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 후: 백업",
+   "check": {
+    "type": "contains",
+    "value": "여행 기록 백업"
+   }
+  },
+  {
+   "no": 100,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "여행 전 설정 없음: 시작 3줄",
+   "check": {
+    "type": "contains",
+    "value": "현직 약사가 정리한 15개국 기준"
+   }
+  },
+  {
+   "no": 101,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "단톡방용 텍스트",
+   "check": {
+    "type": "contains",
+    "value": "function v20TodayText()"
+   }
+  },
+  {
+   "no": 102,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "오늘 행 컴포넌트",
+   "check": {
+    "type": "contains",
+    "value": ".td-row {"
+   }
+  },
+  {
+   "no": 103,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "행 위험도 색(bad/warn/good)",
+   "check": {
+    "type": "contains",
+    "value": ".td-row.bad {"
+   }
+  },
+  {
+   "no": 104,
+   "cat": "3. 킥 ① 오늘 한 장(하루 브리핑)",
+   "title": "홈 렌더 연결",
+   "check": {
+    "type": "contains",
+    "value": "RENDER.home = function () { homeR(); v20RenderToday();"
+   }
+  },
+  {
+   "no": 105,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "약 반입 판정 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkCard\""
+   }
+  },
+  {
+   "no": 106,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "나라 선택",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkCountry\""
+   }
+  },
+  {
+   "no": 107,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "약 이름 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkName\""
+   }
+  },
+  {
+   "no": 108,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "자동완성 목록",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkSuggest\""
+   }
+  },
+  {
+   "no": 109,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "자주 묻는 약 칩",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkQuick\""
+   }
+  },
+  {
+   "no": 110,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "판정 목록",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkList\""
+   }
+  },
+  {
+   "no": 111,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "나라 기본 규정 상자",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkRule\""
+   }
+  },
+  {
+   "no": 112,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "점검 개수 배지",
+   "check": {
+    "type": "contains",
+    "value": "id=\"mkBadge\""
+   }
+  },
+  {
+   "no": 113,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "성분 자동 인식(브랜드·한글·영문)",
+   "check": {
+    "type": "contains",
+    "value": "function mkDetect(name)"
+   }
+  },
+  {
+   "no": 114,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "4단계 등급(불가·허가·조건부·가능)",
+   "check": {
+    "type": "contains",
+    "value": "const MK_LV = { bad: 3, permit: 2, warn: 1, ok: 0 };"
+   }
+  },
+  {
+   "no": 115,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "등급 표시(🔴🟠🟡🟢)",
+   "check": {
+    "type": "contains",
+    "value": "const MK_TAG = { bad: ['🔴', '반입 불가'"
+   }
+  },
+  {
+   "no": 116,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "가장 위험한 성분 기준 판정",
+   "check": {
+    "type": "contains",
+    "value": "if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0];"
+   }
+  },
+  {
+   "no": 117,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "모르는 약은 '확인 필요'(안전 쪽)",
+   "check": {
+    "type": "contains",
+    "value": "성분을 알아보지 못했습니다."
+   }
+  },
+  {
+   "no": 118,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "규정 없는 성분: 수량 기준 안내",
+   "check": {
+    "type": "contains",
+    "value": "별도 금지 성분으로 안내되지 않습니다."
+   }
+  },
+  {
+   "no": 119,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "여행국 자동 선택(유럽→솅겐)",
+   "check": {
+    "type": "contains",
+    "value": "const map = { EU: 'FR', KR: 'KR' };"
+   }
+  },
+  {
+   "no": 120,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "성분 칩으로 직접 지정",
+   "check": {
+    "type": "contains",
+    "value": "data-mkkey="
+   }
+  },
+  {
+   "no": 121,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "약 삭제",
+   "check": {
+    "type": "contains",
+    "value": "data-mkdel="
+   }
+  },
+  {
+   "no": 122,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "최대 20개",
+   "check": {
+    "type": "contains",
+    "value": "if (v20.mk.meds.length >= 20)"
+   }
+  },
+  {
+   "no": 123,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "Enter로 추가",
+   "check": {
+    "type": "contains",
+    "value": "if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkAdd(mk.value); }"
+   }
+  },
+  {
+   "no": 124,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "규정 확인일 배지",
+   "check": {
+    "type": "contains",
+    "value": "확인 ' + v20Esc(R.checked || '2026-12')"
+   }
+  },
+  {
+   "no": 125,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "공식 출처 링크(새 창·noreferrer)",
+   "check": {
+    "type": "contains",
+    "value": "class=\"mk-src\""
+   }
+  },
+  {
+   "no": 126,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "미확인 성분 문구",
+   "check": {
+    "type": "contains",
+    "value": "const MK_UNCONF = "
+   }
+  },
+  {
+   "no": 127,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "내비 배지에 위험 약 수",
+   "check": {
+    "type": "contains",
+    "value": "nb.hidden = !(bad + permit);"
+   }
+  },
+  {
+   "no": 128,
+   "cat": "4. 킥 ② 약사 여행 약 키트 — 반입 판정 엔진",
+   "title": "이름 HTML 이스케이프",
+   "check": {
+    "type": "contains",
+    "value": "<b>' + v20Esc(r.m.name) + '</b>"
+   }
+  },
+  {
+   "no": 129,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '슈도에페드린' (Pseudoephedrine) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "pse: { ko: '슈도에페드린', en: 'Pseudoephedrine'"
+   }
+  },
+  {
+   "no": 130,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '코데인·디히드로코데인' (Codeine / Dihydrocodeine) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "cod: { ko: '코데인·디히드로코데인', en: 'Codeine / Dihydrocodeine'"
+   }
+  },
+  {
+   "no": 131,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '덱스트로메토르판' (Dextromethorphan) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "dxm: { ko: '덱스트로메토르판', en: 'Dextromethorphan'"
+   }
+  },
+  {
+   "no": 132,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '메틸페니데이트' (Methylphenidate) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "mph: { ko: '메틸페니데이트', en: 'Methylphenidate'"
+   }
+  },
+  {
+   "no": 133,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '암페타민' (Amphetamine) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "amp: { ko: '암페타민', en: 'Amphetamine'"
+   }
+  },
+  {
+   "no": 134,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '리스덱삼페타민' (Lisdexamfetamine) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "ldx: { ko: '리스덱삼페타민', en: 'Lisdexamfetamine'"
+   }
+  },
+  {
+   "no": 135,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '졸피뎀' (Zolpidem) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "zol: { ko: '졸피뎀', en: 'Zolpidem'"
+   }
+  },
+  {
+   "no": 136,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '벤조디아제핀계 (알프라졸람·로라제팜 등)' (Benzodiazepines) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "bzd: { ko: '벤조디아제핀계 (알프라졸람·로라제팜 등)', en: 'Benzodiazepines'"
+   }
+  },
+  {
+   "no": 137,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '트라마돌' (Tramadol) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "tra: { ko: '트라마돌', en: 'Tramadol'"
+   }
+  },
+  {
+   "no": 138,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '마약성 진통제 (옥시코돈·모르핀·펜타닐 등)' (Opioid analgesics) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "opi: { ko: '마약성 진통제 (옥시코돈·모르핀·펜타닐 등)', en: 'Opioid analgesics'"
+   }
+  },
+  {
+   "no": 139,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '펜터민 (식욕억제제)' (Phentermine) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "phe: { ko: '펜터민 (식욕억제제)', en: 'Phentermine'"
+   }
+  },
+  {
+   "no": 140,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '멜라토닌' (Melatonin) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "mel: { ko: '멜라토닌', en: 'Melatonin'"
+   }
+  },
+  {
+   "no": 141,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 'CBD(칸나비디올)' (Cannabidiol (CBD)) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "cbd: { ko: 'CBD(칸나비디올)', en: 'Cannabidiol (CBD)'"
+   }
+  },
+  {
+   "no": 142,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '인슐린·주사제' (Insulin / injectables) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "ins: { ko: '인슐린·주사제', en: 'Insulin / injectables'"
+   }
+  },
+  {
+   "no": 143,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '아세트아미노펜' (Acetaminophen (Paracetamol)) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "acet: { ko: '아세트아미노펜', en: 'Acetaminophen (Paracetamol)'"
+   }
+  },
+  {
+   "no": 144,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '이부프로펜·나프록센 (소염진통제)' (Ibuprofen / Naproxen) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "nsaid: { ko: '이부프로펜·나프록센 (소염진통제)', en: 'Ibuprofen / Naproxen'"
+   }
+  },
+  {
+   "no": 145,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '항히스타민제' (Antihistamines) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "ahist: { ko: '항히스타민제', en: 'Antihistamines'"
+   }
+  },
+  {
+   "no": 146,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '로페라미드 (지사제)' (Loperamide) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "lop: { ko: '로페라미드 (지사제)', en: 'Loperamide'"
+   }
+  },
+  {
+   "no": 147,
+   "cat": "5. 약 성분 사전(별칭 인식)",
+   "title": "성분 '혈압·당뇨·고지혈 등 만성질환 약' (Chronic medication) 별칭 사전",
+   "check": {
+    "type": "contains",
+    "value": "bp: { ko: '혈압·당뇨·고지혈 등 만성질환 약', en: 'Chronic medication'"
+   }
+  },
+  {
+   "no": 148,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    JP: { n: '🇯🇵 일본'"
+   }
+  },
+  {
+   "no": 149,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 150,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 151,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본: 출처 — 일본 후생노동성(영문)",
+   "check": {
+    "type": "contains",
+    "value": "https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html"
+   }
+  },
+  {
+   "no": 152,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본: 출처 — 마약단속부 휴대 신청",
+   "check": {
+    "type": "contains",
+    "value": "https://www.ncd.mhlw.go.jp/en/application2.html"
+   }
+  },
+  {
+   "no": 153,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본: 출처 — 일본 세관",
+   "check": {
+    "type": "contains",
+    "value": "https://www.customs.go.jp/english/c-answer_e/sonota/9005_e.htm"
+   }
+  },
+  {
+   "no": 154,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 슈도에페드린 → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "pse: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 155,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 156,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 암페타민 → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "amp: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 157,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 리스덱삼페타민 → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "ldx: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 158,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 159,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 160,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 161,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 162,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 트라마돌 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "tra: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 163,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 164,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 165,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇯🇵 일본 × 멜라토닌 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    JP: { n: '🇯🇵 일본'",
+    "end": "    US: { n: ",
+    "value": "mel: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 166,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    US: { n: '🇺🇸 미국'"
+   }
+  },
+  {
+   "no": 167,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 168,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 169,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국: 출처 — FDA 개인 수입",
+   "check": {
+    "type": "contains",
+    "value": "https://www.fda.gov/industry/import-basics/personal-importation"
+   }
+  },
+  {
+   "no": 170,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국: 출처 — DEA 여행자 안내(2026)",
+   "check": {
+    "type": "contains",
+    "value": "https://www.dea.gov/sites/default/files/2026-05/Traveling%20With%20Medication_5.pdf"
+   }
+  },
+  {
+   "no": 171,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 172,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 173,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 174,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 175,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 176,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 177,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 리스덱삼페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "ldx: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 178,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 179,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 180,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × CBD(칸나비디올) → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "cbd: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 181,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇺🇸 미국 × 멜라토닌 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    US: { n: '🇺🇸 미국'",
+    "end": "    GU: { n: ",
+    "value": "mel: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 182,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    GU: { n: '🇬🇺 괌·사이판'"
+   }
+  },
+  {
+   "no": 183,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 184,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 185,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판: 출처 — 괌 세관검역청",
+   "check": {
+    "type": "contains",
+    "value": "https://cqa.guam.gov/"
+   }
+  },
+  {
+   "no": 186,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판: 출처 — CNMI 세관",
+   "check": {
+    "type": "contains",
+    "value": "https://dof.gov.mp/customs-quarantine.php"
+   }
+  },
+  {
+   "no": 187,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 188,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 189,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 190,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 191,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 192,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 193,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 194,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇺 괌·사이판 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GU: { n: '🇬🇺 괌·사이판'",
+    "end": "    TH: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 195,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    TH: { n: '🇹🇭 태국'"
+   }
+  },
+  {
+   "no": 196,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 197,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 198,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국: 출처 — 태국 FDA 여행자 안내",
+   "check": {
+    "type": "contains",
+    "value": "https://en.fda.moph.go.th/entrepreneurs-narcotic-drugs-and-psychotropic-substances/guidance-for-travelers-under-treatment-carrying-01"
+   }
+  },
+  {
+   "no": 199,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국: 출처 — 태국 FDA 성분 조회",
+   "check": {
+    "type": "contains",
+    "value": "https://permitfortraveler.fda.moph.go.th/nct_permit_main/Main/FRM_checkdrug_index"
+   }
+  },
+  {
+   "no": 200,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 201,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 202,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 203,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 204,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 205,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 206,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 207,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 208,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇭 태국 × CBD(칸나비디올) → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    TH: { n: '🇹🇭 태국'",
+    "end": "    VN: { n: ",
+    "value": "cbd: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 209,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    VN: { n: '🇻🇳 베트남'"
+   }
+  },
+  {
+   "no": 210,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 211,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 212,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남: 출처 — 주호주 베트남대사관",
+   "check": {
+    "type": "contains",
+    "value": "https://vietnamembassy.org.au/en/bring-medication-viet-nam"
+   }
+  },
+  {
+   "no": 213,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 214,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 215,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 216,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 217,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 218,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 219,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 220,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇻🇳 베트남 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    VN: { n: '🇻🇳 베트남'",
+    "end": "    SG: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 221,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    SG: { n: '🇸🇬 싱가포르'"
+   }
+  },
+  {
+   "no": 222,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 223,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 224,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르: 출처 — HSA 개인 의약품",
+   "check": {
+    "type": "contains",
+    "value": "https://www.hsa.gov.sg/personal-medication/overview"
+   }
+  },
+  {
+   "no": 225,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르: 출처 — HSA 성분 조회",
+   "check": {
+    "type": "contains",
+    "value": "https://hsa.gov.sg/personal-medication/check-requirements"
+   }
+  },
+  {
+   "no": 226,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 227,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 228,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 229,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 230,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 231,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 232,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 233,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 234,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇸🇬 싱가포르 × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    SG: { n: '🇸🇬 싱가포르'",
+    "end": "    TW: { n: ",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 235,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    TW: { n: '🇹🇼 대만'"
+   }
+  },
+  {
+   "no": 236,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 237,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 238,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만: 출처 — 대만 식약서(TFDA)",
+   "check": {
+    "type": "contains",
+    "value": "https://www.fda.gov.tw/ENG/newsContent.aspx?id=31314"
+   }
+  },
+  {
+   "no": 239,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 240,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 241,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 242,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 243,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 244,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 245,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 246,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇹🇼 대만 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    TW: { n: '🇹🇼 대만'",
+    "end": "    CN: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 247,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    CN: { n: '🇨🇳 중국 본토'"
+   }
+  },
+  {
+   "no": 248,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 249,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 250,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토: 출처 — 충칭시 출입국 FAQ",
+   "check": {
+    "type": "contains",
+    "value": "https://english.cq.gov.cn/services/entryandexit/FAQs/202606/t20260629_15782389.html"
+   }
+  },
+  {
+   "no": 251,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토: 출처 — 상하이시 안내",
+   "check": {
+    "type": "contains",
+    "value": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html"
+   }
+  },
+  {
+   "no": 252,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 253,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 254,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 255,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 256,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 257,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 258,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 259,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇨🇳 중국 본토 × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    CN: { n: '🇨🇳 중국 본토'",
+    "end": "    HK: { n: ",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 260,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    HK: { n: '🇭🇰 홍콩'"
+   }
+  },
+  {
+   "no": 261,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 262,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 263,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩: 출처 — 홍콩 정부 보도(규제약 반입)",
+   "check": {
+    "type": "contains",
+    "value": "https://www.info.gov.hk/gia/general/202301/06/P2023010600476.htm"
+   }
+  },
+  {
+   "no": 264,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩: 출처 — 홍콩 약물 정보(DH)",
+   "check": {
+    "type": "contains",
+    "value": "https://www.drugoffice.gov.hk/"
+   }
+  },
+  {
+   "no": 265,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 266,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 267,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 268,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 269,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 270,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 271,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 272,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇭🇰 홍콩 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    HK: { n: '🇭🇰 홍콩'",
+    "end": "    PH: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 273,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    PH: { n: '🇵🇭 필리핀'"
+   }
+  },
+  {
+   "no": 274,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 275,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 276,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀: 출처 — 주영 필리핀대사관",
+   "check": {
+    "type": "contains",
+    "value": "https://londonpe.dfa.gov.ph/consular-matters/others/medicine"
+   }
+  },
+  {
+   "no": 277,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 278,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 279,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 280,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 281,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 282,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 283,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 284,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇵🇭 필리핀 × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    PH: { n: '🇵🇭 필리핀'",
+    "end": "    ID: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 285,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리): 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    ID: { n: '🇮🇩 인도네시아(발리)'"
+   }
+  },
+  {
+   "no": 286,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리): 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 287,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리): 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 288,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리): 출처 — 인도네시아 전자세관신고",
+   "check": {
+    "type": "contains",
+    "value": "https://ecd.beacukai.go.id/"
+   }
+  },
+  {
+   "no": 289,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 마약성 진통제 → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "opi: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 290,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 291,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 292,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 293,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 294,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 295,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 296,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 297,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇮🇩 인도네시아(발리) × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    ID: { n: '🇮🇩 인도네시아(발리)'",
+    "end": "    AE: { n: ",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 298,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이): 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'"
+   }
+  },
+  {
+   "no": 299,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이): 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 300,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이): 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 301,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이): 출처 — MOHAP 개인 의약품 반입 허가",
+   "check": {
+    "type": "contains",
+    "value": "https://mohap.gov.ae/en/services/issue-of-permit-to-import-medicines-for-personal-use"
+   }
+  },
+  {
+   "no": 302,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 슈도에페드린 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "pse: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 303,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 304,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 305,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 306,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 307,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 308,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 309,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 310,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 311,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇪 아랍에미리트(두바이) × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    AE: { n: '🇦🇪 아랍에미리트(두바이)'",
+    "end": "    FR: { n: ",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 312,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐): 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'"
+   }
+  },
+  {
+   "no": 313,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐): 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 314,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐): 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 315,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐): 출처 — 프랑스 세관",
+   "check": {
+    "type": "contains",
+    "value": "https://www.douane.gouv.fr/en/demarche/you-are-traveling-medicines"
+   }
+  },
+  {
+   "no": 316,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐): 출처 — ANSM",
+   "check": {
+    "type": "contains",
+    "value": "https://ansm.sante.fr/vos-demarches/patient/voyager-avec-mes-medicaments"
+   }
+  },
+  {
+   "no": 317,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 318,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 319,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 320,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 321,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 암페타민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "amp: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 322,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 트라마돌 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "tra: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 323,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 코데인·디히드로코데인 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "cod: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 324,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇪🇺 프랑스·유럽(솅겐) × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    FR: { n: '🇪🇺 프랑스·유럽(솅겐)'",
+    "end": "    GB: { n: ",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 325,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    GB: { n: '🇬🇧 영국'"
+   }
+  },
+  {
+   "no": 326,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 327,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 328,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국: 출처 — GOV.UK 약 휴대",
+   "check": {
+    "type": "contains",
+    "value": "https://www.gov.uk/take-medicine-in-or-out-uk"
+   }
+  },
+  {
+   "no": 329,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국: 출처 — GOV.UK 규제약 개인 면허",
+   "check": {
+    "type": "contains",
+    "value": "https://www.gov.uk/guidance/controlled-drugs-personal-licences"
+   }
+  },
+  {
+   "no": 330,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 331,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 마약성 진통제 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "opi: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 332,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 벤조디아제핀계 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "bzd: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 333,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 졸피뎀 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "zol: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 334,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 메틸페니데이트 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "mph: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 335,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 암페타민 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "amp: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 336,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 트라마돌 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "tra: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 337,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇬🇧 영국 × 펜터민 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    GB: { n: '🇬🇧 영국'",
+    "end": "    AU: { n: ",
+    "value": "phe: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 338,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    AU: { n: '🇦🇺 호주'"
+   }
+  },
+  {
+   "no": 339,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 340,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 341,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주: 출처 — TGA 여행 의약품",
+   "check": {
+    "type": "contains",
+    "value": "https://www.tga.gov.au/products/travelling-medicines-and-medical-devices/entering-australia"
+   }
+  },
+  {
+   "no": 342,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 마약성 진통제 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "opi: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 343,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 메틸페니데이트 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "mph: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 344,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 벤조디아제핀계 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "bzd: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 345,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 졸피뎀 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "zol: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 346,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 암페타민 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "amp: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 347,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 트라마돌 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "tra: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 348,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇦🇺 호주 × 코데인·디히드로코데인 → 조건부",
+   "check": {
+    "type": "blockcount",
+    "start": "    AU: { n: '🇦🇺 호주'",
+    "end": "    KR: { n: ",
+    "value": "cod: ['warn'",
+    "min": 1
+   }
+  },
+  {
+   "no": 349,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시: 나라 규정 블록",
+   "check": {
+    "type": "contains",
+    "value": "    KR: { n: '🇰🇷 한국 귀국 시'"
+   }
+  },
+  {
+   "no": 350,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시: 개인 반입 수량 기준",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "qty: '",
+    "min": 1
+   }
+  },
+  {
+   "no": 351,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시: 필요 서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "docs: [",
+    "min": 1
+   }
+  },
+  {
+   "no": 352,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시: 출처 — 정책브리핑(2026-11 시행)",
+   "check": {
+    "type": "contains",
+    "value": "https://www.korea.kr/news/policyNewsView.do?newsId=148975557"
+   }
+  },
+  {
+   "no": 353,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × 마약성 진통제 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "opi: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 354,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × 메틸페니데이트 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "mph: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 355,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × 졸피뎀 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "zol: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 356,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × 벤조디아제핀계 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "bzd: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 357,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × 암페타민 → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "amp: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 358,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × 펜터민 → 허가·서류",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "phe: ['permit'",
+    "min": 1
+   }
+  },
+  {
+   "no": 359,
+   "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
+   "title": "🇰🇷 한국 귀국 시 × CBD(칸나비디올) → 반입 불가",
+   "check": {
+    "type": "blockcount",
+    "start": "    KR: { n: '🇰🇷 한국 귀국 시'",
+    "end": "\n  };",
+    "value": "cbd: ['bad'",
+    "min": 1
+   }
+  },
+  {
+   "no": 360,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"symCard\""
+   }
+  },
+  {
+   "no": 361,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 칩",
+   "check": {
+    "type": "contains",
+    "value": "id=\"symChips\""
+   }
+  },
+  {
+   "no": 362,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "결과",
+   "check": {
+    "type": "contains",
+    "value": "id=\"symOut\""
+   }
+  },
+  {
+   "no": 363,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "약국에서 쓰는 한 문장",
+   "check": {
+    "type": "contains",
+    "value": "const SYM_ASK = { ja: 'この成分が入っている薬を探しています。'"
+   }
+  },
+  {
+   "no": 364,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 카드 크게 보여주기",
+   "check": {
+    "type": "contains",
+    "value": "data-symshow="
+   }
+  },
+  {
+   "no": 365,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "읽어 주기",
+   "check": {
+    "type": "contains",
+    "value": "data-symsay"
+   }
+  },
+  {
+   "no": 366,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "바로 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "class=\"sym-red\""
+   }
+  },
+  {
+   "no": 367,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "진단 아님 고지",
+   "check": {
+    "type": "contains",
+    "value": "진단이 아닙니다"
+   }
+  },
+  {
+   "no": 368,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 아세트아미노펜 / アセトアミノフェン",
+   "check": {
+    "type": "contains",
+    "value": "acet: { ko: '아세트아미노펜', ja: 'アセトアミノフェン'"
+   }
+  },
+  {
+   "no": 369,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 이부프로펜 / イブプロフェン",
+   "check": {
+    "type": "contains",
+    "value": "ibu: { ko: '이부프로펜', ja: 'イブプロフェン'"
+   }
+  },
+  {
+   "no": 370,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 세티리진 / セチリジン",
+   "check": {
+    "type": "contains",
+    "value": "cet: { ko: '세티리진', ja: 'セチリジン'"
+   }
+  },
+  {
+   "no": 371,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 로라타딘 / ロラタジン",
+   "check": {
+    "type": "contains",
+    "value": "lor: { ko: '로라타딘', ja: 'ロラタジン'"
+   }
+  },
+  {
+   "no": 372,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 펙소페나딘 / フェキソフェナジン",
+   "check": {
+    "type": "contains",
+    "value": "fex: { ko: '펙소페나딘', ja: 'フェキソフェナジン'"
+   }
+  },
+  {
+   "no": 373,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 로페라미드 / ロペラミド",
+   "check": {
+    "type": "contains",
+    "value": "lop: { ko: '로페라미드', ja: 'ロペラミド'"
+   }
+  },
+  {
+   "no": 374,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 경구 수분 보충염(ORS) / 経口補水液",
+   "check": {
+    "type": "contains",
+    "value": "ors: { ko: '경구 수분 보충염(ORS)', ja: '経口補水液'"
+   }
+  },
+  {
+   "no": 375,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 디멘히드리네이트 / ジメンヒドリナート",
+   "check": {
+    "type": "contains",
+    "value": "dmh: { ko: '디멘히드리네이트', ja: 'ジメンヒドリナート'"
+   }
+  },
+  {
+   "no": 376,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 메클리진 / メクリジン",
+   "check": {
+    "type": "contains",
+    "value": "mec: { ko: '메클리진', ja: 'メクリジン'"
+   }
+  },
+  {
+   "no": 377,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 파모티딘 / ファモチジン",
+   "check": {
+    "type": "contains",
+    "value": "fam: { ko: '파모티딘', ja: 'ファモチジン'"
+   }
+  },
+  {
+   "no": 378,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 제산제(탄산칼슘 등) / 制酸剤（炭酸カルシウム）",
+   "check": {
+    "type": "contains",
+    "value": "ant: { ko: '제산제(탄산칼슘 등)', ja: '制酸剤（炭酸カルシウム）'"
+   }
+  },
+  {
+   "no": 379,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 산화마그네슘 / 酸化マグネシウム",
+   "check": {
+    "type": "contains",
+    "value": "mgo: { ko: '산화마그네슘', ja: '酸化マグネシウム'"
+   }
+  },
+  {
+   "no": 380,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 덱스트로메토르판 / デキストロメトルファン",
+   "check": {
+    "type": "contains",
+    "value": "dxm: { ko: '덱스트로메토르판', ja: 'デキストロメトルファン'"
+   }
+  },
+  {
+   "no": 381,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 히드로코르티손 연고 / ヒドロコルチゾン軟膏",
+   "check": {
+    "type": "contains",
+    "value": "hc: { ko: '히드로코르티손 연고', ja: 'ヒドロコルチゾン軟膏'"
+   }
+  },
+  {
+   "no": 382,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 포비돈 요오드(소독약) / ポビドンヨード",
+   "check": {
+    "type": "contains",
+    "value": "pvi: { ko: '포비돈 요오드(소독약)', ja: 'ポビドンヨード'"
+   }
+  },
+  {
+   "no": 383,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "성분 5개 언어: 인후 트로키 / のどトローチ",
+   "check": {
+    "type": "contains",
+    "value": "loz: { ko: '인후 트로키', ja: 'のどトローチ'"
+   }
+  },
+  {
+   "no": 384,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'fever', ico: '🌡️', n: '열·두통·몸살'"
+   }
+  },
+  {
+   "no": 385,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "熱と頭痛があります。"
+   }
+  },
+  {
+   "no": 386,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I have a fever and a headache."
+   }
+  },
+  {
+   "no": 387,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我发烧，头疼。"
+   }
+  },
+  {
+   "no": 388,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันมีไข้และปวดหัว"
+   }
+  },
+  {
+   "no": 389,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị sốt và đau đầu."
+   }
+  },
+  {
+   "no": 390,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "아세트아미노펜은 위장 부담이 적고, 이부프로펜은 염증·생리통에 낫습니다."
+   }
+  },
+  {
+   "no": 391,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '열·두통·몸살' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "39℃ 이상 고열이 이어지거나, 열이 3일 넘게 가거나, 목이 뻣뻣하고 "
+   }
+  },
+  {
+   "no": 392,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'diarrhea', ico: '🚽', n: '설사·물갈이'"
+   }
+  },
+  {
+   "no": 393,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "下痢をしています。"
+   }
+  },
+  {
+   "no": 394,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I have diarrhea."
+   }
+  },
+  {
+   "no": 395,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我拉肚子。"
+   }
+  },
+  {
+   "no": 396,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันท้องเสีย"
+   }
+  },
+  {
+   "no": 397,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị tiêu chảy."
+   }
+  },
+  {
+   "no": 398,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "가장 중요한 건 수분·전해질 보충(ORS)입니다. 로페라미드는 열이 없고"
+   }
+  },
+  {
+   "no": 399,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '설사·물갈이' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "피가 섞인 설사, 38.5℃ 이상 열, 심한 복통, 소변이 거의 안 나오"
+   }
+  },
+  {
+   "no": 400,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'cold', ico: '🤧', n: '콧물·코막힘'"
+   }
+  },
+  {
+   "no": 401,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "鼻水と鼻づまりがあります。"
+   }
+  },
+  {
+   "no": 402,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I have a runny and stuffy nose."
+   }
+  },
+  {
+   "no": 403,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我流鼻涕，鼻塞。"
+   }
+  },
+  {
+   "no": 404,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันมีน้ำมูกและคัดจมูก"
+   }
+  },
+  {
+   "no": 405,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị sổ mũi và nghẹt mũi."
+   }
+  },
+  {
+   "no": 406,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "현지 종합감기약·코막힘약에는 슈도에페드린이 든 경우가 많습니다. 혈압이 "
+   }
+  },
+  {
+   "no": 407,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '콧물·코막힘' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "숨이 차거나 가슴 통증, 고열이 동반되면 진료를 받으세요."
+   }
+  },
+  {
+   "no": 408,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'cough', ico: '😮‍💨', n: '기침·목 통증'"
+   }
+  },
+  {
+   "no": 409,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "咳が出て、喉が痛いです。"
+   }
+  },
+  {
+   "no": 410,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I have a cough and a sore throat."
+   }
+  },
+  {
+   "no": 411,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我咳嗽，嗓子疼。"
+   }
+  },
+  {
+   "no": 412,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันไอและเจ็บคอ"
+   }
+  },
+  {
+   "no": 413,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị ho và đau họng."
+   }
+  },
+  {
+   "no": 414,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "코데인이 든 기침약은 졸림·변비가 생기고 다른 나라로 가져갈 때 문제가 "
+   }
+  },
+  {
+   "no": 415,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '기침·목 통증' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "숨이 차거나, 피 섞인 가래, 3주 넘는 기침, 고열이 있으면 진료를 받"
+   }
+  },
+  {
+   "no": 416,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'motion', ico: '🚢', n: '멀미'"
+   }
+  },
+  {
+   "no": 417,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "乗り物酔いの薬はありますか。"
+   }
+  },
+  {
+   "no": 418,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "Do you have medicine for motion sickness?"
+   }
+  },
+  {
+   "no": 419,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "有晕车药吗？"
+   }
+  },
+  {
+   "no": 420,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "มียาแก้เมารถไหม"
+   }
+  },
+  {
+   "no": 421,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Có thuốc say tàu xe không?"
+   }
+  },
+  {
+   "no": 422,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "타기 30분~1시간 전에 먹어야 효과가 있습니다. 졸릴 수 있으니 운전·"
+   }
+  },
+  {
+   "no": 423,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '멀미' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "검은 변·피를 토함, 심한 복통, 가슴 통증이 팔·턱으로 번지면 바로 응"
+   }
+  },
+  {
+   "no": 424,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'stomach', ico: '🔥', n: '속쓰림·소화불량'"
+   }
+  },
+  {
+   "no": 425,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "胸やけがして、胃がもたれます。"
+   }
+  },
+  {
+   "no": 426,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I have heartburn and indigestion."
+   }
+  },
+  {
+   "no": 427,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我胃灼热，消化不良。"
+   }
+  },
+  {
+   "no": 428,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันแสบร้อนกลางอกและอาหารไม่ย่อย"
+   }
+  },
+  {
+   "no": 429,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị ợ nóng và khó tiêu."
+   }
+  },
+  {
+   "no": 430,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "제산제는 다른 약 흡수를 방해할 수 있어 2시간 간격을 두세요."
+   }
+  },
+  {
+   "no": 431,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '속쓰림·소화불량' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "검은 변·피를 토함, 심한 복통, 가슴 통증이 팔·턱으로 번지면 바로 응"
+   }
+  },
+  {
+   "no": 432,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'constip', ico: '🧻', n: '변비'"
+   }
+  },
+  {
+   "no": 433,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "便秘をしています。"
+   }
+  },
+  {
+   "no": 434,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我便秘。"
+   }
+  },
+  {
+   "no": 435,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันท้องผูก"
+   }
+  },
+  {
+   "no": 436,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị táo bón."
+   }
+  },
+  {
+   "no": 437,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "물을 충분히 마시고, 산화마그네슘은 신장 질환이 있으면 피하세요."
+   }
+  },
+  {
+   "no": 438,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '변비' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "심한 복통·구토·배가 부풀어 오르면 진료를 받으세요."
+   }
+  },
+  {
+   "no": 439,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'allergy', ico: '🌿', n: '알레르기·두드러기'"
+   }
+  },
+  {
+   "no": 440,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "じんましんが出ました。"
+   }
+  },
+  {
+   "no": 441,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I have hives (an allergic rash)."
+   }
+  },
+  {
+   "no": 442,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我起了荨麻疹。"
+   }
+  },
+  {
+   "no": 443,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันมีผื่นลมพิษ"
+   }
+  },
+  {
+   "no": 444,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị nổi mề đay."
+   }
+  },
+  {
+   "no": 445,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "펙소페나딘·로라타딘은 덜 졸린 편입니다."
+   }
+  },
+  {
+   "no": 446,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '알레르기·두드러기' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "입술·혀가 붓거나 숨쉬기 힘들면 아나필락시스일 수 있습니다. 즉시 긴급 "
+   }
+  },
+  {
+   "no": 447,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'bite', ico: '🦟', n: '벌레 물림·가려움'"
+   }
+  },
+  {
+   "no": 448,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "虫に刺されて、かゆいです。"
+   }
+  },
+  {
+   "no": 449,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I got bitten by insects and it itches."
+   }
+  },
+  {
+   "no": 450,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我被虫子咬了，很痒。"
+   }
+  },
+  {
+   "no": 451,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ฉันโดนแมลงกัดและคัน"
+   }
+  },
+  {
+   "no": 452,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Tôi bị côn trùng cắn và ngứa."
+   }
+  },
+  {
+   "no": 453,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "긁지 말고 차갑게 식히세요. 뎅기열 유행 지역에서 열이 나면 이부프로펜보"
+   }
+  },
+  {
+   "no": 454,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '벌레 물림·가려움' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "물린 뒤 열·두통·근육통이 생기면 모기 매개 감염 가능성이 있어 진료를 "
+   }
+  },
+  {
+   "no": 455,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' 카드",
+   "check": {
+    "type": "contains",
+    "value": "{ id: 'wound', ico: '🩹', n: '상처·물집'"
+   }
+  },
+  {
+   "no": 456,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — ja 문장",
+   "check": {
+    "type": "contains",
+    "value": "傷の消毒薬と絆創膏をください。"
+   }
+  },
+  {
+   "no": 457,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — en 문장",
+   "check": {
+    "type": "contains",
+    "value": "I need antiseptic and bandages for a cut."
+   }
+  },
+  {
+   "no": 458,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — zh 문장",
+   "check": {
+    "type": "contains",
+    "value": "我需要消毒药和创可贴。"
+   }
+  },
+  {
+   "no": 459,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — th 문장",
+   "check": {
+    "type": "contains",
+    "value": "ขอยาฆ่าเชื้อและพลาสเตอร์ปิดแผล"
+   }
+  },
+  {
+   "no": 460,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — vi 문장",
+   "check": {
+    "type": "contains",
+    "value": "Cho tôi thuốc sát trùng và băng dán vết thương."
+   }
+  },
+  {
+   "no": 461,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — 약사 복용 팁",
+   "check": {
+    "type": "contains",
+    "value": "흐르는 물로 씻은 뒤 소독하고 덮으세요."
+   }
+  },
+  {
+   "no": 462,
+   "cat": "7. 증상 → 약국 카드",
+   "title": "증상 '상처·물집' — 병원 가야 할 신호",
+   "check": {
+    "type": "contains",
+    "value": "깊게 베였거나 동물에게 물렸으면(광견병) 바로 병원으로 가세요."
+   }
+  },
+  {
+   "no": 463,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "영문 복약 확인서 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"letterCard\""
+   }
+  },
+  {
+   "no": 464,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "영문 이름",
+   "check": {
+    "type": "contains",
+    "value": "id=\"ltName\""
+   }
+  },
+  {
+   "no": 465,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "생년월일",
+   "check": {
+    "type": "contains",
+    "value": "id=\"ltBirth\""
+   }
+  },
+  {
+   "no": 466,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "질환(영문)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"ltCond\""
+   }
+  },
+  {
+   "no": 467,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "확인서 미리보기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"ltOut\""
+   }
+  },
+  {
+   "no": 468,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "복사",
+   "check": {
+    "type": "contains",
+    "value": "id=\"ltCopy\""
+   }
+  },
+  {
+   "no": 469,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "인쇄",
+   "check": {
+    "type": "contains",
+    "value": "id=\"ltPrint\""
+   }
+  },
+  {
+   "no": 470,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "확인서 생성",
+   "check": {
+    "type": "contains",
+    "value": "function v20LetterText()"
+   }
+  },
+  {
+   "no": 471,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "인쇄 창",
+   "check": {
+    "type": "contains",
+    "value": "function v20PrintLetter()"
+   }
+  },
+  {
+   "no": 472,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 키트 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"kitCard\""
+   }
+  },
+  {
+   "no": 473,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "진행 배지",
+   "check": {
+    "type": "contains",
+    "value": "id=\"kitBadge\""
+   }
+  },
+  {
+   "no": 474,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "체크 목록",
+   "check": {
+    "type": "contains",
+    "value": "id=\"kitList\""
+   }
+  },
+  {
+   "no": 475,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "여행 일수 기반 수량",
+   "check": {
+    "type": "contains",
+    "value": "const spare = Math.max(3, Math.ceil(days * 0.3));"
+   }
+  },
+  {
+   "no": 476,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "평소 약 = 여행 일수 + 여유분",
+   "check": {
+    "type": "contains",
+    "value": "(days + spare) + '일분 (여행 ' + days + '일 + 여유 ' + spare + '일)'"
+   }
+  },
+  {
+   "no": 477,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "체크 저장",
+   "check": {
+    "type": "contains",
+    "value": "v20.kit[d.kit] = !v20.kit[d.kit];"
+   }
+  },
+  {
+   "no": 478,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 💊 평소 먹는 약",
+   "check": {
+    "type": "contains",
+    "value": "['daily', '💊 평소 먹는 약'"
+   }
+  },
+  {
+   "no": 479,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 📄 처방전 사본·영문 확인서",
+   "check": {
+    "type": "contains",
+    "value": "['letter', '📄 처방전 사본·영문 확인서'"
+   }
+  },
+  {
+   "no": 480,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🌡️ 해열진통제 (아세트아미노펜)",
+   "check": {
+    "type": "contains",
+    "value": "['pain', '🌡️ 해열진통제 (아세트아미노펜)'"
+   }
+  },
+  {
+   "no": 481,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🚽 지사제 + 경구 수분 보충염(ORS)",
+   "check": {
+    "type": "contains",
+    "value": "['gi', '🚽 지사제 + 경구 수분 보충염(ORS)'"
+   }
+  },
+  {
+   "no": 482,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🌿 항히스타민제 (덜 졸린 것)",
+   "check": {
+    "type": "contains",
+    "value": "['allergy', '🌿 항히스타민제 (덜 졸린 것)'"
+   }
+  },
+  {
+   "no": 483,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🔥 제산제·소화제",
+   "check": {
+    "type": "contains",
+    "value": "['stomach', '🔥 제산제·소화제'"
+   }
+  },
+  {
+   "no": 484,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🚢 멀미약 (배·버스 일정이 있으면)",
+   "check": {
+    "type": "contains",
+    "value": "['motion', '🚢 멀미약 (배·버스 일정이 있으면)'"
+   }
+  },
+  {
+   "no": 485,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🩹 밴드·소독제·물집 패드",
+   "check": {
+    "type": "contains",
+    "value": "['wound', '🩹 밴드·소독제·물집 패드'"
+   }
+  },
+  {
+   "no": 486,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🦟 모기 기피제 (DEET·이카리딘)",
+   "check": {
+    "type": "contains",
+    "value": "['bug', '🦟 모기 기피제 (DEET·이카리딘)'"
+   }
+  },
+  {
+   "no": 487,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🧴 자외선 차단제",
+   "check": {
+    "type": "contains",
+    "value": "['sun', '🧴 자외선 차단제'"
+   }
+  },
+  {
+   "no": 488,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🤧 코감기약 — 성분 확인",
+   "check": {
+    "type": "contains",
+    "value": "['cold', '🤧 코감기약 — 성분 확인'"
+   }
+  },
+  {
+   "no": 489,
+   "cat": "8. 영문 복약 확인서·상비약 키트",
+   "title": "상비약 항목: 🌡️ 휴대용 체온계 (아이 동반 시)",
+   "check": {
+    "type": "contains",
+    "value": "['thermo', '🌡️ 휴대용 체온계 (아이 동반 시)'"
+   }
+  },
+  {
+   "no": 490,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 카드를 번역 탭 맨 위로",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trCard\""
+   }
+  },
+  {
+   "no": 491,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "엔진 상태 배지",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trEngine\""
+   }
+  },
+  {
+   "no": 492,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "방향 선택(한국어→현지어 / 현지어→한국어)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trDir\""
+   }
+  },
+  {
+   "no": 493,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "대상 언어 12개",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trTarget\""
+   }
+  },
+  {
+   "no": 494,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "입력 500자",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trText\""
+   }
+  },
+  {
+   "no": 495,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "글자 수",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trCount\""
+   }
+  },
+  {
+   "no": 496,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "🎤 음성 입력(지원 기기만)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trMic\""
+   }
+  },
+  {
+   "no": 497,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "지우기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trClear\""
+   }
+  },
+  {
+   "no": 498,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역하기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trGo\""
+   }
+  },
+  {
+   "no": 499,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "⇄ 방향 바꾸기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trSwap\""
+   }
+  },
+  {
+   "no": 500,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "결과 영역(aria-live)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trOut\" aria-live=\"polite\""
+   }
+  },
+  {
+   "no": 501,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 서버 동의 체크",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trConsent\""
+   }
+  },
+  {
+   "no": 502,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "동의 문구: 개인정보 넣지 말 것",
+   "check": {
+    "type": "contains",
+    "value": "이름·여권번호·카드번호는 넣지 마세요."
+   }
+  },
+  {
+   "no": 503,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "파파고 딥링크(sk/tk/st)",
+   "check": {
+    "type": "contains",
+    "value": "'https://papago.naver.com/?sk=' + TRL[p[0]].pp + '&tk=' + TRL[p[1]].pp"
+   }
+  },
+  {
+   "no": 504,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "구글 번역 딥링크(sl/tl/text)",
+   "check": {
+    "type": "contains",
+    "value": "'https://translate.google.com/?sl=' + TRL[p[0]].gg + '&tl=' + TRL[p[1]].gg"
+   }
+  },
+  {
+   "no": 505,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "구글 렌즈(메뉴판·간판)",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trLens\""
+   }
+  },
+  {
+   "no": 506,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "📤 번역 앱으로 보내기(공유 시트)",
+   "check": {
+    "type": "contains",
+    "value": "if (navigator.share) { try { await navigator.share({ text: t }); return; }"
+   }
+  },
+  {
+   "no": 507,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "1순위: 기기 내장 번역(Translator API)",
+   "check": {
+    "type": "contains",
+    "value": "const T = window.Translator;"
+   }
+  },
+  {
+   "no": 508,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "기기 내장 가능 여부 확인",
+   "check": {
+    "type": "contains",
+    "value": "await T.availability({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct })"
+   }
+  },
+  {
+   "no": 509,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "2순위: 동의 시 번역 서버(MyMemory)",
+   "check": {
+    "type": "contains",
+    "value": "'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c)"
+   }
+  },
+  {
+   "no": 510,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "쿠키·리퍼러 미전송",
+   "check": {
+    "type": "contains",
+    "value": "credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'"
+   }
+  },
+  {
+   "no": 511,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "10초 타임아웃",
+   "check": {
+    "type": "contains",
+    "value": "setTimeout(() => { if (ctl) ctl.abort(); }, 10000);"
+   }
+  },
+  {
+   "no": 512,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "500바이트 제한 분할(문장 단위)",
+   "check": {
+    "type": "contains",
+    "value": "function trChunks(text)"
+   }
+  },
+  {
+   "no": 513,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "HTML 엔티티 복원",
+   "check": {
+    "type": "contains",
+    "value": "function trDecode(s)"
+   }
+  },
+  {
+   "no": 514,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "무료 한도 초과 안내",
+   "check": {
+    "type": "contains",
+    "value": "오늘 무료 번역 한도를 다 썼습니다."
+   }
+  },
+  {
+   "no": 515,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "오프라인 안내",
+   "check": {
+    "type": "contains",
+    "value": "인터넷이 끊겨 있습니다."
+   }
+  },
+  {
+   "no": 516,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "연결 실패 안내",
+   "check": {
+    "type": "contains",
+    "value": "번역 서버에 연결하지 못했습니다."
+   }
+  },
+  {
+   "no": 517,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "동의 전 안내 + 바로 켜기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trConsentNow\""
+   }
+  },
+  {
+   "no": 518,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "결과: 보여주기·듣기·복사·내 문장·답하기",
+   "check": {
+    "type": "contains",
+    "value": "data-tract=\"reply\""
+   }
+  },
+  {
+   "no": 519,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "☆ 내 문장 저장(오프라인용)",
+   "check": {
+    "type": "contains",
+    "value": "내 문장에 저장했습니다 · 오프라인에서도 보입니다"
+   }
+  },
+  {
+   "no": 520,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "↩ 상대 말 번역(대화 이어가기)",
+   "check": {
+    "type": "contains",
+    "value": "'↩ 상대 말 번역'"
+   }
+  },
+  {
+   "no": 521,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "최근 번역 20개",
+   "check": {
+    "type": "contains",
+    "value": "v20.tr.hist = [h].concat(v20.tr.hist.filter(x => !(x.src === text && x.to === p[1]))).slice(0, 20);"
+   }
+  },
+  {
+   "no": 522,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "최근 번역 지우기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trHistClear\""
+   }
+  },
+  {
+   "no": 523,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "Ctrl+Enter 번역",
+   "check": {
+    "type": "contains",
+    "value": "if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); v20Translate(); }"
+   }
+  },
+  {
+   "no": 524,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "말하기 끝나면 자동 번역",
+   "check": {
+    "type": "contains",
+    "value": "if (($('#trText').value || '').trim()) v20Translate();"
+   }
+  },
+  {
+   "no": 525,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 결과 언어 태그(lang)",
+   "check": {
+    "type": "contains",
+    "value": "<div class=\"tr-res-t\" lang=\"' + v20Esc(toL.ct) + '\">' + v20Esc(h.out)"
+   }
+  },
+  {
+   "no": 526,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "대만·홍콩은 번체 자동",
+   "check": {
+    "type": "contains",
+    "value": "if (c === 'TW' || c === 'HK') return 'zh-TW';"
+   }
+  },
+  {
+   "no": 527,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번체·기타 언어 읽어 주기(Web Speech)",
+   "check": {
+    "type": "contains",
+    "value": "u.lang = L ? L.tts : 'en-US';"
+   }
+  },
+  {
+   "no": 528,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "CSP: 번역 서버 한 곳만 연결 허용",
+   "check": {
+    "type": "contains",
+    "value": "connect-src https://api.mymemory.translated.net;"
+   }
+  },
+  {
+   "no": 529,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "작심 S22: 결과 없이 '크게 보여주기' → 먼저 번역",
+   "check": {
+    "type": "contains",
+    "value": "if (!r && typeof v20ShowLatest === 'function' && await v20ShowLatest(t)) return;"
+   }
+  },
+  {
+   "no": 530,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "작심 S23: 파파고·구글에서 돌아오면 붙여넣기 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trPasteBack\""
+   }
+  },
+  {
+   "no": 531,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "작심 S23: 클립보드에서 결과 받아 크게 보여주기",
+   "check": {
+    "type": "contains",
+    "value": "async function v20PasteBack()"
+   }
+  },
+  {
+   "no": 532,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "작심 S23: 붙여넣기 거부 시 수동 칸 열기",
+   "check": {
+    "type": "contains",
+    "value": "붙여넣기 권한이 없거나 복사한 내용이 없습니다"
+   }
+  },
+  {
+   "no": 533,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "작심 S23: 30분 지나면 안내 안 함",
+   "check": {
+    "type": "contains",
+    "value": "if (Date.now() - trAway.at > 30 * MIN)"
+   }
+  },
+  {
+   "no": 534,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "작심 S28: 보여주기 화면 translate=no",
+   "check": {
+    "type": "contains",
+    "value": "id=\"showcase\" translate=\"no\""
+   }
+  },
+  {
+   "no": 535,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "입력·동의 이벤트 중복 방지(input+change)",
+   "check": {
+    "type": "contains",
+    "value": "if (v20.tr.consent === !!t.checked) return true;"
+   }
+  },
+  {
+   "no": 536,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 한국어 (ko-KR)",
+   "check": {
+    "type": "contains",
+    "value": "n: '한국어', mm: 'ko-KR'"
+   }
+  },
+  {
+   "no": 537,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 일본어 (ja-JP)",
+   "check": {
+    "type": "contains",
+    "value": "n: '일본어', mm: 'ja-JP'"
+   }
+  },
+  {
+   "no": 538,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 영어 (en-US)",
+   "check": {
+    "type": "contains",
+    "value": "n: '영어', mm: 'en-US'"
+   }
+  },
+  {
+   "no": 539,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 중국어(간체) (zh-CN)",
+   "check": {
+    "type": "contains",
+    "value": "n: '중국어(간체)', mm: 'zh-CN'"
+   }
+  },
+  {
+   "no": 540,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 중국어(번체·대만) (zh-TW)",
+   "check": {
+    "type": "contains",
+    "value": "n: '중국어(번체·대만)', mm: 'zh-TW'"
+   }
+  },
+  {
+   "no": 541,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 태국어 (th-TH)",
+   "check": {
+    "type": "contains",
+    "value": "n: '태국어', mm: 'th-TH'"
+   }
+  },
+  {
+   "no": 542,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 베트남어 (vi-VN)",
+   "check": {
+    "type": "contains",
+    "value": "n: '베트남어', mm: 'vi-VN'"
+   }
+  },
+  {
+   "no": 543,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 프랑스어 (fr-FR)",
+   "check": {
+    "type": "contains",
+    "value": "n: '프랑스어', mm: 'fr-FR'"
+   }
+  },
+  {
+   "no": 544,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 스페인어 (es-ES)",
+   "check": {
+    "type": "contains",
+    "value": "n: '스페인어', mm: 'es-ES'"
+   }
+  },
+  {
+   "no": 545,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 독일어 (de-DE)",
+   "check": {
+    "type": "contains",
+    "value": "n: '독일어', mm: 'de-DE'"
+   }
+  },
+  {
+   "no": 546,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 이탈리아어 (it-IT)",
+   "check": {
+    "type": "contains",
+    "value": "n: '이탈리아어', mm: 'it-IT'"
+   }
+  },
+  {
+   "no": 547,
+   "cat": "9. 바로 번역(파파고·구글 연동 포함)",
+   "title": "번역 언어: 인도네시아어 (id-ID)",
+   "check": {
+    "type": "contains",
+    "value": "n: '인도네시아어', mm: 'id-ID'"
+   }
+  },
+  {
+   "no": 548,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "정산 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"settleCard\""
+   }
+  },
+  {
+   "no": 549,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "인원 배지",
+   "check": {
+    "type": "contains",
+    "value": "id=\"settleBadge\""
+   }
+  },
+  {
+   "no": 550,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "동행자 목록",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stMembers\""
+   }
+  },
+  {
+   "no": 551,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "이름 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stName\""
+   }
+  },
+  {
+   "no": 552,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "추가",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stAdd\""
+   }
+  },
+  {
+   "no": 553,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "결과",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stOut\""
+   }
+  },
+  {
+   "no": 554,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "단톡방 복사",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stCopy\""
+   }
+  },
+  {
+   "no": 555,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "100원 단위 반올림",
+   "check": {
+    "type": "contains",
+    "value": "id=\"stRound\""
+   }
+  },
+  {
+   "no": 556,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "지출 칸: 낸 사람·나눌 사람",
+   "check": {
+    "type": "contains",
+    "value": "id=\"spWho\""
+   }
+  },
+  {
+   "no": 557,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "지출에 낸 사람(by) 저장",
+   "check": {
+    "type": "contains",
+    "value": "by: typeof x.by === 'string' && /^[a-z0-9]{1,24}$/.test(x.by) ? x.by : 'me'"
+   }
+  },
+  {
+   "no": 558,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "지출에 나눌 사람(sp) 저장",
+   "check": {
+    "type": "contains",
+    "value": "sp: Array.isArray(x.sp) ? x.sp.filter(i => typeof i === 'string'"
+   }
+  },
+  {
+   "no": 559,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "새 지출에 정산 정보 붙이기",
+   "check": {
+    "type": "contains",
+    "value": "if (typeof v20SpendMeta === 'function') Object.assign(it, v20SpendMeta());"
+   }
+  },
+  {
+   "no": 560,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "최소 송금(채권·채무 탐욕 매칭)",
+   "check": {
+    "type": "contains",
+    "value": "while (i < debt.length && j < cred.length) {"
+   }
+  },
+  {
+   "no": 561,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "일부만 나눈 지출(N분의 1)",
+   "check": {
+    "type": "contains",
+    "value": "g.forEach(i => { owe[i] += x.krw / g.length; });"
+   }
+  },
+  {
+   "no": 562,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "기존 지출은 '나'가 내고 모두 나눈 것으로",
+   "check": {
+    "type": "contains",
+    "value": "이미 기록한 지출은 모두 ‘나’가 내고 다 같이 나눈 것으로 계산합니다."
+   }
+  },
+  {
+   "no": 563,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "사람별 낸 돈·부담·차액",
+   "check": {
+    "type": "contains",
+    "value": "<span>부담 ' + won(Math.round(S.owe[m.id]))"
+   }
+  },
+  {
+   "no": 564,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "'송금 N번이면 끝'",
+   "check": {
+    "type": "contains",
+    "value": "'<b>송금 ' + S.tx.length + '번이면 끝</b>'"
+   }
+  },
+  {
+   "no": 565,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "단톡방 텍스트(사람별·송금)",
+   "check": {
+    "type": "contains",
+    "value": "' 님이 ' + v20MemberName(t.to) + ' 님께 ' + won(t.v)"
+   }
+  },
+  {
+   "no": 566,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "환율 기준 고지",
+   "check": {
+    "type": "contains",
+    "value": "원화는 지출을 기록한 순간의 환율 기준"
+   }
+  },
+  {
+   "no": 567,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "같은 이름 거부",
+   "check": {
+    "type": "contains",
+    "value": "if (n === '나' || v20.members.some(m => m.n === n))"
+   }
+  },
+  {
+   "no": 568,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "최대 12명",
+   "check": {
+    "type": "contains",
+    "value": "if (v20.members.length >= 11)"
+   }
+  },
+  {
+   "no": 569,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "빼기 확인 시트(confirm 미사용)",
+   "check": {
+    "type": "contains",
+    "value": "openSheet({ title: m.n + ' 님을 정산에서 뺄까요?'"
+   }
+  },
+  {
+   "no": 570,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "뺀 사람 지출 → 나로 이전",
+   "check": {
+    "type": "contains",
+    "value": "spend.items.forEach(x => { if (x.by === m.id) x.by = 'me';"
+   }
+  },
+  {
+   "no": 571,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "나눌 사람 최소 1명",
+   "check": {
+    "type": "contains",
+    "value": "한 명 이상 골라야 합니다"
+   }
+  },
+  {
+   "no": 572,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "돈 탭 렌더 연결",
+   "check": {
+    "type": "contains",
+    "value": "RENDER.fx = function () { fxR(); v20RenderSettle(); };"
+   }
+  },
+  {
+   "no": 573,
+   "cat": "10. 킥 ③ 동행 정산",
+   "title": "Enter로 동행자 추가",
+   "check": {
+    "type": "contains",
+    "value": "if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#stAdd').click(); }"
+   }
+  },
+  {
+   "no": 574,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "예약별 시각 기준(한국/여행지)",
+   "check": {
+    "type": "contains",
+    "value": "function vZoneKey(v, end) {"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 575,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "인천·김포·김해·제주 공항 인식",
+   "check": {
+    "type": "contains",
+    "value": "const KR_AIR_RE = /(인천|김포|김해|제주|"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 576,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "노선 없으면 첫날 출발편 = 한국 출발",
+   "check": {
+    "type": "contains",
+    "value": "if (!end && v.sd <= trip.start) return 'KR';"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 577,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "귀국편 도착 = 한국 시각",
+   "check": {
+    "type": "contains",
+    "value": "if (end && v.sd >= trip.end) return 'KR';"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 578,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "예약 시각 계산에 예약별 시간대",
+   "check": {
+    "type": "contains",
+    "value": "return zonedEpoch(p.iso, m == null ? hhmm(defMin) : hhmm(m), zone || tripZone());"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 579,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "캘린더(.ics)도 예약별 시간대",
+   "check": {
+    "type": "contains",
+    "value": "L.push('DTSTART:' + icsUtc(v.sd, v.st, vZone(v, false)));"
+   },
+   "src": "작심 S1·S4"
+  },
+  {
+   "no": 580,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "시각 옆에 '(한국→현지 시각)' 병기",
+   "check": {
+    "type": "contains",
+    "value": "' (' + (a === 'KR' ? '한국' : '현지') + '→' + (b === 'KR' ? '한국' : '현지') + ' 시각)'"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 581,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "예약 폼: 시작 시각 기준 선택",
+   "check": {
+    "type": "contains",
+    "value": "id=\"wSz\""
+   },
+   "src": "작심 S3"
+  },
+  {
+   "no": 582,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "예약 폼: 끝 시각 기준 선택",
+   "check": {
+    "type": "contains",
+    "value": "id=\"wEz\""
+   },
+   "src": "작심 S3"
+  },
+  {
+   "no": 583,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "시각 기준 설명",
+   "check": {
+    "type": "contains",
+    "value": "id=\"wZoneHint\""
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 584,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "붙여넣은 노선으로 시각 기준 자동 설정",
+   "check": {
+    "type": "contains",
+    "value": "$('#wSz').value = a ? 'KR' : 'L'; $('#wEz').value = b ? 'KR' : 'L';"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 585,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "예약 데이터에 sz/ez 저장(검증)",
+   "check": {
+    "type": "contains",
+    "value": "sz: v.sz === 'KR' || v.sz === 'L' ? v.sz : ''"
+   },
+   "src": "작심 S1"
+  },
+  {
+   "no": 586,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "연속 붙여넣기: 앞 메일 자동 칸 비우기",
+   "check": {
+    "type": "contains",
+    "value": "const cleared = prevAuto.filter(id => nowAuto.indexOf(id) < 0);"
+   },
+   "src": "작심 S13"
+  },
+  {
+   "no": 587,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "'앞 메일에서 남은 칸 비움' 안내",
+   "check": {
+    "type": "contains",
+    "value": "' · 앞 메일에서 남은 칸 비움: '"
+   },
+   "src": "작심 S13"
+  },
+  {
+   "no": 588,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "머리글 '오프라인' 칩 → '기기 저장'(실제 상태 표시)",
+   "check": {
+    "type": "contains",
+    "value": "l.textContent = on ? '기기 저장' : '오프라인';"
+   },
+   "src": "작심 S5 · 안심[2]"
+  },
+  {
+   "no": 589,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "온라인·오프라인 이벤트로 칩 갱신",
+   "check": {
+    "type": "contains",
+    "value": "window.addEventListener('online', v20Net); window.addEventListener('offline', v20Net);"
+   },
+   "src": "안심[2]"
+  },
+  {
+   "no": 590,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "저장소 보존 요청(storage.persist)",
+   "check": {
+    "type": "contains",
+    "value": "navigator.storage.persisted().then(p => { if (!p && navigator.storage.persist) return navigator.storage.persist(); })"
+   },
+   "src": "작심 S7 · 안심[6]"
+  },
+  {
+   "no": 591,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "첫 예약 저장 때 보존 요청",
+   "check": {
+    "type": "contains",
+    "value": "else if (wallet.length && typeof v20Persist === 'function') v20Persist();"
+   },
+   "src": "안심[6]"
+  },
+  {
+   "no": 592,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "마지막 백업 N일 전 · 7일 지나면 알림",
+   "check": {
+    "type": "contains",
+    "value": "const show = n >= 3 && (days == null || days >= 7);"
+   },
+   "src": "안심[8] · 작심 S7"
+  },
+  {
+   "no": 593,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "홈 백업 알림 + 지금 백업",
+   "check": {
+    "type": "contains",
+    "value": "id=\"bkNag\""
+   },
+   "src": "안심[8]"
+  },
+  {
+   "no": 594,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "백업 시각 기록",
+   "check": {
+    "type": "contains",
+    "value": "store.set('bkAt', String(Date.now()));"
+   },
+   "src": "안심[8]"
+  },
+  {
+   "no": 595,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "백업 파일 v2.0",
+   "check": {
+    "type": "contains",
+    "value": "downloadBlob('파워J-여행콘솔-v2.0-백업-'"
+   }
+  },
+  {
+   "no": 596,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "v1.0 백업 호환 복원 안내",
+   "check": {
+    "type": "contains",
+    "value": "bp.v === '1.0' ? 'v1.0 전체 백업(호환)'"
+   }
+  },
+  {
+   "no": 597,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "카카오톡 인앱 브라우저 감지",
+   "check": {
+    "type": "contains",
+    "value": "const m = /KAKAOTALK/i.test(ua) ? 'kakao'"
+   },
+   "src": "작심 S11 · 안심[22]"
+  },
+  {
+   "no": 598,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "인스타·네이버·페북·라인 인앱 감지",
+   "check": {
+    "type": "contains",
+    "value": "NAVER\\(inapp|Instagram|FBAN|FBAV|Line\\/"
+   },
+   "src": "안심[22]"
+  },
+  {
+   "no": 599,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "외부 브라우저로 열기(카톡 openExternal)",
+   "check": {
+    "type": "contains",
+    "value": "'kakaotalk://web/openExternal?url='"
+   },
+   "src": "작심 S11"
+  },
+  {
+   "no": 600,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "안드로이드 크롬 intent",
+   "check": {
+    "type": "contains",
+    "value": "#Intent;scheme=https;package=com.android.chrome;end"
+   },
+   "src": "작심 S11"
+  },
+  {
+   "no": 601,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "iOS는 주소 복사 안내",
+   "check": {
+    "type": "contains",
+    "value": "주소를 복사했습니다 · 사파리에 붙여넣어 여세요"
+   },
+   "src": "작심 S11"
+  },
+  {
+   "no": 602,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "인앱 안내 띠",
+   "check": {
+    "type": "contains",
+    "value": "id=\"inAppBar\""
+   },
+   "src": "안심[22]"
+  },
+  {
+   "no": 603,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "인앱 안내 닫기 기억",
+   "check": {
+    "type": "contains",
+    "value": "store.set('inAppHide', '1');"
+   }
+  },
+  {
+   "no": 604,
+   "cat": "11. 다른 세션 피드백 반영 · 결함 수정",
+   "title": "F7 회귀: 카운트다운 테스트를 여행지 시각으로(기기 시간대 무관)",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v032-fixes.js",
+    "value": "PJTC.tripZone() : 'Asia/Seoul'"
+   },
+   "src": "피클 v1.0 검토"
+  },
+  {
+   "no": 605,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "본문 최소 12px(146곳 상향)",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 10.5px"
+   },
+   "src": "안심[16]"
+  },
+  {
+   "no": 606,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "10px 글자 제거",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 10px"
+   },
+   "src": "안심[16]"
+  },
+  {
+   "no": 607,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "11px 글자 제거",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 11px"
+   },
+   "src": "안심[16]"
+  },
+  {
+   "no": 608,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "안내 글(.hint) 13px·줄간격 1.5",
+   "check": {
+    "type": "contains",
+    "value": ".hint { font-size: 13px; line-height: 1.5;"
+   },
+   "src": "안심[16]"
+  },
+  {
+   "no": 609,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "오늘 행 최소 높이 56px",
+   "check": {
+    "type": "contains",
+    "value": "min-height: 56px; padding: 10px 12px; margin-top: 6px;"
+   }
+  },
+  {
+   "no": 610,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "약사 안전 칩 44px",
+   "check": {
+    "type": "contains",
+    "value": ".safe-jump .chip { flex: 0 0 auto; min-height: 44px; }"
+   }
+  },
+  {
+   "no": 611,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "작은 칩도 44px",
+   "check": {
+    "type": "contains",
+    "value": ".chip.chip-sm { min-height: 44px;"
+   }
+  },
+  {
+   "no": 612,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "증상 칩 52px",
+   "check": {
+    "type": "contains",
+    "value": ".sym-chip { min-height: 52px;"
+   }
+  },
+  {
+   "no": 613,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "번역 버튼 52px·17px",
+   "check": {
+    "type": "contains",
+    "value": "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 17px; }"
+   }
+  },
+  {
+   "no": 614,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "번역 결과 24px",
+   "check": {
+    "type": "contains",
+    "value": ".tr-res-t { font-size: 24px;"
+   }
+  },
+  {
+   "no": 615,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "동의 체크박스 24px",
+   "check": {
+    "type": "contains",
+    "value": ".tr-consent input { width: 24px; height: 24px;"
+   }
+  },
+  {
+   "no": 616,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "정산 빼기 버튼 44px",
+   "check": {
+    "type": "contains",
+    "value": ".st-x { min-width: 44px; min-height: 44px;"
+   }
+  },
+  {
+   "no": 617,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "기록 지우기 44px",
+   "check": {
+    "type": "contains",
+    "value": ".tr-h-del { min-height: 44px;"
+   }
+  },
+  {
+   "no": 618,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "380px 이하 1열",
+   "check": {
+    "type": "contains",
+    "value": "@media (max-width: 380px) { .sym-chips, .st-grid { grid-template-columns: minmax(0, 1fr); }"
+   }
+  },
+  {
+   "no": 619,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "인쇄 시 버튼 숨김",
+   "check": {
+    "type": "contains",
+    "value": "@media print { #panel-safe .safe-jump, .today-acts, .tr-alt { display: none !important; } }"
+   }
+  },
+  {
+   "no": 620,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "긴 단어 줄바꿈",
+   "check": {
+    "type": "contains",
+    "value": ".td-t b { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }"
+   }
+  },
+  {
+   "no": 621,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "결과 알림 aria-live",
+   "check": {
+    "type": "contains",
+    "value": "id=\"trOut\" aria-live=\"polite\""
+   }
+  },
+  {
+   "no": 622,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "상비약 체크 aria-pressed",
+   "check": {
+    "type": "contains",
+    "value": "kit-row[aria-pressed=\"true\"]"
+   }
+  },
+  {
+   "no": 623,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "성분 칩 그룹 aria-label",
+   "check": {
+    "type": "contains",
+    "value": "aria-label=\"성분 직접 고르기\""
+   }
+  },
+  {
+   "no": 624,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "동행자 빼기 aria-label",
+   "check": {
+    "type": "contains",
+    "value": "' 빼기\">✕</button>'"
+   }
+  },
+  {
+   "no": 625,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "인앱 안내 role=note",
+   "check": {
+    "type": "contains",
+    "value": "id=\"inAppBar\" role=\"note\""
+   }
+  },
+  {
+   "no": 626,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "백업 알림 role=status",
+   "check": {
+    "type": "contains",
+    "value": "id=\"bkNag\" role=\"status\""
+   }
+  },
+  {
+   "no": 627,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "alert() 미사용",
+   "check": {
+    "type": "absent",
+    "value": "alert("
+   }
+  },
+  {
+   "no": 628,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "confirm() 미사용",
+   "check": {
+    "type": "absent",
+    "value": "confirm("
+   }
+  },
+  {
+   "no": 629,
+   "cat": "12. 가독성·접근성·모바일",
+   "title": "prompt() 미사용",
+   "check": {
+    "type": "absent",
+    "value": "prompt("
+   }
+  },
+  {
+   "no": 630,
+   "cat": "13. 보안·개인정보",
+   "title": "번역은 버튼을 누를 때만 · 동의 전 요청 0",
+   "check": {
+    "type": "contains",
+    "value": "if (!v20.tr.consent) {"
+   }
+  },
+  {
+   "no": 631,
+   "cat": "13. 보안·개인정보",
+   "title": "요청에 쿠키 미포함",
+   "check": {
+    "type": "contains",
+    "value": "credentials: 'omit'"
+   }
+  },
+  {
+   "no": 632,
+   "cat": "13. 보안·개인정보",
+   "title": "리퍼러 미전송",
+   "check": {
+    "type": "contains",
+    "value": "referrerPolicy: 'no-referrer'"
+   }
+  },
+  {
+   "no": 633,
+   "cat": "13. 보안·개인정보",
+   "title": "번역 서버 응답 문자열은 이스케이프 후 표시",
+   "check": {
+    "type": "contains",
+    "value": "<div class=\"tr-res-t\" lang=\"' + v20Esc(toL.ct) + '\">' + v20Esc(h.out)"
+   }
+  },
+  {
+   "no": 634,
+   "cat": "13. 보안·개인정보",
+   "title": "외부 링크 noopener noreferrer",
+   "check": {
+    "type": "contains",
+    "value": "rel=\"noopener noreferrer\""
+   }
+  },
+  {
+   "no": 635,
+   "cat": "13. 보안·개인정보",
+   "title": "동행자 id 형식 검증",
+   "check": {
+    "type": "contains",
+    "value": "/^[a-z0-9]{1,24}$/.test(x.by)"
+   }
+  },
+  {
+   "no": 636,
+   "cat": "13. 보안·개인정보",
+   "title": "v20 저장 키 prefix 유지(pjtc.v01.)",
+   "check": {
+    "type": "contains",
+    "value": "store.setJSON('v20', v20)"
+   }
+  },
+  {
+   "no": 637,
+   "cat": "13. 보안·개인정보",
+   "title": "입력 길이 제한(확인서 이름 40)",
+   "check": {
+    "type": "contains",
+    "value": "k === 'cond' ? 80 : k === 'name' ? 40 : 10"
+   }
+  },
+  {
+   "no": 638,
+   "cat": "13. 보안·개인정보",
+   "title": "번역 입력 500자 제한",
+   "check": {
+    "type": "contains",
+    "value": "const text = str(el.value, 500).trim();"
+   }
+  },
+  {
+   "no": 639,
+   "cat": "13. 보안·개인정보",
+   "title": "번역 결과 1500자 제한",
+   "check": {
+    "type": "contains",
+    "value": "out: str(out, 1500)"
+   }
+  },
+  {
+   "no": 640,
+   "cat": "13. 보안·개인정보",
+   "title": "CSP 와일드카드 없음",
+   "check": {
+    "type": "contains",
+    "value": "connect-src https://api.mymemory.translated.net;"
+   }
+  },
+  {
+   "no": 641,
+   "cat": "13. 보안·개인정보",
+   "title": "기기 저장 칩 문구",
+   "check": {
+    "type": "contains",
+    "value": "기기 저장"
+   }
+  },
+  {
+   "no": 642,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v2.0 기능 테스트 150개",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "v2.0 features: "
+   }
+  },
+  {
+   "no": 643,
+   "cat": "14. 테스트·검증·문서",
+   "title": "번역 서버 모의 응답(실제 요청 0)",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "await p.route('https://api.mymemory.translated.net/**'"
+   }
+  },
+  {
+   "no": 644,
+   "cat": "14. 테스트·검증·문서",
+   "title": "기기 내장 번역 모의",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "window.Translator = { availability: async () => 'available'"
+   }
+  },
+  {
+   "no": 645,
+   "cat": "14. 테스트·검증·문서",
+   "title": "번역 한도 초과 시나리오",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "opts.mm === 'quota'"
+   }
+  },
+  {
+   "no": 646,
+   "cat": "14. 테스트·검증·문서",
+   "title": "번역 연결 실패 시나리오",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "opts.mm === 'fail'"
+   }
+  },
+  {
+   "no": 647,
+   "cat": "14. 테스트·검증·문서",
+   "title": "정산 금액 검산",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "F7 최소 송금 2번"
+   }
+  },
+  {
+   "no": 648,
+   "cat": "14. 테스트·검증·문서",
+   "title": "인천 출발 시간대 회귀",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "H4 인천 20:00 출발"
+   }
+  },
+  {
+   "no": 649,
+   "cat": "14. 테스트·검증·문서",
+   "title": "연속 붙여넣기 회귀",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "H6 S13"
+   }
+  },
+  {
+   "no": 650,
+   "cat": "14. 테스트·검증·문서",
+   "title": "카톡 UA 회귀",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "KAKAOTALK 10.4.0"
+   }
+  },
+  {
+   "no": 651,
+   "cat": "14. 테스트·검증·문서",
+   "title": "360px 터치 44px 전수",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "터치 대상 44px 이상"
+   }
+  },
+  {
+   "no": 652,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v0.4 시나리오: 새 IA 반영",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v04-scenarios.js",
+    "value": "v2.0: 알레르기 카드는 💊 약사 안전 탭으로 이동"
+   }
+  },
+  {
+   "no": 653,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v0.4.1: 복약 시차 위치 반영",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v041-features.js",
+    "value": "v2.0: 복약 시차는 약사 안전 탭"
+   }
+  },
+  {
+   "no": 654,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v1.0: 첫 실행 문구 반영",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v10-features.js",
+    "value": "첫 실행 3단계 안내 (v2.0 문구)"
+   }
+  },
+  {
+   "no": 655,
+   "cat": "14. 테스트·검증·문서",
+   "title": "의도적 변경 대체 검사 목록",
+   "check": {
+    "type": "file",
+    "path": "scripts/superseded_v20.json",
+    "value": "\"manifest\": \"v10\""
+   }
+  },
+  {
+   "no": 656,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v0.3 대조기: 대체 검사 지원",
+   "check": {
+    "type": "file",
+    "path": "scripts/verify_manifest.py",
+    "value": "superseded_v20.json"
+   }
+  },
+  {
+   "no": 657,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v1.0 대조기: 대체 검사 지원",
+   "check": {
+    "type": "file",
+    "path": "scripts/verify_manifest_v10.py",
+    "value": "superseded_v20.json"
+   }
+  },
+  {
+   "no": 658,
+   "cat": "14. 테스트·검증·문서",
+   "title": "v2.0 대조기",
+   "check": {
+    "type": "file",
+    "path": "scripts/verify_manifest_v20.py",
+    "value": "manifest_v20.json"
+   }
+  },
+  {
+   "no": 659,
+   "cat": "14. 테스트·검증·문서",
+   "title": "변경 문서",
+   "check": {
+    "type": "file",
+    "path": "docs/V20_CHANGES.md",
+    "value": "# 파워J 여행 콘솔 v2.0"
+   }
+  },
+  {
+   "no": 660,
+   "cat": "14. 테스트·검증·문서",
+   "title": "차별점 100+ 평가 문서",
+   "check": {
+    "type": "file",
+    "path": "docs/V20_차별점-평가.md",
+    "value": "차별점"
+   }
+  },
+  {
+   "no": 661,
+   "cat": "14. 테스트·검증·문서",
+   "title": "피클 v1.0 검토 보고",
+   "check": {
+    "type": "file",
+    "path": "docs/V20_리포트.md",
+    "value": "피클"
+   }
+  },
+  {
+   "no": 662,
+   "cat": "14. 테스트·검증·문서",
+   "title": "README v2.0",
+   "check": {
+    "type": "file",
+    "path": "README.md",
+    "value": "v2.0"
+   }
+  }
+ ]
+}

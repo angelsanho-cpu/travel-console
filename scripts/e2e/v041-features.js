@@ -76,7 +76,7 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
   await p.click('#wCancelBtn').catch(() => {});
 
   /* K11 복약 시차 카드 */
-  await p.click('.nav-btn[data-tab="tools"]'); await p.waitForTimeout(250);
+  await p.click('.nav-btn[data-tab="safe"]'); await p.waitForTimeout(250); /* v2.0: 복약 시차는 약사 안전 탭 */
   ok(await p.inputValue('#mtzOff') === '0' && /일본/.test(await p.textContent('#mtzOffHint')), 'K11 나라 기본 시차(일본 0)');
   await p.fill('#mtzOff', '-8'); await p.waitForTimeout(150);
   await p.fill('#mtzList input[data-mf="name"]', '피임약');
@@ -102,11 +102,11 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.medtz')).meds.length) === 1, 'K11 시각 입력 직후 삭제 클릭이 먹힘');
   await p.click('#mtzAdd'); await p.waitForTimeout(100);
   await p.reload(); await p.waitForTimeout(500);
-  await p.click('.nav-btn[data-tab="tools"]'); await p.waitForTimeout(250);
+  await p.click('.nav-btn[data-tab="safe"]'); await p.waitForTimeout(250); /* v2.0: 복약 시차는 약사 안전 탭 */
   ok(await p.inputValue('#mtzOff') === '-17' && await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.medtz')).meds.length) === 2, 'K11 저장·복원');
 
   /* 공통 */
-  for (const t of ['home', 'wallet', 'fx', 'tools']) {
+  for (const t of ['home', 'wallet', 'fx', 'safe']) {
     await p.click('.nav-btn[data-tab="' + t + '"]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390, '390px 가로 넘침 없음: ' + t);
   }

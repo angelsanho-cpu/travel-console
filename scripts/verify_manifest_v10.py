@@ -7,7 +7,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 manifest = json.loads((ROOT / "scripts" / "manifest_v10.json").read_text(encoding="utf-8"))
 
+SUP = {x["no"]: x for x in json.loads((ROOT / "scripts" / "superseded_v20.json").read_text(encoding="utf-8"))["items"] if x["manifest"] == "v10"}
+SUP_USED = []
+
 def ok(it):
+    if it.get("no") in SUP and not it.get("_sup"):
+        SUP_USED.append(it["no"])
+        return ok(dict(it, check=SUP[it["no"]]["now"], _sup=True))
+    return ok_orig(it)
+
+def ok_orig(it):
     c = it["check"]; t = c["type"]; v = c["value"]
     if t == "contains":
         return v in html
@@ -46,6 +55,7 @@ if fails:
     print("\n미통과 항목:")
     for it in fails:
         print(f"  #{it['no']:3d} {it['title']}  ⇒ {it['check']}")
+print(f"  (v2.0 의도적 변경으로 대체 검사한 항목 {len(set(SUP_USED))}개 — scripts/superseded_v20.json)")
 print("-" * 72)
 print("결과:", "PASS" if not fails and total >= 300 else "FAIL")
 sys.exit(0 if not fails and total >= 300 else 1)

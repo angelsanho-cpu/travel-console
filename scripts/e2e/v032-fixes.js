@@ -64,7 +64,8 @@ const pad = n => String(n).padStart(2, '0');
   /* F6 .ics */
   await p.evaluate(() => { location.hash = '#disrupt'; });
   await p.waitForTimeout(200);
-  const at = await p.evaluate(() => { const d = new Date(Date.now() + 49 * 3600000 + 5000); const q = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + q(d.getMonth() + 1) + '-' + q(d.getDate()) + 'T' + q(d.getHours()) + ':' + q(d.getMinutes()); });
+  /* v2.0: 마감 입력은 '현지 시각'(여행지 시간대) 기준 — 기기 시간대가 달라도 같은 결과가 나오도록 여행지 시각으로 만든다 */
+  const at = await p.evaluate(() => { const z = (window.PJTC && PJTC.tripZone) ? PJTC.tripZone() : 'Asia/Seoul'; const o = {}; new Intl.DateTimeFormat('en-US', { timeZone: z, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(Date.now() + 49 * 3600000 + 5000)).forEach(x => { o[x.type] = x.value; }); return o.year + '-' + o.month + '-' + o.day + 'T' + (o.hour === '24' ? '00' : o.hour) + ':' + o.minute; });
   await p.evaluate(at => { const r = document.querySelector('#b9Counts .count-row:last-of-type'); const n = r.querySelector('input[data-cf="name"]'); n.value = '호텔, 신주쿠; 3박 \\ 아주아주 긴 이름 테스트'; n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); const a = r.querySelector('input[data-cf="at"]'); a.value = at; a.dispatchEvent(new Event('input', { bubbles: true })); a.dispatchEvent(new Event('change', { bubbles: true })); }, at);
   await p.waitForTimeout(200);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#b9Ics')]);
