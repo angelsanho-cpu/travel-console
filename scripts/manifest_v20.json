@@ -1,6 +1,6 @@
 {
  "name": "pjtc-v2.0",
- "total": 662,
+ "total": 733,
  "categories": [
   "1. 소구점·브랜드·검색 노출",
   "2. 정보 구조·내비게이션(덜어내기)",
@@ -15,7 +15,8 @@
   "11. 다른 세션 피드백 반영 · 결함 수정",
   "12. 가독성·접근성·모바일",
   "13. 보안·개인정보",
-  "14. 테스트·검증·문서"
+  "14. 테스트·검증·문서",
+  "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대"
  ],
  "items": [
   {
@@ -6049,10 +6050,10 @@
   {
    "no": 608,
    "cat": "12. 가독성·접근성·모바일",
-   "title": "안내 글(.hint) 13px·줄간격 1.5",
+   "title": "안내 글(.hint) 14px·줄간격 1.5 (후속 업데이트로 13→14px)",
    "check": {
     "type": "contains",
-    "value": ".hint { font-size: 13px; line-height: 1.5;"
+    "value": ".hint { font-size: 14px; line-height: 1.5;"
    },
    "src": "안심[16]"
   },
@@ -6095,19 +6096,19 @@
   {
    "no": 613,
    "cat": "12. 가독성·접근성·모바일",
-   "title": "번역 버튼 52px·17px",
+   "title": "번역 버튼 52px·18px",
    "check": {
     "type": "contains",
-    "value": "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 17px; }"
+    "value": "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 18px; }"
    }
   },
   {
    "no": 614,
    "cat": "12. 가독성·접근성·모바일",
-   "title": "번역 결과 24px",
+   "title": "번역 결과 25px",
    "check": {
     "type": "contains",
-    "value": ".tr-res-t { font-size: 24px;"
+    "value": ".tr-res-t { font-size: 25px;"
    }
   },
   {
@@ -6161,7 +6162,7 @@
    "title": "긴 단어 줄바꿈",
    "check": {
     "type": "contains",
-    "value": ".td-t b { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }"
+    "value": ".td-t b { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }"
    }
   },
   {
@@ -6356,7 +6357,7 @@
   {
    "no": 642,
    "cat": "14. 테스트·검증·문서",
-   "title": "v2.0 기능 테스트 150개",
+   "title": "v2.0 기능 테스트 200개",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
@@ -6561,6 +6562,652 @@
     "type": "file",
     "path": "README.md",
     "value": "v2.0"
+   }
+  },
+  {
+   "no": 663,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "#107 예약 카드에 ‘무료 취소함’ 버튼(마감 전·이용 전 예약만)",
+   "check": {
+    "type": "contains",
+    "value": "data-vact=\"fc\" aria-label=\"무료 취소함 기록\">무료 취소함</button>"
+   }
+  },
+  {
+   "no": 664,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "‘무료 취소함’ 버튼 표시 조건: 마감 전 + 이용 시작 전",
+   "check": {
+    "type": "contains",
+    "value": "(c != null && c > now && !(s != null && s < now) ? '<button type=\"button\" class=\"btn\" data-vact=\"fc\""
+   }
+  },
+  {
+   "no": 665,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "예약 카드 클릭 → 무료 취소 기록 연결",
+   "check": {
+    "type": "contains",
+    "value": "else if (act === 'fc') v20FreeCancel(v);"
+   }
+  },
+  {
+   "no": 666,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "마감이 지났으면 기록 거부",
+   "check": {
+    "type": "contains",
+    "value": "if (c == null || c <= Date.now()) { toast('무료 취소 마감이 지났습니다', 'bad'); return; }"
+   }
+  },
+  {
+   "no": 667,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "지킨 돈 = 입력한 위약금 우선",
+   "check": {
+    "type": "contains",
+    "value": "if (v.fee > 0) return { amt: Math.round(v.fee), basis: 'fee' };"
+   }
+  },
+  {
+   "no": 668,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "위약금 미입력 → 결제 금액 원화 환산",
+   "check": {
+    "type": "contains",
+    "value": "const p = v.price > 0 ? Math.round(toKrw(v.price, v.cur)) : 0;"
+   }
+  },
+  {
+   "no": 669,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "계산 근거 문구: 위약금 기준",
+   "check": {
+    "type": "contains",
+    "value": "fee: '입력한 위약금 기준'"
+   }
+  },
+  {
+   "no": 670,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "계산 근거 문구: 결제 금액 전체·환불 불가 가정",
+   "check": {
+    "type": "contains",
+    "value": "price: '위약금 미입력 → 결제 금액 전체 기준(환불 불가였다고 가정)'"
+   }
+  },
+  {
+   "no": 671,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "계산 근거 문구: 금액 미입력 0원",
+   "check": {
+    "type": "contains",
+    "value": "none: '금액 미입력 → 0원으로 셈'"
+   }
+  },
+  {
+   "no": 672,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "확인 시트: 실제 취소는 예약처에서 먼저",
+   "check": {
+    "type": "contains",
+    "value": "실제 취소는 예약한 곳에서 먼저 하세요. 이 앱은 기록만 합니다."
+   }
+  },
+  {
+   "no": 673,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "기록 후 지갑에서 빼고 일정 카운트 동기화",
+   "check": {
+    "type": "contains",
+    "value": "wallet = wallet.filter(x => x.id !== v.id); saveWallet();"
+   }
+  },
+  {
+   "no": 674,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "기록 토스트에 누적 금액",
+   "check": {
+    "type": "contains",
+    "value": "toast('무료 취소 기록 · 지킨 돈 ' + won(S.amt) + ' (누적 ' + won(v20SavedAll().tot) + ')');"
+   }
+  },
+  {
+   "no": 675,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "지킨 돈 기록 저장(여행별, 최대 200건)",
+   "check": {
+    "type": "contains",
+    "value": "v20.saved = v20.saved.slice(0, 200); saveV20();"
+   }
+  },
+  {
+   "no": 676,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "지킨 돈 기록 정리(형식·길이·근거 검증)",
+   "check": {
+    "type": "contains",
+    "value": "basis: ['fee', 'price', 'none'].indexOf(x.basis) >= 0 ? x.basis : 'none'"
+   }
+  },
+  {
+   "no": 677,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "지난 여행 포함 누적 합계",
+   "check": {
+    "type": "contains",
+    "value": "tripsList().forEach(t => { if (t.id !== v20.tripId) { tot += t.sum.saved; n += t.sum.savedN; } });"
+   }
+  },
+  {
+   "no": 678,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "예약 탭: 지킨 돈 접이식 요약",
+   "check": {
+    "type": "contains",
+    "value": "<details class=\"card src-box saved-box\" id=\"savedBox\""
+   }
+  },
+  {
+   "no": 679,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "예약 탭 요약: 이번 여행 건수·지난 여행 포함 합계",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"src-n\">이번 여행 ' + v20.saved.length + '건 · 지난 여행 포함 ' + won(all.tot) + '</span>"
+   }
+  },
+  {
+   "no": 680,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "예약 탭: 계산 기준 고지",
+   "check": {
+    "type": "contains",
+    "value": "계산 기준: 위약금을 넣은 예약은 그 금액, 넣지 않은 예약은 결제 금액 전체를 지킨 돈으로 봅니다"
+   }
+  },
+  {
+   "no": 681,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "기록 전 사용법 한 줄",
+   "check": {
+    "type": "contains",
+    "value": "예약 카드의 <b>무료 취소함</b>을 누르세요. 지킨 돈이 쌓입니다."
+   }
+  },
+  {
+   "no": 682,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "기록 지우기(확인 후)",
+   "check": {
+    "type": "contains",
+    "value": "무료 취소 기록(' + won(x.amt) + ')을 누적에서 뺍니다. 예약은 되살아나지 않습니다."
+   }
+  },
+  {
+   "no": 683,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "오늘 한 장(출발 전·여행 중·다녀온 뒤)에 지킨 돈",
+   "check": {
+    "type": "contains",
+    "value": "'무료 취소로 지킨 돈 ' + won(v20SavedSum())"
+   }
+  },
+  {
+   "no": 684,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "다녀온 뒤 오늘 한 장: 지난 여행 포함 누적",
+   "check": {
+    "type": "contains",
+    "value": "'건 · 지난 여행 포함 누적 ' + won(v20SavedAll().tot)"
+   }
+  },
+  {
+   "no": 685,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "다녀온 뒤 오늘 한 장: 이번 여행 저장·새 여행 안내",
+   "check": {
+    "type": "contains",
+    "value": "'이번 여행 저장하고 새 여행 시작'"
+   }
+  },
+  {
+   "no": 686,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "홈: 이번 여행 · 지난 여행 카드",
+   "check": {
+    "type": "contains",
+    "value": "<h2 id=\"tripsTitle\">🗂️ 이번 여행 · 지난 여행</h2>"
+   }
+  },
+  {
+   "no": 687,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "이번 여행 저장 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tripSaveBtn\">이번 여행 저장</button>"
+   }
+  },
+  {
+   "no": 688,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "새 여행 시작 버튼",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tripNewBtn\">새 여행 시작</button>"
+   }
+  },
+  {
+   "no": 689,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "여행을 바꿔도 남는 항목 안내",
+   "check": {
+    "type": "contains",
+    "value": "약 목록·상비약·복약 시간·알레르기 카드·환율·번역 기록은 여행을 바꿔도 그대로 둡니다."
+   }
+  },
+  {
+   "no": 690,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장한 여행 최대 20개",
+   "check": {
+    "type": "contains",
+    "value": "const TRIP_MAX = 20;"
+   }
+  },
+  {
+   "no": 691,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "20개가 차면 저장 거부·안내",
+   "check": {
+    "type": "contains",
+    "value": "지난 여행을 하나 지운 뒤 저장하세요"
+   }
+  },
+  {
+   "no": 692,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "같은 여행은 같은 저장본 갱신(tripId)",
+   "check": {
+    "type": "contains",
+    "value": "v20.tripId = id; saveV20();"
+   }
+  },
+  {
+   "no": 693,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장본: 여행·예약·지출·하루 일정",
+   "check": {
+    "type": "contains",
+    "value": "data: { trip: JSON.stringify(trip), wallet: JSON.stringify(wallet), spend: JSON.stringify(spend), day: store.get('day') || '',"
+   }
+  },
+  {
+   "no": 694,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장본: 동행·정산 분담·지킨 돈",
+   "check": {
+    "type": "contains",
+    "value": "v20: JSON.stringify({ members: v20.members, spWho: v20.spWho, round: v20.round, saved: v20.saved }),"
+   }
+  },
+  {
+   "no": 695,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장본: 마감 카운트·도착 카드",
+   "check": {
+    "type": "contains",
+    "value": "counts: JSON.stringify(state.counts || []), arr: JSON.stringify(v10.arr) } };"
+   }
+  },
+  {
+   "no": 696,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장본 요약: 예약 수·총지출·지킨 돈",
+   "check": {
+    "type": "contains",
+    "value": "sum: { n: wallet.length, spend: Math.round(B.total || 0), saved: v20SavedSum(), savedN: v20.saved.length },"
+   }
+  },
+  {
+   "no": 697,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장 공간 부족 시 실패 안내",
+   "check": {
+    "type": "contains",
+    "value": "저장 공간이 부족해 여행을 저장하지 못했습니다"
+   }
+  },
+  {
+   "no": 698,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "샘플 모드에서는 저장하지 않음",
+   "check": {
+    "type": "contains",
+    "value": "샘플 모드에서는 여행을 저장하지 않습니다"
+   }
+  },
+  {
+   "no": 699,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "새 여행: 지금 여행을 먼저 저장",
+   "check": {
+    "type": "contains",
+    "value": "if (has && !tripSave(true)) return;"
+   }
+  },
+  {
+   "no": 700,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "새 여행: 예약·지출·하루 일정 비우기(나라는 유지)",
+   "check": {
+    "type": "contains",
+    "value": "store.setJSON('trip', { name: '', start: '', end: '', country: trip.country });"
+   }
+  },
+  {
+   "no": 701,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "새 여행: 동행·지킨 돈 비우기",
+   "check": {
+    "type": "contains",
+    "value": "v20.members = []; v20.spWho = { by: 'me', sp: [] }; v20.round = false; v20.saved = []; v20.tripId = ''; saveV20();"
+   }
+  },
+  {
+   "no": 702,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "불러오기: 지금 여행 먼저 자동 저장",
+   "check": {
+    "type": "contains",
+    "value": "if (!same && has && !tripSave(true)) return;"
+   }
+  },
+  {
+   "no": 703,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "불러오기: 지금 여행이면 ‘저장 시점으로 되돌리기’",
+   "check": {
+    "type": "contains",
+    "value": "ok: same ? '저장 시점으로 되돌리기' : '불러오기'"
+   }
+  },
+  {
+   "no": 704,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "불러오기 시트: 남는 항목 안내",
+   "check": {
+    "type": "contains",
+    "value": "약 목록·상비약·복약 시간·환율·번역 기록은 그대로 둡니다."
+   }
+  },
+  {
+   "no": 705,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "불러온 지킨 돈 기록도 검증",
+   "check": {
+    "type": "contains",
+    "value": "v20.round = !!o.round; v20.saved = v20CleanSaved(o.saved); v20.tripId = t.id; saveV20();"
+   }
+  },
+  {
+   "no": 706,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장본 형식 검증(id·요약 숫자)",
+   "check": {
+    "type": "contains",
+    "value": "typeof t.id === 'string' && V20_IDRE.test(t.id) && t.data && typeof t.data === 'object'"
+   }
+  },
+  {
+   "no": 707,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "저장본 삭제(확인 후)",
+   "check": {
+    "type": "contains",
+    "value": "저장본을 지웁니다. 이 저장본에만 있던 QR·PDF 첨부도 지웁니다."
+   }
+  },
+  {
+   "no": 708,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "첨부 삭제 시 지난 여행 저장본이 쓰는 것은 남김",
+   "check": {
+    "type": "contains",
+    "value": "const keep = new Set(tripsAttIds(tripsList()));"
+   }
+  },
+  {
+   "no": 709,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "예약 삭제도 저장본 첨부 보호",
+   "check": {
+    "type": "contains",
+    "value": "v20DropAtt(v.att.map(a => a.id));"
+   }
+  },
+  {
+   "no": 710,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "예약 수정 시 뺀 첨부도 저장본 보호",
+   "check": {
+    "type": "contains",
+    "value": "v20DropAtt(prev.att.filter(a => keep.indexOf(a.id) < 0).map(a => a.id));"
+   }
+  },
+  {
+   "no": 711,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "목록: 날짜·예약 수·총지출·지킨 돈",
+   "check": {
+    "type": "contains",
+    "value": "' · 예약 ' + t.sum.n + '건 · 총지출 ' + won(t.sum.spend)"
+   }
+  },
+  {
+   "no": 712,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "목록: 지금 여행 표시",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"badge t-accent\">지금 여행</span>"
+   }
+  },
+  {
+   "no": 713,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "지금 여행 상태: 저장 여부·마지막 저장 시각",
+   "check": {
+    "type": "contains",
+    "value": "'저장본 있음 · 마지막 저장 '"
+   }
+  },
+  {
+   "no": 714,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "홈 카드: 지난 여행 포함 지킨 돈",
+   "check": {
+    "type": "contains",
+    "value": "🛡️ 지금까지 무료 취소로 지킨 돈(지난 여행 포함) <b>"
+   }
+  },
+  {
+   "no": 715,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "홈 렌더에 여행 카드 연결",
+   "check": {
+    "type": "contains",
+    "value": "RENDER.home = function () { homeR(); v20RenderToday(); v20BackupNag(); v20RenderTrips(); };"
+   }
+  },
+  {
+   "no": 716,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트 훅: trips·saved·savedAmt",
+   "check": {
+    "type": "contains",
+    "value": "trips: () => tripsList().map(t => ({ id: t.id, name: t.name, start: t.start, end: t.end, sum: t.sum })),"
+   }
+  },
+  {
+   "no": 717,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "FAQ 전체를 접기·펼치기",
+   "check": {
+    "type": "contains",
+    "value": "<details class=\"src-box faq-box\" id=\"faqBox\">"
+   }
+  },
+  {
+   "no": 718,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "접힌 FAQ에 질문 개수",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"src-n\">8개 · 눌러서 펼치기</span></summary>"
+   }
+  },
+  {
+   "no": 719,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "FAQ·근거 목록 문구 전환 공통 처리",
+   "check": {
+    "type": "contains",
+    "value": "['#srcBox', '#faqBox'].forEach(sel => {"
+   }
+  },
+  {
+   "no": 720,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "FAQ 바깥 요약에는 Q. 표시 없음",
+   "check": {
+    "type": "contains",
+    "value": ".faq .faq-box > summary::before { content: none; }"
+   }
+  },
+  {
+   "no": 721,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "글씨 확대: 기본 12px → 13px",
+   "check": {
+    "type": "contains",
+    "value": "font-size: 13px"
+   }
+  },
+  {
+   "no": 722,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "글씨 확대: 카드 제목 16.5px",
+   "check": {
+    "type": "contains",
+    "value": ".card > h2, .card .card-row h2 { font-size: 16.5px"
+   }
+  },
+  {
+   "no": 723,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "글씨 확대: 카운트다운 21px",
+   "check": {
+    "type": "contains",
+    "value": ".count-timer { font-family: var(--mono); font-size: 21px;"
+   }
+  },
+  {
+   "no": 724,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "새 카드 긴 이름 줄바꿈",
+   "check": {
+    "type": "contains",
+    "value": ".trip-item .ti-t b { display: block; overflow-wrap: anywhere; }"
+   }
+  },
+  {
+   "no": 725,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "글씨 확대: 12px 글자 없음(최소 13px)",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 12px;"
+   }
+  },
+  {
+   "no": 726,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "글씨 확대: 12.5px 글자 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 12.5px"
+   }
+  },
+  {
+   "no": 727,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: 지킨 돈 J1~J15",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "J6 취소 기록 → 지갑에서 빠지고 위약금 150,000원 누적"
+   }
+  },
+  {
+   "no": 728,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: 결제 금액 기준 가정",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "J7 위약금 미입력 → 결제 금액(원화 환산) 기준·가정 표시"
+   }
+  },
+  {
+   "no": 729,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: 여행 저장 K1~K19",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "K12 지난 여행 불러오기: 예약·지출·동행·지킨 돈 복원"
+   }
+  },
+  {
+   "no": 730,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: 첨부 보호",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "K9 지난 여행이 쓰는 QR 첨부는 남김"
+   }
+  },
+  {
+   "no": 731,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: 백업에 저장한 여행 포함",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "K17 전체 백업에 저장한 여행 포함"
+   }
+  },
+  {
+   "no": 732,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: FAQ 접기",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "L1 FAQ 기본 접힘"
+   }
+  },
+  {
+   "no": 733,
+   "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
+   "title": "테스트: 홈 모든 글씨 13px 이상",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "L6 홈 화면 모든 글씨 13px 이상"
    }
   }
  ]

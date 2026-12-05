@@ -245,12 +245,12 @@ c = "12. 가독성·접근성·모바일"
 add(c, "본문 최소 12px(146곳 상향)", A("font-size: 10.5px"), "안심[16]")
 add(c, "10px 글자 제거", A("font-size: 10px"), "안심[16]")
 add(c, "11px 글자 제거", A("font-size: 11px"), "안심[16]")
-add(c, "안내 글(.hint) 13px·줄간격 1.5", C(".hint { font-size: 13px; line-height: 1.5;"), "안심[16]")
+add(c, "안내 글(.hint) 14px·줄간격 1.5 (후속 업데이트로 13→14px)", C(".hint { font-size: 14px; line-height: 1.5;"), "안심[16]")
 for t, v in [("오늘 행 최소 높이 56px", "min-height: 56px; padding: 10px 12px; margin-top: 6px;"), ("약사 안전 칩 44px", ".safe-jump .chip { flex: 0 0 auto; min-height: 44px; }"),
-             ("작은 칩도 44px", ".chip.chip-sm { min-height: 44px;"), ("증상 칩 52px", ".sym-chip { min-height: 52px;"), ("번역 버튼 52px·17px", "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 17px; }"),
-             ("번역 결과 24px", ".tr-res-t { font-size: 24px;"), ("동의 체크박스 24px", ".tr-consent input { width: 24px; height: 24px;"), ("정산 빼기 버튼 44px", ".st-x { min-width: 44px; min-height: 44px;"),
+             ("작은 칩도 44px", ".chip.chip-sm { min-height: 44px;"), ("증상 칩 52px", ".sym-chip { min-height: 52px;"), ("번역 버튼 52px·18px", "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 18px; }"),
+             ("번역 결과 25px", ".tr-res-t { font-size: 25px;"), ("동의 체크박스 24px", ".tr-consent input { width: 24px; height: 24px;"), ("정산 빼기 버튼 44px", ".st-x { min-width: 44px; min-height: 44px;"),
              ("기록 지우기 44px", ".tr-h-del { min-height: 44px;"), ("380px 이하 1열", "@media (max-width: 380px) { .sym-chips, .st-grid { grid-template-columns: minmax(0, 1fr); }"),
-             ("인쇄 시 버튼 숨김", "@media print { #panel-safe .safe-jump, .today-acts, .tr-alt { display: none !important; } }"), ("긴 단어 줄바꿈", ".td-t b { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }"),
+             ("인쇄 시 버튼 숨김", "@media print { #panel-safe .safe-jump, .today-acts, .tr-alt { display: none !important; } }"), ("긴 단어 줄바꿈", ".td-t b { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }"),
              ("결과 알림 aria-live", 'id="trOut" aria-live="polite"'), ("상비약 체크 aria-pressed", "kit-row[aria-pressed=\"true\"]"), ("성분 칩 그룹 aria-label", 'aria-label="성분 직접 고르기"'),
              ("동행자 빼기 aria-label", "' 빼기\">✕</button>'"), ("인앱 안내 role=note", 'id="inAppBar" role="note"'), ("백업 알림 role=status", 'id="bkNag" role="status"'),
              ("alert() 미사용", None), ("confirm() 미사용", None), ("prompt() 미사용", None)]:
@@ -271,7 +271,7 @@ for t, v in [("번역은 버튼을 누를 때만 · 동의 전 요청 0", "if (!
 # ---------------------------------------------------------------- 14
 c = "14. 테스트·검증·문서"
 for t, p, v in [
-    ("v2.0 기능 테스트 150개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
+    ("v2.0 기능 테스트 200개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
     ("기기 내장 번역 모의", "scripts/e2e/v20-features.js", "window.Translator = { availability: async () => 'available'"), ("번역 한도 초과 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'quota'"),
     ("번역 연결 실패 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'fail'"), ("정산 금액 검산", "scripts/e2e/v20-features.js", "F7 최소 송금 2번"), ("인천 출발 시간대 회귀", "scripts/e2e/v20-features.js", "H4 인천 20:00 출발"),
     ("연속 붙여넣기 회귀", "scripts/e2e/v20-features.js", "H6 S13"), ("카톡 UA 회귀", "scripts/e2e/v20-features.js", "KAKAOTALK 10.4.0"), ("360px 터치 44px 전수", "scripts/e2e/v20-features.js", "터치 대상 44px 이상"),
@@ -282,6 +282,80 @@ for t, p, v in [
     ("피클 v1.0 검토 보고", "docs/V20_리포트.md", "피클"), ("README v2.0", "README.md", "v2.0"),
 ]:
     add(c, t, F(p, v))
+
+# ---------------------------------------------------------------- 15
+c = "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대"
+for t, v in [
+    ("#107 예약 카드에 ‘무료 취소함’ 버튼(마감 전·이용 전 예약만)", "data-vact=\"fc\" aria-label=\"무료 취소함 기록\">무료 취소함</button>"),
+    ("‘무료 취소함’ 버튼 표시 조건: 마감 전 + 이용 시작 전", "(c != null && c > now && !(s != null && s < now) ? '<button type=\"button\" class=\"btn\" data-vact=\"fc\""),
+    ("예약 카드 클릭 → 무료 취소 기록 연결", "else if (act === 'fc') v20FreeCancel(v);"),
+    ("마감이 지났으면 기록 거부", "if (c == null || c <= Date.now()) { toast('무료 취소 마감이 지났습니다', 'bad'); return; }"),
+    ("지킨 돈 = 입력한 위약금 우선", "if (v.fee > 0) return { amt: Math.round(v.fee), basis: 'fee' };"),
+    ("위약금 미입력 → 결제 금액 원화 환산", "const p = v.price > 0 ? Math.round(toKrw(v.price, v.cur)) : 0;"),
+    ("계산 근거 문구: 위약금 기준", "fee: '입력한 위약금 기준'"),
+    ("계산 근거 문구: 결제 금액 전체·환불 불가 가정", "price: '위약금 미입력 → 결제 금액 전체 기준(환불 불가였다고 가정)'"),
+    ("계산 근거 문구: 금액 미입력 0원", "none: '금액 미입력 → 0원으로 셈'"),
+    ("확인 시트: 실제 취소는 예약처에서 먼저", "실제 취소는 예약한 곳에서 먼저 하세요. 이 앱은 기록만 합니다."),
+    ("기록 후 지갑에서 빼고 일정 카운트 동기화", "wallet = wallet.filter(x => x.id !== v.id); saveWallet();"),
+    ("기록 토스트에 누적 금액", "toast('무료 취소 기록 · 지킨 돈 ' + won(S.amt) + ' (누적 ' + won(v20SavedAll().tot) + ')');"),
+    ("지킨 돈 기록 저장(여행별, 최대 200건)", "v20.saved = v20.saved.slice(0, 200); saveV20();"),
+    ("지킨 돈 기록 정리(형식·길이·근거 검증)", "basis: ['fee', 'price', 'none'].indexOf(x.basis) >= 0 ? x.basis : 'none'"),
+    ("지난 여행 포함 누적 합계", "tripsList().forEach(t => { if (t.id !== v20.tripId) { tot += t.sum.saved; n += t.sum.savedN; } });"),
+    ("예약 탭: 지킨 돈 접이식 요약", "<details class=\"card src-box saved-box\" id=\"savedBox\""),
+    ("예약 탭 요약: 이번 여행 건수·지난 여행 포함 합계", "<span class=\"src-n\">이번 여행 ' + v20.saved.length + '건 · 지난 여행 포함 ' + won(all.tot) + '</span>"),
+    ("예약 탭: 계산 기준 고지", "계산 기준: 위약금을 넣은 예약은 그 금액, 넣지 않은 예약은 결제 금액 전체를 지킨 돈으로 봅니다"),
+    ("기록 전 사용법 한 줄", "예약 카드의 <b>무료 취소함</b>을 누르세요. 지킨 돈이 쌓입니다."),
+    ("기록 지우기(확인 후)", "무료 취소 기록(' + won(x.amt) + ')을 누적에서 뺍니다. 예약은 되살아나지 않습니다."),
+    ("오늘 한 장(출발 전·여행 중·다녀온 뒤)에 지킨 돈", "'무료 취소로 지킨 돈 ' + won(v20SavedSum())"),
+    ("다녀온 뒤 오늘 한 장: 지난 여행 포함 누적", "'건 · 지난 여행 포함 누적 ' + won(v20SavedAll().tot)"),
+    ("다녀온 뒤 오늘 한 장: 이번 여행 저장·새 여행 안내", "'이번 여행 저장하고 새 여행 시작'"),
+    ("홈: 이번 여행 · 지난 여행 카드", "<h2 id=\"tripsTitle\">🗂️ 이번 여행 · 지난 여행</h2>"),
+    ("이번 여행 저장 버튼", "id=\"tripSaveBtn\">이번 여행 저장</button>"),
+    ("새 여행 시작 버튼", "id=\"tripNewBtn\">새 여행 시작</button>"),
+    ("여행을 바꿔도 남는 항목 안내", "약 목록·상비약·복약 시간·알레르기 카드·환율·번역 기록은 여행을 바꿔도 그대로 둡니다."),
+    ("저장한 여행 최대 20개", "const TRIP_MAX = 20;"),
+    ("20개가 차면 저장 거부·안내", "지난 여행을 하나 지운 뒤 저장하세요"),
+    ("같은 여행은 같은 저장본 갱신(tripId)", "v20.tripId = id; saveV20();"),
+    ("저장본: 여행·예약·지출·하루 일정", "data: { trip: JSON.stringify(trip), wallet: JSON.stringify(wallet), spend: JSON.stringify(spend), day: store.get('day') || '',"),
+    ("저장본: 동행·정산 분담·지킨 돈", "v20: JSON.stringify({ members: v20.members, spWho: v20.spWho, round: v20.round, saved: v20.saved }),"),
+    ("저장본: 마감 카운트·도착 카드", "counts: JSON.stringify(state.counts || []), arr: JSON.stringify(v10.arr) } };"),
+    ("저장본 요약: 예약 수·총지출·지킨 돈", "sum: { n: wallet.length, spend: Math.round(B.total || 0), saved: v20SavedSum(), savedN: v20.saved.length },"),
+    ("저장 공간 부족 시 실패 안내", "저장 공간이 부족해 여행을 저장하지 못했습니다"),
+    ("샘플 모드에서는 저장하지 않음", "샘플 모드에서는 여행을 저장하지 않습니다"),
+    ("새 여행: 지금 여행을 먼저 저장", "if (has && !tripSave(true)) return;"),
+    ("새 여행: 예약·지출·하루 일정 비우기(나라는 유지)", "store.setJSON('trip', { name: '', start: '', end: '', country: trip.country });"),
+    ("새 여행: 동행·지킨 돈 비우기", "v20.members = []; v20.spWho = { by: 'me', sp: [] }; v20.round = false; v20.saved = []; v20.tripId = ''; saveV20();"),
+    ("불러오기: 지금 여행 먼저 자동 저장", "if (!same && has && !tripSave(true)) return;"),
+    ("불러오기: 지금 여행이면 ‘저장 시점으로 되돌리기’", "ok: same ? '저장 시점으로 되돌리기' : '불러오기'"),
+    ("불러오기 시트: 남는 항목 안내", "약 목록·상비약·복약 시간·환율·번역 기록은 그대로 둡니다."),
+    ("불러온 지킨 돈 기록도 검증", "v20.round = !!o.round; v20.saved = v20CleanSaved(o.saved); v20.tripId = t.id; saveV20();"),
+    ("저장본 형식 검증(id·요약 숫자)", "typeof t.id === 'string' && V20_IDRE.test(t.id) && t.data && typeof t.data === 'object'"),
+    ("저장본 삭제(확인 후)", "저장본을 지웁니다. 이 저장본에만 있던 QR·PDF 첨부도 지웁니다."),
+    ("첨부 삭제 시 지난 여행 저장본이 쓰는 것은 남김", "const keep = new Set(tripsAttIds(tripsList()));"),
+    ("예약 삭제도 저장본 첨부 보호", "v20DropAtt(v.att.map(a => a.id));"),
+    ("예약 수정 시 뺀 첨부도 저장본 보호", "v20DropAtt(prev.att.filter(a => keep.indexOf(a.id) < 0).map(a => a.id));"),
+    ("목록: 날짜·예약 수·총지출·지킨 돈", "' · 예약 ' + t.sum.n + '건 · 총지출 ' + won(t.sum.spend)"),
+    ("목록: 지금 여행 표시", "<span class=\"badge t-accent\">지금 여행</span>"),
+    ("지금 여행 상태: 저장 여부·마지막 저장 시각", "'저장본 있음 · 마지막 저장 '"),
+    ("홈 카드: 지난 여행 포함 지킨 돈", "🛡️ 지금까지 무료 취소로 지킨 돈(지난 여행 포함) <b>"),
+    ("홈 렌더에 여행 카드 연결", "RENDER.home = function () { homeR(); v20RenderToday(); v20BackupNag(); v20RenderTrips(); };"),
+    ("테스트 훅: trips·saved·savedAmt", "trips: () => tripsList().map(t => ({ id: t.id, name: t.name, start: t.start, end: t.end, sum: t.sum })),"),
+    ("FAQ 전체를 접기·펼치기", "<details class=\"src-box faq-box\" id=\"faqBox\">"),
+    ("접힌 FAQ에 질문 개수", "<span class=\"src-n\">8개 · 눌러서 펼치기</span></summary>"),
+    ("FAQ·근거 목록 문구 전환 공통 처리", "['#srcBox', '#faqBox'].forEach(sel => {"),
+    ("FAQ 바깥 요약에는 Q. 표시 없음", ".faq .faq-box > summary::before { content: none; }"),
+    ("글씨 확대: 기본 12px → 13px", "font-size: 13px"),
+    ("글씨 확대: 카드 제목 16.5px", ".card > h2, .card .card-row h2 { font-size: 16.5px"),
+    ("글씨 확대: 카운트다운 21px", ".count-timer { font-family: var(--mono); font-size: 21px;"),
+    ("새 카드 긴 이름 줄바꿈", ".trip-item .ti-t b { display: block; overflow-wrap: anywhere; }"),
+]:
+    add(c, t, C(v))
+add(c, "글씨 확대: 12px 글자 없음(최소 13px)", A("font-size: 12px;"))
+add(c, "글씨 확대: 12.5px 글자 없음", A("font-size: 12.5px"))
+for t, v in [("테스트: 지킨 돈 J1~J15", "J6 취소 기록 → 지갑에서 빠지고 위약금 150,000원 누적"), ("테스트: 결제 금액 기준 가정", "J7 위약금 미입력 → 결제 금액(원화 환산) 기준·가정 표시"),
+             ("테스트: 여행 저장 K1~K19", "K12 지난 여행 불러오기: 예약·지출·동행·지킨 돈 복원"), ("테스트: 첨부 보호", "K9 지난 여행이 쓰는 QR 첨부는 남김"),
+             ("테스트: 백업에 저장한 여행 포함", "K17 전체 백업에 저장한 여행 포함"), ("테스트: FAQ 접기", "L1 FAQ 기본 접힘"), ("테스트: 홈 모든 글씨 13px 이상", "L6 홈 화면 모든 글씨 13px 이상")]:
+    add(c, t, F("scripts/e2e/v20-features.js", v))
 
 # ---------------------------------------------------------------- write
 cats = []

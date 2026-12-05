@@ -117,6 +117,24 @@
     "type": "contains",
     "value": "v2.0 · 약사가 만든 여행 지갑 · 새 기능"
    }
+  },
+  {
+   "manifest": "v10",
+   "no": 12,
+   "reason": "v2.0 후속: 글씨 전체 확대(카드 제목 15.5→16.5px)",
+   "now": {
+    "type": "contains",
+    "value": ".card > h2, .card .card-row h2 { font-size: 16.5px"
+   }
+  },
+  {
+   "manifest": "v03",
+   "no": 212,
+   "reason": "v2.0 후속: 글씨 전체 확대(카운트다운 20→21px)",
+   "now": {
+    "type": "contains",
+    "value": ".count-timer { font-family: var(--mono); font-size: 21px;"
+   }
   }
  ]
 }

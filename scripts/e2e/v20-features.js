@@ -403,6 +403,154 @@ async function newPage(b, opts) {
     ok(st.errs.length === 0, 'I7 콘솔 오류 0', st.errs);
   }
 
+  /* ---------- J. #107 무료 취소로 지킨 돈 ---------- */
+  {
+    const { p, st } = await newPage(b);
+    await p.evaluate(([s, e, c, past]) => {
+      localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '오사카', start: s, end: e, country: 'JP' }));
+      localStorage.setItem('pjtc.v01.wallet', JSON.stringify([
+        { id: 'fchotel001', type: 'stay', title: '난바 호텔', code: 'H1', sd: s, st: '15:00', ed: e, et: '11:00', price: 389000, cur: 'KRW', cd: c, ct: '23:59', fee: 150000, att: [] },
+        { id: 'fctour0001', type: 'ticket', title: 'USJ 입장권', code: 'U1', sd: s, st: '09:00', price: 20000, cur: 'JPY', cd: c, ct: '18:00', fee: 0, att: [] },
+        { id: 'fcpast0001', type: 'ticket', title: '마감 지난 투어', code: 'P1', sd: s, st: '10:00', price: 50000, cur: 'KRW', cd: past, ct: '10:00', fee: 0, att: [] },
+        { id: 'fcflight01', type: 'flight', title: '인천 → 간사이', code: 'F1', sd: s, st: '09:00', ed: s, et: '11:00', price: 300000, cur: 'KRW', att: [] }
+      ]));
+    }, [iso(5), iso(9), iso(2), iso(-1)]);
+    await p.reload(); await p.waitForTimeout(400);
+    await p.click('.nav-btn[data-tab="wallet"]'); await p.waitForTimeout(250);
+    const has = async id => (await p.$('[data-vid="' + id + '"] [data-vact="fc"]')) !== null;
+    ok(await has('fchotel001') && await has('fctour0001'), 'J1 무료 취소 마감 전 예약에 ‘무료 취소함’ 버튼');
+    ok(!(await has('fcpast0001')) && !(await has('fcflight01')), 'J2 마감 지남·마감 없는 예약에는 버튼 없음');
+    ok(/무료 취소함/.test(await p.textContent('#walletSaved')), 'J3 기록 전: 사용법 한 줄 안내');
+    await p.click('[data-vid="fchotel001"] [data-vact="fc"]'); await p.waitForTimeout(250);
+    const body1 = await p.textContent('#sheetBody');
+    ok(/150,000/.test(body1) && /입력한 위약금 기준/.test(body1) && /예약한 곳에서 먼저/.test(body1), 'J4 확인 시트: 지킨 돈·근거·실제 취소 안내', body1);
+    await p.click('#sheetCancel'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.wallet')).length === 4 && !(JSON.parse(localStorage.getItem('pjtc.v01.v20') || '{}').saved || []).length), 'J5 그만두기 → 아무것도 안 바뀜');
+    await p.click('[data-vid="fchotel001"] [data-vact="fc"]'); await p.waitForTimeout(250);
+    await p.click('#sheetOk'); await p.waitForTimeout(300);
+    const s1 = await p.evaluate(() => ({ w: JSON.parse(localStorage.getItem('pjtc.v01.wallet')).map(v => v.id), sv: JSON.parse(localStorage.getItem('pjtc.v01.v20')).saved }));
+    ok(s1.w.indexOf('fchotel001') < 0 && s1.sv.length === 1 && s1.sv[0].amt === 150000 && s1.sv[0].basis === 'fee', 'J6 취소 기록 → 지갑에서 빠지고 위약금 150,000원 누적', s1);
+    await p.click('[data-vid="fctour0001"] [data-vact="fc"]'); await p.waitForTimeout(250);
+    const body2 = await p.textContent('#sheetBody');
+    await p.click('#sheetOk'); await p.waitForTimeout(300);
+    const exp = await p.evaluate(() => PJTC.savedAmt({ type: 'ticket', title: 'x', price: 20000, cur: 'JPY' }));
+    const s2 = await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.v20')).saved);
+    ok(/결제 금액 전체 기준/.test(body2) && /환불 불가/.test(body2) && s2[0].basis === 'price' && s2[0].amt === exp.amt && exp.amt > 0, 'J7 위약금 미입력 → 결제 금액(원화 환산) 기준·가정 표시', { body2, s2, exp });
+    const total = 150000 + exp.amt;
+    const sumTxt = await p.textContent('#walletSaved');
+    ok(sumTxt.indexOf(total.toLocaleString('ko-KR')) >= 0 && /2건/.test(sumTxt), 'J8 예약 탭 누적 합계·건수', sumTxt);
+    ok(await p.evaluate(() => !document.getElementById('savedBox').open), 'J9 누적 상세는 접힌 상태로 시작');
+    await p.click('#savedBox summary'); await p.waitForTimeout(150);
+    ok(/계산 기준/.test(await p.textContent('#savedBox')) && await p.isVisible('.saved-list'), 'J10 펼치면 목록·계산 기준');
+    await p.click('.nav-btn[data-tab="home"]'); await p.waitForTimeout(250);
+    ok(/무료 취소로 지킨 돈/.test(await p.textContent('#todayBody')), 'J11 오늘 한 장에 지킨 돈 표시');
+    await p.reload(); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => PJTC.saved().n === 2), 'J12 새로고침 후에도 유지');
+    await p.click('.nav-btn[data-tab="wallet"]'); await p.waitForTimeout(250);
+    await p.click('#savedBox summary'); await p.waitForTimeout(150);
+    await p.click('[data-svdel]'); await p.waitForTimeout(250);
+    await p.click('#sheetOk'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => PJTC.saved().n === 1), 'J13 기록 지우기');
+    ok(st.ext.length === 0, 'J14 외부 요청 0', st.ext);
+    ok(st.errs.length === 0, 'J15 콘솔 오류 0', st.errs);
+  }
+
+  /* ---------- K. 이번 여행 저장 · 지난 여행 불러오기 ---------- */
+  {
+    const { p, st, ctx } = await newPage(b);
+    const idbPut = (id) => p.evaluate(id => new Promise(res => { const rq = indexedDB.open('pjtc.v01.files', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('f'); rq.onsuccess = () => { const tx = rq.result.transaction('f', 'readwrite'); tx.objectStore('f').put({ data: 'data:image/png;base64,iVBORw0KGgo=', kind: 'img', name: 'qr' }, id); tx.oncomplete = () => res(true); }; }), id);
+    const idbHas = (id) => p.evaluate(id => new Promise(res => { const rq = indexedDB.open('pjtc.v01.files', 1); rq.onsuccess = () => { const g = rq.result.transaction('f').objectStore('f').get(id); g.onsuccess = () => res(!!g.result); }; }), id);
+    await p.evaluate(([s, e]) => {
+      localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '여행A 도쿄', start: s, end: e, country: 'JP' }));
+      localStorage.setItem('pjtc.v01.wallet', JSON.stringify([{ id: 'tripahot01', type: 'stay', title: 'A 호텔', code: 'A1', sd: s, st: '15:00', ed: e, et: '11:00', price: 300000, cur: 'KRW', att: [{ id: 'attaqr0001', kind: 'img', name: 'qr' }] }]));
+      localStorage.setItem('pjtc.v01.spend', JSON.stringify({ budget: 2000000, items: [{ id: 'spa0000001', d: s, t: '12:00', amt: 10000, cur: 'KRW', krw: 10000, cat: 'food', pay: 'card', memo: '라멘' }] }));
+      localStorage.setItem('pjtc.v01.v20', JSON.stringify({ members: [{ id: 'm1', n: '민지' }], mk: { country: 'JP', meds: [{ id: 'med1', name: '타이레놀', keys: [] }] }, saved: [{ id: 'sv1', title: 'A 투어', type: 'ticket', amt: 50000, basis: 'fee', at: Date.now() }] }));
+      localStorage.setItem('pjtc.v01.medtz', JSON.stringify({ meds: [{ name: '혈압약', times: '08:00' }] }));
+    }, [iso(-10), iso(-6)]);
+    await idbPut('attaqr0001');
+    await p.reload(); await p.waitForTimeout(400);
+    await p.click('.nav-btn[data-tab="home"]'); await p.waitForTimeout(250);
+    ok(await p.isVisible('#tripsCard') && /0\/20/.test(await p.textContent('#tripsBadge')) && /아직 저장 안 됨/.test(await p.textContent('#tripsCur')), 'K1 홈에 여행 저장 카드 · 0/20 · 저장 안 됨');
+    ok(/이번 여행 저장하고 새 여행/.test(await p.textContent('#todayBody')), 'K2 다녀온 뒤 오늘 한 장: 저장·새 여행 안내');
+    await p.click('#tripSaveBtn'); await p.waitForTimeout(250);
+    let T = await p.evaluate(() => PJTC.trips());
+    ok(T.length === 1 && T[0].name === '여행A 도쿄' && T[0].sum.n === 1 && T[0].sum.saved === 50000 && T[0].sum.spend > 0, 'K3 이번 여행 저장 → 요약(예약·지출·지킨 돈)', T);
+    ok(/여행A 도쿄/.test(await p.textContent('#tripsList')) && /지금 여행/.test(await p.textContent('#tripsList')) && /저장본 있음/.test(await p.textContent('#tripsCur')), 'K4 목록에 표시 · 지금 여행 표시');
+    await p.click('#tripSaveBtn'); await p.waitForTimeout(250);
+    ok((await p.evaluate(() => PJTC.trips())).length === 1, 'K5 다시 저장하면 같은 저장본 갱신(중복 없음)');
+    await p.click('#tripNewBtn'); await p.waitForTimeout(250);
+    ok(/약 목록·상비약·복약 시간/.test(await p.textContent('#sheetBody')), 'K6 새 여행 시트: 남는 항목 안내');
+    await Promise.all([p.waitForNavigation(), p.click('#sheetOk')]); await p.waitForTimeout(500);
+    const N = await p.evaluate(() => ({ trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')), w: JSON.parse(localStorage.getItem('pjtc.v01.wallet')), sp: JSON.parse(localStorage.getItem('pjtc.v01.spend')), v: JSON.parse(localStorage.getItem('pjtc.v01.v20')), medtz: JSON.parse(localStorage.getItem('pjtc.v01.medtz')), trips: PJTC.trips().length }));
+    ok(!N.trip.name && !N.trip.start && N.w.length === 0 && N.sp.items.length === 0 && N.v.saved.length === 0 && N.v.members.length === 0 && !N.v.tripId, 'K7 새 여행: 예약·지출·동행·지킨 돈 비움', N);
+    ok(N.v.mk.meds.length === 1 && N.medtz.meds.length === 1 && N.trips === 1, 'K8 새 여행: 약 목록·복약 시간은 그대로 · 저장본 1개 유지', N);
+    ok(await idbHas('attaqr0001'), 'K9 지난 여행이 쓰는 QR 첨부는 남김');
+    ok(/1\/20/.test(await p.textContent('#tripsBadge')) && /지킨 돈\(지난 여행 포함\)/.test(await p.textContent('#tripsSaved')) && /50,000/.test(await p.textContent('#tripsSaved')), 'K10 지난 여행 포함 누적 지킨 돈', await p.textContent('#tripsSaved'));
+    await p.evaluate(([s, e]) => {
+      localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '여행B 방콕', start: s, end: e, country: 'TH' }));
+      localStorage.setItem('pjtc.v01.wallet', JSON.stringify([{ id: 'tripbfl001', type: 'flight', title: 'B 항공', code: 'B1', sd: s, st: '09:00', price: 400000, cur: 'KRW', att: [] }]));
+    }, [iso(20), iso(25)]);
+    await p.reload(); await p.waitForTimeout(400);
+    const aId = (await p.evaluate(() => PJTC.trips()))[0].id;
+    await p.click('[data-tripload="' + aId + '"]'); await p.waitForTimeout(250);
+    ok(/여행B 방콕/.test(await p.textContent('#sheetBody')) && /먼저 저장/.test(await p.textContent('#sheetBody')), 'K11 불러오기 전 지금 여행을 먼저 저장한다고 안내');
+    await Promise.all([p.waitForNavigation(), p.click('#sheetOk')]); await p.waitForTimeout(500);
+    const L = await p.evaluate(() => ({ trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')), w: JSON.parse(localStorage.getItem('pjtc.v01.wallet')), sp: JSON.parse(localStorage.getItem('pjtc.v01.spend')), v: JSON.parse(localStorage.getItem('pjtc.v01.v20')), trips: PJTC.trips() }));
+    ok(L.trip.name === '여행A 도쿄' && L.w.length === 1 && L.w[0].id === 'tripahot01' && L.sp.items.length === 1 && L.v.saved.length === 1 && L.v.members.length === 1 && L.v.tripId === aId, 'K12 지난 여행 불러오기: 예약·지출·동행·지킨 돈 복원', L);
+    ok(L.trips.length === 2 && L.trips.some(t => t.name === '여행B 방콕' && t.sum.n === 1), 'K13 바꾸기 전 여행B 자동 저장', L.trips);
+    ok(L.v.mk.meds.length === 1, 'K14 불러와도 약 목록 유지');
+    const bId = L.trips.find(t => t.name === '여행B 방콕').id;
+    await p.click('[data-tripdel="' + bId + '"]'); await p.waitForTimeout(250);
+    await p.click('#sheetOk'); await p.waitForTimeout(300);
+    ok((await p.evaluate(() => PJTC.trips())).length === 1, 'K15 저장본 삭제');
+    /* 지금 여행의 저장본을 지우면, 지갑이 쓰는 첨부는 남는다 */
+    await p.click('[data-tripdel="' + aId + '"]'); await p.waitForTimeout(250);
+    await p.click('#sheetOk'); await p.waitForTimeout(400);
+    ok((await p.evaluate(() => PJTC.trips())).length === 0 && await idbHas('attaqr0001'), 'K16 지금 지갑이 쓰는 첨부는 저장본 삭제 후에도 남김');
+    await p.click('#tripSaveBtn'); await p.waitForTimeout(250);
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => document.getElementById('backupBtn').click())]);
+    const fs = require('fs');
+    const bk = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+    ok(typeof bk.ls.trips === 'string' && JSON.parse(bk.ls.trips).length === 1, 'K17 전체 백업에 저장한 여행 포함');
+    ok(st.ext.length === 0, 'K18 외부 요청 0', st.ext);
+    ok(st.errs.length === 0, 'K19 콘솔 오류 0', st.errs);
+  }
+
+  /* ---------- L. FAQ 접기 · 글씨 크기 · 360px(새 카드 포함) ---------- */
+  {
+    const { p, st } = await newPage(b, { w: 360, trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });
+    ok(await p.evaluate(() => !document.getElementById('faqBox').open) && !(await p.isVisible('#faqBox details summary')), 'L1 FAQ 기본 접힘');
+    ok(/8개 · 눌러서 펼치기/.test(await p.textContent('#faqBox > summary')), 'L2 접힌 FAQ에 질문 개수 표시');
+    await p.click('#faqBox > summary'); await p.waitForTimeout(150);
+    ok(await p.isVisible('#faqBox details summary') && /눌러서 접기/.test(await p.textContent('#faqBox > summary')), 'L3 눌러서 펼치기·문구 전환');
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('#faqBox > summary')).getPropertyValue('content') !== '"Q. "' && !/Q\./.test(getComputedStyle(document.querySelector('#faqBox > summary'), '::before').content)), 'L4 바깥 요약에는 Q. 표시 없음');
+    const fz = await p.evaluate(() => {
+      const px = sel => parseFloat(getComputedStyle(document.querySelector(sel)).fontSize);
+      let min = 99, who = '';
+      document.querySelectorAll('#panel-home *').forEach(el => { if (!el.offsetParent || !el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return; const f = parseFloat(getComputedStyle(el).fontSize); if (f < min) { min = f; who = el.className || el.tagName; } });
+      return { hint: px('.hint'), min, who };
+    });
+    ok(fz.hint >= 14, 'L5 안내 글씨 14px 이상(이전 13px)', fz);
+    ok(fz.min >= 13, 'L6 홈 화면 모든 글씨 13px 이상(이전 최소 12px)', fz);
+    await p.evaluate(() => {
+      localStorage.setItem('pjtc.v01.trips', JSON.stringify([{ id: 'tripxx0001', name: '아주 긴 이름의 지난 여행 오사카·교토·나라 일주', start: '2026-01-01', end: '2026-01-07', country: 'JP', at: Date.now(), sum: { n: 12, spend: 3456789, saved: 123456, savedN: 3 }, data: { trip: '{}', wallet: '[]', spend: '{}' } }]));
+      localStorage.setItem('pjtc.v01.v20', JSON.stringify({ saved: [{ id: 'sv1', title: '아주 긴 이름의 호텔 디럭스 트윈 조식 포함 환불 가능 요금', type: 'stay', amt: 1234567, basis: 'price', at: Date.now() }] }));
+    });
+    await p.reload(); await p.waitForTimeout(400);
+    for (const t of ['home', 'wallet']) {
+      await p.click('.nav-btn[data-tab="' + t + '"]'); await p.waitForTimeout(200);
+      if (t === 'wallet') { await p.click('#savedBox summary'); await p.waitForTimeout(150); }
+      const r = await p.evaluate(() => {
+        const sec = document.querySelector('main section[id^="panel-"]:not([hidden])');
+        const small = [];
+        sec.querySelectorAll('#tripsCard button, #walletSaved button, #walletSaved summary, #faqBox > summary').forEach(el => { const b = el.getBoundingClientRect(); if (b.width && b.height && b.height < 43.5) small.push((el.id || el.className || el.tagName) + ':' + Math.round(b.height)); });
+        return { sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth, small };
+      });
+      ok(r.sw <= r.vw && r.small.length === 0, 'L7-' + t + ' 360px 새 카드 가로 넘침 없음 · 44px', r);
+    }
+    ok(st.errs.length === 0, 'L8 콘솔 오류 0', st.errs);
+  }
+
   /* ---------- G. 360px · 버튼 크기 · 가로 넘침 ---------- */
   {
     const { p, st } = await newPage(b, { w: 360, trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });
