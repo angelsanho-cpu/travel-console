@@ -16,7 +16,7 @@
 <meta property="og:description" content="예약은 한 화면에, 약 걱정은 약사에게. 메일 붙여넣기 한 번으로 바우처·취소 마감 정리, 15개국 약 반입 판정, 오늘 한 장, 바로 번역, 동행 정산.">
 <meta property="og:url" content="https://angelsanho-cpu.github.io/travel-console/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232557e0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui' font-size='34' font-weight='800' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7490'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui' font-size='34' font-weight='800' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"파워J 여행 콘솔","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko","url":"https://angelsanho-cpu.github.io/travel-console/","description":"항공권 실질 총액, 경유 시내 체류, 비행기 햇빛 좌석·시차, 숙소 숨은 이동비, 여행 약 반입 점검 계산기","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true}
 </script>
@@ -2095,6 +2095,142 @@
   @media (max-width: 639px) { .sheet { border-radius: 24px 24px 0 0; } }
   .toast { border-radius: 14px; font-weight: 600; }
 
+  /* =====================================================================
+     v2.2 작심 스타일 — 따뜻한 회색 바탕 · 잉크색 글자 · 큰 숫자 800·좁은 자간 · 옅은 테두리 카드
+     (작심삼공일 세션이 공유한 style.css 값 기준. 웹폰트는 원칙상 넣지 않음)
+     ===================================================================== */
+  :root {
+    --bg: #F4F1EA; --bg-2: #EDE9DF;
+    --surface: #FFFFFF; --surface-2: #F7F4EC; --surface-3: #EFEAE0;
+    --text: #17150F; --text-2: #4A443A; --muted: #6A6357;
+    --line: rgba(20, 17, 13, .10); --line-2: rgba(20, 17, 13, .22);
+    --chip-bg: rgba(20, 17, 13, .05);
+    --good: #3F6B00; --good-soft: #EEF5DF;
+    --warn: #9A5200; --warn-soft: #FBF0DC;
+    --bad: #C92A2A; --bad-soft: #FBE7E3;
+    --radius: 24px; --radius-sm: 12px;
+    --shadow: 0 8px 20px rgba(70, 58, 40, .10);
+    --shadow-l: 0 18px 40px rgba(70, 58, 40, .14);
+  }
+  :root[data-theme="dark"] {
+    --bg: #14130F; --bg-2: #14130F;
+    --surface: #1D1B17; --surface-2: #24221D; --surface-3: #2C2A24;
+    --text: #F3F0E8; --text-2: #D2CCBF; --muted: #A69F91;
+    --line: rgba(255, 255, 255, .09); --line-2: rgba(255, 255, 255, .2);
+    --chip-bg: rgba(255, 255, 255, .06);
+    --shadow: 0 8px 20px rgba(0, 0, 0, .35); --shadow-l: 0 18px 40px rgba(0, 0, 0, .5);
+  }
+  body {
+    background: radial-gradient(90% 42% at 88% -6%, rgba(37, 87, 224, .10), transparent 62%), radial-gradient(70% 38% at 0% 8%, rgba(200, 255, 0, .14), transparent 60%), var(--bg);
+    background-attachment: fixed;
+    font-weight: 500; line-height: 1.6; text-rendering: optimizeLegibility;
+  }
+  :root[data-theme="dark"] body { background: radial-gradient(90% 42% at 88% -6%, rgba(111, 151, 255, .10), transparent 62%), var(--bg); }
+
+  /* 글자: 제목·숫자 800 + 좁은 자간, 작은 라벨은 넓게 */
+  .card-title, .card h2 { font-weight: 800; letter-spacing: -.035em; }
+  .page-head h2, .panel-hero h2 { font-weight: 800; letter-spacing: -.045em; line-height: 1.24; }
+  .brand-name { font-weight: 800; letter-spacing: -.03em; }
+  .trip-hero .th-dday { font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .td-t b, .vc-title { font-weight: 700; letter-spacing: -.025em; }
+  .td-sec, .eyebrow, .field-label, .field > span:first-child { font-weight: 700; letter-spacing: .02em; }
+  .td-sec { color: var(--muted); }
+  .hint, .card-sub { font-weight: 500; }
+
+  /* 카드: 옅은 테두리 + 그림자, 반경 24 */
+  .card { border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); padding: 18px; }
+  .vc, .wallet-sum .ws { border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .today-card { border: 1px solid var(--line) !important; }
+  .td-row, .qp { background: var(--surface-2) !important; border: 1px solid var(--line) !important; border-radius: 16px; }
+  .td-row.bad { background: var(--bad-soft) !important; }
+  .td-row.warn { background: var(--warn-soft) !important; }
+  .td-row.good { background: var(--good-soft) !important; }
+
+  /* 버튼: 주 버튼은 크고 둥글게, 보조는 투명 + 선 */
+  .btn { border-radius: 14px; font-weight: 700; letter-spacing: -.02em; background: var(--chip-bg); box-shadow: none; }
+  .btn-primary, .btn-primary:hover { background: var(--accent); color: #fff; box-shadow: 0 14px 30px -12px rgba(37, 87, 224, .45); }
+  :root[data-theme="dark"] .btn-primary, :root[data-theme="dark"] .btn-primary:hover { color: #0b1020; box-shadow: none; }
+  .btn-primary:not(.btn-sm) { min-height: 52px; border-radius: 16px; font-size: 16px; padding: 10px 18px; }
+  .btn-soft, .btn-soft:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent); }
+  .btn-ghost, .btn-ghost:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--text-2); font-weight: 600; }
+  .btn-danger, .btn-ghost.btn-danger { color: var(--bad); }
+  .btn:active { transform: scale(.985); }
+  .icon-btn { background: var(--surface); box-shadow: none; border: 1px solid var(--line); }
+
+  /* 칩: 투명 + 옅은 선, 선택하면 브랜드 선·글자 */
+  .chip { background: transparent; border: 1px solid var(--line-2); border-radius: 10px; font-weight: 700; color: var(--text-2); padding: 10px 13px; }
+  .chip.is-active, .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 8%, transparent); border-color: var(--accent); color: var(--accent); box-shadow: none; }
+  :root[data-theme="dark"] .chip.is-active { color: var(--accent); }
+  .badge { font-weight: 700; }
+  .sub-btn { box-shadow: none; border: 1px solid var(--line); }
+
+  /* 입력칸: 흰 바탕 + 옅은 선 */
+  .field input, .field select, .num-input, .field textarea, textarea, input[type="search"] { background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; font-weight: 600; letter-spacing: -.01em; }
+  .field input, .field select, .num-input { height: 48px; }
+  ::placeholder { font-weight: 600; color: color-mix(in srgb, var(--muted) 80%, transparent); }
+  .field input:focus, .field select:focus, .num-input:focus, textarea:focus, input[type="search"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+
+  /* 세그먼트 */
+  .seg { background: var(--chip-bg); }
+  .seg button { font-weight: 700; }
+
+  /* 홈 여행 카드 */
+  .trip-hero { box-shadow: var(--shadow-l); }
+
+  /* 예약 요약: 카드 3칸 → 큰 숫자 하나 (저금통 패턴) */
+  .wallet-sum.pot-wrap { display: block; }
+  .pot { padding: 20px 18px 16px; }
+  .pot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .pot-label { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+  .pot-amount { margin-top: 6px; display: flex; align-items: baseline; gap: 4px; font-size: 40px; font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .pot-amount small { font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .pot-amount.is-empty { font-size: 22px; letter-spacing: -.03em; color: var(--muted); }
+  .pot-right { text-align: right; flex: 0 0 auto; }
+  .pot-right b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+  .pot-right span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .pot-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .pot-ok { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--chip-bg); font-size: 13.5px; font-weight: 700; color: var(--text-2); }
+  .pot-alert { appearance: none; border: 0; min-height: 44px; padding: 8px 14px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); font-size: 14px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; }
+  .pot-note { font-size: 13px; color: var(--muted); font-weight: 500; }
+  @media (max-width: 359px) { .pot-amount { font-size: 34px; } }
+
+  /* 색은 v2.0의 탭별 색으로 되돌림(사용자 의견: 이전 색이 더 개성 있음). 따뜻한 바탕 대비 4.5:1이 되게 한 단계 진하게 */
+  :root { --brand: #0b6b85; --brand-2: #0e7490; --brand-soft: #dff1f6; --accent: #0b6b85; --accent-soft: #dff1f6; --info: #0b6b85; --info-soft: #dff1f6; }
+  #panel-home, #panel-tools, #panel-safe, #panel-flight { --accent: #0b6b85; --accent-soft: #dff1f6; }
+  #panel-wallet { --accent: #b33a09; --accent-soft: #fdeadb; }
+  #panel-talk, #panel-layover { --accent: #7c3aed; --accent-soft: #efe9fe; }
+  #panel-fx, #panel-day { --accent: #12703a; --accent-soft: #e1f5e7; }
+  #panel-sun { --accent: #9a5200; --accent-soft: #fbf0dc; }
+  :root[data-theme="dark"] { --brand: #22d3ee; --brand-2: #67e8f9; --brand-soft: rgba(34, 211, 238, .12); --accent: #22d3ee; --accent-soft: rgba(34, 211, 238, .12); --info: #93c5fd; --info-soft: rgba(147, 197, 253, .13); }
+  :root[data-theme="dark"] #panel-home, :root[data-theme="dark"] #panel-tools, :root[data-theme="dark"] #panel-safe, :root[data-theme="dark"] #panel-flight { --accent: #22d3ee; --accent-soft: rgba(34, 211, 238, .12); }
+  :root[data-theme="dark"] #panel-wallet { --accent: #fb923c; --accent-soft: rgba(251, 146, 60, .14); }
+  :root[data-theme="dark"] #panel-talk, :root[data-theme="dark"] #panel-layover { --accent: #a78bfa; --accent-soft: rgba(167, 139, 250, .14); }
+  :root[data-theme="dark"] #panel-fx, :root[data-theme="dark"] #panel-day { --accent: #4ade80; --accent-soft: rgba(74, 222, 128, .13); }
+  :root[data-theme="dark"] #panel-sun { --accent: #fbbf24; --accent-soft: rgba(251, 191, 36, .13); }
+  body { background: radial-gradient(90% 42% at 88% -6%, rgba(14, 116, 144, .10), transparent 62%), radial-gradient(70% 38% at 0% 8%, rgba(200, 255, 0, .12), transparent 60%), var(--bg); background-attachment: fixed; }
+  :root[data-theme="dark"] body { background: radial-gradient(90% 42% at 88% -6%, rgba(34, 211, 238, .08), transparent 62%), var(--bg); }
+  .brand-mark { background: linear-gradient(145deg, #0e7490, #155e75); }
+  .trip-hero { background: radial-gradient(420px 220px at 100% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(140deg, #0e7490, #1e3a8a); box-shadow: 0 20px 40px -26px rgba(14, 116, 144, .9); }
+  :root[data-theme="dark"] .trip-hero { background: radial-gradient(420px 220px at 100% 0%, rgba(255,255,255,.12), transparent 60%), linear-gradient(140deg, #0e5f75, #1e3370); }
+  .btn-primary, .btn-primary:hover { box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--accent) 60%, transparent); }
+  /* 하단 내비: 선택한 탭은 그 탭의 색 */
+  .nav-btn[data-tab="home"][aria-current="page"], .nav-btn[data-tab="safe"][aria-current="page"] { color: #0b6b85; }
+  .nav-btn[data-tab="wallet"][aria-current="page"] { color: #b33a09; }
+  .nav-btn[data-tab="talk"][aria-current="page"] { color: #7c3aed; }
+  .nav-btn[data-tab="fx"][aria-current="page"] { color: #12703a; }
+  :root[data-theme="dark"] .nav-btn[data-tab="home"][aria-current="page"], :root[data-theme="dark"] .nav-btn[data-tab="safe"][aria-current="page"] { color: #22d3ee; }
+  :root[data-theme="dark"] .nav-btn[data-tab="wallet"][aria-current="page"] { color: #fb923c; }
+  :root[data-theme="dark"] .nav-btn[data-tab="talk"][aria-current="page"] { color: #a78bfa; }
+  :root[data-theme="dark"] .nav-btn[data-tab="fx"][aria-current="page"] { color: #4ade80; }
+  @media (min-width: 900px) { .nav-btn[aria-current="page"] { background: color-mix(in srgb, currentColor 10%, transparent); } }
+
+  /* 긴 설명은 두 줄만 보이고 ‘더 보기’로 펼침 (결과·경고·버튼이 있는 안내는 항상 전체 표시) */
+  .is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .is-clamped.is-open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+  .more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 13.5px; font-weight: 700; min-height: 44px; padding: 0 2px; margin: -8px 0 -6px; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; letter-spacing: -.01em; }
+  .more-btn::after { content: '▾'; font-size: 13px; transition: transform .15s; }
+  .more-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+  @media print { .is-clamped { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; } .more-btn { display: none !important; } }
 </style>
 </head>
 <body>
@@ -7582,10 +7718,14 @@
   function renderWalletSum(A) {
     const alerts = A.cancels.filter(c => c.lv !== 'past').length + A.gaps.length + A.overlaps.length;
     const krwTxt = A.priced ? won(A.krw) : '—';
-    $('#walletSum').innerHTML =
-      '<div class="ws"><div class="k">예약</div><div class="v">' + wallet.length + '건</div><div class="s">다가오는 ' + A.upcoming.length + '건</div></div>' +
-      '<div class="ws"><div class="k">총액(원화 환산)</div><div class="v">' + krwTxt + '</div><div class="s">' + (A.priced ? A.priced + '건 합산 · 환율 ' + (fx.date || '예시값') : '금액을 넣으면 합산') + '</div></div>' +
-      '<div class="ws' + (alerts ? ' alert' : '') + '"><div class="k">챙길 것</div><div class="v">' + (alerts ? alerts + '건' : '없음') + '</div><div class="s">' + (alerts ? '취소 마감·빈 밤·중복' : '마감·빈 밤 기준') + '</div></div>';
+    /* v2.2: 카드 3칸 대신 큰 숫자 하나 + 오른쪽 건수 + 아래 챙길 것(작심 저금통 패턴) */
+    const ws = $('#walletSum'); ws.classList.add('pot-wrap');
+    ws.innerHTML = '<div class="card pot" role="group" aria-label="예약 요약"><div class="pot-head"><div style="min-width:0"><div class="pot-label">예약 총액 · 원화 환산</div>' +
+      (A.priced ? '<div class="pot-amount">' + NF.format(Math.round(A.krw)) + '<small>원</small></div>' : '<div class="pot-amount is-empty">금액 미입력</div>') +
+      '</div><div class="pot-right"><b>' + wallet.length + '건</b><span>다가오는 ' + A.upcoming.length + '건</span></div></div>' +
+      '<div class="pot-foot">' + (alerts ? '<button type="button" class="pot-alert" id="potAlert">챙길 것 ' + alerts + '개 →</button>' : '<span class="pot-ok">✓ 챙길 것 없음</span>') +
+      '<span class="pot-note">' + (A.priced ? A.priced + '건 합산 · 환율 ' + escapeHtml(fx.date || '예시값') : '금액을 넣으면 합산합니다') + (alerts ? ' · 취소 마감·빈 밤·중복' : '') + '</span></div></div>';
+    void krwTxt;
     const b = $('#navWalletBadge');
     b.hidden = !alerts; b.textContent = alerts > 9 ? '9+' : String(alerts);
     if (typeof v20RenderSaved === 'function') v20RenderSaved();
@@ -10138,6 +10278,7 @@
     if (!t) return;
     const d = t.dataset || {};
     if (t.id === 'trGo') { v20Translate(); return; }
+    if (t.id === 'potAlert') { const tg = $('#wList .alert-item') || $('#wList .vc') || $('#wList'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (t.id === 'tripSaveBtn') { tripSave(false); return; }
     if (t.id === 'tripNewBtn') { tripNew(); return; }
     if (d.tripload) { tripLoad(d.tripload); return; }
@@ -10421,6 +10562,44 @@
     const all = v20SavedAll();
     $('#tripsSaved').innerHTML = all.n ? '🛡️ 지금까지 무료 취소로 지킨 돈(지난 여행 포함) <b>' + won(all.tot) + '</b> · ' + all.n + '건' : '';
   }
+
+  /* v2.2: 긴 설명 접기 — 정적인 안내문만. 결과(good/warn/bad)·경고·상태 알림·입력·버튼이 든 안내와 id가 있는 안내(동적 갱신·본문 링크 대상)는 건드리지 않는다 */
+  const CLAMP_MIN = 70;
+  function v22Clamp() {
+    $$('main .hint, main .note').forEach(el => {
+      if (el.dataset.clamp) return;
+      if (el.id || /\b(warn|bad|good|info)\b/.test(el.className) || el.hasAttribute('aria-live') || el.closest('[aria-live], [role="status"], [role="alert"], .sheet, details:not([open]) > summary') ||
+          el.querySelector('button, input, select, textarea, label, details')) { el.dataset.clamp = 'skip'; return; }
+      if (el.textContent.replace(/\s+/g, ' ').trim().length < CLAMP_MIN) return;
+      el.dataset.clamp = 'on'; el.classList.add('is-clamped');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'more-btn'; b.textContent = '더 보기'; b.setAttribute('aria-expanded', 'false');
+      el.after(b);
+    });
+    v22Fit();
+  }
+  /* 두 줄 안에 다 들어가면 ‘더 보기’를 숨긴다(보이는 것만 잰다) */
+  function v22Fit() {
+    $$('.is-clamped:not(.is-open)').forEach(el => {
+      const b = el.nextElementSibling; if (!b || !b.classList.contains('more-btn') || !el.offsetParent) return;
+      b.hidden = el.scrollHeight <= el.clientHeight + 2;
+    });
+  }
+  function v22MoreClick(e) {
+    const b = e.target.closest && e.target.closest('.more-btn'); if (!b) return;
+    const el = b.previousElementSibling; if (!el) return;
+    const open = !el.classList.contains('is-open');
+    el.classList.toggle('is-open', open);
+    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '더 보기';
+  }
+  function v22ClampInit() {
+    let q = 0;
+    const run = () => { q = 0; v22Clamp(); };
+    new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+    document.addEventListener('click', v22MoreClick);
+    window.addEventListener('resize', () => { if (!q) q = requestAnimationFrame(run); });
+    v22Clamp();
+  }
   function v20Init() {
     RENDER.safe = v20RenderSafe;
     const talkR = RENDER.talk;
@@ -10448,6 +10627,7 @@
     document.addEventListener('visibilitychange', v20OnReturn);
     v20Net(); v20InApp(); v20BackupNag(); if (wallet.length) v20Persist();
     v20RenderSafe(); v20RenderTr(); v20RenderToday(); v20RenderSettle(); v20RenderTrips(); v20RenderSaved();
+    v22ClampInit();
   }
 
   /* 테스트·디버그용 읽기 전용 훅 */

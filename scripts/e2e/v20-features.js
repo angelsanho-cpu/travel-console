@@ -551,28 +551,59 @@ async function newPage(b, opts) {
     ok(st.errs.length === 0, 'L8 콘솔 오류 0', st.errs);
   }
 
-  /* ---------- M. v2.1 디자인 리프레시 ---------- */
+  /* ---------- M. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 ---------- */
   {
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });
+    await p.evaluate(() => localStorage.setItem('pjtc.v01.wallet', JSON.stringify([{ id: 'potho00001', type: 'stay', title: 'H', sd: '2026-12-20', st: '15:00', ed: '2026-12-22', et: '11:00', price: 389000, cur: 'KRW', att: [] }, { id: 'potfl00001', type: 'flight', title: 'F', sd: '2026-12-20', st: '09:00', price: 300000, cur: 'KRW', att: [] }])));
+    await p.reload(); await p.waitForTimeout(400);
     const d = await p.evaluate(() => {
       const ff = getComputedStyle(document.body).fontFamily;
-      const acc = [...document.querySelectorAll('#panel-home, #panel-wallet, #panel-safe, #panel-talk, #panel-fx')].map(el => getComputedStyle(el).getPropertyValue('--accent').trim());
+      const acc = ['#panel-home', '#panel-wallet', '#panel-talk', '#panel-fx'].map(sel => getComputedStyle(document.querySelector(sel)).getPropertyValue('--accent').trim());
       const card = getComputedStyle(document.querySelector('#todayCard'));
       return { ff, acc, svg: document.querySelectorAll('.nav-btn .ni svg').length, emoji: [...document.querySelectorAll('.nav-btn .ni')].some(x => /\p{Extended_Pictographic}/u.test(x.textContent)),
-        hsvg: document.querySelectorAll('#toolsBtn svg, #themeBtn svg').length, cardBorder: card.borderTopWidth, h2w: getComputedStyle(document.querySelector('#todayTitle')).fontWeight, bg: getComputedStyle(document.body).backgroundColor };
+        hsvg: document.querySelectorAll('#toolsBtn svg, #themeBtn svg').length, cardBorder: card.borderTopWidth, cardRadius: card.borderTopLeftRadius, h2w: getComputedStyle(document.querySelector('#todayTitle')).fontWeight, bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() };
     });
     ok(/Apple SD Gothic Neo/.test(d.ff) && /Noto Sans KR/.test(d.ff) && /Malgun Gothic/.test(d.ff), 'M1 기기 한글 글꼴 우선순위(웹폰트 없음)', d.ff);
-    ok(new Set(d.acc).size === 1, 'M2 다섯 탭 브랜드 색 하나로 통일', d.acc);
+    ok(new Set(d.acc).size === 4, 'M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)', d.acc);
     ok(d.svg === 5 && !d.emoji, 'M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음)', d);
     ok(d.hsvg === 2, 'M4 헤더 도구·테마 선 아이콘');
-    ok(d.cardBorder === '0px', 'M5 카드 테두리 없이 그림자', d.cardBorder);
-    ok(Number(d.h2w) <= 700, 'M6 제목 굵기 700 이하(900 → 700)', d.h2w);
-    ok(await p.evaluate(() => [...document.querySelectorAll('style')].every(s => !/font-weight:\s*(900|850|800)\b/.test(s.textContent.split('v2.1 디자인 리프레시')[0]))), 'M7 지나치게 굵은 글씨(800·900) 제거');
+    ok(d.cardBorder === '1px' && d.cardRadius === '24px', 'M5 카드: 옅은 테두리 1px + 반경 24px(작심 스타일)', d);
+    ok(Number(d.h2w) >= 800, 'M6 카드 제목 800(작심 스타일)', d.h2w);
+    ok(/^#F4F1EA$/i.test(d.bg), 'M7 따뜻한 회색 바탕 #F4F1EA', d.bg);
     ok(await p.evaluate(() => !document.querySelector('link[rel=stylesheet], link[as=font], link[href*="fonts."]') && ![...document.querySelectorAll('style')].some(s => /@font-face|@import/.test(s.textContent))), 'M8 웹폰트·외부 CSS 없음');
-    const hb = await p.evaluate(() => { const r = document.querySelector('.brand-row').getBoundingClientRect(); return r.height; });
+    const hb = await p.evaluate(() => document.querySelector('.brand-row').getBoundingClientRect().height);
     ok(hb <= 56, 'M9 390px 헤더 한 줄', hb);
     ok(/도구/.test(await p.textContent('#toolsBtn')) && /자동|라이트|다크/.test(await p.textContent('#themeBtn')), 'M10 좁은 화면에서도 버튼 이름은 화면 읽기용으로 유지');
-    ok(st.ext.length === 0 && st.errs.length === 0, 'M11 외부 요청·콘솔 오류 0', [st.ext, st.errs]);
+    await p.click('.nav-btn[data-tab="wallet"]'); await p.waitForTimeout(250);
+    const pot = await p.evaluate(() => ({ cards: document.querySelectorAll('#walletSum .ws').length, amt: document.querySelector('#walletSum .pot-amount').textContent, fs: parseFloat(getComputedStyle(document.querySelector('#walletSum .pot-amount')).fontSize), right: document.querySelector('#walletSum .pot-right').textContent, foot: document.querySelector('#walletSum .pot-foot').textContent }));
+    ok(pot.cards === 0 && /689,000원/.test(pot.amt) && pot.fs >= 34, 'M11 예약 요약: 3칸 카드 → 큰 총액 하나', pot);
+    ok(/2건/.test(pot.right) && /챙길 것 (없음|\d+개 →)/.test(pot.foot) && /합산 · 환율/.test(pot.foot), 'M12 건수는 오른쪽, 챙길 것·환율 근거는 아래 한 줄', pot);
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.nav-btn[data-tab="wallet"]')).color) !== await p.evaluate(() => getComputedStyle(document.querySelector('.nav-btn[data-tab="home"]')).color), 'M13 선택한 탭은 그 탭의 색');
+    ok(st.ext.length === 0 && st.errs.length === 0, 'M14 외부 요청·콘솔 오류 0', [st.ext, st.errs]);
+  }
+
+  /* ---------- N. 긴 설명 두 줄 + 더 보기 ---------- */
+  {
+    const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
+    await p.click('.nav-btn[data-tab="safe"]'); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => {
+      const sec = document.querySelector('#panel-safe');
+      const c = [...sec.querySelectorAll('.is-clamped')].filter(x => x.offsetParent);
+      const el = c.find(x => x.nextElementSibling && !x.nextElementSibling.hidden);
+      return { n: c.length, h: el ? el.getBoundingClientRect().height : 0, lh: el ? parseFloat(getComputedStyle(el).lineHeight) : 0, txt: el ? el.textContent.length : 0,
+        warnClamped: [...document.querySelectorAll('.note.warn.is-clamped, .note.bad.is-clamped, .note.good.is-clamped, [aria-live].is-clamped, #symNote.is-clamped')].length };
+    });
+    ok(r.n >= 2 && r.h > 0 && r.h <= r.lh * 2 + 40, 'N1 긴 안내는 두 줄로 접힘', r);
+    ok(r.warnClamped === 0, 'N2 결과·경고·상태 알림·증상 경고문은 접지 않음', r);
+    const btn = p.locator('#panel-safe .more-btn:not([hidden])').first();
+    const before = await btn.evaluate(b => b.previousElementSibling.getBoundingClientRect().height);
+    await btn.click(); await p.waitForTimeout(150);
+    const after = await btn.evaluate(b => ({ h: b.previousElementSibling.getBoundingClientRect().height, t: b.textContent, ex: b.getAttribute('aria-expanded') }));
+    ok(after.h > before && after.t === '접기' && after.ex === 'true', 'N3 더 보기 → 전체 펼침·접기로 바뀜', { before, after });
+    await btn.click(); await p.waitForTimeout(150);
+    ok(await btn.evaluate(b => b.textContent === '더 보기' && b.getAttribute('aria-expanded') === 'false'), 'N4 다시 누르면 접힘');
+    ok(await p.evaluate(() => [...document.querySelectorAll('.is-clamped')].every(el => el.textContent.length >= 70)), 'N5 짧은 안내(70자 미만)는 그대로');
+    ok(st.errs.length === 0, 'N6 콘솔 오류 0', st.errs);
   }
 
   /* ---------- G. 360px · 버튼 크기 · 가로 넘침 ---------- */

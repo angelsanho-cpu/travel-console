@@ -1,6 +1,6 @@
 {
  "name": "pjtc-v2.0",
- "total": 771,
+ "total": 787,
  "categories": [
   "1. 소구점·브랜드·검색 노출",
   "2. 정보 구조·내비게이션(덜어내기)",
@@ -17,7 +17,7 @@
   "13. 보안·개인정보",
   "14. 테스트·검증·문서",
   "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
-  "16. 디자인 리프레시(v2.1 화면)"
+  "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기"
  ],
  "items": [
   {
@@ -6358,7 +6358,7 @@
   {
    "no": 642,
    "cat": "14. 테스트·검증·문서",
-   "title": "v2.0 기능 테스트 211개",
+   "title": "v2.0 기능 테스트 220개",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
@@ -7213,8 +7213,8 @@
   },
   {
    "no": 734,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "리프레시 레이어 표시",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "v2.1 리프레시 레이어(선 아이콘·헤더 한 줄의 바탕)",
    "check": {
     "type": "contains",
     "value": "v2.1 디자인 리프레시 — 중립 회색 바탕 · 한 가지 브랜드 색 · 테두리 없는 카드 · 선 아이콘"
@@ -7222,7 +7222,16 @@
   },
   {
    "no": 735,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "v2.2 작심 스타일 레이어",
+   "check": {
+    "type": "contains",
+    "value": "v2.2 작심 스타일 — 따뜻한 회색 바탕 · 잉크색 글자 · 큰 숫자 800·좁은 자간 · 옅은 테두리 카드"
+   }
+  },
+  {
+   "no": 736,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "한글 글꼴 우선순위(웹폰트 없음)",
    "check": {
     "type": "contains",
@@ -7230,62 +7239,62 @@
    }
   },
   {
-   "no": 736,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "본문에 글꼴 변수 적용·글자 다듬기",
+   "no": 737,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "본문 글꼴 적용·글자 다듬기",
    "check": {
     "type": "contains",
     "value": "body { font-family: var(--font); background: var(--bg); letter-spacing: -.01em; -webkit-font-smoothing: antialiased;"
    }
   },
   {
-   "no": 737,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "중립 회색 바탕",
-   "check": {
-    "type": "contains",
-    "value": "--bg: #f4f5f7; --bg-2: #f4f5f7;"
-   }
-  },
-  {
    "no": 738,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "본문 글자색",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "작심 따뜻한 회색 바탕",
    "check": {
     "type": "contains",
-    "value": "--text: #191f28; --text-2: #4e5968; --muted: #5f6b78;"
+    "value": "--bg: #F4F1EA; --bg-2: #EDE9DF;"
    }
   },
   {
    "no": 739,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "브랜드 파랑(대비 4.5:1 이상)",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "작심 잉크색 글자",
    "check": {
     "type": "contains",
-    "value": "--brand: #2557e0; --brand-2: #3a6cf0;"
+    "value": "--text: #17150F; --text-2: #4A443A; --muted: #6A6357;"
    }
   },
   {
    "no": 740,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "상태 색 대비 보정",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "작심 옅은 선",
    "check": {
     "type": "contains",
-    "value": "--good: #0b7a52; --good-soft: #e6f6ef;"
+    "value": "--line: rgba(20, 17, 13, .10); --line-2: rgba(20, 17, 13, .22);"
    }
   },
   {
    "no": 741,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "다크 모드 팔레트",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "상태 색(대비 4.5:1)",
    "check": {
     "type": "contains",
-    "value": "--bg: #101216; --bg-2: #101216;"
+    "value": "--good: #3F6B00; --good-soft: #EEF5DF;"
    }
   },
   {
    "no": 742,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "다크 모드 따뜻한 팔레트",
+   "check": {
+    "type": "contains",
+    "value": "--bg: #14130F; --bg-2: #14130F;"
+   }
+  },
+  {
+   "no": 743,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "다크 모드 빨강",
    "check": {
     "type": "contains",
@@ -7293,98 +7302,197 @@
    }
   },
   {
-   "no": 743,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "탭마다 다르던 색을 한 색으로",
-   "check": {
-    "type": "contains",
-    "value": "--accent: var(--brand); --accent-soft: var(--brand-soft); }"
-   }
-  },
-  {
    "no": 744,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "카드 테두리 없이 그림자",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "제목 800·좁은 자간",
    "check": {
     "type": "contains",
-    "value": ".card { border: 0; box-shadow: var(--shadow); border-radius: var(--radius); }"
+    "value": ".page-head h2, .panel-hero h2 { font-weight: 800; letter-spacing: -.045em; line-height: 1.24; }"
    }
   },
   {
    "no": 745,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "버튼: 테두리 없는 면 버튼",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "작은 라벨은 넓은 자간",
    "check": {
     "type": "contains",
-    "value": ".btn { border: 0; background: var(--surface-3); color: var(--text); border-radius: 12px; font-weight: 600;"
+    "value": ".td-sec, .eyebrow, .field-label, .field > span:first-child { font-weight: 700; letter-spacing: .02em; }"
    }
   },
   {
    "no": 746,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "보조 버튼: 옅은 선",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "카드: 옅은 테두리·반경 24·패딩 18",
    "check": {
     "type": "contains",
-    "value": ".btn-ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }"
+    "value": ".card { border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius); padding: 18px; }"
    }
   },
   {
    "no": 747,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "입력칸: 면 + 포커스 링",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "주 버튼 52px·반경 16",
    "check": {
     "type": "contains",
-    "value": ".field input:focus, .field select:focus, .num-input:focus, textarea:focus { background: var(--surface); border-color: var(--accent);"
+    "value": ".btn-primary:not(.btn-sm) { min-height: 52px; border-radius: 16px; font-size: 16px; padding: 10px 18px; }"
    }
   },
   {
    "no": 748,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "배지·칩 테두리 제거",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "보조 버튼: 투명 + 선",
    "check": {
     "type": "contains",
-    "value": ".chip { border: 0; background: var(--surface-3); color: var(--text-2); font-weight: 600; }"
+    "value": ".btn-ghost, .btn-ghost:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--text-2); font-weight: 600; }"
    }
   },
   {
    "no": 749,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "홈 여행 카드 새 그라데이션",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "칩: 투명 + 선, 선택 시 탭 색",
    "check": {
     "type": "contains",
-    "value": "linear-gradient(135deg, #2557e0 0%, #4a78f0 100%)"
+    "value": ".chip.is-active, .chip[aria-pressed=\"true\"] { background: color-mix(in srgb, var(--accent) 8%, transparent); border-color: var(--accent); color: var(--accent);"
    }
   },
   {
    "no": 750,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "오늘 한 장 행: 상태별 옅은 면",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "입력칸: 흰 바탕 48px",
    "check": {
     "type": "contains",
-    "value": ".td-row.bad { background: var(--bad-soft) !important; }"
+    "value": ".field input, .field select, .num-input { height: 48px; }"
    }
   },
   {
    "no": 751,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "하단 내비 선 아이콘 스타일",
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "입력 포커스 링",
+   "check": {
+    "type": "contains",
+    "value": "box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }"
+   }
+  },
+  {
+   "no": 752,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "예약 요약: 큰 총액 하나(저금통 패턴)",
+   "check": {
+    "type": "contains",
+    "value": ".pot-amount { margin-top: 6px; display: flex; align-items: baseline; gap: 4px; font-size: 40px; font-weight: 800; letter-spacing: -.05em;"
+   }
+  },
+  {
+   "no": 753,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "예약 요약 마크업: 총액 + 원",
+   "check": {
+    "type": "contains",
+    "value": "'<div class=\"pot-amount\">' + NF.format(Math.round(A.krw)) + '<small>원</small></div>'"
+   }
+  },
+  {
+   "no": 754,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "예약 요약: 건수는 오른쪽",
+   "check": {
+    "type": "contains",
+    "value": "'</div><div class=\"pot-right\"><b>' + wallet.length + '건</b><span>다가오는 ' + A.upcoming.length + '건</span></div></div>'"
+   }
+  },
+  {
+   "no": 755,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "예약 요약: 챙길 것 칩/버튼",
+   "check": {
+    "type": "contains",
+    "value": "'<button type=\"button\" class=\"pot-alert\" id=\"potAlert\">챙길 것 ' + alerts + '개 →</button>' : '<span class=\"pot-ok\">✓ 챙길 것 없음</span>'"
+   }
+  },
+  {
+   "no": 756,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "예약 요약: 합산·환율 근거 유지",
+   "check": {
+    "type": "contains",
+    "value": "'<span class=\"pot-note\">' + (A.priced ? A.priced + '건 합산 · 환율 '"
+   }
+  },
+  {
+   "no": 757,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "챙길 것 → 목록의 경고로 이동",
+   "check": {
+    "type": "contains",
+    "value": "if (t.id === 'potAlert') {"
+   }
+  },
+  {
+   "no": 758,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "탭별 색 복원: 예약 주황",
+   "check": {
+    "type": "contains",
+    "value": "#panel-wallet { --accent: #b33a09; --accent-soft: #fdeadb; }"
+   }
+  },
+  {
+   "no": 759,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "탭별 색 복원: 번역 보라",
+   "check": {
+    "type": "contains",
+    "value": "#panel-talk, #panel-layover { --accent: #7c3aed; --accent-soft: #efe9fe; }"
+   }
+  },
+  {
+   "no": 760,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "탭별 색 복원: 돈 초록",
+   "check": {
+    "type": "contains",
+    "value": "#panel-fx, #panel-day { --accent: #12703a; --accent-soft: #e1f5e7; }"
+   }
+  },
+  {
+   "no": 761,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "탭별 색 복원: 오늘·약사 안전 청록",
+   "check": {
+    "type": "contains",
+    "value": "#panel-home, #panel-tools, #panel-safe, #panel-flight { --accent: #0b6b85; --accent-soft: #dff1f6; }"
+   }
+  },
+  {
+   "no": 762,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "홈 여행 카드 청록→남색 복원",
+   "check": {
+    "type": "contains",
+    "value": ".trip-hero { background: radial-gradient(420px 220px at 100% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(140deg, #0e7490, #1e3a8a);"
+   }
+  },
+  {
+   "no": 763,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "하단 내비: 선택 탭은 그 탭의 색",
+   "check": {
+    "type": "contains",
+    "value": ".nav-btn[data-tab=\"wallet\"][aria-current=\"page\"] { color: #b33a09; }"
+   }
+  },
+  {
+   "no": 764,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "하단 내비 선 아이콘",
    "check": {
     "type": "contains",
     "value": ".nav-btn .ni svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8;"
    }
   },
   {
-   "no": 752,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "하단 내비 선택: 브랜드 색 + 굵은 선",
-   "check": {
-    "type": "contains",
-    "value": ".nav-btn[aria-current=\"page\"] .ni svg { stroke-width: 2.2; }"
-   }
-  },
-  {
-   "no": 753,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "no": 765,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "하단 내비 아이콘: 오늘",
    "check": {
     "type": "contains",
@@ -7392,44 +7500,17 @@
    }
   },
   {
-   "no": 754,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "하단 내비 아이콘: 예약 지갑(티켓)",
-   "check": {
-    "type": "contains",
-    "value": "data-tab=\"wallet\"><span class=\"ni\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\">"
-   }
-  },
-  {
-   "no": 755,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "하단 내비 아이콘: 약사 안전(알약)",
+   "no": 766,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "하단 내비 아이콘: 약사 안전",
    "check": {
     "type": "contains",
     "value": "data-tab=\"safe\"><span class=\"ni\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\">"
    }
   },
   {
-   "no": 756,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "하단 내비 아이콘: 번역(말풍선)",
-   "check": {
-    "type": "contains",
-    "value": "data-tab=\"talk\"><span class=\"ni\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\">"
-   }
-  },
-  {
-   "no": 757,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "하단 내비 아이콘: 돈",
-   "check": {
-    "type": "contains",
-    "value": "data-tab=\"fx\"><span class=\"ni\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\">"
-   }
-  },
-  {
-   "no": 758,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "no": 767,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "헤더 도구·테마 선 아이콘",
    "check": {
     "type": "contains",
@@ -7437,35 +7518,26 @@
    }
   },
   {
-   "no": 759,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "헤더 한 줄(좁은 화면은 아이콘만, 이름은 화면 읽기용)",
+   "no": 768,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "헤더 한 줄(좁은 화면은 아이콘만)",
    "check": {
     "type": "contains",
     "value": ".icon-btn .ib-l, #themeLabel, #netLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);"
    }
   },
   {
-   "no": 760,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "파비콘·주소창 색 새 브랜드",
+   "no": 769,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "파비콘 청록 복원",
    "check": {
     "type": "contains",
-    "value": "fill='%232557e0'/%3E%3Ctext"
+    "value": "fill='%230e7490'/%3E%3Ctext"
    }
   },
   {
-   "no": 761,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "주소창 색 다크/라이트",
-   "check": {
-    "type": "contains",
-    "value": "m.setAttribute('content', dark ? '#101216' : '#f4f5f7')"
-   }
-  },
-  {
-   "no": 762,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "no": 770,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "모바일 시트 위쪽만 둥글게",
    "check": {
     "type": "contains",
@@ -7473,35 +7545,89 @@
    }
   },
   {
-   "no": 763,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "굵기 900 제거(→700)",
+   "no": 771,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "긴 설명 두 줄 접기 CSS",
+   "check": {
+    "type": "contains",
+    "value": ".is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;"
+   }
+  },
+  {
+   "no": 772,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "‘더 보기’ 버튼 44px",
+   "check": {
+    "type": "contains",
+    "value": ".more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 13.5px; font-weight: 700; min-height: 44px;"
+   }
+  },
+  {
+   "no": 773,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "70자 이상만 접기",
+   "check": {
+    "type": "contains",
+    "value": "const CLAMP_MIN = 70;"
+   }
+  },
+  {
+   "no": 774,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "결과·경고·상태 알림·입력이 든 안내는 접지 않음",
+   "check": {
+    "type": "contains",
+    "value": "if (el.id || /\\b(warn|bad|good|info)\\b/.test(el.className) || el.hasAttribute('aria-live')"
+   }
+  },
+  {
+   "no": 775,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "두 줄 안에 들어가면 ‘더 보기’ 숨김",
+   "check": {
+    "type": "contains",
+    "value": "b.hidden = el.scrollHeight <= el.clientHeight + 2;"
+   }
+  },
+  {
+   "no": 776,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "펼침 상태 aria-expanded",
+   "check": {
+    "type": "contains",
+    "value": "b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '더 보기';"
+   }
+  },
+  {
+   "no": 777,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "새로 그려진 안내도 자동 처리",
+   "check": {
+    "type": "contains",
+    "value": "new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); })"
+   }
+  },
+  {
+   "no": 778,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "인쇄 시 전부 펼침",
+   "check": {
+    "type": "contains",
+    "value": "@media print { .is-clamped { display: block !important;"
+   }
+  },
+  {
+   "no": 779,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "굵기 900 제거",
    "check": {
     "type": "absent",
     "value": "font-weight: 900"
    }
   },
   {
-   "no": 764,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "굵기 800 제거(→600)",
-   "check": {
-    "type": "absent",
-    "value": "font-weight: 800"
-   }
-  },
-  {
-   "no": 765,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "자간 -.05em 제거(→-.03em)",
-   "check": {
-    "type": "absent",
-    "value": "letter-spacing: -.05em"
-   }
-  },
-  {
-   "no": 766,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "no": 780,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "테스트: 글꼴 우선순위",
    "check": {
     "type": "file",
@@ -7510,28 +7636,38 @@
    }
   },
   {
-   "no": 767,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "테스트: 브랜드 색 통일",
+   "no": 781,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "테스트: 탭별 색 유지",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
-    "value": "M2 다섯 탭 브랜드 색 하나로 통일"
+    "value": "M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)"
    }
   },
   {
-   "no": 768,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "테스트: 선 아이콘",
+   "no": 782,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "테스트: 작심 카드",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
-    "value": "M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음)"
+    "value": "M5 카드: 옅은 테두리 1px + 반경 24px(작심 스타일)"
    }
   },
   {
-   "no": 769,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "no": 783,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "테스트: 예약 요약 큰 총액",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "M11 예약 요약: 3칸 카드 → 큰 총액 하나"
+   }
+  },
+  {
+   "no": 784,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "테스트: 웹폰트·외부 CSS 없음",
    "check": {
     "type": "file",
@@ -7540,18 +7676,28 @@
    }
   },
   {
-   "no": 770,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
-   "title": "테스트: 헤더 한 줄",
+   "no": 785,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "테스트: 긴 설명 접기",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
-    "value": "M9 390px 헤더 한 줄"
+    "value": "N1 긴 안내는 두 줄로 접힘"
    }
   },
   {
-   "no": 771,
-   "cat": "16. 디자인 리프레시(v2.1 화면)",
+   "no": 786,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+   "title": "테스트: 경고는 접지 않음",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "N2 결과·경고·상태 알림·증상 경고문은 접지 않음"
+   }
+  },
+  {
+   "no": 787,
+   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "테스트: 라이트·다크 상태 색 대비 4.5:1",
    "check": {
     "type": "file",
