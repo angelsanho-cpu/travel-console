@@ -1,6 +1,6 @@
 {
  "name": "pjtc-v2.0",
- "total": 787,
+ "total": 821,
  "categories": [
   "1. 소구점·브랜드·검색 노출",
   "2. 정보 구조·내비게이션(덜어내기)",
@@ -17,7 +17,9 @@
   "13. 보안·개인정보",
   "14. 테스트·검증·문서",
   "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
-  "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기"
+  "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
+  "17. Pretendard 글꼴(같은 사이트에서만)",
+  "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구"
  ],
  "items": [
   {
@@ -6106,10 +6108,10 @@
   {
    "no": 614,
    "cat": "12. 가독성·접근성·모바일",
-   "title": "번역 결과 25px",
+   "title": "번역 결과 24px",
    "check": {
     "type": "contains",
-    "value": ".tr-res-t { font-size: 25px;"
+    "value": ".tr-res-t { font-size: 24px;"
    }
   },
   {
@@ -6358,7 +6360,7 @@
   {
    "no": 642,
    "cat": "14. 테스트·검증·문서",
-   "title": "v2.0 기능 테스트 220개",
+   "title": "v2.0 기능 테스트 226개",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
@@ -7099,19 +7101,19 @@
   {
    "no": 722,
    "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
-   "title": "글씨 확대: 카드 제목 16.5px",
+   "title": "글씨 확대: 카드 제목 17px(단계 통일)",
    "check": {
     "type": "contains",
-    "value": ".card > h2, .card .card-row h2 { font-size: 16.5px"
+    "value": ".card > h2, .card .card-row h2 { font-size: 17px"
    }
   },
   {
    "no": 723,
    "cat": "15. 후속 업데이트: 지킨 돈·여행별 저장·FAQ 접기·글씨 확대",
-   "title": "글씨 확대: 카운트다운 21px",
+   "title": "글씨 확대: 카운트다운 22px(단계 통일)",
    "check": {
     "type": "contains",
-    "value": ".count-timer { font-family: var(--mono); font-size: 21px;"
+    "value": ".count-timer { font-family: var(--mono); font-size: 22px;"
    }
   },
   {
@@ -7232,7 +7234,7 @@
   {
    "no": 736,
    "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
-   "title": "한글 글꼴 우선순위(웹폰트 없음)",
+   "title": "글꼴 우선순위: Pretendard → 기기 한글 글꼴",
    "check": {
     "type": "contains",
     "value": "--font: \"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Noto Sans KR\", \"Malgun Gothic\""
@@ -7559,7 +7561,7 @@
    "title": "‘더 보기’ 버튼 44px",
    "check": {
     "type": "contains",
-    "value": ".more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 13.5px; font-weight: 700; min-height: 44px;"
+    "value": ".more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 700; min-height: 44px;"
    }
   },
   {
@@ -7632,7 +7634,7 @@
    "check": {
     "type": "file",
     "path": "scripts/e2e/v20-features.js",
-    "value": "M1 기기 한글 글꼴 우선순위(웹폰트 없음)"
+    "value": "M1 글꼴 우선순위: Pretendard → 기기 한글 글꼴"
    }
   },
   {
@@ -7668,16 +7670,6 @@
   {
    "no": 784,
    "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
-   "title": "테스트: 웹폰트·외부 CSS 없음",
-   "check": {
-    "type": "file",
-    "path": "scripts/e2e/v20-features.js",
-    "value": "M8 웹폰트·외부 CSS 없음"
-   }
-  },
-  {
-   "no": 785,
-   "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "테스트: 긴 설명 접기",
    "check": {
     "type": "file",
@@ -7686,7 +7678,7 @@
    }
   },
   {
-   "no": 786,
+   "no": 785,
    "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "테스트: 경고는 접지 않음",
    "check": {
@@ -7696,13 +7688,335 @@
    }
   },
   {
-   "no": 787,
+   "no": 786,
    "cat": "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설명 접기",
    "title": "테스트: 라이트·다크 상태 색 대비 4.5:1",
    "check": {
     "type": "file",
     "path": "scripts/e2e/v10-features.js",
     "value": "라이트모드 상태 색 대비 4.5:1 이상"
+   }
+  },
+  {
+   "no": 787,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "글꼴 출처·라이선스 표기",
+   "check": {
+    "type": "contains",
+    "value": "Pretendard 글꼴 — 같은 사이트의 fonts/pretendard/ 에서만 받는다(외부 서버 요청 없음)"
+   }
+  },
+  {
+   "no": 788,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "OFL 1.1 표기",
+   "check": {
+    "type": "contains",
+    "value": "SIL Open Font License 1.1 (fonts/pretendard/OFL.txt)"
+   }
+  },
+  {
+   "no": 789,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "저작권 표기",
+   "check": {
+    "type": "contains",
+    "value": "Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard."
+   }
+  },
+  {
+   "no": 790,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "가변 글꼴 등록(굵기 45~920)",
+   "check": {
+    "type": "contains",
+    "value": "@font-face {font-family: 'Pretendard Variable';font-style: normal;font-display: swap;font-weight: 45 920;"
+   }
+  },
+  {
+   "no": 791,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "첫 조각 경로(같은 사이트)",
+   "check": {
+    "type": "contains",
+    "value": "src: url(fonts/pretendard/PretendardVariable.subset.0.woff2) format('woff2-variations');"
+   }
+  },
+  {
+   "no": 792,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "마지막 조각 경로",
+   "check": {
+    "type": "contains",
+    "value": "url(fonts/pretendard/PretendardVariable.subset.91.woff2)"
+   }
+  },
+  {
+   "no": 793,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "글꼴 받는 동안 기본 글꼴로 먼저 표시(swap)",
+   "check": {
+    "type": "contains",
+    "value": "font-display: swap;"
+   }
+  },
+  {
+   "no": 794,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "CSP: 글꼴은 같은 사이트만",
+   "check": {
+    "type": "contains",
+    "value": "font-src 'self';"
+   }
+  },
+  {
+   "no": 795,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "CJK 문장 글자 단위 줄바꿈",
+   "check": {
+    "type": "contains",
+    "value": "[lang=\"ja\"], [lang^=\"zh\"], [lang=\"th\"] { word-break: normal; overflow-wrap: anywhere; line-break: strict; }"
+   }
+  },
+  {
+   "no": 796,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "예약 카운트 이름 칸 눌림 수정",
+   "check": {
+    "type": "contains",
+    "value": ".count-edit:not(.is-linked) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }"
+   }
+  },
+  {
+   "no": 797,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "외부 글꼴 CDN 없음",
+   "check": {
+    "type": "absent",
+    "value": "cdn.jsdelivr.net"
+   }
+  },
+  {
+   "no": 798,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "외부 CSS 링크 없음",
+   "check": {
+    "type": "absent",
+    "value": "<link rel=\"stylesheet\""
+   }
+  },
+  {
+   "no": 799,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "OFL 라이선스 파일 동봉",
+   "check": {
+    "type": "file",
+    "path": "fonts/pretendard/OFL.txt",
+    "value": "SIL Open Font License, Version 1.1"
+   }
+  },
+  {
+   "no": 800,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "테스트: Pretendard 적용",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "O1 웹 서버에서 열면 Pretendard 적용"
+   }
+  },
+  {
+   "no": 801,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "테스트: 필요한 조각만",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "O2 화면에 나오는 글자 조각만 내려받음(92개 중 일부)"
+   }
+  },
+  {
+   "no": 802,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "테스트: 다른 서버 요청 0",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "O3 글꼴 때문에 다른 서버로 가는 요청 0"
+   }
+  },
+  {
+   "no": 803,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "테스트: 파일 92개 + 라이선스",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "O4 글꼴 파일 92개 + OFL 라이선스 동봉"
+   }
+  },
+  {
+   "no": 804,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "테스트: 이름 칸 눌림 회귀",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "O6 Pretendard에서도 예약 카운트 이름 칸 폭 유지(24px 눌림 회귀)"
+   }
+  },
+  {
+   "no": 805,
+   "cat": "17. Pretendard 글꼴(같은 사이트에서만)",
+   "title": "테스트: 같은 사이트 글꼴만",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v20-features.js",
+    "value": "M8 Pretendard는 같은 사이트 파일만(외부 CSS·CDN 없음, CSP font-src self)"
+   }
+  },
+  {
+   "no": 806,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "다듬기 레이어 표시",
+   "check": {
+    "type": "contains",
+    "value": "v2.2 다듬기 — 글자 크기 단계 13·14·15·16·17·18·20·22·24·28·34·40으로 통일, 아이콘 가운데 정렬, 한글 라벨 자간"
+   }
+  },
+  {
+   "no": 807,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "헤더 아이콘 원 안 가운데 정렬",
+   "check": {
+    "type": "contains",
+    "value": ".icon-btn { display: inline-grid; place-items: center; grid-auto-flow: column; gap: 6px; line-height: 1; }"
+   }
+  },
+  {
+   "no": 808,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "좁은 화면 아이콘 버튼 44×44",
+   "check": {
+    "type": "contains",
+    "value": "@media (max-width: 479px) { .icon-btn { width: 44px; height: 44px; padding: 0; gap: 0; } }"
+   }
+  },
+  {
+   "no": 809,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "‘날짜 넣기’ 버튼 크기·정렬",
+   "check": {
+    "type": "contains",
+    "value": ".trip-hero .th-btn { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px;"
+   }
+  },
+  {
+   "no": 810,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "날짜 없을 때 제목 30px",
+   "check": {
+    "type": "contains",
+    "value": ".trip-hero .th-dday.is-text { font-size: 30px; line-height: 1.22;"
+   }
+  },
+  {
+   "no": 811,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "제목 줄바꿈: 여행 날짜를 / 넣어 주세요",
+   "check": {
+    "type": "contains",
+    "value": "'여행 날짜를<br>넣어 주세요'"
+   }
+  },
+  {
+   "no": 812,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "한글 라벨 자간 0",
+   "check": {
+    "type": "contains",
+    "value": ".v10-label, .pot-label, .td-sec, .eyebrow, .field-label, .field > span:first-child { letter-spacing: 0; text-transform: none; }"
+   }
+  },
+  {
+   "no": 813,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 13.5px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 13.5px"
+   }
+  },
+  {
+   "no": 814,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 14.5px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 14.5px"
+   }
+  },
+  {
+   "no": 815,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 15.5px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 15.5px"
+   }
+  },
+  {
+   "no": 816,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 16.5px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 16.5px"
+   }
+  },
+  {
+   "no": 817,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 19px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 19px"
+   }
+  },
+  {
+   "no": 818,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 21px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 21px"
+   }
+  },
+  {
+   "no": 819,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 23px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 23px"
+   }
+  },
+  {
+   "no": 820,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 25px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 25px"
+   }
+  },
+  {
+   "no": 821,
+   "cat": "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구",
+   "title": "애매한 글자 크기 29px 없음",
+   "check": {
+    "type": "absent",
+    "value": "font-size: 29px"
    }
   }
  ]

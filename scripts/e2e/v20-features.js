@@ -563,14 +563,15 @@ async function newPage(b, opts) {
       return { ff, acc, svg: document.querySelectorAll('.nav-btn .ni svg').length, emoji: [...document.querySelectorAll('.nav-btn .ni')].some(x => /\p{Extended_Pictographic}/u.test(x.textContent)),
         hsvg: document.querySelectorAll('#toolsBtn svg, #themeBtn svg').length, cardBorder: card.borderTopWidth, cardRadius: card.borderTopLeftRadius, h2w: getComputedStyle(document.querySelector('#todayTitle')).fontWeight, bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() };
     });
-    ok(/Apple SD Gothic Neo/.test(d.ff) && /Noto Sans KR/.test(d.ff) && /Malgun Gothic/.test(d.ff), 'M1 기기 한글 글꼴 우선순위(웹폰트 없음)', d.ff);
+    ok(/Apple SD Gothic Neo/.test(d.ff) && /Noto Sans KR/.test(d.ff) && /Malgun Gothic/.test(d.ff), 'M1 글꼴 우선순위: Pretendard → 기기 한글 글꼴', d.ff);
     ok(new Set(d.acc).size === 4, 'M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)', d.acc);
     ok(d.svg === 5 && !d.emoji, 'M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음)', d);
     ok(d.hsvg === 2, 'M4 헤더 도구·테마 선 아이콘');
     ok(d.cardBorder === '1px' && d.cardRadius === '24px', 'M5 카드: 옅은 테두리 1px + 반경 24px(작심 스타일)', d);
     ok(Number(d.h2w) >= 800, 'M6 카드 제목 800(작심 스타일)', d.h2w);
     ok(/^#F4F1EA$/i.test(d.bg), 'M7 따뜻한 회색 바탕 #F4F1EA', d.bg);
-    ok(await p.evaluate(() => !document.querySelector('link[rel=stylesheet], link[as=font], link[href*="fonts."]') && ![...document.querySelectorAll('style')].some(s => /@font-face|@import/.test(s.textContent))), 'M8 웹폰트·외부 CSS 없음');
+    const fz = await p.evaluate(() => { const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n'); const urls = css.match(/url\([^)]*\.woff2\)/g) || []; return { link: !!document.querySelector('link[rel=stylesheet], link[as=font]'), imp: /@import/.test(css), n: urls.length, foreign: urls.filter(u => !/^url\(fonts\/pretendard\/PretendardVariable\.subset\.\d+\.woff2\)$/.test(u)), csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.match(/font-src [^;]*/)[0] }; });
+    ok(!fz.link && !fz.imp && fz.n === 92 && fz.foreign.length === 0 && fz.csp === "font-src 'self'", 'M8 Pretendard는 같은 사이트 파일만(외부 CSS·CDN 없음, CSP font-src self)', fz);
     const hb = await p.evaluate(() => document.querySelector('.brand-row').getBoundingClientRect().height);
     ok(hb <= 56, 'M9 390px 헤더 한 줄', hb);
     ok(/도구/.test(await p.textContent('#toolsBtn')) && /자동|라이트|다크/.test(await p.textContent('#themeBtn')), 'M10 좁은 화면에서도 버튼 이름은 화면 읽기용으로 유지');
@@ -604,6 +605,34 @@ async function newPage(b, opts) {
     ok(await btn.evaluate(b => b.textContent === '더 보기' && b.getAttribute('aria-expanded') === 'false'), 'N4 다시 누르면 접힘');
     ok(await p.evaluate(() => [...document.querySelectorAll('.is-clamped')].every(el => el.textContent.length >= 70)), 'N5 짧은 안내(70자 미만)는 그대로');
     ok(st.errs.length === 0, 'N6 콘솔 오류 0', st.errs);
+  }
+
+  /* ---------- O. Pretendard 글꼴(같은 사이트에서만, 화면 글자 조각만) ---------- */
+  {
+    const fs = require('fs');
+    const ROOT = path.resolve(__dirname, '../..');
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await ctx.route('https://app.test/**', route => {
+      const f = path.join(ROOT, decodeURIComponent(new URL(route.request().url()).pathname));
+      if (!f.startsWith(ROOT) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: '' });
+      route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: f.endsWith('.woff2') ? 'font/woff2' : 'text/html; charset=utf-8' });
+    });
+    const p = await ctx.newPage();
+    const req = [], errs = [];
+    p.on('request', r => req.push(r.url())); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await p.goto('https://app.test/index.html'); await p.waitForTimeout(1200);
+    const r = await p.evaluate(async () => { await document.fonts.ready; return { ok: document.fonts.check('16px "Pretendard Variable"', '가'), ff: getComputedStyle(document.body).fontFamily }; });
+    const w = req.filter(u => /\.woff2$/.test(u));
+    ok(r.ok && /^"Pretendard Variable"/.test(r.ff), 'O1 웹 서버에서 열면 Pretendard 적용', r);
+    ok(w.length > 0 && w.length < 40, 'O2 화면에 나오는 글자 조각만 내려받음(92개 중 일부)', w.length);
+    ok(req.every(u => /^https:\/\/app\.test\//.test(u) || /^(data|blob):/.test(u)), 'O3 글꼴 때문에 다른 서버로 가는 요청 0', req.filter(u => !/^https:\/\/app\.test\//.test(u)));
+    ok(fs.readdirSync(path.join(ROOT, 'fonts/pretendard')).filter(f => /\.woff2$/.test(f)).length === 92 && fs.existsSync(path.join(ROOT, 'fonts/pretendard/OFL.txt')), 'O4 글꼴 파일 92개 + OFL 라이선스 동봉');
+    await p.goto('https://app.test/index.html#disrupt'); await p.waitForTimeout(500);
+    await p.click('#b9AddCount'); await p.waitForTimeout(150); await p.keyboard.type('렌터카');
+    const cw = await p.evaluate(() => ({ v: document.activeElement.value, w: document.activeElement.getBoundingClientRect().width }));
+    ok(cw.v === '렌터카' && cw.w >= 120, 'O6 Pretendard에서도 예약 카운트 이름 칸 폭 유지(24px 눌림 회귀)', cw);
+    ok(errs.length === 0, 'O5 콘솔 오류 0', errs);
+    await ctx.close();
   }
 
   /* ---------- G. 360px · 버튼 크기 · 가로 넘침 ---------- */

@@ -9,7 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
-- 변경 787항목: [docs/V20_CHANGES.md](docs/V20_CHANGES.md) (후속 업데이트 71항목 · 디자인 54항목 포함)
+- 변경 821항목: [docs/V20_CHANGES.md](docs/V20_CHANGES.md) (후속 업데이트 71항목 · 디자인 54항목 · 글꼴·다듬기 34항목 포함)
   - 코드와 1:1로 대조합니다: `python3 scripts/verify_manifest_v20.py`
 - 차별점 112개 평가: [docs/V20_차별점-평가.md](docs/V20_차별점-평가.md)
 - v2.0 리포트 (피클 v1.0 검토 포함): [docs/V20_리포트.md](docs/V20_리포트.md)
@@ -74,10 +74,10 @@
 ## 검증
 
 ```bash
-python3 scripts/verify_manifest_v20.py    # v2.0 변경 787/787
+python3 scripts/verify_manifest_v20.py    # v2.0 변경 821/821
 python3 scripts/verify_manifest_v10.py    # v1.0 313/313 (의도적으로 바뀐 12항목은 대체 검사, scripts/superseded_v20.json)
 python3 scripts/verify_manifest.py        # v0.3 212/212 (대체 검사 3항목)
-node scripts/e2e/v20-features.js          # v2.0 기능 220 PASS (번역 서버는 모의 응답, 실제 요청 0)
+node scripts/e2e/v20-features.js          # v2.0 기능 226 PASS (번역 서버는 모의 응답, 실제 요청 0)
 node scripts/e2e/v10-features.js          # 76 PASS
 node scripts/e2e/v041-features.js         # 34 PASS
 node scripts/e2e/v04-scenarios.js         # 46 PASS
@@ -95,13 +95,14 @@ node scripts/e2e/parser-accuracy.js [--holdout]
 - **색은 v2.0의 탭별 색**을 씁니다. 오늘·약사 안전은 청록, 예약은 주황, 번역은 보라, 돈은 초록입니다. 하단 메뉴에서 선택한 탭도 그 탭의 색으로 표시됩니다.
 - **예약 요약**은 카드 3칸 대신 큰 총액 하나입니다. 건수는 오른쪽에, 챙길 것과 환율 근거는 아래 한 줄에 둡니다.
 - **긴 설명은 두 줄만 보이고 ‘더 보기’로 펼칩니다.** 결과·경고·상태 알림·증상 경고문은 접지 않습니다. 인쇄할 때는 모두 펼칩니다.
-- **글꼴은 웹폰트 없이 기기 한글 글꼴을 씁니다.** 순서는 Pretendard(설치돼 있으면) → 애플 SD 산돌고딕 Neo → Noto Sans KR → 맑은 고딕입니다.
+- **글꼴은 Pretendard를 같은 사이트에서 직접 내려줍니다.** `fonts/pretendard/`에 글자 범위별 조각 92개가 있습니다. 화면에 나온 글자의 조각만 받습니다(첫 화면 약 20개 이하). 외부 CDN은 쓰지 않습니다. 못 받으면 애플 SD 산돌고딕 Neo → Noto Sans KR → 맑은 고딕 순으로 씁니다. 라이선스는 SIL OFL 1.1입니다(`fonts/pretendard/OFL.txt`).
+- 글자 크기는 13·14·15·16·17·18·20·22·24·28·34·40px 단계만 씁니다.
 - 하단 메뉴와 헤더 아이콘은 선 아이콘(SVG)입니다.
 - 라이트·다크 모두 상태 색 대비 4.5:1 이상입니다(WCAG AA).
 
 ## 원칙
 
-- **단일 파일** `index.html` · 빌드 없음 · CDN·웹폰트 없음
+- **단일 파일** `index.html` · 빌드 없음 · CDN 없음. 글꼴만 같은 사이트의 `fonts/` 폴더에서 받습니다(CSP `font-src 'self'`).
 - 외부 요청은 **번역 서버(동의 후, 버튼을 누를 때)** 하나뿐입니다. 환율은 직접 입력하고, 지도는 새 창으로 엽니다.
 - `alert/confirm/prompt`를 쓰지 않습니다. 바텀시트와 토스트로 대신합니다.
 - 390px 모바일을 먼저 맞춥니다. 터치 대상은 44px 이상, 글자는 13px 이상입니다.
@@ -112,7 +113,9 @@ node scripts/e2e/parser-accuracy.js [--holdout]
 
 ```
 index.html                   배포되는 단일 파일
-docs/V20_CHANGES.md          v2.0 변경 787항목
+docs/V20_CHANGES.md          v2.0 변경 821항목
+docs/피클-검토-리포트.md       피클 v1.0 검토 이후 바뀐 점 · 남은 일
+fonts/pretendard/            Pretendard 글꼴 조각 92개 + OFL 라이선스
 docs/V20_차별점-평가.md       차별점 112개 평가(작심삼공일·안심핑 세션 의견 포함)
 docs/V20_리포트.md            v2.0 리포트 · 피클 v1.0 검토
 scripts/gen_v20_manifest.py  v2.0 항목·앵커 정의 → manifest_v20.json · V20_CHANGES.md

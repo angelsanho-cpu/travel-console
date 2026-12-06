@@ -248,7 +248,7 @@ add(c, "11px 글자 제거", A("font-size: 11px"), "안심[16]")
 add(c, "안내 글(.hint) 14px·줄간격 1.5 (후속 업데이트로 13→14px)", C(".hint { font-size: 14px; line-height: 1.5;"), "안심[16]")
 for t, v in [("오늘 행 최소 높이 56px", "min-height: 56px; padding: 10px 12px; margin-top: 6px;"), ("약사 안전 칩 44px", ".safe-jump .chip { flex: 0 0 auto; min-height: 44px; }"),
              ("작은 칩도 44px", ".chip.chip-sm { min-height: 44px;"), ("증상 칩 52px", ".sym-chip { min-height: 52px;"), ("번역 버튼 52px·18px", "#trGo { flex: 1 1 auto; min-height: 52px; font-size: 18px; }"),
-             ("번역 결과 25px", ".tr-res-t { font-size: 25px;"), ("동의 체크박스 24px", ".tr-consent input { width: 24px; height: 24px;"), ("정산 빼기 버튼 44px", ".st-x { min-width: 44px; min-height: 44px;"),
+             ("번역 결과 24px", ".tr-res-t { font-size: 24px;"), ("동의 체크박스 24px", ".tr-consent input { width: 24px; height: 24px;"), ("정산 빼기 버튼 44px", ".st-x { min-width: 44px; min-height: 44px;"),
              ("기록 지우기 44px", ".tr-h-del { min-height: 44px;"), ("380px 이하 1열", "@media (max-width: 380px) { .sym-chips, .st-grid { grid-template-columns: minmax(0, 1fr); }"),
              ("인쇄 시 버튼 숨김", "@media print { #panel-safe .safe-jump, .today-acts, .tr-alt { display: none !important; } }"), ("긴 단어 줄바꿈", ".td-t b { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }"),
              ("결과 알림 aria-live", 'id="trOut" aria-live="polite"'), ("상비약 체크 aria-pressed", "kit-row[aria-pressed=\"true\"]"), ("성분 칩 그룹 aria-label", 'aria-label="성분 직접 고르기"'),
@@ -271,7 +271,7 @@ for t, v in [("번역은 버튼을 누를 때만 · 동의 전 요청 0", "if (!
 # ---------------------------------------------------------------- 14
 c = "14. 테스트·검증·문서"
 for t, p, v in [
-    ("v2.0 기능 테스트 220개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
+    ("v2.0 기능 테스트 226개", "scripts/e2e/v20-features.js", "v2.0 features: "), ("번역 서버 모의 응답(실제 요청 0)", "scripts/e2e/v20-features.js", "await p.route('https://api.mymemory.translated.net/**'"),
     ("기기 내장 번역 모의", "scripts/e2e/v20-features.js", "window.Translator = { availability: async () => 'available'"), ("번역 한도 초과 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'quota'"),
     ("번역 연결 실패 시나리오", "scripts/e2e/v20-features.js", "opts.mm === 'fail'"), ("정산 금액 검산", "scripts/e2e/v20-features.js", "F7 최소 송금 2번"), ("인천 출발 시간대 회귀", "scripts/e2e/v20-features.js", "H4 인천 20:00 출발"),
     ("연속 붙여넣기 회귀", "scripts/e2e/v20-features.js", "H6 S13"), ("카톡 UA 회귀", "scripts/e2e/v20-features.js", "KAKAOTALK 10.4.0"), ("360px 터치 44px 전수", "scripts/e2e/v20-features.js", "터치 대상 44px 이상"),
@@ -345,8 +345,8 @@ for t, v in [
     ("FAQ·근거 목록 문구 전환 공통 처리", "['#srcBox', '#faqBox'].forEach(sel => {"),
     ("FAQ 바깥 요약에는 Q. 표시 없음", ".faq .faq-box > summary::before { content: none; }"),
     ("글씨 확대: 기본 12px → 13px", "font-size: 13px"),
-    ("글씨 확대: 카드 제목 16.5px", ".card > h2, .card .card-row h2 { font-size: 16.5px"),
-    ("글씨 확대: 카운트다운 21px", ".count-timer { font-family: var(--mono); font-size: 21px;"),
+    ("글씨 확대: 카드 제목 17px(단계 통일)", ".card > h2, .card .card-row h2 { font-size: 17px"),
+    ("글씨 확대: 카운트다운 22px(단계 통일)", ".count-timer { font-family: var(--mono); font-size: 22px;"),
     ("새 카드 긴 이름 줄바꿈", ".trip-item .ti-t b { display: block; overflow-wrap: anywhere; }"),
 ]:
     add(c, t, C(v))
@@ -362,7 +362,7 @@ c = "16. 디자인: 작심 스타일 글자·카드 + v2.0 탭별 색 + 긴 설�
 for t, v in [
     ("v2.1 리프레시 레이어(선 아이콘·헤더 한 줄의 바탕)", "v2.1 디자인 리프레시 — 중립 회색 바탕 · 한 가지 브랜드 색 · 테두리 없는 카드 · 선 아이콘"),
     ("v2.2 작심 스타일 레이어", "v2.2 작심 스타일 — 따뜻한 회색 바탕 · 잉크색 글자 · 큰 숫자 800·좁은 자간 · 옅은 테두리 카드"),
-    ("한글 글꼴 우선순위(웹폰트 없음)", '--font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic"'),
+    ("글꼴 우선순위: Pretendard → 기기 한글 글꼴", '--font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic"'),
     ("본문 글꼴 적용·글자 다듬기", "body { font-family: var(--font); background: var(--bg); letter-spacing: -.01em; -webkit-font-smoothing: antialiased;"),
     ("작심 따뜻한 회색 바탕", "--bg: #F4F1EA; --bg-2: #EDE9DF;"),
     ("작심 잉크색 글자", "--text: #17150F; --text-2: #4A443A; --muted: #6A6357;"),
@@ -398,7 +398,7 @@ for t, v in [
     ("파비콘 청록 복원", "fill='%230e7490'/%3E%3Ctext"),
     ("모바일 시트 위쪽만 둥글게", "@media (max-width: 639px) { .sheet { border-radius: 24px 24px 0 0; } }"),
     ("긴 설명 두 줄 접기 CSS", ".is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;"),
-    ("‘더 보기’ 버튼 44px", ".more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 13.5px; font-weight: 700; min-height: 44px;"),
+    ("‘더 보기’ 버튼 44px", ".more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 700; min-height: 44px;"),
     ("70자 이상만 접기", "const CLAMP_MIN = 70;"),
     ("결과·경고·상태 알림·입력이 든 안내는 접지 않음", "if (el.id || /\\b(warn|bad|good|info)\\b/.test(el.className) || el.hasAttribute('aria-live')"),
     ("두 줄 안에 들어가면 ‘더 보기’ 숨김", "b.hidden = el.scrollHeight <= el.clientHeight + 2;"),
@@ -408,11 +408,49 @@ for t, v in [
 ]:
     add(c, t, C(v))
 add(c, "굵기 900 제거", A("font-weight: 900"))
-for t, v in [("테스트: 글꼴 우선순위", "M1 기기 한글 글꼴 우선순위(웹폰트 없음)"), ("테스트: 탭별 색 유지", "M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)"),
+for t, v in [("테스트: 글꼴 우선순위", "M1 글꼴 우선순위: Pretendard → 기기 한글 글꼴"), ("테스트: 탭별 색 유지", "M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)"),
              ("테스트: 작심 카드", "M5 카드: 옅은 테두리 1px + 반경 24px(작심 스타일)"), ("테스트: 예약 요약 큰 총액", "M11 예약 요약: 3칸 카드 → 큰 총액 하나"),
-             ("테스트: 웹폰트·외부 CSS 없음", "M8 웹폰트·외부 CSS 없음"), ("테스트: 긴 설명 접기", "N1 긴 안내는 두 줄로 접힘"), ("테스트: 경고는 접지 않음", "N2 결과·경고·상태 알림·증상 경고문은 접지 않음")]:
+             ("테스트: 긴 설명 접기", "N1 긴 안내는 두 줄로 접힘"), ("테스트: 경고는 접지 않음", "N2 결과·경고·상태 알림·증상 경고문은 접지 않음")]:
     add(c, t, F("scripts/e2e/v20-features.js", v))
 add(c, "테스트: 라이트·다크 상태 색 대비 4.5:1", F("scripts/e2e/v10-features.js", "라이트모드 상태 색 대비 4.5:1 이상"))
+
+# ---------------------------------------------------------------- 17
+c = "17. Pretendard 글꼴(같은 사이트에서만)"
+for t, v in [
+    ("글꼴 출처·라이선스 표기", "Pretendard 글꼴 — 같은 사이트의 fonts/pretendard/ 에서만 받는다(외부 서버 요청 없음)"),
+    ("OFL 1.1 표기", "SIL Open Font License 1.1 (fonts/pretendard/OFL.txt)"),
+    ("저작권 표기", "Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard."),
+    ("가변 글꼴 등록(굵기 45~920)", "@font-face {font-family: 'Pretendard Variable';font-style: normal;font-display: swap;font-weight: 45 920;"),
+    ("첫 조각 경로(같은 사이트)", "src: url(fonts/pretendard/PretendardVariable.subset.0.woff2) format('woff2-variations');"),
+    ("마지막 조각 경로", "url(fonts/pretendard/PretendardVariable.subset.91.woff2)"),
+    ("글꼴 받는 동안 기본 글꼴로 먼저 표시(swap)", "font-display: swap;"),
+    ("CSP: 글꼴은 같은 사이트만", "font-src 'self';"),
+    ("CJK 문장 글자 단위 줄바꿈", "[lang=\"ja\"], [lang^=\"zh\"], [lang=\"th\"] { word-break: normal; overflow-wrap: anywhere; line-break: strict; }"),
+    ("예약 카운트 이름 칸 눌림 수정", ".count-edit:not(.is-linked) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }"),
+]:
+    add(c, t, C(v))
+add(c, "외부 글꼴 CDN 없음", A("cdn.jsdelivr.net"))
+add(c, "외부 CSS 링크 없음", A('<link rel="stylesheet"'))
+add(c, "OFL 라이선스 파일 동봉", F("fonts/pretendard/OFL.txt", "SIL Open Font License, Version 1.1"))
+for t, v in [("테스트: Pretendard 적용", "O1 웹 서버에서 열면 Pretendard 적용"), ("테스트: 필요한 조각만", "O2 화면에 나오는 글자 조각만 내려받음(92개 중 일부)"),
+             ("테스트: 다른 서버 요청 0", "O3 글꼴 때문에 다른 서버로 가는 요청 0"), ("테스트: 파일 92개 + 라이선스", "O4 글꼴 파일 92개 + OFL 라이선스 동봉"),
+             ("테스트: 이름 칸 눌림 회귀", "O6 Pretendard에서도 예약 카운트 이름 칸 폭 유지(24px 눌림 회귀)"), ("테스트: 같은 사이트 글꼴만", "M8 Pretendard는 같은 사이트 파일만(외부 CSS·CDN 없음, CSP font-src self)")]:
+    add(c, t, F("scripts/e2e/v20-features.js", v))
+
+# ---------------------------------------------------------------- 18
+c = "18. 다듬기: 글자 단계·아이콘 정렬·여행 카드 문구"
+for t, v in [
+    ("다듬기 레이어 표시", "v2.2 다듬기 — 글자 크기 단계 13·14·15·16·17·18·20·22·24·28·34·40으로 통일, 아이콘 가운데 정렬, 한글 라벨 자간"),
+    ("헤더 아이콘 원 안 가운데 정렬", ".icon-btn { display: inline-grid; place-items: center; grid-auto-flow: column; gap: 6px; line-height: 1; }"),
+    ("좁은 화면 아이콘 버튼 44×44", "@media (max-width: 479px) { .icon-btn { width: 44px; height: 44px; padding: 0; gap: 0; } }"),
+    ("‘날짜 넣기’ 버튼 크기·정렬", ".trip-hero .th-btn { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px;"),
+    ("날짜 없을 때 제목 30px", ".trip-hero .th-dday.is-text { font-size: 30px; line-height: 1.22;"),
+    ("제목 줄바꿈: 여행 날짜를 / 넣어 주세요", "'여행 날짜를<br>넣어 주세요'"),
+    ("한글 라벨 자간 0", ".v10-label, .pot-label, .td-sec, .eyebrow, .field-label, .field > span:first-child { letter-spacing: 0; text-transform: none; }"),
+]:
+    add(c, t, C(v))
+for v in ["13.5", "14.5", "15.5", "16.5", "19", "21", "23", "25", "29"]:
+    add(c, "애매한 글자 크기 " + v + "px 없음", A("font-size: " + v + "px"))
 
 # ---------------------------------------------------------------- write
 cats = []
