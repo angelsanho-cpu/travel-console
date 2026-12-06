@@ -62,8 +62,8 @@ Total KRW 32,000`
   {
     const { p, st } = await newPage(b);
     const t = await p.title();
-    ok(/v3\.1/.test(t), 'A1 제목 v3.1', t);
-    ok(await p.evaluate(() => window.PJTC.version) === '3.1', 'A2 테스트 훅 버전 3.1');
+    ok(/v3\.[1-9]/.test(t), 'A1 제목 v3.x', t); /* v3.2: 버전 표기 갱신 */
+    ok(/^3\.[1-9]$/.test(await p.evaluate(() => window.PJTC.version)), 'A2 테스트 훅 버전 3.x'); /* v3.2 */
     ok(await p.locator('#calCard').count() === 1 && await p.locator('#pokeCard').count() === 1, 'A3 홈에 캘린더·찌르기 카드');
     ok(st.ext.length === 0 && st.errs.length === 0, 'A4 외부 요청 0·콘솔 오류 0', [st.ext, st.errs]);
     /* 빈 지갑 배지 0 (안심핑 지적: 빈 지갑인데 4) */
@@ -168,6 +168,8 @@ Total KRW 32,000`
       { id: 'st00001', type: 'stay', title: '호텔 그레이서리 신주쿠', provider: 'Booking.com', code: '4021337865', sd: s, st: '15:00', ed: e, et: '11:00', price: 612000, cur: 'KRW', cd: cd, ct: '23:59', fee: 120000, att: [] }
     ]));
     localStorage.setItem('pjtc.v01.medtz', JSON.stringify({ meds: [{ id: 'm1', name: '혈압약', kind: 'bp', times: '08:00' }] }));
+    /* v3.2: 3일 전·복용 알람은 기본 꺼짐, 약사 챙김은 기본 켜짐 → v3.1 검사는 v3.1 설정을 그대로 둔다 */
+    localStorage.setItem('pjtc.v01.v31', JSON.stringify({ med: true, c3: true, care: false }));
   };
   {
     const { p, st } = await newPage(b, { arg: [iso(10), iso(14), iso(2)], init: seed });

@@ -10,13 +10,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>파워J 여행 콘솔 v3.1 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산</title>
+<title>파워J 여행 콘솔 v3.2 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산</title>
 <meta name="description" content="현직 약사가 만든 여행 지갑. 항공·숙소 확인 메일을 붙여넣으면 예약번호·QR·무료 취소 마감이 한 화면에 모이고, 챙겨 갈 약은 일본·태국·싱가포르 등 15개국 반입 규정으로 판정합니다. 여행 중엔 오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지">
 <meta name="keywords" content="여행 약 반입, 일본 감기약 반입, 슈도에페드린 일본, 해외여행 상비약, 영문 처방전 소견서, 여행 바우처 정리, 예약 확인서 모아보기, 무료 취소 마감, 여행 번역기, 파파고 구글 번역, 여행 정산 앱, 더치페이 정산, 여행 예산 계산, 여행 환율 계산기, 약사 여행 팁">
 <link rel="canonical" href="https://angelsanho-cpu.github.io/travel-console/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="파워J 여행 콘솔 v3.1 — 약사가 만든 여행 지갑">
+<meta property="og:title" content="파워J 여행 콘솔 v3.2 — 약사가 만든 여행 지갑">
 <meta property="og:description" content="예약은 한 화면에, 약 걱정은 약사에게. 메일 붙여넣기 한 번으로 바우처·취소 마감 정리, 15개국 약 반입 판정, 시차 복용 타임라인, 100ml·배터리 판정, 막차 컷 계산.">
 <meta property="og:url" content="https://angelsanho-cpu.github.io/travel-console/">
 <meta property="og:image" content="https://angelsanho-cpu.github.io/travel-console/og-image.png">
@@ -2357,6 +2357,37 @@
 .v31-opt input[type=checkbox] { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 2px; accent-color: var(--accent); }
 .v31-opt b { display: block; font-size: 16px; }
 .v31-opt small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+/* v3.2 결정 카드 · 약 여분 · 집 상비약 */
+.v32-dec { border: 2px solid color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.v32-dec.is-hot { border-color: var(--bad); }
+.v32-dec .v32-q { font-size: 17px; line-height: 1.45; margin: 6px 0; }
+.v32-dec-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.v32-dec-acts .btn { min-height: 48px; }
+.v32-dec-acts .btn-ghost { grid-column: 1 / -1; }
+.v32-tally { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.v32-dec.is-done { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.v32-dec.is-done h2 { font-size: 18px; margin: 0; }
+.v32-dec.is-done p { margin: 2px 0 0; font-size: 15px; }
+.v32-dec.is-done .btn { min-height: 44px; }
+.v32-stamp { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 800; color: var(--good); border: 3px solid var(--good); transform: rotate(-12deg); }
+.v32-mini { padding-top: 8px; padding-bottom: 8px; }
+.v32-spare { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.v32-spare:first-child { border-top: 0; }
+.v32-spare small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.v32-st { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 8px; font-size: 14px; font-weight: 700; }
+.v32-have { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.v32-have input { width: 76px; min-height: 44px; font: inherit; font-size: 16px; text-align: right; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 8px; }
+.v32-kit-add { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 8px; margin: 10px 0; }
+.v32-kit-add input { min-height: 48px; font: inherit; font-size: 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 10px; min-width: 0; }
+.v32-kit-add .btn { grid-column: 1 / -1; min-height: 44px; }
+.v32-kit { list-style: none; margin: 0; padding: 0; }
+.v32-kit li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.v32-kit li > span:first-child { min-width: 0; }
+.v32-kit li small { display: inline-block; margin-top: 2px; padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+.v32-kit li b { display: block; overflow-wrap: anywhere; }
+.v32-kit .btn { min-height: 44px; flex: none; }
+.v32-kit-sugg { flex-wrap: wrap; }
+.v32-kit-sugg .chip { margin: 4px 6px 0 0; min-height: 44px; }
 /* v3.1: 위 고정 메뉴·아래 탭에 가려지지 않게 스크롤 여백(포커스 이동·바로가기) */
 html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 .v31-offer { margin: 0 0 12px; padding: 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
@@ -2499,7 +2530,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.1</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.2</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -2562,6 +2593,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     <section class="panel" id="panel-home" aria-label="홈" tabindex="-1" hidden>
       <div id="v10Welcome" hidden></div>
       <div id="v10SampleBar" class="mb-10" hidden></div>
+      <section class="card v32-dec" id="decCard" aria-labelledby="decTitle" role="region" hidden></section>
       <div class="trip-hero" id="tripHero"></div>
 
       <p class="bk-nag" id="bkNag" role="status" hidden></p>
@@ -2578,9 +2610,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <p class="v31-lead">앱을 열지 않아도 <b>폰 캘린더가 대신 알려 줍니다.</b> 예약을 바꾸면 다시 받으세요. 같은 일정은 덮어씁니다.</p>
         <div class="v31-opts" role="group" aria-label="캘린더에 넣을 것">
           <label class="v31-opt"><input type="checkbox" id="calBook" checked><span><b>예약 일정</b><small>항공·숙소·투어 시작과 끝</small></span></label>
-          <label class="v31-opt"><input type="checkbox" id="calCancel" checked><span><b>무료 취소 마감</b><small>3일 전 · 1일 전 · 3시간 전 알림</small></span></label>
+          <label class="v31-opt"><input type="checkbox" id="calCancel" checked><span><b>무료 취소 마감</b><small>하루 전 · 3시간 전 알림 · 알림을 누르면 유지/취소 결정 화면</small></span></label>
+          <label class="v31-opt v32-mini"><input type="checkbox" id="calC3"><span><b>마감 3일 전 알림도</b><small>일정을 바꿀 시간이 더 필요하면</small></span></label>
           <label class="v31-opt"><input type="checkbox" id="calCheckin" checked><span><b>온라인 체크인 열림</b><small>출발 <select id="calCiH" aria-label="체크인이 열리는 시각"><option value="24">24시간</option><option value="48">48시간</option><option value="72">72시간</option></select> 전 · 항공사 앱에서 확인</small></span></label>
-          <label class="v31-opt"><input type="checkbox" id="calMed" checked><span><b>복용 알람</b><small>복약 시차·복용 타임라인 기준</small></span></label>
+          <label class="v31-opt"><input type="checkbox" id="calMed"><span><b>복용 알람</b><small>매번 알림이 와서 기본은 꺼 둠 · 시간이 중요한 약이면 켜세요</small></span></label>
+          <label class="v31-opt"><input type="checkbox" id="calCare" checked><span><b>약사 챙김 알림</b><small>약 여분 확보(출발 7일 전) · 귀국 후 원래 시각 · 여행 다음 날 남은 약 정리 · 집 상비약 유통기한</small></span></label>
         </div>
         <div class="v31-preview" id="calPreview" aria-live="polite"></div>
         <button class="btn btn-primary v31-go" type="button" id="calGo">폰 캘린더에 넣기</button>
@@ -2593,6 +2627,25 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <label class="v31-opt v31-plink"><input type="checkbox" id="pokeLink" checked><span><b>일정 링크 함께 보내기</b><small>받는 사람이 설치 없이 지금 일정·도착·마감을 봅니다(예약번호·금액은 가림)</small></span></label>
       </section>
 
+
+      <section class="card v31-card" id="spareCard" aria-labelledby="spareTitle" hidden>
+        <div class="card-row"><h2 id="spareTitle">💊 약 여분 계산</h2><span class="badge t-muted" id="spareBadge">여행 + 3일</span></div>
+        <p class="v31-lead">항공 지연·결항에 대비해 <b>여행 일수 + 3일분</b>을 챙깁니다. 가진 양을 넣으면 모자란 만큼 알려 줍니다(1회분 = 한 번 먹는 양).</p>
+        <div id="spareList"></div>
+        <p class="hint" data-noclamp>처방약은 진료·조제에 시간이 걸립니다. 모자라면 출발 7일 전까지 다니는 병원·약국에 문의하세요. 약은 모두 <b>기내 가방</b>에 넣습니다(위탁 수하물 분실·화물칸 온도). 근거: CDC Yellow Book ‘Travelers with chronic illnesses’ · 미국당뇨병학회 여행 안내(인슐린은 위탁 금지).</p>
+      </section>
+
+      <section class="card v31-card" id="hkitCard" aria-labelledby="hkitTitle">
+        <div class="card-row"><h2 id="hkitTitle">🧰 집 상비약</h2><span class="badge t-muted" id="hkitBadge">0개</span></div>
+        <p class="v31-lead">여행에서 남은 약을 집 상비약으로 옮기고 <b>사용기한</b>을 적어 두면, 캘린더가 기한 달에 알려 줍니다.</p>
+        <div class="v32-kit-add">
+          <input type="text" id="hkitName" maxlength="40" placeholder="약 이름 (예: 타이레놀)" aria-label="상비약 이름">
+          <input type="month" id="hkitExp" placeholder="2027-05" aria-label="사용기한(연·월)">
+          <button class="btn btn-soft btn-sm" type="button" id="hkitAdd">추가</button>
+        </div>
+        <ul class="v32-kit" id="hkitList"></ul>
+        <p class="hint" data-noclamp>사용기한은 포장에 적힌 날짜 기준입니다. 개봉한 시럽·안약·연고는 더 빨리 버려야 할 수 있으니 제품 설명서를 따르세요. 기한이 지난 약은 일반 쓰레기로 버리지 말고 약국·보건소 등 지자체가 정한 폐의약품 수거처에 냅니다.</p>
+      </section>
 
       <div class="home-grid">
         <section class="card home-next" id="homeNext" aria-label="다음 예약"></section>
@@ -4424,8 +4477,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b>파워J 여행 콘솔 v3.1</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
-      <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.1 새 기능</button></div>
+      <div class="foot-row"><b>파워J 여행 콘솔 v3.2</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.2 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
       <details class="src-box" id="srcBox">
@@ -5215,14 +5268,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     try { history.replaceState(null, '', '#' + name); } catch (e) { /* noop */ }
     if (doScroll) window.scrollTo(0, 0);
     const titles = {
-      home: '파워J 여행 콘솔 v3.1 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',
-      safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v3.1',
-      wallet: '여행 예약 바우처 지갑 · 파워J 여행 콘솔 v3.1', fx: '여행 환율·지출·동행 정산 · 파워J 여행 콘솔 v3.1',
-      talk: '여행 바로 번역·회화 문장 · 파워J 여행 콘솔 v3.1', tools: '여행 도구 모음 · 파워J 여행 콘솔 v3.1',
-      flight: '항공 진짜 총액 계산기 · 파워J 여행 콘솔 v3.1', layover: '경유·짐 계산기 · 파워J 여행 콘솔 v3.1',
-      sun: '햇빛·시차 계산기 · 파워J 여행 콘솔 v3.1', stay: '숙소 숨은 이동비 계산기 · 파워J 여행 콘솔 v3.1',
-      day: '당일 카드 · 파워J 여행 콘솔 v3.1', disrupt: '돌발 재편·무료 취소 계산기 · 파워J 여행 콘솔 v3.1',
-      arrival: '도착 첫 1시간 생존 카드 · 파워J 여행 콘솔 v3.1', taxfree: '택스프리 환급 계산기 · 파워J 여행 콘솔 v3.1'
+      home: '파워J 여행 콘솔 v3.2 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',
+      safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v3.2',
+      wallet: '여행 예약 바우처 지갑 · 파워J 여행 콘솔 v3.2', fx: '여행 환율·지출·동행 정산 · 파워J 여행 콘솔 v3.2',
+      talk: '여행 바로 번역·회화 문장 · 파워J 여행 콘솔 v3.2', tools: '여행 도구 모음 · 파워J 여행 콘솔 v3.2',
+      flight: '항공 진짜 총액 계산기 · 파워J 여행 콘솔 v3.2', layover: '경유·짐 계산기 · 파워J 여행 콘솔 v3.2',
+      sun: '햇빛·시차 계산기 · 파워J 여행 콘솔 v3.2', stay: '숙소 숨은 이동비 계산기 · 파워J 여행 콘솔 v3.2',
+      day: '당일 카드 · 파워J 여행 콘솔 v3.2', disrupt: '돌발 재편·무료 취소 계산기 · 파워J 여행 콘솔 v3.2',
+      arrival: '도착 첫 1시간 생존 카드 · 파워J 여행 콘솔 v3.2', taxfree: '택스프리 환급 계산기 · 파워J 여행 콘솔 v3.2'
     };
     document.title = titles[name];
     const faq = $('.faq');
@@ -6571,7 +6624,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         '<p>' + body + '</p></article>';
     }).join('') : '<p class="hint mt-12">검색·필터에 맞는 성분이 없습니다. 전체로 돌아가세요.</p>');
     const ph = document.querySelector('#medCard .print-head p');
-    if (ph) ph.textContent = C.label + ' 기준 · 출력일 ' + todayIso() + ' · 파워J 여행 콘솔 v3.1 · 약사 상담 보조용';
+    if (ph) ph.textContent = C.label + ' 기준 · 출력일 ' + todayIso() + ' · 파워J 여행 콘솔 v3.2 · 약사 상담 보조용';
     updateMed();
   }
   function updateMed() {
@@ -7309,6 +7362,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   function routeHash(initial) {
     const h = location.hash || '';
+    if (typeof v32Route === 'function' && v32Route(h)) return;
     if (h.indexOf('#p=') === 0) {
       const P = readPLink(h);
       if (P) { enterPOnly(P); return; }
@@ -8370,7 +8424,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const ls = {};
     store.keys().forEach(k => { if (k === 'preSample') return; const v = store.get(k); if (v != null) ls[k] = v; });
     const f = await files.all();
-    const out = { app: 'pjtc', v: '3.1', at: new Date().toISOString(), mk: 'full', ls: ls, files: f };
+    const out = { app: 'pjtc', v: '3.2', at: new Date().toISOString(), mk: 'full', ls: ls, files: f };
     store.set('bkAt', String(Date.now()));
     downloadBlob('pjtc-backup-' + todayIso().replace(/-/g, '') + '.json', 'application/json', JSON.stringify(out));
     toast('전체 백업을 저장했습니다 (첨부 ' + Object.keys(f).length + '개 · 설정·지출 포함)');
@@ -8403,7 +8457,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const keys = Object.keys(bp.ls).filter(k => /^[a-z0-9._-]{1,60}$/i.test(k) && typeof bp.ls[k] === 'string' && bp.ls[k].length < 2000000);
     const fids = Object.keys(bp.files || {}).filter(k => /^[a-z0-9]{6,24}$/.test(k) && bp.files[k] && /^data:(image\/[a-z+.-]+|application\/pdf)[;,]|^data:application\/octet-stream[;,]/.test(String(bp.files[k].data || '')));
     const sm = backupSummary(bp.ls, bp.files);
-    const ok = await openSheet({ title: '백업에서 복원', body: (bp.v === '3.1' ? 'v3.1 전체 백업' : bp.v === '3.0' ? 'v3.0 전체 백업(호환)' : bp.v === '2.0' ? 'v2.0 전체 백업(호환)' : bp.v === '1.0' ? 'v1.0 전체 백업(호환)' : '이전 버전 백업(' + bp.v + ')') + '입니다.\n' + sm.join(' · ') + '\n저장값 ' + keys.length + '개와 첨부 ' + fids.length + '개를 이 기기에 덮어씁니다. 지금 기록은 백업 내용으로 바뀝니다.', ok: '복원', cancel: '취소', danger: true });
+    const ok = await openSheet({ title: '백업에서 복원', body: (bp.v === '3.2' ? 'v3.2 전체 백업' : bp.v === '3.1' ? 'v3.1 전체 백업(호환)' : bp.v === '3.0' ? 'v3.0 전체 백업(호환)' : bp.v === '2.0' ? 'v2.0 전체 백업(호환)' : bp.v === '1.0' ? 'v1.0 전체 백업(호환)' : '이전 버전 백업(' + bp.v + ')') + '입니다.\n' + sm.join(' · ') + '\n저장값 ' + keys.length + '개와 첨부 ' + fids.length + '개를 이 기기에 덮어씁니다. 지금 기록은 백업 내용으로 바뀝니다.', ok: '복원', cancel: '취소', danger: true });
     if (!ok) return;
     keys.forEach(k => store.set(k, bp.ls[k]));
     for (const id of fids) await files.put(id, { data: String(bp.files[id].data), kind: bp.files[id].kind === 'pdf' ? 'pdf' : 'img', name: str(bp.files[id].name, 60) });
@@ -9810,7 +9864,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (w) {
       const show = !v10.welcomeSeen && !trip.start && !wallet.length;
       w.hidden = !show;
-      if (show) w.innerHTML = '<div class="v10-welcome"><div class="v10-label">v3.1 · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div>';
+      if (show) w.innerHTML = '<div class="v10-welcome"><div class="v10-label">v3.2 · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div>';
     }
     /* 샘플 모드 배너 */
     const sb = $('#v10SampleBar');
@@ -9829,7 +9883,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     v10RenderArrival();
   }
   function v10WhatsNew() {
-    openSheet({ title: 'v3.1 · 앱이 먼저 알려 줍니다 · 새 기능', body: [
+    openSheet({ title: 'v3.2 · 알림이 앱으로 데려옵니다 · 새 기능', body: [
+      '· ⏰ 결정 카드: 마감 알림을 누르면 앱 맨 위에 “유지/취소” 하나만. 결정하면 도장 + 지킨 돈',
+      '· 🔕 알림 줄이기: 기본은 마감 하루 전·3시간 전 + 항공 3시간 전. 3일 전·복용 알람은 선택',
+      '· 💊 약 여분 계산: 여행 일수 + 3일분, 모자라면 출발 7일 전 알림',
+      '· 🧳 기내 휴대 약: 인슐린·흡입기·니트로글리세린은 위탁 금지 — 항공 알림에 한 줄',
+      '· 🕗 귀국 다음 날 “한국 원래 시각으로 복용” 알림(시차 있는 나라만)',
+      '· 🧰 집 상비약: 여행 다음 날 남은 약 정리 · 사용기한 달에 캘린더 알림',
+      '— v3.1 —',
       '· 📅 캘린더 한 번에: 예약 + 무료 취소 마감(3일 전·하루 전·3시간 전 알림) + 온라인 체크인 열림 + 복용 알람을 폰 캘린더에',
       '· 👉 동행 찌르기: 취소 마감·공항 집합·체크인을 상황에 맞는 한 줄로 바로 보내기',
       '· ✈ 왕복 항공 메일 한 번에 두 구간 · 도착 시각 자동 · 시각이 이상하면 복용 계산을 멈춤',
@@ -11199,6 +11260,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     v22ClampInit();
     if (typeof v30Init === 'function') v30Init();
     if (typeof v31Init === 'function') v31Init();
+    if (typeof v32Init === 'function') v32Init();
   }
 
   /* =====================================================================
@@ -11798,7 +11860,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
      ===================================================================== */
   const v31 = (function () {
     const o = store.getJSON('v31', {}) || {};
-    return { ciH: [24, 48, 72].indexOf(Number(o.ciH)) >= 0 ? Number(o.ciH) : 24, book: o.book !== false, cancel: o.cancel !== false, checkin: o.checkin !== false, med: o.med !== false, calAt: num(o.calAt, 0), asked: str(o.asked, 40) };
+    return { ciH: [24, 48, 72].indexOf(Number(o.ciH)) >= 0 ? Number(o.ciH) : 24, book: o.book !== false, cancel: o.cancel !== false, checkin: o.checkin !== false, med: o.med === true, c3: o.c3 === true, care: o.care !== false, calAt: num(o.calAt, 0), asked: str(o.asked, 40) };
   })();
   function saveV31() { store.setJSON('v31', v31); }
   function v31Stamp() { return new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); }
@@ -11837,11 +11899,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v31BuildIcs() {
     const P = v31Plan();
     const stamp = v31Stamp(), seq = Math.floor(Date.now() / 60000) % 1e9;
-    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PowerJ Travel Console//v3.1//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc((trip.name || tripCountry().n + ' 여행') + ' · 파워J')];
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PowerJ Travel Console//v3.2//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc((trip.name || tripCountry().n + ' 여행') + ' · 파워J')];
     let n = 0;
-    const ev = (uid, sum, a, b, desc, alarms, loc) => {
+    const ev = (uid, sum, a, b, desc, alarms, loc, url) => {
       L.push('BEGIN:VEVENT', 'UID:' + uid + '@pjtc', 'SEQUENCE:' + seq, 'DTSTAMP:' + stamp, 'SUMMARY:' + icsEsc(sum), 'DTSTART:' + v31Utc(a), 'DTEND:' + v31Utc(b));
       if (loc) L.push('LOCATION:' + icsEsc(loc));
+      if (url && /^https?:/.test(url)) L.push('URL:' + url);
       if (desc) L.push('DESCRIPTION:' + icsEsc(desc));
       (alarms || []).forEach(x => L.push.apply(L, v31Alarm(x[0], x[1])));
       L.push('END:VEVENT'); n++;
@@ -11849,13 +11912,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (v31.book) P.book.forEach(v => {
       const a = vStart(v); if (a == null) return;
       let b = vEnd(v); if (b == null || b <= a) b = a + HOUR;
-      const desc = [VTYPES[v.type].n, v.provider, v.code ? '예약번호 ' + v.code : '', v.memo].filter(Boolean).join('\n');
-      ev(v.id, VTYPES[v.type].ico + ' ' + v.title, a, Math.min(b, a + 30 * DAY), desc, v.type === 'flight' ? [['-PT3H', '출발 3시간 전 · 공항 이동']] : v.type === 'stay' ? [] : [['-PT1H', '1시간 뒤 시작']], v.place);
+      const carry = v.type === 'flight' && v32CarryText();
+      const desc = [VTYPES[v.type].n, v.provider, v.code ? '예약번호 ' + v.code : '', v.memo, carry].filter(Boolean).join('\n');
+      /* v3.2: 알림 남발 방지 — 예약 알림은 항공편 3시간 전 하나만 */
+      ev(v.id, VTYPES[v.type].ico + ' ' + v.title, a, Math.min(b, a + 30 * DAY), desc, v.type === 'flight' ? [['-PT3H', '출발 3시간 전 · 공항 이동' + (carry ? ' · 약은 기내 가방에' : '')]] : [], v.place);
     });
     if (v31.cancel) P.cancel.forEach(c => {
       ev(c.v.id + '-cancel', '⚠️ 무료 취소 마감 · ' + c.v.title, c.ms - 30 * 60000, c.ms,
-        '이 시각이 지나면 취소 수수료가 붙을 수 있습니다' + (c.v.fee ? '(입력한 위약금 ' + won(c.v.fee) + ')' : '') + '. 계속 갈지 지금 정하세요. 예약 사이트 조건이 최종 기준입니다.',
-        [['-P3D', '무료 취소 마감 3일 전 · ' + c.v.title], ['-P1D', '무료 취소 마감 하루 전 · ' + c.v.title], ['-PT3H', '무료 취소 마감 3시간 전 · ' + c.v.title]]);
+        '이 시각이 지나면 취소 수수료가 붙을 수 있습니다' + (c.v.fee ? '(입력한 위약금 ' + won(c.v.fee) + ')' : '') + '. 계속 갈지 지금 정하세요. 예약 사이트 조건이 최종 기준입니다.\n유지·취소 결정하기: ' + v32Link('b=' + c.v.id),
+        (v31.c3 ? [['-P3D', '무료 취소 마감 3일 전 · ' + c.v.title]] : []).concat([['-P1D', '무료 취소 마감 하루 전 · 유지/취소 결정 · ' + c.v.title], ['-PT3H', '무료 취소 마감 3시간 전 · 지금 결정 · ' + c.v.title]]), '', v32Link('b=' + c.v.id));
     });
     if (v31.checkin) P.checkin.forEach(c => {
       ev(c.v.id + '-checkin', '✈️ 온라인 체크인 열림(예상) · ' + c.v.title, c.ms, c.ms + 30 * 60000,
@@ -11865,6 +11930,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (v31.med && P.med.list.length) P.med.list.slice(0, 120).forEach((d, i) => {
       ev('med-' + i + '-' + d.ms, '💊 ' + d.name + (d.air ? ' (기내)' : ''), d.ms, d.ms + 10 * 60000, '복용 시각 알림 · ' + P.med.note + '. 일반 정보이며, 시간이 중요한 약은 의사·약사 조정표가 우선입니다.', [['PT0M', d.name + ' 드실 시간']]);
     });
+    if (v31.care) v32CareEvents().forEach(c => ev(c.uid, c.sum, c.ms, c.ms + (c.dur || 30 * 60000), c.desc, [['PT0M', c.alarm || c.sum]], '', c.url));
     L.push('END:VCALENDAR');
     return { text: L.map(icsFold).join('\r\n') + '\r\n', n: n, P: P };
   }
@@ -11872,21 +11938,29 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const box = $('#calPreview'); if (!box) return;
     const P = v31Plan();
     const set = (id, v) => { const el = $('#' + id); if (el) el.checked = v; };
-    set('calBook', v31.book); set('calCancel', v31.cancel); set('calCheckin', v31.checkin); set('calMed', v31.med);
+    set('calBook', v31.book); set('calCancel', v31.cancel); set('calCheckin', v31.checkin); set('calMed', v31.med); set('calC3', v31.c3); set('calCare', v31.care);
     const ci = $('#calCiH'); if (ci && document.activeElement !== ci) ci.value = String(v31.ciH);
+    const care = v31.care ? v32CareEvents() : [];
     const parts = [];
     if (v31.book) parts.push('예약 ' + P.book.length + '건');
-    if (v31.cancel) parts.push('취소 마감 ' + P.cancel.length + '건 × 알림 3번');
+    if (v31.cancel) parts.push('취소 마감 ' + P.cancel.length + '건 × 알림 ' + (v31.c3 ? 3 : 2) + '번');
     if (v31.checkin) parts.push('체크인 열림 ' + P.checkin.length + '건');
     if (v31.med) parts.push('복용 ' + P.med.list.length + '회');
-    const alarms = (v31.cancel ? P.cancel.length * 3 : 0) + (v31.checkin ? P.checkin.length : 0) + (v31.med ? P.med.list.length : 0) + (v31.book ? P.book.filter(v => v.type !== 'stay').length : 0);
+    if (care.length) parts.push('약사 챙김 ' + care.length + '건');
+    /* 실제로 만들 파일에서 알림 수를 센다(표시와 파일이 어긋나지 않게) */
+    const R = v31BuildIcs();
+    const alarms = (R.text.match(/BEGIN:VALARM/g) || []).length;
     const b = $('#calBadge'); if (b) b.textContent = '알림 ' + alarms + '개';
+    const days = trip.start && trip.end ? Math.max(1, dayDiff(trip.end, trip.start) + 1) : 0;
+    const perDay = days ? alarms / days : 0;
     const next = P.cancel[0];
+    const trig = (v31.c3 ? [[3 * DAY, '3일 전']] : []).concat([[DAY, '하루 전'], [3 * HOUR, '3시간 전']]);
     box.innerHTML = '<b>넣을 것</b>: ' + (parts.join(' · ') || '선택한 항목 없음') +
-      (next ? '<ul><li>가장 가까운 마감: <b>' + escapeHtml(next.v.title) + '</b> ' + mdw(next.v.cd) + (next.v.ct ? ' ' + next.v.ct : '') + ' — ' + (function () { const left = next.ms - Date.now(); const a = [[3 * DAY, '3일 전'], [DAY, '하루 전'], [3 * HOUR, '3시간 전']].filter(x => left > x[0]).map(x => x[1]); return a.length ? a.join('·') + '에 폰이 알려 줍니다' : '마감이 3시간 안입니다. 지금 확인하세요'; })() + '</li></ul>' : '') +
+      (next ? '<ul><li>가장 가까운 마감: <b>' + escapeHtml(next.v.title) + '</b> ' + mdw(next.v.cd) + (next.v.ct ? ' ' + next.v.ct : '') + ' — ' + (function () { const left = next.ms - Date.now(); const a = trig.filter(x => left > x[0]).map(x => x[1]); return a.length ? a.join('·') + '에 폰이 알려 줍니다' : '마감이 3시간 안입니다. 지금 결정하세요'; })() + '</li></ul>' : '') +
+      (perDay > 3 ? '<p class="hint t-warn" data-noclamp>여행 하루 평균 알림 ' + (Math.round(perDay * 10) / 10) + '개입니다. 알림이 많으면 결국 끄게 됩니다. 꼭 필요한 것만 남기세요.</p>' : '') +
       (v31.med && P.med.note ? '<p class="hint' + (P.med.bad ? ' t-bad' : '') + '" data-noclamp>복용 알람: ' + escapeHtml(P.med.note) + '</p>' : '') +
       (v31.calAt ? '<p class="hint" data-noclamp>마지막으로 넣은 때: ' + mdw(ymd(v31.calAt)) + ' ' + pad2(new Date(v31.calAt).getHours()) + ':' + pad2(new Date(v31.calAt).getMinutes()) + ' · 예약을 바꿨으면 다시 넣으세요</p>' : '');
-    const go = $('#calGo'); if (go) go.disabled = alarms + (v31.book ? P.book.length : 0) === 0;
+    const go = $('#calGo'); if (go) go.disabled = R.n === 0;
   }
   function v31Download() {
     const r = v31BuildIcs();
@@ -11905,7 +11979,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     /* 모달 대신 목록 위 띠: 저장 흐름을 막지 않는다 */
     const box = document.createElement('div');
     box.id = 'v31Offer'; box.className = 'v31-offer'; box.setAttribute('role', 'status');
-    box.innerHTML = '<p><b>📅 폰 캘린더에 알림을 넣을까요?</b><span>' + escapeHtml((v.cd ? '‘' + v.title + '’ 무료 취소 마감(' + mdw(v.cd) + ')을 3일 전·하루 전·3시간 전에 ' : '') + (v.type === 'flight' ? '온라인 체크인 열림도 ' : '') + '앱을 열지 않아도 폰이 알려 줍니다.') + '</span></p><div><button type="button" class="btn btn-primary btn-sm" data-v31offer="go">캘린더에 넣기</button><button type="button" class="btn btn-ghost btn-sm" data-v31offer="no">나중에</button></div>';
+    box.innerHTML = '<p><b>📅 폰 캘린더에 알림을 넣을까요?</b><span>' + escapeHtml((v.cd ? '‘' + v.title + '’ 무료 취소 마감(' + mdw(v.cd) + ')을 ' + (v31.c3 ? '3일 전·' : '') + '하루 전·3시간 전에 ' : '') + (v.type === 'flight' ? '온라인 체크인 열림도 ' : '') + '앱을 열지 않아도 폰이 알려 줍니다.') + '</span></p><div><button type="button" class="btn btn-primary btn-sm" data-v31offer="go">캘린더에 넣기</button><button type="button" class="btn btn-ghost btn-sm" data-v31offer="no">나중에</button></div>';
     box.addEventListener('click', e => { const b = e.target.closest('[data-v31offer]'); if (!b) return; if (b.dataset.v31offer === 'go') v31Download(); box.remove(); });
     list.parentNode.insertBefore(box, list);
   }
@@ -11958,7 +12032,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     copyText(text + (url ? '\n' + url : ''));
     toast('복사했습니다. 카톡 대화방에 붙여넣으세요');
   }
-  function v31Render() { v31RenderCal(); v31RenderPoke(); }
+  function v31Render() { v31RenderCal(); v31RenderPoke(); if (typeof v32Render === 'function') v32Render(); }
   function v31Init() {
     const card = $('#calCard'); if (!card) return;
     card.addEventListener('change', e => {
@@ -11966,6 +12040,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (t.id === 'calCiH') v31.ciH = Number(t.value) || 24;
       else if (t.id === 'calBook') v31.book = t.checked; else if (t.id === 'calCancel') v31.cancel = t.checked;
       else if (t.id === 'calCheckin') v31.checkin = t.checked; else if (t.id === 'calMed') v31.med = t.checked;
+      else if (t.id === 'calC3') v31.c3 = t.checked; else if (t.id === 'calCare') v31.care = t.checked;
       saveV31(); v31Render();
     });
     $('#calGo').addEventListener('click', v31Download);
@@ -11976,6 +12051,211 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const prevHome = RENDER.home;
     RENDER.home = function () { prevHome.apply(this, arguments); try { v31Render(); } catch (e) { console.error(e); } };
     v31Render();
+  }
+
+  /* =====================================================================
+     v3.2 — 알림이 앱으로 데려온다: 결정 카드·결정 도장 + 약사 챙김(약 여분·기내 휴대·귀국 후 시각·집 상비약)
+     작심·안심핑 세션 제안 중 사용자가 고른 추천 묶음
+     ===================================================================== */
+  const v32 = (function () {
+    const o = store.getJSON('v32', {}) || {};
+    const dec = {};
+    if (o.dec && typeof o.dec === 'object') Object.keys(o.dec).slice(0, 200).forEach(k => { const d = o.dec[k]; if (/^[A-Za-z0-9_-]{4,40}$/.test(k) && d && (d.d === 'keep' || d.d === 'cancel')) dec[k] = { d: d.d, at: num(d.at, 0), t: str(d.t, 60) }; });
+    const have = {};
+    if (o.have && typeof o.have === 'object') Object.keys(o.have).slice(0, 40).forEach(k => { const n = Math.floor(num(o.have[k], -1)); if (n >= 0 && n < 10000) have[k] = n; });
+    const kit = (Array.isArray(o.kit) ? o.kit : []).filter(x => x && typeof x === 'object').slice(0, 60).map(x => ({ id: /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), name: str(x.name, 40), exp: /^\d{4}-\d{2}$/.test(x.exp) ? x.exp : '' })).filter(x => x.name);
+    return { dec: dec, have: have, kit: kit, focus: '', done: null };
+  })();
+  function saveV32() { store.setJSON('v32', { dec: v32.dec, have: v32.have, kit: v32.kit }); }
+  function v32Link(q) { return location.href.split('#')[0] + '#' + q; }
+  function v32NamedMeds() { return medtz.meds.filter(m => String(m.name || '').trim() && medTimes(m.times).length); }
+  /* 기내 휴대 안내: 약이 있을 때만. 인슐린·흡입기·니트로글리세린·에피네프린은 이름을 짚어 준다 */
+  function v32CarryText() {
+    const names = medtz.meds.map(m => String(m.name || '').trim()).concat((v20.mk.meds || []).map(m => String(m.name || '').trim())).filter(Boolean);
+    if (!names.length) return '';
+    const hot = [];
+    const all = names.join(' ').toLowerCase();
+    if (medtz.meds.some(m => m.kind === 'ins') || (v20.mk.meds || []).some(m => (m.keys && m.keys.indexOf('ins') >= 0) || mkDetect(m.name).indexOf('ins') >= 0) || /인슐린|insulin|란투스|노보래피드|휴마로그|트레시바/.test(all)) hot.push('인슐린');
+    if (/흡입|inhaler|벤톨린|ventolin|심비코트|symbicort|세레타이드|seretide/.test(all)) hot.push('흡입기');
+    if (/니트로|nitro|니트로글리세린/.test(all)) hot.push('니트로글리세린');
+    if (/에피펜|epipen|에피네프린|epinephrine/.test(all)) hot.push('에피네프린 자가주사');
+    return '💊 약은 모두 기내 가방에(위탁 수하물 분실·화물칸 저온 대비, 여행 일수 + 3일분).' + (hot.length ? ' 특히 ' + hot.join('·') + '은(는) 위탁 수하물에 넣지 마세요.' : '');
+  }
+  function v32TripDays() { return trip.start && trip.end ? Math.max(1, dayDiff(trip.end, trip.start) + 1) : 0; }
+  function v32Spare() {
+    const days = v32TripDays();
+    return { days: days, rows: v32NamedMeds().map(m => { const per = medTimes(m.times).length; const need = per * (days + 3); const have = v32.have[m.id] != null ? v32.have[m.id] : null; return { m: m, per: per, need: need, have: have, short: have == null ? null : Math.max(0, need - have) }; }) };
+  }
+  function v32ReturnIso() {
+    const back = vSorted(wallet).filter(v => v.type === 'flight' && (v.ez === 'KR' || /(ICN|GMP|PUS|CJU)\s*$|→\s*(인천|김포|김해|제주)/.test(v.title)));
+    const v = back[back.length - 1];
+    return v ? (v.ed || v.sd) : trip.end;
+  }
+  function v32CareEvents() {
+    const out = [], now = Date.now();
+    const at = (iso, hm) => iso ? zonedEpoch(iso, hm, 'Asia/Seoul') : null;
+    const ph = tripPhase();
+    /* 1) 약 여분 확보: 출발 7일 전 10시 */
+    if (trip.start && ph.kind === 'before') {
+      const S = v32Spare(); const short = S.rows.filter(r => r.short > 0);
+      const ms = at(addDaysIso(trip.start, -7), '10:00');
+      if (short.length && ms != null && ms > now) out.push({ uid: 'care-spare', ms: ms, sum: '💊 약 여분 확보 · ' + short.map(r => r.m.name + ' ' + r.short + '회분').join(', '), alarm: '약 여분 확보: 처방약은 진료·조제에 시간이 걸립니다', desc: '여행 ' + S.days + '일 + 예비 3일 기준으로 모자랍니다. 처방약이면 다니는 병원·약국에 미리 문의하세요. 약은 기내 가방에 넣습니다.', url: v32Link('home') });
+    }
+    /* 2) 귀국 다음 날 원래 시각으로: 한국과 시차가 있는 나라만 */
+    const meds = v32NamedMeds();
+    const ret = trip.end ? v32ReturnIso() : '';
+    if (meds.length && ret) {
+      const probe = at(ret, '12:00');
+      const diff = probe != null ? Math.abs(tzOffsetMin(tripZone(), probe) - tzOffsetMin('Asia/Seoul', probe)) : 0;
+      const first = Math.min.apply(null, meds.map(m => medTimes(m.times)[0]));
+      const ms = at(addDaysIso(ret, 1), hhmm(first));
+      if (diff >= 60 && ms != null && ms > now) out.push({ uid: 'care-return', ms: ms, sum: '💊 오늘부터 한국 원래 시각으로 복용', alarm: '원래 시각으로: ' + meds.map(m => m.name + ' ' + medTimes(m.times).map(hhmm).join('·')).join(', '), desc: meds.map(m => m.name + ' ' + medTimes(m.times).map(hhmm).join('·')).join('\n') + '\n여행지 시각으로 계속 드시는 실수를 막는 알림입니다. 피임약·인슐린·항응고제처럼 시간이 중요한 약은 받은 조정표를 따르세요.' });
+    }
+    /* 3) 여행 다음 날 저녁: 남은 상비약 정리 1분 */
+    if (trip.end) {
+      const ms = at(addDaysIso(trip.end, 1), '20:00');
+      if (ms != null && ms > now) out.push({ uid: 'care-kit', ms: ms, sum: '🧰 남은 상비약 정리 · 1분', alarm: '남은 약을 집 상비약으로 옮기고 사용기한 적기', desc: '여행에서 남은 약을 집 상비약으로 옮기고 사용기한을 적어 두면 기한 달에 알려 줍니다.\n열기: ' + v32Link('k=1'), url: v32Link('k=1') });
+    }
+    /* 4) 집 상비약 사용기한: 그 달 1일 10시 */
+    v32.kit.forEach(k => { if (!k.exp) return; const ms = at(k.exp + '-01', '10:00'); if (ms != null && ms > now) out.push({ uid: 'kit-' + k.id, ms: ms, sum: '🧰 사용기한 이번 달 · ' + k.name, alarm: k.name + ' 사용기한이 이번 달입니다', desc: '포장에 적힌 사용기한을 확인하고, 지났으면 폐의약품 수거처에 버리세요.', url: v32Link('k=1') }); });
+    return out;
+  }
+
+  /* ---------- 결정 카드: 알림 → 앱 → 할 일 하나 ---------- */
+  function v32Pending() {
+    const now = Date.now();
+    const open = vSorted(wallet).filter(v => { const c = vCancel(v); return c != null && c > now; });
+    if (v32.focus) { const f = open.find(v => v.id === v32.focus); if (f) return f; }
+    return open.filter(v => !v32.dec[v.id] && vCancel(v) - now < 3 * DAY).sort((a, b) => vCancel(a) - vCancel(b))[0] || null;
+  }
+  function v32Stamps() { return Object.keys(v32.dec).length; }
+  function v32RenderDec() {
+    const box = $('#decCard'); if (!box) return;
+    const D = v32.done;
+    if (D) {
+      box.hidden = false;
+      box.className = 'card v32-dec is-done';
+      box.innerHTML = '<div class="v32-stamp" aria-hidden="true">✓</div><div><h2 id="decTitle">' + (D.d === 'cancel' ? '무료 취소 · 지킨 돈 +' + won(D.amt || 0) : '마감 전에 결정함') + '</h2><p>' + escapeHtml(D.t) + '</p><p class="v32-tally">결정 도장 <b>' + v32Stamps() + '개</b> · 지금까지 지킨 돈 <b>' + won(v20SavedAll().tot) + '</b></p></div><button type="button" class="btn btn-ghost btn-sm" data-dec="close">닫기</button>';
+      return;
+    }
+    const v = v32Pending();
+    if (!v) { box.hidden = true; box.innerHTML = ''; return; }
+    const c = vCancel(v), left = c - Date.now();
+    box.hidden = false;
+    box.className = 'card v32-dec' + (left < DAY ? ' is-hot' : '');
+    const S = v20SavedAmt(v);
+    box.innerHTML = '<div class="card-row"><h2 id="decTitle">⏰ 지금 결정할 것 1개</h2><span class="badge t-warn">' + escapeHtml(leftText(left)) + '</span></div>' +
+      '<p class="v32-q"><b>' + escapeHtml(v.title) + '</b> 무료 취소 마감 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '</p>' +
+      '<p class="hint" data-noclamp>' + (S.amt ? '마감이 지나면 ' + won(S.amt) + '을(를) 잃을 수 있습니다(' + escapeHtml(SAVED_BASIS[S.basis]) + ').' : '위약금을 넣으면 잃을 수 있는 금액을 보여 줍니다.') + ' 실제 취소는 예약한 곳에서 하세요.</p>' +
+      '<div class="v32-dec-acts"><button type="button" class="btn btn-primary" data-dec="keep">유지할게요</button><button type="button" class="btn btn-soft" data-dec="cancel">취소했어요</button><button type="button" class="btn btn-ghost" data-dec="ask">동행에게 물어보기</button></div>' +
+      (v32Stamps() ? '<p class="v32-tally">결정 도장 ' + v32Stamps() + '개 · 지킨 돈 ' + won(v20SavedAll().tot) + '</p>' : '');
+    box.dataset.vid = v.id;
+  }
+  async function v32Send(text) {
+    let url = '';
+    if ($('#pokeLink') && $('#pokeLink').checked && typeof makePLink === 'function') { const prev = v10.pMask; v10.pMask = true; try { url = makePLink(); } catch (e) { url = ''; } v10.pMask = prev; }
+    if (navigator.share) { try { await navigator.share(url ? { text: text, url: url } : { text: text }); toast('보냈습니다'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    copyText(text + (url ? '\n' + url : ''));
+    toast('복사했습니다. 카톡 대화방에 붙여넣으세요');
+  }
+  async function v32Decide(act) {
+    const box = $('#decCard');
+    if (act === 'close') { v32.done = null; v32.focus = ''; v32RenderDec(); return; }
+    const v = wallet.find(x => x.id === (box && box.dataset.vid)); if (!v) return;
+    if (act === 'ask') { v32Send('[' + (trip.name || '여행') + '] ‘' + v.title + '’ 무료 취소 마감이 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '야. 이대로 유지할까, 취소할까? 답 줘!'); return; }
+    if (act === 'keep') {
+      v32.dec[v.id] = { d: 'keep', at: Date.now(), t: str(v.title, 60) }; saveV32();
+      v32.done = { d: 'keep', t: v.title }; v32.focus = '';
+      toast('✓ 마감 전에 결정함 · 결정 도장 ' + v32Stamps() + '개');
+      v32RenderDec(); return;
+    }
+    if (act === 'cancel') {
+      const before = v20.saved.length;
+      await v20FreeCancel(v);
+      if (!wallet.some(x => x.id === v.id)) {
+        v32.dec[v.id] = { d: 'cancel', at: Date.now(), t: str(v.title, 60) }; saveV32();
+        v32.done = { d: 'cancel', t: v.title, amt: v20.saved.length > before ? v20.saved[0].amt : 0 }; v32.focus = '';
+        v32RenderDec();
+      }
+    }
+  }
+
+  /* ---------- 약 여분 카드 ---------- */
+  function v32RenderSpare() {
+    const card = $('#spareCard'); if (!card) return;
+    const S = v32Spare();
+    const ph = tripPhase();
+    if (!S.rows.length || !S.days || ph.kind === 'after') { card.hidden = true; return; }
+    card.hidden = false;
+    const shortN = S.rows.filter(r => r.short > 0).length;
+    $('#spareBadge').textContent = shortN ? '모자람 ' + shortN + '개' : '여행 ' + S.days + '일 + 3일';
+    $('#spareBadge').className = 'badge ' + (shortN ? 't-bad' : 't-muted');
+    const list = $('#spareList');
+    if (document.activeElement && list.contains(document.activeElement)) return; /* 입력 중에는 다시 그리지 않는다 */
+    list.innerHTML = S.rows.map(r => '<div class="v32-spare"><div><b>' + escapeHtml(r.m.name) + '</b><small>하루 ' + r.per + '회 × (여행 ' + S.days + '일 + 예비 3일) = <b>' + r.need + '회분</b></small>' +
+      '<span class="v32-st ' + (r.short == null ? 't-muted' : r.short ? 't-bad' : 't-good') + '">' + (r.short == null ? '가진 양을 넣어 주세요' : r.short ? r.short + '회분 모자람 → ' + (ph.kind === 'before' && trip.start && dayDiff(trip.start, todayIso()) > 7 ? '출발 7일 전까지 확보(캘린더 알림)' : '지금 확보하세요') : '충분합니다') + '</span></div>' +
+      '<label class="v32-have"><span>가진 양</span><input type="number" inputmode="numeric" min="0" max="9999" step="1" data-spare="' + escapeHtml(r.m.id) + '" value="' + (r.have == null ? '' : r.have) + '" aria-label="' + escapeHtml(r.m.name) + ' 가진 양(회분)"><span>회분</span></label></div>').join('');
+  }
+
+  /* ---------- 집 상비약 ---------- */
+  function v32RenderKit() {
+    const ul = $('#hkitList'); if (!ul) return;
+    const nowYm = todayIso().slice(0, 7);
+    const soon = addDaysIso(todayIso(), 60).slice(0, 7);
+    const items = v32.kit.slice().sort((a, b) => (a.exp || '9999') < (b.exp || '9999') ? -1 : 1);
+    const st = k => !k.exp ? ['t-muted', '기한 미입력'] : k.exp < nowYm ? ['t-bad', '기한 지남'] : k.exp <= soon ? ['t-warn', '곧 만료'] : ['t-good', '사용 가능'];
+    const bad = items.filter(k => k.exp && k.exp < nowYm).length;
+    $('#hkitBadge').textContent = items.length + '개' + (bad ? ' · 지남 ' + bad : '');
+    $('#hkitBadge').className = 'badge ' + (bad ? 't-bad' : 't-muted');
+    const have = new Set(v32.kit.map(k => k.name));
+    const sugg = medtz.meds.map(m => String(m.name || '').trim()).concat((v20.mk.meds || []).map(m => String(m.name || '').trim())).filter((n, i, a) => n && a.indexOf(n) === i && !have.has(n)).slice(0, 8);
+    ul.innerHTML = items.map(k => { const S = st(k); return '<li><span><b>' + escapeHtml(k.name) + '</b><small class="' + S[0] + '">' + (k.exp ? k.exp.replace('-', '.') + ' · ' : '') + S[1] + '</small></span><button type="button" class="btn btn-ghost btn-sm" data-kitdel="' + k.id + '" aria-label="' + escapeHtml(k.name) + ' 지우기">지우기</button></li>'; }).join('') +
+      (sugg.length && tripPhase().kind !== 'before' ? '<li class="v32-kit-sugg"><span><small>이번 여행에서 챙긴 약</small></span><span>' + sugg.map(n => '<button type="button" class="chip" data-kitname="' + escapeHtml(n) + '">+ ' + escapeHtml(n) + '</button>').join('') + '</span></li>' : '');
+  }
+  function v32AddKit() {
+    const n = String($('#hkitName').value || '').trim().slice(0, 40), e = String($('#hkitExp').value || '');
+    if (!n) { toast('약 이름을 넣어 주세요', 'bad'); $('#hkitName').focus(); return; }
+    if (e && !/^\d{4}-\d{2}$/.test(e)) { toast('사용기한은 연·월로 넣어 주세요', 'bad'); return; }
+    if (v32.kit.length >= 60) { toast('최대 60개까지 적을 수 있습니다', 'bad'); return; }
+    v32.kit.push({ id: uid(), name: n, exp: e }); saveV32();
+    $('#hkitName').value = ''; $('#hkitExp').value = '';
+    toast('‘' + n + '’ 추가' + (e ? ' · ' + e.replace('-', '.') + '에 캘린더가 알려 줍니다(캘린더에 다시 넣기)' : ''));
+    v32RenderKit(); v31RenderCal();
+  }
+
+  function v32Render() { v32RenderDec(); v32RenderSpare(); v32RenderKit(); }
+  function v32Init() {
+    const dec = $('#decCard'); if (!dec) return;
+    dec.addEventListener('click', e => { const b = e.target.closest('[data-dec]'); if (b) v32Decide(b.dataset.dec); });
+    $('#spareList').addEventListener('change', e => {
+      const t = e.target.closest('[data-spare]'); if (!t) return;
+      const n = Math.floor(Number(t.value));
+      if (t.value === '' || !isFinite(n) || n < 0) delete v32.have[t.dataset.spare]; else v32.have[t.dataset.spare] = Math.min(9999, n);
+      saveV32(); t.blur(); v32RenderSpare(); v31RenderCal();
+    });
+    $('#hkitAdd').addEventListener('click', v32AddKit);
+    $('#hkitName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); v32AddKit(); } });
+    $('#hkitList').addEventListener('click', e => {
+      const d = e.target.closest('[data-kitdel]');
+      if (d) { v32.kit = v32.kit.filter(k => k.id !== d.dataset.kitdel); saveV32(); v32RenderKit(); v31RenderCal(); toast('지웠습니다'); return; }
+      const s = e.target.closest('[data-kitname]');
+      if (s) { $('#hkitName').value = s.dataset.kitname; $('#hkitExp').focus(); }
+    });
+    v32Render();
+  }
+  /* 캘린더 알림에서 들어오는 주소: #b=예약ID(결정 카드) · #k=1(집 상비약) */
+  function v32Route(h) {
+    const b = /^#b=([A-Za-z0-9_-]{4,40})$/.exec(h || '');
+    const k = /^#k=1$/.test(h || '');
+    if (!b && !k) return false;
+    if (b) v32.focus = b[1];
+    activateTab('home', false);
+    try { history.replaceState(null, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
+    setTimeout(() => {
+      if (b) { v32RenderDec(); const c = $('#decCard'); if (c && !c.hidden) { c.scrollIntoView({ block: 'start' }); c.focus && c.setAttribute('tabindex', '-1'); c.focus({ preventScroll: true }); } else toast('그 예약의 마감이 지났거나 지갑에 없습니다', 'bad'); }
+      else { const c = $('#hkitCard'); if (c) { c.scrollIntoView({ block: 'start' }); $('#hkitName').focus({ preventScroll: true }); } }
+    }, 80);
+    return true;
   }
 
   function v30Init() {
@@ -12012,7 +12292,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   /* 테스트·디버그용 읽기 전용 훅 */
   window.PJTC = Object.freeze({
-    version: '3.1',
+    version: '3.2',
     calcFlight: k => calcFlight(k), calcLayover, calcVia, calcSun, calcStay: k => calcStay(k),
     calcB9: () => renderB9(), b9Inputs, b9Items, b9Plan, countStatus, fmtLeft,
     offsetAt, localToUtc, toDuration, toMin, activeMinutes, AIRPORTS, FLIGHT, LAYOVER,
@@ -12028,7 +12308,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     tlSet: (o) => { Object.assign(v30.tl, o || {}); saveV30(); v30TlFill(); v30RenderTl(); }, secSet: (o) => { Object.assign(v30.sec, o || {}); saveV30(); v30SecFill(); v30RenderSec(); },
     abSet: (o) => { Object.assign(v30.ab, o || {}); saveV30(); v30RenderAB(); }, dupGo: () => v30DupGo(),
     /* v3.1 */
-    letter: () => v20LetterText(), spendStats: () => spendStats(), calIcs: () => v31BuildIcs().text, calPlan: () => { const P = v31Plan(); return { book: P.book.length, cancel: P.cancel.length, checkin: P.checkin.length, med: P.med.list.length, note: P.med.note }; }, pokes: () => v31Pokes().map(x => ({ k: x.k, hot: !!x.hot, t: x.t, m: x.m }))
+    letter: () => v20LetterText(), spendStats: () => spendStats(), calIcs: () => v31BuildIcs().text, calPlan: () => { const P = v31Plan(); return { book: P.book.length, cancel: P.cancel.length, checkin: P.checkin.length, med: P.med.list.length, note: P.med.note }; }, pokes: () => v31Pokes().map(x => ({ k: x.k, hot: !!x.hot, t: x.t, m: x.m })),
+    /* v3.2 */
+    care: () => v32CareEvents().map(c => ({ uid: c.uid, sum: c.sum, ms: c.ms, url: c.url || '' })), spare: () => { const S = v32Spare(); return { days: S.days, rows: S.rows.map(r => ({ name: r.m.name, per: r.per, need: r.need, have: r.have, short: r.short })) }; }, carry: () => v32CarryText(), pending: () => { const v = v32Pending(); return v ? v.id : ''; }, stamps: () => v32Stamps()
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

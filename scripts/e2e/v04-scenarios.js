@@ -93,7 +93,8 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   await dl.saveAs(icsPath);
   const ics = require('fs').readFileSync(icsPath, 'utf8');
   /* v1.0 F12: 시간대를 반영해 .ics를 UTC로 내보낸다 (도쿄 15:00 = 06:00Z) */
-  ok('ics events', (ics.match(/BEGIN:VEVENT/g) || []).length === 5 && /DTSTART:20261220T060000Z/.test(ics), (ics.match(/BEGIN:VEVENT/g) || []).length + '');
+  /* v3.2: 지갑 캘린더 버튼은 ‘캘린더 한 번에’ 파일을 쓴다 → 예약·마감 일정만 센다(약사 챙김 care-·kit-·med- 제외) */
+  ok('ics events', (ics.match(/UID:(?!care-|kit-|med-)[^\r\n]+/g) || []).length === 5 && /DTSTART:20261220T060000Z/.test(ics), (ics.match(/UID:(?!care-|kit-|med-)[^\r\n]+/g) || []).length + '');
 
   // fx
   await page.click('.nav-btn[data-tab="fx"]');
