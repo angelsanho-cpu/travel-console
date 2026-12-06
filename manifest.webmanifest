@@ -1,0 +1,24 @@
+{
+  "name": "파워J 여행 콘솔 — 약사가 만든 여행 지갑",
+  "short_name": "여행 콘솔",
+  "description": "예약 바우처·무료 취소 마감·약 반입 판정·시차 복용 타임라인·공항 막차 컷을 한 화면에. 기록은 기기 안에만.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1EA",
+  "theme_color": "#0e7490",
+  "categories": ["travel", "health", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "오늘 한 장", "url": "./#home" },
+    { "name": "약사 안전", "url": "./#safe" },
+    { "name": "기내 반입 판정", "url": "./#safe" }
+  ]
+}

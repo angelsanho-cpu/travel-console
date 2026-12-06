@@ -13,10 +13,10 @@
   {
    "manifest": "v03",
    "no": 198,
-   "reason": "테스트 훅 버전 2.0",
+   "reason": "테스트 훅 버전 3.0",
    "now": {
     "type": "contains",
-    "value": "version: '2.0',"
+    "value": "version: '3.0',"
    }
   },
   {
@@ -25,7 +25,7 @@
    "reason": "제목 v2.0",
    "now": {
     "type": "contains",
-    "value": "<title>파워J 여행 콘솔 v2.0"
+    "value": "<title>파워J 여행 콘솔 v3.0"
    }
   },
   {
@@ -34,7 +34,7 @@
    "reason": "OG 제목 v2.0",
    "now": {
     "type": "contains",
-    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v2.0"
+    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v3.0"
    }
   },
   {
@@ -61,7 +61,7 @@
    "reason": "테스트 훅 버전 2.0",
    "now": {
     "type": "contains",
-    "value": "version: '2.0',"
+    "value": "version: '3.0',"
    }
   },
   {
@@ -70,7 +70,7 @@
    "reason": "푸터 v2.0",
    "now": {
     "type": "contains",
-    "value": "<b>파워J 여행 콘솔 v2.0</b>"
+    "value": "<b>파워J 여행 콘솔 v3.0</b>"
    }
   },
   {
@@ -97,7 +97,7 @@
    "reason": "인쇄 머리말 버전 v2.0",
    "now": {
     "type": "contains",
-    "value": "파워J 여행 콘솔 v2.0 · 약사 상담 보조용"
+    "value": "파워J 여행 콘솔 v3.0 · 약사 상담 보조용"
    }
   },
   {
@@ -106,7 +106,7 @@
    "reason": "백업 포맷 v: '2.0' (v1.0 백업은 복원 호환 유지)",
    "now": {
     "type": "contains",
-    "value": "v: '2.0', at: new Date().toISOString(), mk: 'full'"
+    "value": "v: '3.0', at: new Date().toISOString(), mk: 'full'"
    }
   },
   {
@@ -115,7 +115,7 @@
    "reason": "새 기능 안내를 v2.0 내용으로",
    "now": {
     "type": "contains",
-    "value": "v2.0 · 약사가 만든 여행 지갑 · 새 기능"
+    "value": "v3.0 · 약사가 만든 여행 지갑"
    }
   },
   {
@@ -134,6 +134,24 @@
    "now": {
     "type": "contains",
     "value": ".count-timer { font-family: var(--mono); font-size: 22px;"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 226,
+   "reason": "v3.0: P 링크에 여행 전체 브리핑(br)을 담아 v4로 올림(v3 링크도 계속 읽음)",
+   "now": {
+    "type": "contains",
+    "value": "v: 4, d:"
+   }
+  },
+  {
+   "manifest": "v10",
+   "no": 230,
+   "reason": "v3.0: 마스킹 판정이 v3·v4 링크 모두에 적용",
+   "now": {
+    "type": "contains",
+    "value": "mask: o.v === 3 || o.v === 4 ? !!o.mk : true"
    }
   }
  ]

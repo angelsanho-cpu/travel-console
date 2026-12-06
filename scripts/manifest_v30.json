@@ -1,0 +1,1778 @@
+{
+ "name": "파워J 여행 콘솔 v3.0",
+ "total": 194,
+ "categories": [
+  "1. 버전·검색 노출·PWA",
+  "2. 시차 복용 타임라인",
+  "3. 기내 반입·보안검색 판정",
+  "4. 공항 탈출·후보 2편",
+  "5. 동행자 지금 브리핑",
+  "6. 다음 여행 템플릿 복제",
+  "7. 안전 문구 접기 제외·회귀",
+  "8. iframe 방어·시간대 정교화",
+  "9. 테스트·문서"
+ ],
+ "items": [
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "제목 v3.0 + 소구점",
+   "check": {
+    "type": "regex",
+    "value": "<title>파워J 여행 콘솔 v3\\.0 — 약사가 만든 여행 지갑"
+   },
+   "no": 1
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "og:title v3.0",
+   "check": {
+    "type": "contains",
+    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v3.0 — 약사가 만든 여행 지갑\""
+   },
+   "no": 2
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "og:image 1200×630",
+   "check": {
+    "type": "contains",
+    "value": "property=\"og:image\" content=\"https://angelsanho-cpu.github.io/travel-console/og-image.png\""
+   },
+   "no": 3
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "og:image 크기 메타",
+   "check": {
+    "type": "contains",
+    "value": "property=\"og:image:width\" content=\"1200\""
+   },
+   "no": 4
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "트위터 큰 이미지 카드",
+   "check": {
+    "type": "contains",
+    "value": "name=\"twitter:card\" content=\"summary_large_image\""
+   },
+   "no": 5
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "manifest 링크",
+   "check": {
+    "type": "contains",
+    "value": "<link rel=\"manifest\" href=\"manifest.webmanifest\">"
+   },
+   "no": 6
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "apple 터치 아이콘",
+   "check": {
+    "type": "contains",
+    "value": "<link rel=\"apple-touch-icon\" href=\"icons/apple-touch-icon.png\">"
+   },
+   "no": 7
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "CSP worker-src",
+   "check": {
+    "type": "contains",
+    "value": "worker-src 'self'"
+   },
+   "no": 8
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "CSP manifest-src",
+   "check": {
+    "type": "contains",
+    "value": "manifest-src 'self'"
+   },
+   "no": 9
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "CSP img-src self",
+   "check": {
+    "type": "contains",
+    "value": "img-src 'self' data:"
+   },
+   "no": 10
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "브랜드 버전 v3.0",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"brand-ver\">v3.0</span>"
+   },
+   "no": 11
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "푸터 v3.0",
+   "check": {
+    "type": "contains",
+    "value": "<b>파워J 여행 콘솔 v3.0</b>"
+   },
+   "no": 12
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "푸터 오프라인 칩",
+   "check": {
+    "type": "contains",
+    "value": "id=\"offChip\""
+   },
+   "no": 13
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "테스트 훅 버전 3.0",
+   "check": {
+    "type": "contains",
+    "value": "version: '3.0',"
+   },
+   "no": 14
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "백업 파일명 v3.0",
+   "check": {
+    "type": "contains",
+    "value": "downloadBlob('파워J-여행콘솔-v3.0-백업-'"
+   },
+   "no": 15
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "백업 포맷 v3.0",
+   "check": {
+    "type": "contains",
+    "value": "v: '3.0', at: new Date().toISOString(), mk: 'full'"
+   },
+   "no": 16
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "v2.0 백업도 복원 호환",
+   "check": {
+    "type": "contains",
+    "value": "bp.v === '2.0' ? 'v2.0 전체 백업(호환)'"
+   },
+   "no": 17
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "서비스워커 등록",
+   "check": {
+    "type": "contains",
+    "value": "navigator.serviceWorker.register('sw.js')"
+   },
+   "no": 18
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "로컬·깃허브에서만 등록",
+   "check": {
+    "type": "contains",
+    "value": "if (!('serviceWorker' in navigator) || !(localOk || (prodOk && location.protocol === 'https:'))) return;"
+   },
+   "no": 19
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 버전 알림 바",
+   "check": {
+    "type": "contains",
+    "value": "bar.className = 'upd-bar'"
+   },
+   "no": 20
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 버전 즉시 적용",
+   "check": {
+    "type": "contains",
+    "value": "SKIP_WAITING"
+   },
+   "no": 21
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "v3.0 새 기능 시트",
+   "check": {
+    "type": "contains",
+    "value": "v3.0 · 킥 업데이트 · 새 기능"
+   },
+   "no": 22
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: 복용 타임라인",
+   "check": {
+    "type": "contains",
+    "value": "시차 복용 타임라인: 출발·도착 시각으로 기내 복용"
+   },
+   "no": 23
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: 반입 판정",
+   "check": {
+    "type": "contains",
+    "value": "기내 반입 판정: 액체 100ml·1L 파우치, 보조배터리 Wh"
+   },
+   "no": 24
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: 막차 컷",
+   "check": {
+    "type": "contains",
+    "value": "공항 탈출 막차 컷"
+   },
+   "no": 25
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: 후보 2편",
+   "check": {
+    "type": "contains",
+    "value": "후보 2편 진짜 총액"
+   },
+   "no": 26
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: P 브리핑",
+   "check": {
+    "type": "contains",
+    "value": "동행자 지금 브리핑"
+   },
+   "no": 27
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: 템플릿",
+   "check": {
+    "type": "contains",
+    "value": "다음 여행 템플릿"
+   },
+   "no": 28
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "새 기능: 안전 문구 보강",
+   "check": {
+    "type": "contains",
+    "value": "70자 접기에서 안전 경고문 제외 보강"
+   },
+   "no": 29
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "manifest.webmanifest 존재",
+   "check": {
+    "type": "file",
+    "path": "manifest.webmanifest",
+    "value": "\"display\": \"standalone\""
+   },
+   "no": 30
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "manifest 아이콘 3종",
+   "check": {
+    "type": "file",
+    "path": "manifest.webmanifest",
+    "value": "\"sizes\": \"512x512\""
+   },
+   "no": 31
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "sw.js 캐시 버전",
+   "check": {
+    "type": "file",
+    "path": "sw.js",
+    "value": "const VERSION = 'v3.0.0';"
+   },
+   "no": 32
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "sw.js 옛 캐시 삭제",
+   "check": {
+    "type": "file",
+    "path": "sw.js",
+    "value": "caches.delete(k)"
+   },
+   "no": 33
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "sw.js 문서 네트워크 우선",
+   "check": {
+    "type": "file",
+    "path": "sw.js",
+    "value": "if (req.mode === 'navigate') {"
+   },
+   "no": 34
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "sw.js 외부 요청 통과",
+   "check": {
+    "type": "file",
+    "path": "sw.js",
+    "value": "if (url.origin !== location.origin) return;"
+   },
+   "no": 35
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "sw.js 글꼴 캐시",
+   "check": {
+    "type": "file",
+    "path": "sw.js",
+    "value": "fonts\\/pretendard"
+   },
+   "no": 36
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "og-image.png 존재",
+   "check": {
+    "type": "file",
+    "path": "og-image.png",
+    "value": "PNG"
+   },
+   "no": 37
+  },
+  {
+   "cat": "1. 버전·검색 노출·PWA",
+   "title": "icon-192 존재",
+   "check": {
+    "type": "file",
+    "path": "icons/icon-192.png",
+    "value": "PNG"
+   },
+   "no": 38
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "카드 존재",
+   "check": {
+    "type": "contains",
+    "value": "id=\"medTlCard\""
+   },
+   "no": 39
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "항공편 불러오기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlFlight\""
+   },
+   "no": 40
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "출발 날짜·시각",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlDepDate\""
+   },
+   "no": 41
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "출발 시각",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlDepTime\""
+   },
+   "no": 42
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착 날짜·시각",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlArrDate\""
+   },
+   "no": 43
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착 시각",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlArrTime\""
+   },
+   "no": 44
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "출발지 시간대 선택",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlDepZone\""
+   },
+   "no": 45
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착지 시간대 선택",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlArrZone\""
+   },
+   "no": 46
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "전환 방식 선택",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlMode\""
+   },
+   "no": 47
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "현지 시각으로 전환",
+   "check": {
+    "type": "contains",
+    "value": "<option value=\"switch\">도착 후 현지 시각으로 (기본)</option>"
+   },
+   "no": 48
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "한국 시각 유지",
+   "check": {
+    "type": "contains",
+    "value": "<option value=\"keep\">한국 시각 유지</option>"
+   },
+   "no": 49
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "하루씩 전환",
+   "check": {
+    "type": "contains",
+    "value": "<option value=\"gradual\">하루씩 나눠 전환</option>"
+   },
+   "no": 50
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "시간대 26개 목록",
+   "check": {
+    "type": "contains",
+    "value": "const V30_ZONE_LIST = ["
+   },
+   "no": 51
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "아시아/서울 기본",
+   "check": {
+    "type": "contains",
+    "value": "['Asia/Seoul', '한국']"
+   },
+   "no": 52
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "타임라인 계산 함수",
+   "check": {
+    "type": "contains",
+    "value": "function v30MedRows(m, ctx)"
+   },
+   "no": 53
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "기내 복용 판정",
+   "check": {
+    "type": "contains",
+    "value": "where === '기내'"
+   },
+   "no": 54
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "기내 복용 표시",
+   "check": {
+    "type": "contains",
+    "value": "기내 복용"
+   },
+   "no": 55
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착 후 첫 복용 요약",
+   "check": {
+    "type": "contains",
+    "value": "도착 후 첫 복용 <b>' + v30Stamp(first.ms, ctx.arrZ).md"
+   },
+   "no": 56
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "앞 복용 간격 표시",
+   "check": {
+    "type": "contains",
+    "value": "앞 복용에서 ' + dur(Math.round(r.gap * 60))"
+   },
+   "no": 57
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "8시간 미만 간격 보호",
+   "check": {
+    "type": "contains",
+    "value": "r.ms - prev.ms < 8 * HOUR"
+   },
+   "no": 58
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "간격 보호로 미룸",
+   "check": {
+    "type": "contains",
+    "value": "간격 보호로 미룸"
+   },
+   "no": 59
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착 직후로 당김",
+   "check": {
+    "type": "contains",
+    "value": "도착 직후로 당김"
+   },
+   "no": 60
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "26시간 초과 시 당김",
+   "check": {
+    "type": "contains",
+    "value": "(ms - lastPre) > 26 * HOUR"
+   },
+   "no": 61
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "당긴 뒤 24시간 유지",
+   "check": {
+    "type": "contains",
+    "value": "adjusted ? ms + k * DAY"
+   },
+   "no": 62
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착 날짜 자동 보정",
+   "check": {
+    "type": "contains",
+    "value": "arrMs <= depMs"
+   },
+   "no": 63
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "도착 날짜 보정 안내",
+   "check": {
+    "type": "contains",
+    "value": "도착 날짜가 출발보다 빨라 다음 날로 계산했습니다"
+   },
+   "no": 64
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "시차보다 짧은 비행 경고",
+   "check": {
+    "type": "contains",
+    "value": "비행 시간이 시차보다 짧습니다."
+   },
+   "no": 65
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "혈압약 유형",
+   "check": {
+    "type": "contains",
+    "value": "['bp', '혈압약', 0]"
+   },
+   "no": 66
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "당뇨약 유형",
+   "check": {
+    "type": "contains",
+    "value": "['dm', '당뇨약(먹는 약)', 0]"
+   },
+   "no": 67
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "갑상선약 유형",
+   "check": {
+    "type": "contains",
+    "value": "['thy', '갑상선약', 0]"
+   },
+   "no": 68
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "항응고제 유형",
+   "check": {
+    "type": "contains",
+    "value": "['anti', '항응고제 (시간 엄수)', -1]"
+   },
+   "no": 69
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "인슐린 유형",
+   "check": {
+    "type": "contains",
+    "value": "['ins', '인슐린 주사 (시간 엄수)', -1]"
+   },
+   "no": 70
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "수면제 유형",
+   "check": {
+    "type": "contains",
+    "value": "['sleep', '수면제·멜라토닌', 0]"
+   },
+   "no": 71
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "피임약 3종 유지",
+   "check": {
+    "type": "contains",
+    "value": "['pop3', '미니필 전통형 (3시간)', 3]"
+   },
+   "no": 72
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "당뇨 저혈당 주의",
+   "check": {
+    "type": "contains",
+    "value": "저혈당 위험이 커집니다"
+   },
+   "no": 73
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "혈압 기립성 주의",
+   "check": {
+    "type": "contains",
+    "value": "기립성 저혈압"
+   },
+   "no": 74
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "갑상선 공복 주의",
+   "check": {
+    "type": "contains",
+    "value": "공복(물만) 복용 후 30~60분"
+   },
+   "no": 75
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "항응고제 출혈 주의",
+   "check": {
+    "type": "contains",
+    "value": "출혈·혈전 위험"
+   },
+   "no": 76
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "피임약 놓침 규칙",
+   "check": {
+    "type": "contains",
+    "value": "제품 설명서의 규칙(최근 7일 정상 복용 여부)"
+   },
+   "no": 77
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "복합피임 24시간",
+   "check": {
+    "type": "contains",
+    "value": "24시간을 넘기면 ‘놓침’"
+   },
+   "no": 78
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "미니필 3시간",
+   "check": {
+    "type": "contains",
+    "value": "허용 시간이 3시간"
+   },
+   "no": 79
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "미니필 12시간",
+   "check": {
+    "type": "contains",
+    "value": "허용 시간 12시간"
+   },
+   "no": 80
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "약사 확인 안내",
+   "check": {
+    "type": "contains",
+    "value": "출국 전 담당 의사·약사에게 <b>시차 조정표</b>"
+   },
+   "no": 81
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "기내 휴대 안내",
+   "check": {
+    "type": "contains",
+    "value": "기내 가방에 보냉 파우치"
+   },
+   "no": 82
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "알람 문구 복사",
+   "check": {
+    "type": "contains",
+    "value": "id=\"tlCopy\""
+   },
+   "no": 83
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "복사 텍스트 생성",
+   "check": {
+    "type": "contains",
+    "value": "function v30TlText()"
+   },
+   "no": 84
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "계산 방법 안내",
+   "check": {
+    "type": "contains",
+    "value": "기내 복용은 이륙과 착륙 사이에 걸리는 복용만 표시"
+   },
+   "no": 85
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "허용 시간 초과 표시",
+   "check": {
+    "type": "contains",
+    "value": "허용 시간을 넘습니다"
+   },
+   "no": 86
+  },
+  {
+   "cat": "2. 시차 복용 타임라인",
+   "title": "간격 30시간 초과 표시",
+   "check": {
+    "type": "contains",
+    "value": "간격이 30시간을 넘는 구간"
+   },
+   "no": 87
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "카드 존재",
+   "check": {
+    "type": "contains",
+    "value": "id=\"secCard\""
+   },
+   "no": 88
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "mAh 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"secMah\""
+   },
+   "no": 89
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "전압 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"secV\""
+   },
+   "no": 90
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "액체 용량 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"secMl\""
+   },
+   "no": 91
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "고데기 종류",
+   "check": {
+    "type": "contains",
+    "value": "id=\"secHeat\""
+   },
+   "no": 92
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "처방약 여부",
+   "check": {
+    "type": "contains",
+    "value": "id=\"secMed\""
+   },
+   "no": 93
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "Wh 환산",
+   "check": {
+    "type": "contains",
+    "value": "mAh × 전압(V) ÷ 1000"
+   },
+   "no": 94
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "Wh 계산 함수",
+   "check": {
+    "type": "contains",
+    "value": "function v30SecWh()"
+   },
+   "no": 95
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "100Wh 이하 기내 가능",
+   "check": {
+    "type": "contains",
+    "value": "100Wh 이하라 기내 반입이 됩니다"
+   },
+   "no": 96
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "100Wh 이하 위탁 불가",
+   "check": {
+    "type": "contains",
+    "value": "<b>위탁 수하물은 안 됩니다.</b>"
+   },
+   "no": 97
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "1인 5개 기준",
+   "check": {
+    "type": "contains",
+    "value": "1인 5개까지(항공사에 따라 2개)"
+   },
+   "no": 98
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "기내 선반 보관 금지",
+   "check": {
+    "type": "contains",
+    "value": "기내 선반 보관 금지"
+   },
+   "no": 99
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "단자 절연",
+   "check": {
+    "type": "contains",
+    "value": "테이프나 지퍼백으로 절연"
+   },
+   "no": 100
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "100~160Wh 승인",
+   "check": {
+    "type": "contains",
+    "value": "100Wh 초과 160Wh 이하입니다. <b>체크인 카운터에서 항공사 승인</b>"
+   },
+   "no": 101
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "160Wh 초과 불가",
+   "check": {
+    "type": "contains",
+    "value": "160Wh를 넘어 <b>기내·위탁 모두 반입할 수 없습니다.</b>"
+   },
+   "no": 102
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "100ml 용기 기준",
+   "check": {
+    "type": "contains",
+    "value": "용기 용량 기준 100ml 이하"
+   },
+   "no": 103
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "1L 지퍼백",
+   "check": {
+    "type": "contains",
+    "value": "지퍼백(1L, 20.5×20.5cm 또는 15×25cm)"
+   },
+   "no": 104
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "1인 1개",
+   "check": {
+    "type": "contains",
+    "value": "<b>1인 1개</b>에 담고"
+   },
+   "no": 105
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "용기 표시 기준",
+   "check": {
+    "type": "contains",
+    "value": "용기 표시가 100ml를 넘으면"
+   },
+   "no": 106
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "100ml 초과 기내 불가",
+   "check": {
+    "type": "contains",
+    "value": "용기 용량이 100ml를 넘어 <b>기내 반입이 안 됩니다</b>"
+   },
+   "no": 107
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "고데기 일체형 불가",
+   "check": {
+    "type": "contains",
+    "value": "배터리 일체형 발열 기기는 <b>기내와 위탁 모두 반입 금지</b>"
+   },
+   "no": 108
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "고데기 예외",
+   "check": {
+    "type": "contains",
+    "value": "비행기 모드(배터리 차단) 기능이 있고 항공사 승인"
+   },
+   "no": 109
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "고데기 분리형",
+   "check": {
+    "type": "contains",
+    "value": "배터리를 분리하면 본체는 기내·위탁 모두 가능"
+   },
+   "no": 110
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "처방약 예외",
+   "check": {
+    "type": "contains",
+    "value": "처방약·인슐린 같은 액상 의약품은 100ml 제한의 <b>예외</b>"
+   },
+   "no": 111
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "기내·위탁 칩",
+   "check": {
+    "type": "contains",
+    "value": ">기내 ' + (x.cabin ? '가능' : '불가') + '</span><span class=\"' + (x.check ? '' : 'no') + '\">위탁"
+   },
+   "no": 112
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "출발국 규정 우선",
+   "check": {
+    "type": "contains",
+    "value": "외국 공항에서는 출발국 규정이 먼저"
+   },
+   "no": 113
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "근거: 항공보안365",
+   "check": {
+    "type": "contains",
+    "value": "id=\"src-avsec\""
+   },
+   "no": 114
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "근거: 인천공항",
+   "check": {
+    "type": "contains",
+    "value": "id=\"src-icn-lag\""
+   },
+   "no": 115
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "근거: 무선 고데기",
+   "check": {
+    "type": "contains",
+    "value": "id=\"src-heat\""
+   },
+   "no": 116
+  },
+  {
+   "cat": "3. 기내 반입·보안검색 판정",
+   "title": "근거 개수 22개",
+   "check": {
+    "type": "contains",
+    "value": "<span class=\"src-n\">22개 · 눌러서 펼치기</span>"
+   },
+   "no": 117
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "유심·환전 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"arrSim\""
+   },
+   "no": 118
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "바로 할 일 입력",
+   "check": {
+    "type": "contains",
+    "value": "id=\"arrTask\""
+   },
+   "no": 119
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "기본값 20·10분",
+   "check": {
+    "type": "contains",
+    "value": "sim: '20', task: '10'"
+   },
+   "no": 120
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "부가 시간 합산",
+   "check": {
+    "type": "contains",
+    "value": "const extra = Math.max(0, num(a.sim, 0))"
+   },
+   "no": 121
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "탈출 단계에 반영",
+   "check": {
+    "type": "contains",
+    "value": "유심·환전·볼일 ' + c.extra"
+   },
+   "no": 122
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "막차 컷 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"escCut\""
+   },
+   "no": 123
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "컷 역산 함수",
+   "check": {
+    "type": "contains",
+    "value": "function v30EscCtx()"
+   },
+   "no": 124
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "컷 착륙 시각",
+   "check": {
+    "type": "contains",
+    "value": "const cutLanding = c.last != null ? c.last - ((c.immig + c.bagExtra + 10 + extra + c.ride) * MIN)"
+   },
+   "no": 125
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "이후 착륙 안내",
+   "check": {
+    "type": "contains",
+    "value": "이후에 착륙하면"
+   },
+   "no": 126
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "여유·늦음 표시",
+   "check": {
+    "type": "contains",
+    "value": "여유' : dur(Math.round(-E.left)) + ' 늦음"
+   },
+   "no": 127
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "택시비 표시",
+   "check": {
+    "type": "contains",
+    "value": "택시 예상"
+   },
+   "no": 128
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "후보 2편 카드",
+   "check": {
+    "type": "contains",
+    "value": "id=\"escABCard\""
+   },
+   "no": 129
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "A 착륙",
+   "check": {
+    "type": "contains",
+    "value": "id=\"abAt\""
+   },
+   "no": 130
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "A 항공권",
+   "check": {
+    "type": "contains",
+    "value": "id=\"abAf\""
+   },
+   "no": 131
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "B 착륙",
+   "check": {
+    "type": "contains",
+    "value": "id=\"abBt\""
+   },
+   "no": 132
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "B 항공권",
+   "check": {
+    "type": "contains",
+    "value": "id=\"abBf\""
+   },
+   "no": 133
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "진짜 총액 계산",
+   "check": {
+    "type": "contains",
+    "value": "total: air + moveKrw"
+   },
+   "no": 134
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "막차 놓치면 택시",
+   "check": {
+    "type": "contains",
+    "value": "const moveCur = missed ? c.taxi : c.fare;"
+   },
+   "no": 135
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "승자 표시",
+   "check": {
+    "type": "contains",
+    "value": "더 쌉니다."
+   },
+   "no": 136
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "택시로 뒤집힘 설명",
+   "check": {
+    "type": "contains",
+    "value": "막차를 놓쳐 택시("
+   },
+   "no": 137
+  },
+  {
+   "cat": "4. 공항 탈출·후보 2편",
+   "title": "항공+이동 기준",
+   "check": {
+    "type": "contains",
+    "value": "시간가치는 넣지 않은 <b>항공+이동</b> 기준입니다."
+   },
+   "no": 138
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "브리핑 영역",
+   "check": {
+    "type": "contains",
+    "value": "id=\"pBrief\""
+   },
+   "no": 139
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "링크 payload v4",
+   "check": {
+    "type": "contains",
+    "value": "v: 4, d:"
+   },
+   "no": 140
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "브리핑 데이터",
+   "check": {
+    "type": "contains",
+    "value": "function v30Brief()"
+   },
+   "no": 141
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "다음 일정 요약",
+   "check": {
+    "type": "contains",
+    "value": "지금 다음 일정"
+   },
+   "no": 142
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "남은 시간",
+   "check": {
+    "type": "contains",
+    "value": "남음</div>"
+   },
+   "no": 143
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "도착 카드",
+   "check": {
+    "type": "contains",
+    "value": "도착 · ' + v30Esc(br.ar[1])"
+   },
+   "no": 144
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "취소 마감",
+   "check": {
+    "type": "contains",
+    "value": "취소 마감 "
+   },
+   "no": 145
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "지킨 돈 배지",
+   "check": {
+    "type": "contains",
+    "value": "무료 취소로 지킨 돈"
+   },
+   "no": 146
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "v3 링크도 읽음",
+   "check": {
+    "type": "contains",
+    "value": "o.v !== 3 && o.v !== 4"
+   },
+   "no": 147
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "브리핑 30초 갱신",
+   "check": {
+    "type": "contains",
+    "value": "setInterval(() => { if (pOnly) v30RenderPBrief(pOnly); }, 30000)"
+   },
+   "no": 148
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "P 링크 안내",
+   "check": {
+    "type": "contains",
+    "value": "이 화면은 링크를 만든 시점의 예약으로 계산합니다"
+   },
+   "no": 149
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "다음 일정 없음",
+   "check": {
+    "type": "contains",
+    "value": "남은 일정이 없습니다"
+   },
+   "no": 150
+  },
+  {
+   "cat": "5. 동행자 지금 브리핑",
+   "title": "마감 지남 표시",
+   "check": {
+    "type": "contains",
+    "value": "마감이 지났습니다"
+   },
+   "no": 151
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "복제 버튼",
+   "check": {
+    "type": "contains",
+    "value": "data-tripdup=\""
+   },
+   "no": 152
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "복제 입력 상자",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dupBox\""
+   },
+   "no": 153
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "새 출발일",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dupStart\""
+   },
+   "no": 154
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "새 이름",
+   "check": {
+    "type": "contains",
+    "value": "id=\"dupName\""
+   },
+   "no": 155
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "복제 실행",
+   "check": {
+    "type": "contains",
+    "value": "function v30DupGo()"
+   },
+   "no": 156
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "날짜 이동",
+   "check": {
+    "type": "contains",
+    "value": "const delta = t.start ? dayDiff(s.iso, t.start) : 0;"
+   },
+   "no": 157
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "예약번호 비움",
+   "check": {
+    "type": "contains",
+    "value": "code: '', att: []"
+   },
+   "no": 158
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "취소 마감 비움",
+   "check": {
+    "type": "contains",
+    "value": "cd: '', ct: ''"
+   },
+   "no": 159
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "지킨 돈 제외",
+   "check": {
+    "type": "contains",
+    "value": "saved: []"
+   },
+   "no": 160
+  },
+  {
+   "cat": "6. 다음 여행 템플릿 복제",
+   "title": "최대 20개 유지",
+   "check": {
+    "type": "contains",
+    "value": "저장한 여행이 ' + TRIP_MAX + '개입니다. 하나 지운 뒤 복제하세요"
+   },
+   "no": 161
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "noclamp 지원",
+   "check": {
+    "type": "contains",
+    "value": "el.hasAttribute('data-noclamp')"
+   },
+   "no": 162
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "data-noclamp 6개 이상",
+   "check": {
+    "type": "count",
+    "value": "data-noclamp",
+    "min": 6
+   },
+   "no": 163
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "약 반입 면책",
+   "check": {
+    "type": "contains",
+    "value": "data-noclamp>판정은 각국 정부·대사관 공개 안내를 정리한"
+   },
+   "no": 164
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "아세트아미노펜 경고",
+   "check": {
+    "type": "contains",
+    "value": "data-noclamp>아세트아미노펜은 종합감기약에도"
+   },
+   "no": 165
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "진단·처방 아님",
+   "check": {
+    "type": "contains",
+    "value": "data-noclamp>일반 정보이며 진단·처방이 아닙니다"
+   },
+   "no": 166
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "타임라인 경고",
+   "check": {
+    "type": "contains",
+    "value": "data-noclamp>일반 정보이며 진단·처방이 아닙니다. 인슐린·항응고제"
+   },
+   "no": 167
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "보안검색 근거 문구",
+   "check": {
+    "type": "contains",
+    "value": "data-noclamp>국내 공항 기준(항공보안365"
+   },
+   "no": 168
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "하단 내비 5칸 유지",
+   "check": {
+    "type": "contains",
+    "value": "data-tab=\"talk\""
+   },
+   "no": 169
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "약 반입 15개국 유지",
+   "check": {
+    "type": "contains",
+    "value": "15개국"
+   },
+   "no": 170
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "바로 번역 유지",
+   "check": {
+    "type": "contains",
+    "value": "api.mymemory.translated.net"
+   },
+   "no": 171
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "동행 정산 유지",
+   "check": {
+    "type": "contains",
+    "value": "function v20Settle()"
+   },
+   "no": 172
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "예산 대시보드 유지",
+   "check": {
+    "type": "contains",
+    "value": "function v10BudgetStats()"
+   },
+   "no": 173
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "여행별 저장 유지",
+   "check": {
+    "type": "contains",
+    "value": "function tripSave(quiet)"
+   },
+   "no": 174
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "지킨 돈 유지",
+   "check": {
+    "type": "contains",
+    "value": "function v20SavedAll()"
+   },
+   "no": 175
+  },
+  {
+   "cat": "7. 안전 문구 접기 제외·회귀",
+   "title": "alert 미사용",
+   "check": {
+    "type": "absent",
+    "value": "alert("
+   },
+   "no": 176
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "프레임 가드",
+   "check": {
+    "type": "contains",
+    "value": "function v30FrameGuard()"
+   },
+   "no": 177
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "최상위 비교",
+   "check": {
+    "type": "contains",
+    "value": "window.top !== window.self"
+   },
+   "no": 178
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "차단 오버레이",
+   "check": {
+    "type": "contains",
+    "value": "frame-guard"
+   },
+   "no": 179
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "공항 시간대 표",
+   "check": {
+    "type": "contains",
+    "value": "const AIR_ALL = Object.assign({}, AIR_ZONE"
+   },
+   "no": 180
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "공항 이름→코드",
+   "check": {
+    "type": "contains",
+    "value": "const AIR_NAME = ["
+   },
+   "no": 181
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "예약별 시간대 정교화",
+   "check": {
+    "type": "contains",
+    "value": "function v30ZoneName(v, end)"
+   },
+   "no": 182
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "vZone이 공항 기준 사용",
+   "check": {
+    "type": "contains",
+    "value": "function vZone(v, end) { return v30ZoneName ? v30ZoneName(v, end) :"
+   },
+   "no": 183
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "도하→파리 3구간",
+   "check": {
+    "type": "contains",
+    "value": "DOH: 'Asia/Qatar'"
+   },
+   "no": 184
+  },
+  {
+   "cat": "8. iframe 방어·시간대 정교화",
+   "title": "로마 공항",
+   "check": {
+    "type": "contains",
+    "value": "FCO: 'Europe/Rome'"
+   },
+   "no": 185
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "v3.0 e2e 테스트",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v30-features.js",
+    "value": "v3.0 features: "
+   },
+   "no": 186
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "v3.0 테스트 78개 이상",
+   "check": {
+    "type": "file",
+    "path": "scripts/e2e/v30-features.js",
+    "value": "B10 시차보다 짧은 비행 시간"
+   },
+   "no": 187
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "v3.0 리포트",
+   "check": {
+    "type": "file",
+    "path": "docs/V30_리포트.md",
+    "value": "v3.0"
+   },
+   "no": 188
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "v3.0 변경 목록",
+   "check": {
+    "type": "file",
+    "path": "docs/V30_CHANGES.md",
+    "value": "v3.0"
+   },
+   "no": 189
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "README v3.0",
+   "check": {
+    "type": "file",
+    "path": "README.md",
+    "value": "v3.0"
+   },
+   "no": 190
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "테스트 훅 v3.0 노출",
+   "check": {
+    "type": "contains",
+    "value": "tlRows: (i) =>"
+   },
+   "no": 191
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "테스트 훅 보안 판정",
+   "check": {
+    "type": "contains",
+    "value": "sec: () => v30SecItems()"
+   },
+   "no": 192
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "테스트 훅 막차 컷",
+   "check": {
+    "type": "contains",
+    "value": "esc: () => { const e = v30EscCtx();"
+   },
+   "no": 193
+  },
+  {
+   "cat": "9. 테스트·문서",
+   "title": "테스트 훅 브리핑",
+   "check": {
+    "type": "contains",
+    "value": "brief: () => v30Brief()"
+   },
+   "no": 194
+  }
+ ]
+}

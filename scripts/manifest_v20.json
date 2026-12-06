@@ -28,7 +28,7 @@
    "title": "제목에 소구점 '약사가 만든 여행 지갑'",
    "check": {
     "type": "contains",
-    "value": "<title>파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑"
+    "value": "<title>파워J 여행 콘솔 v3.0 — 약사가 만든 여행 지갑"
    }
   },
   {
@@ -190,7 +190,7 @@
    "title": "OG 제목 v2.0 소구점",
    "check": {
     "type": "contains",
-    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑\""
+    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v3.0 — 약사가 만든 여행 지갑\""
    }
   },
   {
@@ -235,7 +235,7 @@
    "title": "첫 실행 안내 라벨 v2.0",
    "check": {
     "type": "contains",
-    "value": "<div class=\"v10-label\">v2.0 · 약사가 만든 여행 지갑</div>"
+    "value": "<div class=\"v10-label\">v3.0 · 약사가 만든 여행 지갑</div>"
    }
   },
   {
@@ -262,7 +262,7 @@
    "title": "푸터 v2.0",
    "check": {
     "type": "contains",
-    "value": "<b>파워J 여행 콘솔 v2.0</b>"
+    "value": "<b>파워J 여행 콘솔 v3.0</b>"
    }
   },
   {
@@ -280,7 +280,7 @@
    "title": "테스트 훅 버전 2.0",
    "check": {
     "type": "contains",
-    "value": "version: '2.0',"
+    "value": "version: '3.0',"
    }
   },
   {
@@ -289,7 +289,7 @@
    "title": "탭 제목(SEO): 홈",
    "check": {
     "type": "contains",
-    "value": "home: '파워J 여행 콘솔 v2.0 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',"
+    "value": "home: '파워J 여행 콘솔 v3.0 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',"
    }
   },
   {
@@ -298,7 +298,7 @@
    "title": "탭 제목(SEO): 약사 안전",
    "check": {
     "type": "contains",
-    "value": "safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v2.0',"
+    "value": "safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v3.0',"
    }
   },
   {
@@ -5928,7 +5928,7 @@
    "title": "백업 파일 v2.0",
    "check": {
     "type": "contains",
-    "value": "downloadBlob('파워J-여행콘솔-v2.0-백업-'"
+    "value": "downloadBlob('파워J-여행콘솔-v3.0-백업-'"
    }
   },
   {
