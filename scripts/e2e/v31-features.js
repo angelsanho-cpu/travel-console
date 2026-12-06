@@ -19,6 +19,8 @@ async function newPage(b, opts) {
   await p.goto(PAGE_URL);
   await p.waitForTimeout(300);
   if (opts.init) { await p.evaluate(opts.init, opts.arg || null); await p.reload(); await p.waitForTimeout(450); }
+  /* v3.3: 홈 알림 설정은 한 줄 요약으로 접혀 있다 — 검사 전에 연다 */
+  await p.evaluate(() => { const d = document.getElementById('calOpts'); if (d) d.open = true; });
   return { p, st, ctx };
 }
 

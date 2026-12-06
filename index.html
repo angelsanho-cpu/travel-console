@@ -10,13 +10,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>파워J 여행 콘솔 v3.2 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산</title>
+<title>파워J 여행 콘솔 v3.3 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산</title>
 <meta name="description" content="현직 약사가 만든 여행 지갑. 항공·숙소 확인 메일을 붙여넣으면 예약번호·QR·무료 취소 마감이 한 화면에 모이고, 챙겨 갈 약은 일본·태국·싱가포르 등 15개국 반입 규정으로 판정합니다. 여행 중엔 오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지">
 <meta name="keywords" content="여행 약 반입, 일본 감기약 반입, 슈도에페드린 일본, 해외여행 상비약, 영문 처방전 소견서, 여행 바우처 정리, 예약 확인서 모아보기, 무료 취소 마감, 여행 번역기, 파파고 구글 번역, 여행 정산 앱, 더치페이 정산, 여행 예산 계산, 여행 환율 계산기, 약사 여행 팁">
 <link rel="canonical" href="https://angelsanho-cpu.github.io/travel-console/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="파워J 여행 콘솔 v3.2 — 약사가 만든 여행 지갑">
+<meta property="og:title" content="파워J 여행 콘솔 v3.3 — 약사가 만든 여행 지갑">
 <meta property="og:description" content="예약은 한 화면에, 약 걱정은 약사에게. 메일 붙여넣기 한 번으로 바우처·취소 마감 정리, 15개국 약 반입 판정, 시차 복용 타임라인, 100ml·배터리 판정, 막차 컷 계산.">
 <meta property="og:url" content="https://angelsanho-cpu.github.io/travel-console/">
 <meta property="og:image" content="https://angelsanho-cpu.github.io/travel-console/og-image.png">
@@ -2388,6 +2388,48 @@
 .v32-kit .btn { min-height: 44px; flex: none; }
 .v32-kit-sugg { flex-wrap: wrap; }
 .v32-kit-sugg .chip { margin: 4px 6px 0 0; min-height: 44px; }
+/* v3.3: 홈 알림 설정 접힘 · 남은 가족·동행 답 공유 화면 */
+.v33-opts { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.v33-opts > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; font-size: 15px; }
+.v33-opts > summary::-webkit-details-marker { display: none; }
+.v33-opts > summary::after { content: '▾'; color: var(--muted); font-size: 14px; }
+.v33-opts[open] > summary::after { content: '▴'; }
+.v33-opts > summary b { flex: none; }
+.v33-opts > summary span { min-width: 0; color: var(--muted); font-size: 14px; line-height: 1.4; text-align: right; }
+.v33-opts .v31-opts { padding: 0 8px 8px; }
+.v33-reply { margin: 10px 0 0; padding: 9px 11px; border-radius: 12px; background: var(--info-soft); color: var(--info); font-size: 14px; line-height: 1.45; }
+.v33-reply .btn { margin-top: 6px; }
+body.share-only .app-head, body.share-only #bnav, body.share-only #subnav, body.share-only .tabbar-wrap, body.share-only #main, body.share-only .app-foot, body.share-only .inapp-bar { display: none !important; }
+body.share-only #shareView { display: block !important; }
+body.share-only { padding-bottom: 24px; }
+#shareView { max-width: 560px; margin: 0 auto; padding: 16px 14px 28px; }
+.v33-page > * + * { margin-top: 12px; }
+.v33-h { padding: 6px 2px 2px; }
+.v33-k { display: inline-block; font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: .02em; }
+.v33-h h1 { margin: 6px 0 4px; font-size: 26px; line-height: 1.25; letter-spacing: -.02em; }
+.v33-h p { margin: 0; font-size: 15px; color: var(--muted); }
+.v33-card h2 { font-size: 17px; margin: 0 0 8px; }
+.v33-addr { margin: 4px 0 8px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.v33-ln { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
+.v33-ln b { font-variant-numeric: tabular-nums; }
+.v33-day { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.v33-day:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.v33-day > b { display: block; font-size: 14px; color: var(--accent); }
+.v33-day ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.v33-day li { display: flex; gap: 10px; padding: 4px 0; font-size: 15px; line-height: 1.45; }
+.v33-day li span:first-child { flex: none; width: 44px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v33-sos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.v33-sos a { display: flex; flex-direction: column; gap: 1px; min-height: 52px; justify-content: center; padding: 8px 12px; border-radius: 14px; background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent); color: var(--text); text-decoration: none; }
+.v33-sos a span { font-size: 14px; font-weight: 600; color: var(--bad); }
+.v33-sos a b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.v33-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.v33-acts .btn { min-height: 48px; flex: 1 1 140px; }
+.v33-q { margin: 0 0 6px; font-size: 20px; line-height: 1.35; font-weight: 800; letter-spacing: -.01em; }
+.v33-meta { margin: 0; font-size: 15px; color: var(--muted); }
+.v33-ans { display: grid; gap: 10px; margin-top: 14px; }
+.v33-ans .btn { min-height: 60px; font-size: 17px; }
+.v33-out { margin: 12px 0 0; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.v33-foot { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 /* v3.1: 위 고정 메뉴·아래 탭에 가려지지 않게 스크롤 여백(포커스 이동·바로가기) */
 html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 .v31-offer { margin: 0 0 12px; padding: 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
@@ -2530,7 +2572,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.2</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.3</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -2602,12 +2644,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <div id="todayBody"></div>
         <div class="tool-row mt-10 today-acts">
           <button class="btn btn-soft btn-sm" type="button" id="todayCopy">오늘 요약 복사 (동행자에게)</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="famShareBtn">🏠 남은 가족</button>
           <button class="btn btn-ghost btn-sm" type="button" data-go="safe" data-anchor="sosCard">🆘 긴급</button>
         </div>
       </section>
       <section class="card v31-card" id="calCard" aria-labelledby="calTitle">
         <div class="card-row"><h2 id="calTitle">📅 캘린더 한 번에</h2><span class="badge t-accent" id="calBadge">알림 0개</span></div>
         <p class="v31-lead">앱을 열지 않아도 <b>폰 캘린더가 대신 알려 줍니다.</b> 예약을 바꾸면 다시 받으세요. 같은 일정은 덮어씁니다.</p>
+        <details class="v33-opts" id="calOpts">
+          <summary><b>알림 설정</b><span id="calOptsSum">마감 하루 전·3시간 전</span></summary>
         <div class="v31-opts" role="group" aria-label="캘린더에 넣을 것">
           <label class="v31-opt"><input type="checkbox" id="calBook" checked><span><b>예약 일정</b><small>항공·숙소·투어 시작과 끝</small></span></label>
           <label class="v31-opt"><input type="checkbox" id="calCancel" checked><span><b>무료 취소 마감</b><small>하루 전 · 3시간 전 알림 · 알림을 누르면 유지/취소 결정 화면</small></span></label>
@@ -2616,6 +2661,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           <label class="v31-opt"><input type="checkbox" id="calMed"><span><b>복용 알람</b><small>매번 알림이 와서 기본은 꺼 둠 · 시간이 중요한 약이면 켜세요</small></span></label>
           <label class="v31-opt"><input type="checkbox" id="calCare" checked><span><b>약사 챙김 알림</b><small>약 여분 확보(출발 7일 전) · 귀국 후 원래 시각 · 여행 다음 날 남은 약 정리 · 집 상비약 유통기한</small></span></label>
         </div>
+        </details>
         <div class="v31-preview" id="calPreview" aria-live="polite"></div>
         <button class="btn btn-primary v31-go" type="button" id="calGo">폰 캘린더에 넣기</button>
       </section>
@@ -2640,9 +2686,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <p class="v31-lead">여행에서 남은 약을 집 상비약으로 옮기고 <b>사용기한</b>을 적어 두면, 캘린더가 기한 달에 알려 줍니다.</p>
         <div class="v32-kit-add">
           <input type="text" id="hkitName" maxlength="40" placeholder="약 이름 (예: 타이레놀)" aria-label="상비약 이름">
-          <input type="month" id="hkitExp" placeholder="2027-05" aria-label="사용기한(연·월)">
+          <input type="month" id="hkitExp" placeholder="2027-05" aria-label="사용기한(연·월)" aria-describedby="hkitExpNote">
           <button class="btn btn-soft btn-sm" type="button" id="hkitAdd">추가</button>
         </div>
+        <p class="hint" id="hkitExpNote" hidden>이 브라우저는 연·월 달력 입력을 지원하지 않아 직접 입력합니다. <b>2027-05</b>처럼 연도 4자리와 월 2자리를 넣어 주세요(202705 · 2027.5도 됩니다).</p>
         <ul class="v32-kit" id="hkitList"></ul>
         <p class="hint" data-noclamp>사용기한은 포장에 적힌 날짜 기준입니다. 개봉한 시럽·안약·연고는 더 빨리 버려야 할 수 있으니 제품 설명서를 따르세요. 기한이 지난 약은 일반 쓰레기로 버리지 말고 약국·보건소 등 지자체가 정한 폐의약품 수거처에 냅니다.</p>
       </section>
@@ -4475,10 +4522,13 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     </section>
   </main>
 
+  <!-- v3.3: 링크로 받은 화면(남은 가족 요약 · 동행 답하기 · 동행 답 도착) -->
+  <div id="shareView" role="main" aria-label="공유 화면" hidden></div>
+
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b>파워J 여행 콘솔 v3.2</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
-      <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.2 새 기능</button></div>
+      <div class="foot-row"><b>파워J 여행 콘솔 v3.3</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.3 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
       <details class="src-box" id="srcBox">
@@ -5268,14 +5318,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     try { history.replaceState(null, '', '#' + name); } catch (e) { /* noop */ }
     if (doScroll) window.scrollTo(0, 0);
     const titles = {
-      home: '파워J 여행 콘솔 v3.2 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',
-      safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v3.2',
-      wallet: '여행 예약 바우처 지갑 · 파워J 여행 콘솔 v3.2', fx: '여행 환율·지출·동행 정산 · 파워J 여행 콘솔 v3.2',
-      talk: '여행 바로 번역·회화 문장 · 파워J 여행 콘솔 v3.2', tools: '여행 도구 모음 · 파워J 여행 콘솔 v3.2',
-      flight: '항공 진짜 총액 계산기 · 파워J 여행 콘솔 v3.2', layover: '경유·짐 계산기 · 파워J 여행 콘솔 v3.2',
-      sun: '햇빛·시차 계산기 · 파워J 여행 콘솔 v3.2', stay: '숙소 숨은 이동비 계산기 · 파워J 여행 콘솔 v3.2',
-      day: '당일 카드 · 파워J 여행 콘솔 v3.2', disrupt: '돌발 재편·무료 취소 계산기 · 파워J 여행 콘솔 v3.2',
-      arrival: '도착 첫 1시간 생존 카드 · 파워J 여행 콘솔 v3.2', taxfree: '택스프리 환급 계산기 · 파워J 여행 콘솔 v3.2'
+      home: '파워J 여행 콘솔 v3.3 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',
+      safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v3.3',
+      wallet: '여행 예약 바우처 지갑 · 파워J 여행 콘솔 v3.3', fx: '여행 환율·지출·동행 정산 · 파워J 여행 콘솔 v3.3',
+      talk: '여행 바로 번역·회화 문장 · 파워J 여행 콘솔 v3.3', tools: '여행 도구 모음 · 파워J 여행 콘솔 v3.3',
+      flight: '항공 진짜 총액 계산기 · 파워J 여행 콘솔 v3.3', layover: '경유·짐 계산기 · 파워J 여행 콘솔 v3.3',
+      sun: '햇빛·시차 계산기 · 파워J 여행 콘솔 v3.3', stay: '숙소 숨은 이동비 계산기 · 파워J 여행 콘솔 v3.3',
+      day: '당일 카드 · 파워J 여행 콘솔 v3.3', disrupt: '돌발 재편·무료 취소 계산기 · 파워J 여행 콘솔 v3.3',
+      arrival: '도착 첫 1시간 생존 카드 · 파워J 여행 콘솔 v3.3', taxfree: '택스프리 환급 계산기 · 파워J 여행 콘솔 v3.3'
     };
     document.title = titles[name];
     const faq = $('.faq');
@@ -6624,7 +6674,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         '<p>' + body + '</p></article>';
     }).join('') : '<p class="hint mt-12">검색·필터에 맞는 성분이 없습니다. 전체로 돌아가세요.</p>');
     const ph = document.querySelector('#medCard .print-head p');
-    if (ph) ph.textContent = C.label + ' 기준 · 출력일 ' + todayIso() + ' · 파워J 여행 콘솔 v3.2 · 약사 상담 보조용';
+    if (ph) ph.textContent = C.label + ' 기준 · 출력일 ' + todayIso() + ' · 파워J 여행 콘솔 v3.3 · 약사 상담 보조용';
     updateMed();
   }
   function updateMed() {
@@ -7362,6 +7412,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   function routeHash(initial) {
     const h = location.hash || '';
+    if (typeof v33Route === 'function' && v33Route(h)) return;
     if (typeof v32Route === 'function' && v32Route(h)) return;
     if (h.indexOf('#p=') === 0) {
       const P = readPLink(h);
@@ -8424,7 +8475,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const ls = {};
     store.keys().forEach(k => { if (k === 'preSample') return; const v = store.get(k); if (v != null) ls[k] = v; });
     const f = await files.all();
-    const out = { app: 'pjtc', v: '3.2', at: new Date().toISOString(), mk: 'full', ls: ls, files: f };
+    const out = { app: 'pjtc', v: '3.3', at: new Date().toISOString(), mk: 'full', ls: ls, files: f };
     store.set('bkAt', String(Date.now()));
     downloadBlob('pjtc-backup-' + todayIso().replace(/-/g, '') + '.json', 'application/json', JSON.stringify(out));
     toast('전체 백업을 저장했습니다 (첨부 ' + Object.keys(f).length + '개 · 설정·지출 포함)');
@@ -8457,7 +8508,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const keys = Object.keys(bp.ls).filter(k => /^[a-z0-9._-]{1,60}$/i.test(k) && typeof bp.ls[k] === 'string' && bp.ls[k].length < 2000000);
     const fids = Object.keys(bp.files || {}).filter(k => /^[a-z0-9]{6,24}$/.test(k) && bp.files[k] && /^data:(image\/[a-z+.-]+|application\/pdf)[;,]|^data:application\/octet-stream[;,]/.test(String(bp.files[k].data || '')));
     const sm = backupSummary(bp.ls, bp.files);
-    const ok = await openSheet({ title: '백업에서 복원', body: (bp.v === '3.2' ? 'v3.2 전체 백업' : bp.v === '3.1' ? 'v3.1 전체 백업(호환)' : bp.v === '3.0' ? 'v3.0 전체 백업(호환)' : bp.v === '2.0' ? 'v2.0 전체 백업(호환)' : bp.v === '1.0' ? 'v1.0 전체 백업(호환)' : '이전 버전 백업(' + bp.v + ')') + '입니다.\n' + sm.join(' · ') + '\n저장값 ' + keys.length + '개와 첨부 ' + fids.length + '개를 이 기기에 덮어씁니다. 지금 기록은 백업 내용으로 바뀝니다.', ok: '복원', cancel: '취소', danger: true });
+    const ok = await openSheet({ title: '백업에서 복원', body: (bp.v === '3.3' ? 'v3.3 전체 백업' : bp.v === '3.2' ? 'v3.2 전체 백업(호환)' : bp.v === '3.1' ? 'v3.1 전체 백업(호환)' : bp.v === '3.0' ? 'v3.0 전체 백업(호환)' : bp.v === '2.0' ? 'v2.0 전체 백업(호환)' : bp.v === '1.0' ? 'v1.0 전체 백업(호환)' : '이전 버전 백업(' + bp.v + ')') + '입니다.\n' + sm.join(' · ') + '\n저장값 ' + keys.length + '개와 첨부 ' + fids.length + '개를 이 기기에 덮어씁니다. 지금 기록은 백업 내용으로 바뀝니다.', ok: '복원', cancel: '취소', danger: true });
     if (!ok) return;
     keys.forEach(k => store.set(k, bp.ls[k]));
     for (const id of fids) await files.put(id, { data: String(bp.files[id].data), kind: bp.files[id].kind === 'pdf' ? 'pdf' : 'img', name: str(bp.files[id].name, 60) });
@@ -9864,7 +9915,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (w) {
       const show = !v10.welcomeSeen && !trip.start && !wallet.length;
       w.hidden = !show;
-      if (show) w.innerHTML = '<div class="v10-welcome"><div class="v10-label">v3.2 · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div>';
+      if (show) w.innerHTML = '<div class="v10-welcome"><div class="v10-label">v3.3 · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div>';
     }
     /* 샘플 모드 배너 */
     const sb = $('#v10SampleBar');
@@ -9883,7 +9934,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     v10RenderArrival();
   }
   function v10WhatsNew() {
-    openSheet({ title: 'v3.2 · 알림이 앱으로 데려옵니다 · 새 기능', body: [
+    openSheet({ title: 'v3.3 · 링크 하나로 가족·동행까지 · 새 기능', body: [
+      '· 🏠 남은 가족: 숙소·귀국편·일정·비상 연락처를 링크 하나로. 예약번호·금액은 담지 않습니다',
+      '· 👥 동행 답 왕복: “동행에게 물어보기” 링크에서 상대가 [유지]/[취소]를 누르면 답이 결정 카드로 돌아옵니다',
+      '· 🧹 홈 정리: 캘린더 알림 설정을 한 줄 요약으로 접어 첫 화면을 가볍게',
+      '· 📅 iOS Safari 연·월 입력: 달력 입력이 없는 브라우저는 2027-05처럼 직접 입력해도 자동으로 맞춰 줍니다',
+      '— v3.2 —',
       '· ⏰ 결정 카드: 마감 알림을 누르면 앱 맨 위에 “유지/취소” 하나만. 결정하면 도장 + 지킨 돈',
       '· 🔕 알림 줄이기: 기본은 마감 하루 전·3시간 전 + 항공 3시간 전. 3일 전·복용 알람은 선택',
       '· 💊 약 여분 계산: 여행 일수 + 3일분, 모자라면 출발 7일 전 알림',
@@ -11261,6 +11317,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (typeof v30Init === 'function') v30Init();
     if (typeof v31Init === 'function') v31Init();
     if (typeof v32Init === 'function') v32Init();
+    if (typeof v33Init === 'function') v33Init();
   }
 
   /* =====================================================================
@@ -11899,7 +11956,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v31BuildIcs() {
     const P = v31Plan();
     const stamp = v31Stamp(), seq = Math.floor(Date.now() / 60000) % 1e9;
-    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PowerJ Travel Console//v3.2//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc((trip.name || tripCountry().n + ' 여행') + ' · 파워J')];
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PowerJ Travel Console//v3.3//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc((trip.name || tripCountry().n + ' 여행') + ' · 파워J')];
     let n = 0;
     const ev = (uid, sum, a, b, desc, alarms, loc, url) => {
       L.push('BEGIN:VEVENT', 'UID:' + uid + '@pjtc', 'SEQUENCE:' + seq, 'DTSTAMP:' + stamp, 'SUMMARY:' + icsEsc(sum), 'DTSTART:' + v31Utc(a), 'DTEND:' + v31Utc(b));
@@ -11961,6 +12018,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       (v31.med && P.med.note ? '<p class="hint' + (P.med.bad ? ' t-bad' : '') + '" data-noclamp>복용 알람: ' + escapeHtml(P.med.note) + '</p>' : '') +
       (v31.calAt ? '<p class="hint" data-noclamp>마지막으로 넣은 때: ' + mdw(ymd(v31.calAt)) + ' ' + pad2(new Date(v31.calAt).getHours()) + ':' + pad2(new Date(v31.calAt).getMinutes()) + ' · 예약을 바꿨으면 다시 넣으세요</p>' : '');
     const go = $('#calGo'); if (go) go.disabled = R.n === 0;
+    if (typeof v33CalSum === 'function') v33CalSum();
   }
   function v31Download() {
     const r = v31BuildIcs();
@@ -12147,13 +12205,19 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     box.innerHTML = '<div class="card-row"><h2 id="decTitle">⏰ 지금 결정할 것 1개</h2><span class="badge t-warn">' + escapeHtml(leftText(left)) + '</span></div>' +
       '<p class="v32-q"><b>' + escapeHtml(v.title) + '</b> 무료 취소 마감 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '</p>' +
       '<p class="hint" data-noclamp>' + (S.amt ? '마감이 지나면 ' + won(S.amt) + '을(를) 잃을 수 있습니다(' + escapeHtml(SAVED_BASIS[S.basis]) + ').' : '위약금을 넣으면 잃을 수 있는 금액을 보여 줍니다.') + ' 실제 취소는 예약한 곳에서 하세요.</p>' +
+      (function () {
+        const rp = v33.reply[v.id], ak = v33.asked[v.id];
+        if (rp) return '<p class="v33-reply">👥 동행 답: <b>' + (rp.a === 'keep' ? '그대로 유지' : '취소·재고') + '</b>' + (rp.at ? ' · ' + mdw(ymd(rp.at)) + ' ' + v33HM(rp.at) : '') + '</p>';
+        if (ak) return '<p class="v33-reply">👥 동행에게 물어봤어요 · 답을 기다리는 중 <button type="button" class="btn btn-ghost btn-sm" data-dec="ask">다시 보내기</button></p>';
+        return '';
+      })() +
       '<div class="v32-dec-acts"><button type="button" class="btn btn-primary" data-dec="keep">유지할게요</button><button type="button" class="btn btn-soft" data-dec="cancel">취소했어요</button><button type="button" class="btn btn-ghost" data-dec="ask">동행에게 물어보기</button></div>' +
       (v32Stamps() ? '<p class="v32-tally">결정 도장 ' + v32Stamps() + '개' + (v20SavedAll().tot > 0 ? ' · 지킨 돈 ' + won(v20SavedAll().tot) : '') + '</p>' : '');
     box.dataset.vid = v.id;
   }
-  async function v32Send(text) {
-    let url = '';
-    if ($('#pokeLink') && $('#pokeLink').checked && typeof makePLink === 'function') { const prev = v10.pMask; v10.pMask = true; try { url = makePLink(); } catch (e) { url = ''; } v10.pMask = prev; }
+  async function v32Send(text, urlOverride) {
+    let url = urlOverride != null ? String(urlOverride) : '';
+    if (urlOverride == null && $('#pokeLink') && $('#pokeLink').checked && typeof makePLink === 'function') { const prev = v10.pMask; v10.pMask = true; try { url = makePLink(); } catch (e) { url = ''; } v10.pMask = prev; }
     if (navigator.share) { try { await navigator.share(url ? { text: text, url: url } : { text: text }); toast('보냈습니다'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     copyText(text + (url ? '\n' + url : ''));
     toast('복사했습니다. 카톡 대화방에 붙여넣으세요');
@@ -12162,7 +12226,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const box = $('#decCard');
     if (act === 'close') { v32.done = null; v32.focus = ''; v32RenderDec(); return; }
     const v = wallet.find(x => x.id === (box && box.dataset.vid)); if (!v) return;
-    if (act === 'ask') { v32Send('[' + (trip.name || '여행') + '] ‘' + v.title + '’ 무료 취소 마감이 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '야. 이대로 유지할까, 취소할까? 답 줘!'); return; }
+    if (act === 'ask') {
+      v33.asked[v.id] = Date.now(); saveV33(); v32RenderDec();
+      /* v3.3: 받은 사람이 링크에서 [유지]/[취소]를 누르면 답 문장과 #r= 링크가 나온다 */
+      v32Send('[' + (trip.name || '여행') + '] ‘' + v.title + '’ 무료 취소 마감이 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '야. 이대로 유지할까, 취소할까? 아래 링크에서 버튼만 누르면 돼.\n' + v33AskLink(v), '');
+      return;
+    }
     if (act === 'keep') {
       v32.dec[v.id] = { d: 'keep', at: Date.now(), t: str(v.title, 60) }; saveV32();
       v32.done = { d: 'keep', t: v.title }; v32.focus = '';
@@ -12213,9 +12282,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       (sugg.length && tripPhase().kind !== 'before' ? '<li class="v32-kit-sugg"><span><small>이번 여행에서 챙긴 약</small></span><span>' + sugg.map(n => '<button type="button" class="chip" data-kitname="' + escapeHtml(n) + '">+ ' + escapeHtml(n) + '</button>').join('') + '</span></li>' : '');
   }
   function v32AddKit() {
-    const n = String($('#hkitName').value || '').trim().slice(0, 40), e = String($('#hkitExp').value || '');
+    const n = String($('#hkitName').value || '').trim().slice(0, 40);
+    let e = String($('#hkitExp').value || '').trim();
     if (!n) { toast('약 이름을 넣어 주세요', 'bad'); $('#hkitName').focus(); return; }
-    if (e && !/^\d{4}-\d{2}$/.test(e)) { toast('사용기한은 연·월로 넣어 주세요', 'bad'); return; }
+    if (e) { const nm = v33NormMonth(e); if (!nm) { toast('사용기한은 2027-05처럼 연·월로 넣어 주세요', 'bad'); return; } e = nm; }
     if (v32.kit.length >= 60) { toast('최대 60개까지 적을 수 있습니다', 'bad'); return; }
     v32.kit.push({ id: uid(), name: n, exp: e }); saveV32();
     $('#hkitName').value = ''; $('#hkitExp').value = '';
@@ -12258,6 +12328,251 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     return true;
   }
 
+  /* =====================================================================
+     v3.3 — 남은 가족 요약 공유 · 동행 답 왕복 · 홈 알림 설정 접기 · iOS 월 입력 폴백
+     서버 없음: 남은 가족 요약은 #f=, 질문은 #a=, 답은 #r= 링크 안에만 담긴다
+     ===================================================================== */
+  const v33 = (function () {
+    const o = store.getJSON('v33', {}) || {};
+    const reply = {}, asked = {};
+    if (o.reply && typeof o.reply === 'object') Object.keys(o.reply).slice(0, 100).forEach(k => {
+      const r = o.reply[k];
+      if (/^[A-Za-z0-9_-]{4,40}$/.test(k) && r && (r.a === 'keep' || r.a === 'cancel')) reply[k] = { a: r.a, at: num(r.at, 0) };
+    });
+    if (o.asked && typeof o.asked === 'object') Object.keys(o.asked).slice(0, 100).forEach(k => {
+      if (/^[A-Za-z0-9_-]{4,40}$/.test(k)) asked[k] = num(o.asked[k], 0);
+    });
+    return { reply: reply, asked: asked, share: null };
+  })();
+  function saveV33() { store.setJSON('v33', { reply: v33.reply, asked: v33.asked }); }
+  function v33HM(ms) { const d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+  /* ---------- 남은 가족: 숙소·귀국편·일정·비상 연락처만. 예약번호·금액은 담지 않는다 ---------- */
+  function v33Family() {
+    const C = tripCountry();
+    const stays = vSorted(wallet).filter(v => v.type === 'stay');
+    const st = stays[0] || null;
+    const flights = vSorted(wallet).filter(v => v.type === 'flight');
+    const back = flights.filter(v => vZoneKey(v, true) === 'KR').pop() || null;
+    const it = vSorted(wallet).filter(v => v.sd).slice(0, 24).map(v => [v.sd, v.st || '', v.title, v.place || '']);
+    const sos = (C.sos || []).slice(0, 4).map(s => [s[0], s[1]]).concat([['영사콜센터 24시간', '+82-2-3210-0404']]);
+    return {
+      v: 1, tn: str(trip.name || (C.n + ' 여행'), 40), s: trip.start || '', e: trip.end || '', cn: C.n,
+      st: st ? [st.title, st.place || '', st.sd || '', st.st || '', st.ed || '', st.et || ''] : null,
+      rt: back ? [back.title, back.ed || back.sd || '', back.et || back.st || ''] : null,
+      it: it, sos: sos
+    };
+  }
+  function v33FamLink() { return location.href.split('#')[0] + '#f=' + b64enc(JSON.stringify(v33Family())); }
+  function v33ReadFam(h) {
+    const m = /^#f=([A-Za-z0-9_-]{4,16000})$/.exec(h || ''); if (!m) return null;
+    try {
+      const o = JSON.parse(b64dec(m[1]));
+      if (!o || o.v !== 1 || !Array.isArray(o.it)) return null;
+      const dt = x => parseDateStr(x) ? parseDateStr(x).iso : '';
+      const t5 = x => { const v = String(x || ''); return /^\d{1,2}:\d{2}$/.test(v) ? hhmm(toMin(v, 0)) : ''; };
+      return {
+        tn: str(o.tn, 40), s: dt(o.s), e: dt(o.e), cn: str(o.cn, 20),
+        st: Array.isArray(o.st) ? [str(o.st[0], 60), str(o.st[1], 120), dt(o.st[2]), t5(o.st[3]), dt(o.st[4]), t5(o.st[5])] : null,
+        rt: Array.isArray(o.rt) ? [str(o.rt[0], 60), dt(o.rt[1]), t5(o.rt[2])] : null,
+        it: o.it.slice(0, 24).map(a => Array.isArray(a) ? [dt(a[0]), t5(a[1]), str(a[2], 60), str(a[3], 120)] : null).filter(x => x && x[0] && x[2]),
+        sos: Array.isArray(o.sos) ? o.sos.slice(0, 6).map(a => Array.isArray(a) ? [str(a[0], 24), str(a[1], 24)] : null).filter(Boolean) : []
+      };
+    } catch (e) { return null; }
+  }
+
+  /* ---------- 공유 화면 공통 ---------- */
+  function v33Shell(html) {
+    const box = $('#shareView'); if (!box) return;
+    box.innerHTML = html; box.hidden = false;
+    document.body.classList.add('share-only');
+    window.scrollTo(0, 0);
+  }
+  function v33ExitShare() {
+    document.body.classList.remove('share-only');
+    const box = $('#shareView'); if (box) { box.hidden = true; box.innerHTML = ''; }
+  }
+  function v33Home() {
+    v33ExitShare(); v33.share = null;
+    activateTab('home', false);
+    try { history.replaceState(null, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
+    if (typeof scheduleRender === 'function') scheduleRender('home');
+  }
+  function v33RenderFam(F, own) {
+    v33.share = { kind: 'fam', F: F, own: !!own };
+    const md = x => x ? mdw(x) : '—';
+    let h = '<div class="v33-page"><header class="v33-h"><span class="v33-k">🏠 ' + (own ? '남은 가족에게 이렇게 보입니다' : '집에 남은 가족에게') + '</span><h1>' + escapeHtml(F.tn) + '</h1><p>' + ((F.s || F.e) ? md(F.s) + ' – ' + md(F.e) : '날짜 미정') + (F.cn ? ' · ' + escapeHtml(F.cn) : '') + '</p></header>';
+    h += '<section class="card v33-card"><h2>🛏 숙소</h2>' + (F.st
+      ? '<b>' + escapeHtml(F.st[0]) + '</b>' + (F.st[1] ? '<p class="v33-addr">' + escapeHtml(F.st[1]) + '</p>' : '') +
+        '<p class="v33-ln">체크인 <b>' + md(F.st[2]) + (F.st[3] ? ' ' + escapeHtml(F.st[3]) : '') + '</b></p>' +
+        '<p class="v33-ln">체크아웃 <b>' + md(F.st[4]) + (F.st[5] ? ' ' + escapeHtml(F.st[5]) : '') + '</b></p>' +
+        (F.st[1] ? '<p class="v33-ln"><a class="btn btn-ghost btn-sm" href="' + mapSearch(F.st[0] + ' ' + F.st[1]) + '" target="_blank" rel="noopener noreferrer">지도에서 보기</a></p>' : '')
+      : '<p class="v33-ln">숙소 정보가 아직 없습니다.</p>') + '</section>';
+    h += '<section class="card v33-card"><h2>✈️ 귀국편</h2>' + (F.rt
+      ? '<b>' + escapeHtml(F.rt[0]) + '</b><p class="v33-ln">' + md(F.rt[1]) + (F.rt[2] ? ' ' + escapeHtml(F.rt[2]) : '') + '</p>'
+      : '<p class="v33-ln">귀국편이 지갑에 없습니다. 항공권을 넣으면 여기에 나옵니다.</p>') + '</section>';
+    const by = {};
+    F.it.forEach(i => { (by[i[0]] = by[i[0]] || []).push(i); });
+    const days = Object.keys(by).sort();
+    h += '<section class="card v33-card"><h2>🗓 일정 요약</h2>' + (days.length
+      ? days.map(d => '<div class="v33-day"><b>' + md(d) + '</b><ul>' + by[d].map(i => '<li><span>' + escapeHtml(i[1] || '—') + '</span><span>' + escapeHtml(i[2]) + (i[3] ? ' · ' + escapeHtml(i[3]) : '') + '</span></li>').join('') + '</ul></div>').join('')
+      : '<p class="v33-ln">일정이 아직 없습니다.</p>') + '</section>';
+    h += '<section class="card v33-card"><h2>🆘 비상 연락처</h2><div class="v33-sos">' + F.sos.map(s => '<a href="tel:' + escapeHtml(String(s[1]).replace(/[^+0-9]/g, '')) + '"><span>' + escapeHtml(s[0]) + '</span><b>' + escapeHtml(s[1]) + '</b></a>').join('') + '</div><p class="hint">연락이 닿지 않으면 영사콜센터에 여권 이름과 여행지를 알려 주세요.</p></section>';
+    h += '<p class="v33-foot">예약번호와 금액은 담지 않았습니다 · 이 요약은 링크 주소 안에만 있고 서버에 저장되지 않습니다' + (own ? ' · 일정이 바뀌면 링크를 다시 만들어 보내세요' : '') + '</p>';
+    h += '<div class="v33-acts">' + (own
+      ? '<button class="btn btn-primary" type="button" data-v33="famcopy">링크 복사</button><button class="btn btn-soft" type="button" data-v33="famshare">공유</button><button class="btn btn-ghost" type="button" data-v33="close">닫기</button>'
+      : '<button class="btn btn-soft" type="button" data-v33="close">내 콘솔 열기</button>') + '</div></div>';
+    v33Shell(h);
+    document.title = '🏠 ' + F.tn + ' · 남은 가족용 요약 · 파워J 여행 콘솔';
+  }
+  async function v33ShareFam() {
+    const url = v33FamLink();
+    const text = '[' + (trip.name || '여행') + '] 집에 있는 동안 보라고 정리했어. 숙소·귀국편·일정·비상 연락처만 있어(예약번호·금액은 빼고).';
+    if (navigator.share) { try { await navigator.share({ text: text, url: url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    copyText(text + '\n' + url);
+  }
+
+  /* ---------- 동행 답 왕복: 질문(#a=) → 답 고르기 → 답 문장+링크(#r=) → 결정 ---------- */
+  function v33AskData(v) { return { v: 1, id: v.id, tn: str(trip.name || '', 40), q: str(v.title, 60), cd: v.cd || '', ct: v.ct || '' }; }
+  function v33AskLink(v) { return location.href.split('#')[0] + '#a=' + b64enc(JSON.stringify(v33AskData(v))); }
+  function v33ReadAsk(h) {
+    const m = /^#a=([A-Za-z0-9_-]{4,4000})$/.exec(h || ''); if (!m) return null;
+    try {
+      const o = JSON.parse(b64dec(m[1]));
+      if (!o || o.v !== 1 || !/^[A-Za-z0-9_-]{4,40}$/.test(String(o.id || ''))) return null;
+      return { id: o.id, tn: str(o.tn, 40), q: str(o.q, 60), cd: parseDateStr(o.cd) ? parseDateStr(o.cd).iso : '', ct: toMin(o.ct, null) != null ? hhmm(toMin(o.ct, 0)) : '' };
+    } catch (e) { return null; }
+  }
+  function v33ReadReply(h) {
+    const m = /^#r=([A-Za-z0-9_-]{4,4000})$/.exec(h || ''); if (!m) return null;
+    try {
+      const o = JSON.parse(b64dec(m[1]));
+      if (!o || o.v !== 1 || !/^[A-Za-z0-9_-]{4,40}$/.test(String(o.id || '')) || (o.a !== 'keep' && o.a !== 'cancel')) return null;
+      return { id: o.id, tn: str(o.tn, 40), q: str(o.q, 60), cd: parseDateStr(o.cd) ? parseDateStr(o.cd).iso : '', ct: toMin(o.ct, null) != null ? hhmm(toMin(o.ct, 0)) : '', a: o.a, at: Math.max(0, num(o.at, 0)) };
+    } catch (e) { return null; }
+  }
+  function v33RenderAsk(A) {
+    v33.share = { kind: 'ask', A: A };
+    const h = '<div class="v33-page"><header class="v33-h"><span class="v33-k">👋 답만 눌러 주세요</span><h1>이대로 갈까요?</h1><p>' + escapeHtml(A.tn || '여행') + ' · 무료 취소 마감' + (A.cd ? ' ' + mdw(A.cd) : '') + '</p></header>' +
+      '<section class="card v33-card"><p class="v33-q">‘' + escapeHtml(A.q) + '’</p><p class="v33-meta">' + (A.cd ? mdw(A.cd) : '마감 미입력') + (A.ct ? ' ' + escapeHtml(A.ct) : '') + '까지 무료로 취소할 수 있어요.</p>' +
+      '<div class="v33-ans"><button class="btn btn-primary" type="button" data-ans="keep">그대로 유지</button><button class="btn btn-soft" type="button" data-ans="cancel">취소하고 다시 알아보기</button></div></section>' +
+      '<p class="v33-foot">답을 고르면 J에게 보낼 문장과 링크가 나옵니다. 복사해서 카톡에 붙여넣으면 전달됩니다.</p></div>';
+    v33Shell(h);
+    document.title = '동행 답하기 · ' + A.q + ' · 파워J 여행 콘솔';
+  }
+  function v33Answer(a) {
+    const S = v33.share; if (!S || S.kind !== 'ask') return;
+    const A = S.A;
+    const link = location.href.split('#')[0] + '#r=' + b64enc(JSON.stringify({ v: 1, id: A.id, tn: A.tn, q: A.q, cd: A.cd, ct: A.ct, a: a, at: Date.now() }));
+    const text = '[' + (A.tn || '여행') + '] ‘' + A.q + '’ — 내 답: ' + (a === 'keep' ? '그대로 유지' : '취소하고 다시 알아보기') + '. 무료 취소 마감 ' + (A.cd ? mdw(A.cd) : '') + (A.ct ? ' ' + A.ct : '') + '\n전달: ' + link;
+    v33.share = { kind: 'answered', A: A, a: a, text: text };
+    v33Shell('<div class="v33-page"><header class="v33-h"><span class="v33-k">✅ 답을 골랐습니다</span><h1>' + (a === 'keep' ? '그대로 유지' : '취소·재고') + '</h1><p>아래 문장을 J에게 보내면 끝납니다.</p></header>' +
+      '<section class="card v33-card"><div class="v33-out">' + escapeHtml(text) + '</div><div class="v33-acts"><button class="btn btn-primary" type="button" data-v33="anscopy">문장 복사</button><button class="btn btn-soft" type="button" data-v33="ansshare">카톡으로 보내기</button></div><p class="hint">‘카톡으로 보내기’가 안 되면 문장을 길게 눌러 복사해 대화방에 붙여넣으세요.</p></section></div>');
+  }
+  async function v33SendAnswer() {
+    const S = v33.share; if (!S || !S.text) return;
+    if (navigator.share) { try { await navigator.share({ text: S.text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    copyText(S.text);
+  }
+  function v33RenderReply(R) {
+    const v = wallet.find(x => x.id === R.id);
+    const c = v ? vCancel(v) : null;
+    if (v) { v33.reply[R.id] = { a: R.a, at: R.at || Date.now() }; delete v33.asked[R.id]; saveV33(); }
+    v33.share = { kind: 'reply', R: R };
+    const ans = R.a === 'keep' ? '그대로 유지' : '취소하고 다시 알아보기';
+    const open = !!(c && c > Date.now());
+    let h = '<div class="v33-page"><header class="v33-h"><span class="v33-k">👥 동행 답이 도착했습니다</span><h1>' + ans + '</h1><p>‘' + escapeHtml(R.q) + '’</p></header>';
+    h += '<section class="card v33-card"><p class="v33-ln">' + escapeHtml(R.tn || '여행') + ' · 무료 취소 마감 <b>' + (R.cd ? mdw(R.cd) : '미입력') + (R.ct ? ' ' + escapeHtml(R.ct) : '') + '</b></p>' +
+      (v ? (open
+        ? '<p class="v33-ln">최종 결정은 J가 합니다. 확인하고 눌러 주세요.</p><div class="v33-acts"><button class="btn btn-primary" type="button" data-v33="dec">결정 화면 열기</button><button class="btn btn-ghost" type="button" data-v33="close">닫기</button></div>'
+        : '<p class="v33-ln">마감이 지나 결정 화면을 열 수 없습니다. 예약한 곳에서 직접 확인하세요.</p><div class="v33-acts"><button class="btn btn-ghost" type="button" data-v33="close">닫기</button></div>')
+        : '<p class="v33-ln">이 기기 지갑에 그 예약이 없습니다. 예약을 넣은 기기에서 이 링크를 열어 주세요.</p><div class="v33-acts"><button class="btn btn-ghost" type="button" data-v33="close">닫기</button></div>') +
+      '</section></div>';
+    v33Shell(h);
+    document.title = '동행 답 도착 · ' + R.q + ' · 파워J 여행 콘솔';
+  }
+  function v33OpenDec(id) {
+    v33ExitShare(); v33.share = null;
+    v32.focus = id; v32.done = null;
+    activateTab('home', false);
+    try { history.replaceState(null, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
+    v32RenderDec();
+    const c = $('#decCard');
+    if (c && !c.hidden) { c.scrollIntoView({ block: 'start' }); c.setAttribute('tabindex', '-1'); try { c.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
+    else toast('그 예약의 마감이 지났거나 지갑에 없습니다', 'bad');
+  }
+
+  /* ---------- 홈 알림 설정 한 줄 요약 · iOS 월 입력 폴백 ---------- */
+  function v33CalSum() {
+    const el = $('#calOptsSum'); if (!el) return;
+    const parts = [];
+    parts.push(v31.c3 ? '마감 3일 전·하루 전·3시간 전' : '마감 하루 전·3시간 전');
+    parts.push('복용 ' + (v31.med ? '켜짐' : '꺼짐'));
+    parts.push('약사 챙김 ' + (v31.care ? '켜짐' : '꺼짐'));
+    el.textContent = parts.join(' · ');
+  }
+  function v33MonthSupported() { try { const i = document.createElement('input'); i.setAttribute('type', 'month'); return i.type === 'month'; } catch (e) { return false; } }
+  function v33NormMonth(s) {
+    const t = String(s == null ? '' : s).trim().replace(/[.\/년월\s]+/g, '-').replace(/^-+|-+$/g, '');
+    const m = /^(\d{4})-?(\d{1,2})$/.exec(t);
+    if (!m) return '';
+    const mo = Number(m[2]);
+    if (mo < 1 || mo > 12) return '';
+    return m[1] + '-' + pad2(mo);
+  }
+  function v33MonthFallback() {
+    const el = $('#hkitExp'); if (!el) return false;
+    const keep = el.value;
+    el.setAttribute('type', 'text');
+    el.setAttribute('inputmode', 'numeric');
+    el.setAttribute('maxlength', '7');
+    el.setAttribute('placeholder', '2027-05');
+    el.setAttribute('autocomplete', 'off');
+    try { el.value = keep; } catch (e) { /* noop */ }
+    const note = $('#hkitExpNote'); if (note) note.hidden = false;
+    const fix = () => { const v = v33NormMonth(el.value); if (v && v !== el.value) el.value = v; };
+    el.addEventListener('blur', fix); el.addEventListener('change', fix);
+    return true;
+  }
+
+  function v33Route(h) {
+    if (h.indexOf('#f=') === 0) {
+      const F = v33ReadFam(h);
+      if (!F) { toast('링크가 손상되어 열 수 없습니다', 'bad'); return false; }
+      v33RenderFam(F, false); return true;
+    }
+    if (h.indexOf('#a=') === 0) {
+      const A = v33ReadAsk(h);
+      if (!A) { toast('링크가 손상되어 열 수 없습니다', 'bad'); return false; }
+      v33RenderAsk(A); return true;
+    }
+    if (h.indexOf('#r=') === 0) {
+      const R = v33ReadReply(h);
+      if (!R) { toast('링크가 손상되어 열 수 없습니다', 'bad'); return false; }
+      v33RenderReply(R); return true;
+    }
+    if (document.body.classList.contains('share-only')) v33ExitShare();
+    return false;
+  }
+  function v33Init() {
+    const fam = $('#famShareBtn');
+    if (fam) fam.addEventListener('click', () => v33RenderFam(v33Family(), true));
+    const box = $('#shareView');
+    if (box) box.addEventListener('click', e => {
+      const b = e.target.closest('[data-v33],[data-ans]'); if (!b) return;
+      if (b.dataset.ans) { v33Answer(b.dataset.ans); return; }
+      const k = b.dataset.v33;
+      if (k === 'close') { v33Home(); return; }
+      if (k === 'famcopy') { copyText(v33FamLink(), b); return; }
+      if (k === 'famshare') { v33ShareFam(); return; }
+      if (k === 'anscopy') { copyText(v33.share && v33.share.text || '', b); return; }
+      if (k === 'ansshare') { v33SendAnswer(); return; }
+      if (k === 'dec') { const S = v33.share; if (S && S.R) v33OpenDec(S.R.id); return; }
+    });
+    if (!v33MonthSupported()) v33MonthFallback();
+    v33CalSum();
+  }
+
   function v30Init() {
     v30FrameGuard();
     v30TlFill(); v30SecFill();
@@ -12292,7 +12607,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   /* 테스트·디버그용 읽기 전용 훅 */
   window.PJTC = Object.freeze({
-    version: '3.2',
+    version: '3.3',
     calcFlight: k => calcFlight(k), calcLayover, calcVia, calcSun, calcStay: k => calcStay(k),
     calcB9: () => renderB9(), b9Inputs, b9Items, b9Plan, countStatus, fmtLeft,
     offsetAt, localToUtc, toDuration, toMin, activeMinutes, AIRPORTS, FLIGHT, LAYOVER,
@@ -12310,7 +12625,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     /* v3.1 */
     letter: () => v20LetterText(), spendStats: () => spendStats(), calIcs: () => v31BuildIcs().text, calPlan: () => { const P = v31Plan(); return { book: P.book.length, cancel: P.cancel.length, checkin: P.checkin.length, med: P.med.list.length, note: P.med.note }; }, pokes: () => v31Pokes().map(x => ({ k: x.k, hot: !!x.hot, t: x.t, m: x.m })),
     /* v3.2 */
-    care: () => v32CareEvents().map(c => ({ uid: c.uid, sum: c.sum, ms: c.ms, url: c.url || '' })), spare: () => { const S = v32Spare(); return { days: S.days, rows: S.rows.map(r => ({ name: r.m.name, per: r.per, need: r.need, have: r.have, short: r.short })) }; }, carry: () => v32CarryText(), pending: () => { const v = v32Pending(); return v ? v.id : ''; }, stamps: () => v32Stamps()
+    care: () => v32CareEvents().map(c => ({ uid: c.uid, sum: c.sum, ms: c.ms, url: c.url || '' })), spare: () => { const S = v32Spare(); return { days: S.days, rows: S.rows.map(r => ({ name: r.m.name, per: r.per, need: r.need, have: r.have, short: r.short })) }; }, carry: () => v32CarryText(), pending: () => { const v = v32Pending(); return v ? v.id : ''; }, stamps: () => v32Stamps(),
+    /* v3.3 */
+    fam: () => v33Family(), famLink: () => v33FamLink(), readFam: h => v33ReadFam(h),
+    askLink: id => { const v = wallet.find(x => x.id === id); return v ? v33AskLink(v) : ''; }, readAsk: h => v33ReadAsk(h), readReply: h => v33ReadReply(h),
+    replyTo: id => v33.reply[id] || null, asked: id => v33.asked[id] || 0, calSum: () => { const el = $('#calOptsSum'); return el ? el.textContent : ''; },
+    monthSupported: () => v33MonthSupported(), monthFallback: () => v33MonthFallback(), normMonth: s => v33NormMonth(s), monthType: () => { const el = $('#hkitExp'); return el ? el.type : ''; }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
