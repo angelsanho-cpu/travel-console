@@ -11225,6 +11225,7 @@
     if (arrZ && !arrZ.options.length) arrZ.innerHTML = zOpts();
     if (!v30.tl.arrZ) v30.tl.arrZ = tripZone();
     const flights = vSorted(wallet).filter(v => v.type === 'flight');
+    if (fl && fl === document.activeElement) return; /* 고르는 중에 목록을 다시 그리지 않는다 */
     if (fl) {
       fl.innerHTML = '<option value="">직접 입력</option>' + flights.map(v => '<option value="' + v30Esc(v.id) + '">' + v30Esc((v.title || '항공편') + ' · ' + (v.sd || '') + ' ' + (v.st || '')) + '</option>').join('');
       fl.value = flights.some(v => v.id === v30.tl.flight) ? v30.tl.flight : '';
@@ -11546,6 +11547,8 @@
       const b = e.target.closest && e.target.closest('[data-tripdup]');
       if (b) { v30DupOpen(b.dataset.tripdup); return; }
     });
+    /* 예약을 새로 넣으면 타임라인의 항공편 목록도 따라 갱신 */
+    if (RENDER.safe) { const safeR = RENDER.safe; RENDER.safe = function () { safeR(); v30TlFill(); }; }
     if (pOnly) setInterval(() => { if (pOnly) v30RenderPBrief(pOnly); }, 30000);
     v30Pwa();
   }
