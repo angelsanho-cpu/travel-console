@@ -30,7 +30,7 @@ async function newPage(b, opts) {
   {
     const { p, st } = await newPage(b);
     const t = await p.title();
-    ok(/v3\.0/.test(t) && /약사가 만든 여행 지갑/.test(t), 'A1 제목 v3.0 + 소구점', t);
+    ok(/v3\.[01]/.test(t) && /* v3.1: 버전 표기 갱신 */ /약사가 만든 여행 지갑/.test(t), 'A1 제목 v3.0 + 소구점', t);
     const head = await p.evaluate(() => ({
       og: document.querySelector('meta[property="og:image"]') && document.querySelector('meta[property="og:image"]').content,
       tw: document.querySelector('meta[name="twitter:card"]').content,
@@ -43,7 +43,7 @@ async function newPage(b, opts) {
     ok(head.tw === 'summary_large_image', 'A3 트위터 카드 large image', head.tw);
     ok(head.man === 'manifest.webmanifest' && head.apple === 'icons/apple-touch-icon.png', 'A4 manifest·apple 아이콘 링크', head);
     ok(/worker-src 'self'/.test(head.csp) && /manifest-src 'self'/.test(head.csp) && /img-src 'self' data:/.test(head.csp), 'A5 CSP: 워커·매니페스트·아이콘 허용(와일드카드 없음)', head.csp);
-    ok(head.ver === '3.0', 'A6 테스트 훅 버전 3.0', head.ver);
+    ok(/^3\.[01]$/.test(head.ver), 'A6 테스트 훅 버전 3.x' /* v3.1 */, head.ver);
     const files = {
       man: JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')),
       sw: fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'),
@@ -99,7 +99,7 @@ async function newPage(b, opts) {
     /* 도착이 출발보다 이르면 다음 날로 보정하고 알려 준다 */
     await p.evaluate(([s]) => { window.PJTC.tlSet({ arrZ: 'Europe/Paris', date: s, dt: '20:00', ad: s, at: '15:20' }); }, [iso(2)]);
     await p.waitForTimeout(200);
-    ok(/비행 시간이 시차보다 짧습니다/.test(await p.textContent('#tlOut')), 'B10 시차보다 짧은 비행 시간은 입력 오류로 경고', (await p.textContent('#tlOut')).slice(0, 110));
+    ok(/비행 시간이 시차보다 짧습니다|시차가 \d+시간인데 비행이/.test( /* v3.1: 안전 가드가 계산을 멈추고 같은 경고를 냄 */await p.textContent('#tlOut')), 'B10 시차보다 짧은 비행 시간은 입력 오류로 경고', (await p.textContent('#tlOut')).slice(0, 110));
     ok(st.errs.length === 0, 'B11 콘솔 오류 0', st.errs);
     await p.context().close();
   }

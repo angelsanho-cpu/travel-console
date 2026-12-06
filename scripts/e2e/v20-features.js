@@ -46,7 +46,7 @@ async function newPage(b, opts) {
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     const navs = await p.$$eval('.nav-btn', a => a.map(x => x.dataset.tab));
     ok(JSON.stringify(navs) === JSON.stringify(['home', 'wallet', 'safe', 'talk', 'fx']), 'A1 하단 내비 5개: 오늘·예약·약사 안전·번역·돈', navs);
-    ok(/v3\.0/.test(await p.title()) && /약사가 만든 여행 지갑/.test(await p.title()), 'A2 제목 v3.0 + 소구점'); /* v3.0: 버전 표기 갱신 */
+    ok(/v3\.[01]/.test(await p.title()) && /약사가 만든 여행 지갑/.test(await p.title()), 'A2 제목 v3.x + 소구점'); /* v3.0·v3.1: 버전 표기 갱신 */
     ok(/T/.test(await p.textContent('#headTrip')), 'A3 여행이 있으면 헤더 부제에 여행 이름');
     const desc = await p.getAttribute('meta[name="description"]', 'content');
     ok(/15개국/.test(desc) && /약사/.test(desc), 'A4 meta description 새 포지셔닝', desc);
@@ -373,7 +373,7 @@ async function newPage(b, opts) {
     ok(await p.isVisible('#bkNag') && /백업한 적이 없습니다/.test(await p.textContent('#bkNag')), 'H19 안심[8] 예약 3건 이상·백업 없음 → 백업 알림');
     const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bkNag [data-bknow]')]);
     const bk = JSON.parse(require('fs').readFileSync(await dl.path(), 'utf8'));
-    ok(bk.v === '3.0' && bk.app === 'pjtc' && bk.ls && 'wallet' in bk.ls, 'H20 지금 백업 → v3.0 전체 백업(예약 포함)', { v: bk.v, keys: Object.keys(bk.ls || {}) }); /* v3.0: 백업 포맷 v3.0 */
+    ok(/^3\.[01]$/.test(bk.v) && bk.app === 'pjtc' && bk.ls && 'wallet' in bk.ls, 'H20 지금 백업 → v3.0 전체 백업(예약 포함)', { v: bk.v, keys: Object.keys(bk.ls || {}) }); /* v3.0·v3.1: 백업 포맷 3.x */
     await p.waitForTimeout(200);
     ok(await p.locator('#bkNag').isHidden(), 'H21 백업 후 알림 사라짐');
     ok(await p.locator('#inAppBar').isHidden(), 'H22 일반 브라우저에서는 인앱 안내 없음');
