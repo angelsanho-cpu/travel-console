@@ -12135,7 +12135,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (D) {
       box.hidden = false;
       box.className = 'card v32-dec is-done';
-      box.innerHTML = '<div class="v32-stamp" aria-hidden="true">✓</div><div><h2 id="decTitle">' + (D.d === 'cancel' ? '무료 취소 · 지킨 돈 +' + won(D.amt || 0) : '마감 전에 결정함') + '</h2><p>' + escapeHtml(D.t) + '</p><p class="v32-tally">결정 도장 <b>' + v32Stamps() + '개</b> · 지금까지 지킨 돈 <b>' + won(v20SavedAll().tot) + '</b></p></div><button type="button" class="btn btn-ghost btn-sm" data-dec="close">닫기</button>';
+      box.innerHTML = '<div class="v32-stamp" aria-hidden="true">✓</div><div><h2 id="decTitle">' + (D.d === 'cancel' ? '무료 취소 · 지킨 돈 +' + won(D.amt || 0) : '마감 전에 결정함') + '</h2><p>' + escapeHtml(D.t) + '</p><p class="v32-tally">결정 도장 <b>' + v32Stamps() + '개</b>' + (v20SavedAll().tot > 0 ? ' · 지금까지 지킨 돈 <b>' + won(v20SavedAll().tot) + '</b>' : '') + '</p></div><button type="button" class="btn btn-ghost btn-sm" data-dec="close">닫기</button>';
       return;
     }
     const v = v32Pending();
@@ -12148,7 +12148,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<p class="v32-q"><b>' + escapeHtml(v.title) + '</b> 무료 취소 마감 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '</p>' +
       '<p class="hint" data-noclamp>' + (S.amt ? '마감이 지나면 ' + won(S.amt) + '을(를) 잃을 수 있습니다(' + escapeHtml(SAVED_BASIS[S.basis]) + ').' : '위약금을 넣으면 잃을 수 있는 금액을 보여 줍니다.') + ' 실제 취소는 예약한 곳에서 하세요.</p>' +
       '<div class="v32-dec-acts"><button type="button" class="btn btn-primary" data-dec="keep">유지할게요</button><button type="button" class="btn btn-soft" data-dec="cancel">취소했어요</button><button type="button" class="btn btn-ghost" data-dec="ask">동행에게 물어보기</button></div>' +
-      (v32Stamps() ? '<p class="v32-tally">결정 도장 ' + v32Stamps() + '개 · 지킨 돈 ' + won(v20SavedAll().tot) + '</p>' : '');
+      (v32Stamps() ? '<p class="v32-tally">결정 도장 ' + v32Stamps() + '개' + (v20SavedAll().tot > 0 ? ' · 지킨 돈 ' + won(v20SavedAll().tot) : '') + '</p>' : '');
     box.dataset.vid = v.id;
   }
   async function v32Send(text) {
