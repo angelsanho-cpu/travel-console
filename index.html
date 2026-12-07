@@ -11878,6 +11878,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 6. PWA · iframe 방어 ---------- */
   function v30FrameGuard() {
     try {
+      if (location.protocol === 'pickle-artifact:') return;
       if (window.top && window.top !== window.self) {
         const d = document.createElement('div');
         d.className = 'frame-guard';
