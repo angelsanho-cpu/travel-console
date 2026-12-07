@@ -10548,9 +10548,13 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v20PrintLetter() {
     const w = window.open('', '_blank');
     if (!w) { copyText(v20LetterText()); toast('팝업이 막혀 확인서를 복사했습니다. 메모 앱에 붙여넣어 인쇄하세요'); return; }
-    w.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Medication letter</title><style>body{font:15px/1.6 Georgia,serif;margin:48px;white-space:pre-wrap}</style></head><body></body></html>');
-    w.document.body.textContent = v20LetterText();
-    w.document.close();
+    try { w.opener = null; } catch (e) { /* noop */ }
+    const d = w.document, st = d.createElement('style');
+    d.documentElement.lang = 'en'; d.title = 'Medication letter';
+    st.textContent = 'body{font:15px/1.6 Georgia,serif;margin:48px;white-space:pre-wrap}';
+    (d.head || d.documentElement).appendChild(st);
+    if (!d.body) d.documentElement.appendChild(d.createElement('body'));
+    d.body.textContent = v20LetterText();
     setTimeout(() => { try { w.focus(); w.print(); } catch (e) { /* noop */ } }, 200);
   }
 

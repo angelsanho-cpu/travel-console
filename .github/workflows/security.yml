@@ -1,0 +1,69 @@
+# 푸시할 때마다 도는 무료 보안 자동 점검
+#  1) 자체 보안 스캔: 비밀값·위험한 JS·외부 리소스·noopener·평문 http (scripts/security/scan.py)
+#  2) OWASP ZAP 기본(passive) 점검: 여행 콘솔과 집안일 맞춤도를 로컬 서버로 띄워 검사
+#     규칙별 처리(FAIL/WARN/IGNORE)는 .zap/rules.tsv 에서 고친다
+# 결과: Actions 실행 화면의 요약(Summary)과 첨부 파일(zap-reports)
+name: 보안 자동 점검
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  self-scan:
+    name: 자체 보안 스캔
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/security/scan.py
+
+  zap:
+    name: OWASP ZAP 기본 점검
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 정적 서버 켜기
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/http.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/index.html > /dev/null && break; sleep 1; done
+      - name: ZAP 이미지 받기
+        run: docker pull ghcr.io/zaproxy/zaproxy:stable
+      - name: 여행 콘솔 점검
+        id: tc
+        continue-on-error: true
+        run: |
+          mkdir -p zap && cp .zap/rules.tsv zap/ && chmod -R 777 zap
+          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:8080/index.html -c rules.tsv -I -m 1 \
+            -r travel-console.html -J travel-console.json
+      - name: 집안일 맞춤도 점검
+        id: ch
+        continue-on-error: true
+        run: |
+          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:8080/chores/index.html -c rules.tsv -I -m 1 \
+            -r chores.html -J chores.json
+      - name: 결과 요약
+        if: always()
+        run: |
+          python3 scripts/security/zap_summary.py "여행 콘솔" zap/travel-console.json .zap/rules.tsv
+          python3 scripts/security/zap_summary.py "집안일 맞춤도" zap/chores.json .zap/rules.tsv
+      - name: 보고서 첨부
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-reports
+          path: zap/*.html
+          if-no-files-found: ignore
+      - name: 실패 판정
+        if: steps.tc.outcome == 'failure' || steps.ch.outcome == 'failure'
+        run: |
+          echo "ZAP에서 FAIL 규칙에 걸린 항목이 있습니다. 위 요약과 zap-reports 첨부를 확인하세요."
+          exit 1
