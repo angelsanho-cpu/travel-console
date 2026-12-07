@@ -26,6 +26,8 @@ async function newPage(b, opts) {
     else await p.reload();
     await p.waitForTimeout(500);
   }
+  /* v3.3: 홈 알림 설정은 한 줄 요약으로 접혀 있다 — 검사 전에 연다 */
+  await p.evaluate(() => { const d = document.getElementById('calOpts'); if (d) d.open = true; });
   return { p, st, ctx };
 }
 /* 파리 여행: 시차 있음 · 항공 왕복 · 숙소 마감 cdDays 뒤 · 약 2개(인슐린 포함) */
@@ -47,7 +49,7 @@ const seed = ([s, e, cd, extra]) => {
   /* ---------- A. 버전 ---------- */
   {
     const { p, st } = await newPage(b);
-    ok(/v3\.[2-9]/.test(await p.title()) && /^3\.[2-9]$/.test(await p.evaluate(() => PJTC.version)), 'A1 제목·훅 v3.2+ (v3.3에서 범위로)');
+    ok(/v3\.[2-9]/.test(await p.title()) && /^3\.[2-9]$/.test(await p.evaluate(() => PJTC.version)), 'A1 제목·훅 v3.2 이상' /* v3.3: 3.3 허용 */);
     ok(await p.locator('#decCard').isHidden(), 'A2 결정할 것이 없으면 결정 카드 숨김');
     ok(st.errs.length === 0 && st.ext.length === 0, 'A3 콘솔 오류 0·외부 요청 0', [st.errs, st.ext]);
     await p.context().close();
@@ -111,7 +113,7 @@ const seed = ([s, e, cd, extra]) => {
     await p.context().close();
   }
   {
-    const { p } = await newPage(b, { arg: [iso(20), iso(24), iso(-1)], init: seed, hash: '#b=st00001' });
+    const { p } = await newPage(b, { arg: [iso(20), iso(24), iso(-2)], init: seed, hash: '#b=st00001' });
     ok(await p.locator('#decCard').isHidden(), 'C15 마감이 지난 예약 딥링크는 카드 없음(안내 토스트)');
     await p.context().close();
   }

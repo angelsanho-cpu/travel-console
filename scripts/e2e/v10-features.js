@@ -122,17 +122,21 @@ const seed = async (p, opt) => {
   ok(await pp.evaluate(() => getComputedStyle(document.getElementById('dayShareCard')).display === 'none'), 'K13: P 화면에서 공유 설정 숨김');
   await pp.close();
 
-  /* F12 시간대 */
-  await p.evaluate(() => {
-    localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '파리', start: '2026-12-06', end: '2026-12-10', country: 'EU' }));
-    localStorage.setItem('pjtc.v01.state', JSON.stringify({ counts: [{ id: 'abcd1234', name: '파리 호텔', at: '2026-12-06T23:59', fee: 100000 }], theme: 'auto' }));
-    localStorage.setItem('pjtc.v01.wallet', JSON.stringify([{ id: 'paris00001', type: 'stay', title: '파리 호텔', sd: '2026-12-06', st: '15:00', ed: '2026-12-08', et: '11:00', price: 300000, cur: 'KRW', cd: '2026-12-06', ct: '23:59', fee: 0, att: [] }]));
-  });
+  /* F12 시간대 — 날짜 고정 실패를 없애려고 ‘아직 지나지 않은 겨울 12/6’을 쓴다 */
+  const FY = (function () { const y = new Date().getFullYear(); return Date.parse(y + '-12-06T22:59:00Z') > Date.now() ? y : y + 1; })();
+  await p.evaluate(([fy, wd]) => {
+    const d6 = fy + '-12-06', d8 = fy + '-12-08', d10 = fy + '-12-10';
+    localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '파리', start: d6, end: d10, country: 'EU' }));
+    localStorage.setItem('pjtc.v01.state', JSON.stringify({ counts: [{ id: 'abcd1234', name: '파리 호텔', at: d6 + 'T23:59', fee: 100000 }], theme: 'auto' }));
+    /* 지갑 카운트다운은 72시간 안 마감만 잡으므로, 기준 확인용 예약은 이틀 뒤(파리 23:59)로 둔다 */
+    localStorage.setItem('pjtc.v01.wallet', JSON.stringify([{ id: 'paris00001', type: 'stay', title: '파리 호텔', sd: wd, st: '15:00', ed: wd, et: '11:00', price: 300000, cur: 'KRW', cd: wd, ct: '23:59', fee: 0, att: [] }]));
+  }, [FY, iso(1)]);
   await p.reload(); await p.waitForTimeout(500);
-  const st = await p.evaluate(() => window.PJTC.countStatus()[0]);
-  ok(st.at === Date.parse('2026-12-06T22:59:00Z'), 'F12: 파리 23:59 = 22:59Z', st.at);
+  const st = await p.evaluate(() => window.PJTC.countStatus().find(x => /-12-06T23:59/.test(x.atText)) || null);
+  ok(st && st.at === Date.parse(FY + '-12-06T22:59:00Z'), 'F12: 파리 23:59 = 22:59Z', st && st.at);
   ok(/한국 12\/07 07:59/.test(await p.textContent('#b9Counts')), 'F12: 한국 시각 12/07 07:59');
-  ok(await p.evaluate(() => window.PJTC.analyzeWallet().cancels.length === 1), 'F12: 지갑 카운트다운도 동일 기준');
+  const W = await p.evaluate(d => { const A = window.PJTC.analyzeWallet(); const r = A.cancels[0]; return r ? { n: A.cancels.length, left: r.left, exp: window.PJTC.zonedEpoch(d, '23:59', 'Europe/Paris') - Date.now() } : { n: 0 }; }, iso(1));
+  ok(W.n === 1 && Math.abs(W.left - W.exp) < 2000, 'F12: 지갑 카운트다운도 파리 시각 기준(한국 시각 아님)', W);
   const summer = await p.evaluate(() => window.PJTC.zonedEpoch('2026-07-10', '23:59', 'Europe/Paris'));
   ok(summer === Date.parse('2026-07-10T21:59:00Z'), 'F12: 서머타임(+2) 7월 파리 23:59 = 21:59Z', summer);
   const winter = await p.evaluate(() => window.PJTC.zonedEpoch('2026-12-06', '23:59', 'Europe/Paris'));
