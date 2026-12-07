@@ -186,3 +186,7 @@ scripts/verify_manifest*.py  1:1 대조기
 scripts/superseded_v20.json  v2.0에서 의도적으로 바뀐 이전 항목과 대체 검사
 scripts/e2e/*.js             Playwright 테스트 (v30-features.js 포함)
 ```
+
+## 함께 들어 있는 페이지
+- `chores/` 우리 집안일 맞춤도 (두 사람이 집안일 25개 기억을 맞춰 보는 한 파일짜리 페이지). 열기: `/travel-console/chores/`. 고치는 법은 `chores/README.md`.
+- 모바일 점검: `scripts/e2e/mobile-matrix.js`(크롬 엔진 기기 8종 등), `scripts/e2e/webkit-webdriver.js`(사파리 엔진).

@@ -63,7 +63,7 @@ label.pick{display:flex;gap:10px;align-items:center;min-height:48px;border-botto
 label.pick input{width:22px;height:22px;flex:none;accent-color:var(--a)}
 .sec{font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin:28px 0 0}
 .code{display:flex;gap:6px;margin:6px 0 0}.code b{font-family:Jua,sans-serif;font-weight:400;font-size:30px;width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--bg);color:var(--pin)}
-.axes{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:15px;line-height:1.45}.axes b{display:inline-block;min-width:4.2em;color:var(--ink)}
+.axes{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:15px;line-height:1.45}.axes b{display:block;color:var(--ink)}
 .link{display:block;width:100%;min-height:44px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
 .big3 div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.3}
@@ -128,10 +128,10 @@ function typeOf(r) {
 }
 /* 개인 유형: 재미용 4글자. 자기 답(내 몫·머리 일·반반 비율)과 상대가 본 내 몫으로 정한다 */
 const AX = [
-  ['L', '앞장', '집안일 절반 이상을 내가 맡는다고 답했어요', 'G', '맡김', '상대나 외주에 맡기는 편이라고 답했어요'],
-  ['M', '머리', '눈에 보이는 일보다 챙기고 계획하는 일에 내 몫이 더 커요', 'H', '손', '챙기는 일보다 몸으로 하는 일에 내 몫이 더 커요'],
-  ['T', '같이', '"반반"이 많아요. 함께 하는 걸 편하게 여겨요', 'S', '나눔', '"반반"이 적어요. 내 일·네 일이 또렷한 편이에요'],
-  ['B', '뿌듯', '상대가 보는 것보다 내 몫을 크게 기억해요', 'Y', '겸손', '상대가 보는 것만큼, 또는 그보다 작게 내 몫을 기억해요']
+  ['L', '앞장 Lead', '집안일 절반 이상을 내가 맡는다고 답했어요', 'G', '맡김 Give', '상대나 외주에 맡기는 편이라고 답했어요'],
+  ['M', '머리 Mind', '눈에 보이는 일보다 챙기고 계획하는 일에 내 몫이 더 커요', 'H', '손 Hand', '챙기는 일보다 몸으로 하는 일에 내 몫이 더 커요'],
+  ['T', '같이 Together', '"반반"이 많아요. 함께 하는 걸 편하게 여겨요', 'S', '나눔 Split', '"반반"이 적어요. 내 일·네 일이 또렷한 편이에요'],
+  ['P', '뿌듯 Proud', '상대가 보는 것보다 내 몫을 크게 기억해요', 'F', '공정 Fair', '상대가 보는 것만큼, 또는 그보다 작게 내 몫을 기억해요']
 ];
 const PERSONA = {
   LM: ['집안의 사령관', '할 일도, 챙길 일도 머릿속에 다 있어요. 쉬는 날에도 머리는 출근 중일지 몰라요.'],
@@ -198,7 +198,7 @@ function renderStart() {
     <div class="big3"><div><b>131%</b>각자 생각한<br>내 몫의 합</div><div><b>3개</b>둘 다<br>"내가 한다"</div><div><b>1개</b>서로<br>"상대가 한다"</div></div>
     <p class="mut" style="margin:8px 0 0">명장면: '냉장고 정리·음식물 쓰레기'는 둘 다 자기가 한대요.</p>
   </div>
-  <p class="mut">결과에서는 커플 유형과 함께 <b>각자의 4글자 집안일 유형</b>(예: LMSB 집안의 사령관)과 궁합도 나와요.</p>
+  <p class="mut">결과에서는 커플 유형과 함께 <b>각자의 4글자 집안일 유형</b>(예: LMSP 집안의 사령관)과 궁합도 나와요.</p>
   <p class="mut">나올 수 있는 커플 유형: ${Object.values(TYPES).map(t => esc(t[0])).join(' · ')}</p>
   <div class="steps"><div><b>1</b>내가 25개 답하기 (3분)</div><div><b>2</b>링크를 상대에게</div><div><b>3</b>상대도 답하면 결과 열림</div></div>
   <p class="mut">상대는 내 답을 미리 볼 수 없어요. 답은 링크 주소에 숫자로만 담기고 서버에 저장하지 않아요.</p>

@@ -9,7 +9,7 @@ function dev(n){const d={...devices[n]};delete d.defaultBrowserType;return d;}
 async function ctx(n,o={}){const d=dev(n);if(o.ua)d.userAgent=d.userAgent+o.ua;
  return b.newContext({...d,serviceWorkers:'block',timezoneId:o.tz||'Asia/Seoul',locale:'ko-KR',colorScheme:o.dark===false?'light':'dark'});}
 async function probe(p){return p.evaluate(()=>({ov:document.documentElement.scrollWidth-innerWidth,
- small:[...document.querySelectorAll('button,select,input')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44&&e.getBoundingClientRect().width>0).map(e=>e.id||e.className||e.tagName).slice(0,4)}));}
+ small:[...document.querySelectorAll('button,select,input')].filter(e=>{if(!e.offsetParent)return false;const t=e.closest('label')||e;const r=t.getBoundingClientRect();return r.width>0&&r.height<44}).map(e=>e.id||e.className||e.tagName).slice(0,4)}));}
 async function tcFlow(p){ // 보상 판정
  await p.goto(TC+'#disrupt');await p.waitForTimeout(700);
  await p.selectOption('#compFrom','CDG');await p.selectOption('#compTo','ICN');await p.fill('#compHrs','5');await p.dispatchEvent('#compHrs','change');await p.waitForTimeout(200);

@@ -11089,7 +11089,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* v2.0: 카카오톡·인스타그램 등 앱 안 브라우저는 저장소가 따로라 기록·파일 받기가 끊길 수 있다 */
   function v20InApp() {
     const ua = navigator.userAgent || '';
-    const m = /KAKAOTALK/i.test(ua) ? 'kakao' : /NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua) ? 'other' : '';
+    const m = /KAKAOTALK/i.test(ua) ? 'kakao' : /NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|BAND\/|KAKAOSTORY/i.test(ua) ? 'other' : '';
     const bar = $('#inAppBar'); if (!bar) return m;
     if (!m || store.get('inAppHide') === '1') { bar.hidden = true; return m; }
     bar.hidden = false;
