@@ -30,7 +30,7 @@ async function newPage(b, opts) {
   {
     const { p, st } = await newPage(b);
     const t = await p.title();
-    ok(/v3\.[0-2]/.test(t) && /* v3.1: 버전 표기 갱신 */ /약사가 만든 여행 지갑/.test(t), 'A1 제목 v3.0 + 소구점', t);
+    ok(/v3\.[0-9]/.test(t) && /* v3.1: 버전 표기 갱신 */ /약사가 만든 여행 지갑/.test(t), 'A1 제목 v3.0 + 소구점', t);
     const head = await p.evaluate(() => ({
       og: document.querySelector('meta[property="og:image"]') && document.querySelector('meta[property="og:image"]').content,
       tw: document.querySelector('meta[name="twitter:card"]').content,
@@ -43,7 +43,7 @@ async function newPage(b, opts) {
     ok(head.tw === 'summary_large_image', 'A3 트위터 카드 large image', head.tw);
     ok(head.man === 'manifest.webmanifest' && head.apple === 'icons/apple-touch-icon.png', 'A4 manifest·apple 아이콘 링크', head);
     ok(/worker-src 'self'/.test(head.csp) && /manifest-src 'self'/.test(head.csp) && /img-src 'self' data:/.test(head.csp), 'A5 CSP: 워커·매니페스트·아이콘 허용(와일드카드 없음)', head.csp);
-    ok(/^3\.[0-2]$/.test(head.ver), 'A6 테스트 훅 버전 3.x' /* v3.1 */, head.ver);
+    ok(/^3\.[0-9]$/.test(head.ver), 'A6 테스트 훅 버전 3.x' /* v3.1 */, head.ver);
     const files = {
       man: JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')),
       sw: fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'),

@@ -47,7 +47,7 @@ const seed = ([s, e, cd, extra]) => {
   /* ---------- A. 버전 ---------- */
   {
     const { p, st } = await newPage(b);
-    ok(/v3\.2/.test(await p.title()) && await p.evaluate(() => PJTC.version) === '3.2', 'A1 제목·훅 v3.2');
+    ok(/v3\.[2-9]/.test(await p.title()) && /^3\.[2-9]$/.test(await p.evaluate(() => PJTC.version)), 'A1 제목·훅 v3.2+ (v3.3에서 범위로)');
     ok(await p.locator('#decCard').isHidden(), 'A2 결정할 것이 없으면 결정 카드 숨김');
     ok(st.errs.length === 0 && st.ext.length === 0, 'A3 콘솔 오류 0·외부 요청 0', [st.errs, st.ext]);
     await p.context().close();

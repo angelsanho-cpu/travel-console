@@ -143,7 +143,7 @@ const seed = async (p, opt) => {
   await p.evaluate(() => { document.getElementById('tripSet').open = true; }); await p.waitForTimeout(150);
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#backupBtn')]);
   const bj = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
-  ok(bj.app === 'pjtc' && /^3\.[0-2]$/.test(bj.v) && bj.mk === 'full', '백업: 전체 백업 포맷 (v3.0부터 v: "3.x", v2.0·v1.0 백업도 복원 호환)'); /* v3.0·v3.1 */
+  ok(bj.app === 'pjtc' && /^3\.[0-9]$/.test(bj.v) && bj.mk === 'full', '백업: 전체 백업 포맷 (v3.0부터 v: "3.x", v2.0·v1.0 백업도 복원 호환)'); /* v3.0·v3.1 */
   ok(bj.ls.wallet && bj.ls.state && bj.ls.v10 && bj.ls.preSample === undefined, '백업: 설정·지갑 포함, 샘플 스냅샷 제외');
   const legacy = { 'pjtc.v01.trip': JSON.stringify({ name: '레거시 여행', start: iso(0), end: iso(2), country: 'JP' }), 'pjtc.v01.wallet': JSON.stringify([{ id: 'legacy0001', type: 'stay', title: '레거시 호텔', sd: iso(0), price: 100000, cur: 'KRW', att: [] }]) };
   const lp = path.join(require('os').tmpdir(), 'pjtc-legacy-' + Date.now() + '.json');
