@@ -5,6 +5,7 @@
 - 파일: `chores/index.html` (CDN 없음, 서버 저장 없음, 답은 링크 주소에만 담김)
 - 링크 형식: `#t2-<25자리>` 초대, `#r2-<A>-<B>` 결과. 저장 키는 `chores.v2.*`
 - 결과: 커플 유형 6종 + 각자 4글자 유형(L/G Lead·Give 앞장·맡김, M/H Mind·Hand 머리·손, T/S Together·Split 같이·나눔, P/F Proud·Fair 뿌듯·공정) + 궁합
+- 혼자 답을 마치면 내 유형(앞 3글자)과 찰떡·티격태격 짝을 먼저 보여 줌. 궁합은 캐릭터 4종 × 10쌍 별점(COMPAT)
 - 아티팩트 판: https://claude.ai/artifact/9PQxCzB2rgDEzsEi4yzqur (그 안에서는 링크가 아티팩트 주소로, 다른 곳에 올리면 그 주소로 만들어짐)
 
 ## 고치는 법

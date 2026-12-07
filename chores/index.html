@@ -11,17 +11,18 @@
    PICTURE: 시작은 기울어진 '결과 예시' 메모, 질문은 한 장씩 넘기는 카드, 결과는 커플 유형 메모
    COLOUR: 흰 타일, A 코발트 · B 코랄, 레몬 자석 하나. 밤에는 짙은 남색 타일
    TYPE: Jua 제목(손글씨 메모 느낌) + Gothic A1 본문. LAYOUT: 한 열 560px, 화면마다 한 가지 일 */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f3,#11141d);--tile:light-dark(#e6e7e1,#1c2130);--ink:light-dark(#17181c,#eef0f6);--mut:light-dark(#5a5f6a,#a9afbd);--line:light-dark(#dfe1e6,#2c3243);--card:light-dark(#ffffff,#1a1f2c);--a:light-dark(#2346c8,#8aa3ff);--b:light-dark(#d9472f,#ff8f7c);--aS:light-dark(#e8edfc,#222b4b);--bS:light-dark(#fde9e5,#40241f);--lem:#ffd60a;--lemInk:#1b1a12;--onAB:light-dark(#ffffff,#10131b)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f3,#11141d);--tile:light-dark(#e6e7e1,#1c2130);--ink:light-dark(#17181c,#eef0f6);--mut:light-dark(#4a4f59,#bcc1cc);--line:light-dark(#dfe1e6,#2c3243);--card:light-dark(#ffffff,#1a1f2c);--a:light-dark(#2346c8,#8aa3ff);--b:light-dark(#d9472f,#ff8f7c);--aS:light-dark(#e8edfc,#222b4b);--bS:light-dark(#fde9e5,#40241f);--lem:#ffd60a;--lemInk:#1b1a12;--onAB:light-dark(#ffffff,#10131b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Gothic A1",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;
  background-image:linear-gradient(var(--tile) 2px,transparent 2px),linear-gradient(90deg,var(--tile) 2px,transparent 2px);background-size:56px 56px}
 main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 h1,h2{font-family:Jua,"Gothic A1",sans-serif;font-weight:400}
 h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:6px 0 8px;text-wrap:balance}
-h2{font-size:24px;line-height:1.2;margin:0 0 8px}
-p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
-.note{position:relative;background:var(--card);border-radius:6px;padding:22px 18px 18px;margin:20px 0;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(0,0,0,.35)}
+h2{font-size:25px;line-height:1.25;margin:0 0 10px}
+p{margin:0 0 12px}.mut{color:var(--mut);font-size:15px;line-height:1.6}
+b,strong{font-weight:900}
+.note{position:relative;background:var(--card);border-radius:8px;padding:26px 20px 20px;margin:24px 0;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(0,0,0,.35)}
 .note::before{content:"";position:absolute;top:-11px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--pin,var(--lem));box-shadow:inset -3px -4px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.25)}
 .tilt{transform:rotate(-1.4deg)}.tilt2{transform:rotate(1deg)}
 .sample{outline:2px dashed var(--line);outline-offset:-8px}
@@ -54,16 +55,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offs
 .opts button i{flex:none;width:20px;height:20px;border-radius:50%}
 .opts button[aria-pressed=true]{border-color:var(--a);background:var(--aS)}
 .slide{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.who{font-size:14px;color:var(--mut);margin:10px 0 4px}
-.split{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:700}
+.who{font-size:15px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.split{display:flex;height:38px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:700}
 .split span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
 .sa{background:var(--a);color:var(--onAB)}.sb{background:var(--b);color:var(--onAB)}
-ul.items{margin:6px 0 0;padding-left:20px}ul.items li{margin:3px 0}
+ul.items{margin:8px 0 0;padding-left:20px}ul.items li{margin:6px 0}
 label.pick{display:flex;gap:10px;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}
 label.pick input{width:22px;height:22px;flex:none;accent-color:var(--a)}
 .sec{font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin:28px 0 0}
 .code{display:flex;gap:6px;margin:6px 0 0}.code b{font-family:Jua,sans-serif;font-weight:400;font-size:30px;width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--bg);color:var(--pin)}
-.axes{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:15px;line-height:1.45}.axes b{display:block;color:var(--ink)}
+.axes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:15px;line-height:1.55}
+.axes li{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:start;background:var(--bg);border-radius:12px;padding:10px 12px}
+.axes i{grid-row:span 2;font:400 26px/40px Jua,sans-serif;font-style:normal;text-align:center;color:var(--pin);background:var(--card);border-radius:10px}
+.axes b{color:var(--ink)}.axes span{color:var(--mut)}.axes li.lock{opacity:.7}
+.stars{color:#f5a400;letter-spacing:2px;font-size:20px}
+.pair{display:grid;gap:10px;margin-top:12px}.pair div{background:var(--bg);border-radius:12px;padding:12px 14px}.pair b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:19px}
 .link{display:block;width:100%;min-height:44px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
 .big3 div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.3}
@@ -141,9 +147,42 @@ const PERSONA = {
 };
 function persona(own, invOwn, visOwn, half, seen) {
   if (own == null) return null;
-  const k = [own >= 50 ? 0 : 1, invOwn != null && visOwn != null && invOwn > visOwn ? 0 : 1, half >= .25 ? 0 : 1, seen != null && own - seen >= 10 ? 0 : 1];
-  const code = k.map((v, i) => AX[i][v * 3]).join('');
+  const k = [own >= 50 ? 0 : 1, invOwn != null && visOwn != null && invOwn > visOwn ? 0 : 1, half >= .25 ? 0 : 1, seen === undefined ? -1 : seen != null && own - seen >= 10 ? 0 : 1];
+  const code = k.map((v, i) => v < 0 ? '?' : AX[i][v * 3]).join('');
   return { code, k, name: PERSONA[code.slice(0, 2)][0], desc: PERSONA[code.slice(0, 2)][1] };
+}
+/* 4가지 기본 캐릭터끼리 10가지 궁합 (장난용) */
+const COMPAT = {
+  'LM+LM': [2, '사령관 둘, 리모컨은 하나', '계획표가 두 장 붙는 집. 냉장고 문이 포스트잇으로 덮일 예정이에요. "이번 주 총사령관"을 번갈아 맡으면 평화.'],
+  'LH+LM': [5, '작전 본부와 특공대', '한 명이 짜고 한 명이 해치워요. 손발이 척척. 단, 특공대가 "다음 작전 뭐야?"만 묻고 있지 않기.'],
+  'GM+LM': [3, '레이더 두 대 가동 중', '둘 다 휴지 떨어진 걸 알아요. 누가 사 올지는 눈치 게임. 먼저 말하는 사람이 지는 게임이 되지 않게!'],
+  'GH+LM': [4, '사령관과 지원군', '부탁하면 착착 움직이는 지원군 덕에 일은 굴러가요. 함정은 사령관의 퇴근이 없다는 것.'],
+  'LH+LH': [4, '일꾼 둘, 일은 금방 끝', '보이는 일은 순식간에 끝나요. 그런데 장보기 목록은 아무도 안 써요. 마트에서 "우리 뭐 사러 왔지?"'],
+  'GM+LH': [5, '레이더가 찾고 일꾼이 해치움', '"세제 거의 없어" 한마디에 바로 출동. 보기 드문 찰떡이에요. 레이더도 가끔은 직접 출동해 보기.'],
+  'GH+LH': [3, '손은 넘치는데 머리가 빈다', '하자고 하면 둘 다 잘해요. 다만 주말 계획은 늘 "그냥 집에 있자"로 끝날 확률 높음.'],
+  'GM+GM': [2, '레이더만 두 대, 출동은 누가?', '둘 다 뭐가 필요한지 아는데 둘 다 기다려요. "알아챈 사람이 바로 장바구니에 넣기" 규칙 추천.'],
+  'GH+GM': [3, '레이더와 지원군', '레이더가 "휴지 없어" 하면 지원군이 사 와요. 말 안 하면 영원히 없음. 말하는 일도 일이라는 것만 기억해요.'],
+  'GH+GH': [1, '지원군 둘, 본대는 어디에?', '이 집의 진짜 가장은 배달 앱과 로봇청소기일지도요. 일 하나씩 "이건 내 거" 찜하기부터 시작해요.']
+};
+const BASES = ['LM', 'LH', 'GM', 'GH'];
+const pkey = (x, y) => [x, y].sort().join('+');
+function compat(ca, cb) {
+  const [st, title, line] = COMPAT[pkey(ca.slice(0, 2), cb.slice(0, 2))];
+  const t = ca[2] + cb[2], pf = ca[3] + cb[3];
+  const extra = [];
+  if (t === 'TT') extra.push('둘 다 "같이"파: "같이 하자"고 하면 진짜 같이 해요.');
+  else if (t === 'SS') extra.push('둘 다 "나눔"파: 담당만 정하면 군더더기 없는 팀.');
+  else if (t.length === 2) extra.push('"같이"파와 "나눔"파: 한쪽에겐 "설거지 같이 하자"가 데이트 신청일 수도 있어요.');
+  if (pf === 'PP') extra.push('둘 다 뿌듯파: "내가 더 했지" 배틀이 예약돼 있어요. 심판은 이 결과표.');
+  else if (pf === 'FF') extra.push('둘 다 공정파: 서로의 기억을 믿어도 되는 집이에요.');
+  else if (pf.length === 2 && !pf.includes('?')) extra.push('뿌듯파와 공정파: 공정파가 "그래 네가 더 했다" 하고 넘어가 주는 중일지도.');
+  return { st, title, line, extra };
+}
+const starStr = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+function bestWorst(base) {
+  const l = BASES.map(o => [o, COMPAT[pkey(base, o)][0]]);
+  const mx = Math.max(...l.map(x => x[1])), mn = Math.min(...l.map(x => x[1]));
+  return { best: l.filter(x => x[1] === mx).map(x => x[0]), worst: l.filter(x => x[1] === mn).map(x => x[0]) };
 }
 function chem(pa, pb) {
   if (!pa || !pb) return '';
@@ -159,7 +198,7 @@ function pcard(p, who, pin) {
   return `<div class="note persona" style="--pin:${pin}"><span class="tag">${esc(who)}의 집안일 유형</span>
     <div class="code" aria-label="유형 코드 ${p.code}">${p.code.split('').map(c => `<b>${c}</b>`).join('')}</div>
     <div class="type">${esc(p.name)}</div><p>${esc(p.desc)}</p>
-    <ul class="axes">${p.k.map((v, i) => `<li><b>${AX[i][v * 3]} · ${AX[i][v * 3 + 1]}</b> ${AX[i][v * 3 + 2]}</li>`).join('')}</ul></div>`;
+    <ul class="axes">${p.k.map((v, i) => v < 0 ? `<li class="lock"><i>?</i><b>뿌듯 P · 공정 F</b><span>상대가 답하면 열려요. 상대가 본 내 몫과 내가 기억하는 내 몫을 비교해요.</span></li>` : `<li><i>${AX[i][v * 3]}</i><b>${AX[i][v * 3 + 1]}</b><span>${AX[i][v * 3 + 2]}</span></li>`).join('')}</ul></div>`;
 }
 function calc(a, b) {
   const ra = [...a].map(d => OWN_A[+d]), rb = [...b].map(d => OWN_B[+d]);
@@ -198,7 +237,7 @@ function renderStart() {
     <div class="big3"><div><b>131%</b>각자 생각한<br>내 몫의 합</div><div><b>3개</b>둘 다<br>"내가 한다"</div><div><b>1개</b>서로<br>"상대가 한다"</div></div>
     <p class="mut" style="margin:8px 0 0">명장면: '냉장고 정리·음식물 쓰레기'는 둘 다 자기가 한대요.</p>
   </div>
-  <p class="mut">결과에서는 커플 유형과 함께 <b>각자의 4글자 집안일 유형</b>(예: LMSP 집안의 사령관)과 궁합도 나와요.</p>
+  <p class="mut">결과에서는 커플 유형과 함께 <b>각자의 4글자 집안일 유형</b>(예: LMSP 집안의 사령관)과 별점 궁합도 나와요. 내 유형은 내가 답을 마치자마자 먼저 볼 수 있어요.</p>
   <p class="mut">나올 수 있는 커플 유형: ${Object.values(TYPES).map(t => esc(t[0])).join(' · ')}</p>
   <div class="steps"><div><b>1</b>내가 25개 답하기 (3분)</div><div><b>2</b>링크를 상대에게</div><div><b>3</b>상대도 답하면 결과 열림</div></div>
   <p class="mut">상대는 내 답을 미리 볼 수 없어요. 답은 링크 주소에 숫자로만 담기고 서버에 저장하지 않아요.</p>
@@ -252,6 +291,22 @@ function finish() {
   if (flow.role === 'A') renderSent(code);
   else location.hash = 'r2-' + flow.a + '-' + code;
 }
+function soloPersona(code) {
+  const v = [...code].map(d => OWN_A[+d]);
+  let s = 0, n = 0, h = 0, is = 0, inn = 0, vs = 0, vn = 0;
+  v.forEach((x, i) => { if (!(x in VAL)) return; s += VAL[x]; n++; if (x === 'H') h++; if (ITEMS[i].g === '보이지 않는 일') { is += VAL[x]; inn++; } else { vs += VAL[x]; vn++; } });
+  if (!n) return null;
+  return persona(Math.round(s / n * 100), inn ? Math.round(is / inn * 100) : null, vn ? Math.round(vs / vn * 100) : null, h / n, undefined);
+}
+function soloCard(code) {
+  const p = soloPersona(code); if (!p) return '';
+  const me2 = p.code.slice(0, 2), bw = bestWorst(me2), nm = c => PERSONA[c][0] + (c === me2 ? '(나랑 같은 유형)' : '');
+  return `<h2 class="sec">먼저, 나는 이런 사람</h2>${pcard(p, '나', 'var(--a)')}
+  <div class="note tilt2"><h2>나랑 맞는 짝은?</h2><div class="pair">
+    <div><span class="stars" aria-label="별 5개 중 ${COMPAT[pkey(p.code.slice(0, 2), bw.best[0])][0]}개">${starStr(COMPAT[pkey(p.code.slice(0, 2), bw.best[0])][0])}</span><b>찰떡: ${bw.best.map(nm).join(', ')}</b>${esc(COMPAT[pkey(p.code.slice(0, 2), bw.best[0])][1])}</div>
+    <div><span class="stars" aria-label="별 5개 중 ${COMPAT[pkey(p.code.slice(0, 2), bw.worst[0])][0]}개">${starStr(COMPAT[pkey(p.code.slice(0, 2), bw.worst[0])][0])}</span><b>티격태격: ${bw.worst.map(nm).join(', ')}</b>${esc(COMPAT[pkey(p.code.slice(0, 2), bw.worst[0])][1])}</div>
+  </div><p class="mut" style="margin:12px 0 0">상대가 어떤 유형인지는 상대가 답해야 알 수 있어요. 재미로 보는 유형이에요.</p></div>`;
+}
 function renderSent(code) {
   flow = null;
   const url = BASE + '#t2-' + code;
@@ -260,6 +315,7 @@ function renderSent(code) {
   <div class="note tilt2"><h2>이 링크를 보내 주세요</h2><input class="link" id="lk" readonly value="${esc(url)}" aria-label="상대에게 보낼 링크">
   <div class="row"><button class="btn" id="c1" type="button">메시지와 함께 복사</button><button class="btn sec" id="c2" type="button">링크만 복사</button></div>
   <p class="mut" style="margin:12px 0 0">상대가 답을 마치면 결과 링크가 나와요. 그 링크를 돌려받아 열면 같은 결과를 볼 수 있어요.</p></div>
+  ${soloCard(code)}
   <button class="btn sec wide" id="again" type="button">내 답 다시 하기</button>`;
   const inp = document.getElementById('lk');
   document.getElementById('c1').addEventListener('click', () => copy(msg, inp));
@@ -283,7 +339,7 @@ function renderResult(a, b) {
   const T = TYPES[r.type];
   const scene = r.bothMe.length ? `명장면: '${ITEMS[r.bothMe[0]].t}'는 둘 다 자기가 한대요.` : r.bothYou.length ? `명장면: '${ITEMS[r.bothYou[0]].t}'는 서로 상대가 한대요.` : '명장면: 크게 엇갈린 일이 없어요.';
   const resUrl = BASE + '#r2-' + a + '-' + b;
-  const shareMsg = `우리 집안일 맞춤도 ${r.matchPct}% · "${T[0]}"${r.pa && r.pb ? `\n${LA} ${r.pa.code} ${r.pa.name} × ${LB} ${r.pb.code} ${r.pb.name}` : ''}\n${scene}\n결과 보기: ${resUrl}`;
+  const shareMsg = `우리 집안일 맞춤도 ${r.matchPct}% · "${T[0]}"${r.pa && r.pb ? `\n${LA} ${r.pa.code} ${r.pa.name} × ${LB} ${r.pb.code} ${r.pb.name}\n궁합 ${starStr(compat(r.pa.code, r.pb.code).st)} ${compat(r.pa.code, r.pb.code).title}` : ''}\n${scene}\n결과 보기: ${resUrl}`;
   const pickList = [...r.bothMe, ...r.bothYou, ...r.gaps];
   const sumLine = r.sum == null ? '' : r.sum > 100 ? `둘이 생각한 내 몫을 더하면 <b>${r.sum}%</b>. 100%를 넘죠. 다르게 기억하는 게 정상이에요.` : `둘이 생각한 내 몫을 더하면 <b>${r.sum}%</b>. 서로의 몫을 넉넉하게 봐 주고 있어요.`;
   app.innerHTML = `${me ? '' : '<p class="mut">A는 먼저 답한 사람, B는 링크를 받아 답한 사람이에요.</p>'}
@@ -294,7 +350,10 @@ function renderResult(a, b) {
     <p class="mut" style="margin:8px 0 0">${esc(scene)}</p></div>
   <h2 class="sec">우리 각자는 어떤 사람?</h2>
   ${me === 'B' ? pcard(r.pb, LB, 'var(--b)') + pcard(r.pa, LA, 'var(--a)') : pcard(r.pa, LA, 'var(--a)') + pcard(r.pb, LB, 'var(--b)')}
-  ${r.pa && r.pb ? `<div class="note tilt2"><h2>${esc(r.pa.code)} × ${esc(r.pb.code)} 궁합</h2><p style="margin:0">${esc(chem(r.pa, r.pb))}</p><p class="mut" style="margin:8px 0 0">재미로 보는 유형이에요. 성격 검사가 아니라 이번 답으로만 정해져요. 2주 뒤 다시 하면 바뀔 수 있어요.</p></div>` : ''}
+  ${r.pa && r.pb ? (() => { const C = compat(r.pa.code, r.pb.code); return `<div class="note tilt2"><span class="tag">${esc(r.pa.code)} × ${esc(r.pb.code)} 궁합</span>
+    <div class="stars" style="margin-top:10px" aria-label="별 5개 중 ${C.st}개">${starStr(C.st)}</div><div class="type">${esc(C.title)}</div><p>${esc(C.line)}</p>
+    ${C.extra.map(x => `<p>${esc(x)}</p>`).join('')}<p style="margin:0">${esc(chem(r.pa, r.pb))}</p>
+    <p class="mut" style="margin:12px 0 0">재미로 보는 궁합이에요. 성격 검사가 아니라 이번 답으로만 정해져요. 2주 뒤 다시 하면 바뀔 수 있어요.</p></div>`; })() : ''}
   <div class="note"><h2>누가 얼마나 한다고 봤나</h2><p>${sumLine}</p>
     <div class="who">${esc(LA)}의 생각</div>${split(r.aSaysA, LA, LB)}
     <div class="who">${esc(LB)}의 생각</div>${split(r.bSaysA, LA, LB)}</div>
@@ -330,7 +389,7 @@ function render() {
   else renderStart();
 }
 addEventListener('hashchange', render);
-window.CHORES = Object.freeze({ persona, calc, N, ITEMS, TYPES });
+window.CHORES = Object.freeze({ persona, soloPersona, compat, COMPAT, calc, N, ITEMS, TYPES });
 render();
 }
 </script>
