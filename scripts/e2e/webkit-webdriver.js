@@ -11,12 +11,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const res={ua:s.capabilities&&s.capabilities.browserVersion};
  const hook="window.__e=[];addEventListener('error',e=>__e.push(String(e.message)));addEventListener('unhandledrejection',e=>__e.push('rej:'+e.reason));";
  // 여행 콘솔
- await j('POST',S+'/url',{url:'http://127.0.0.1:8766/index.html#disrupt'});await sleep(2500);await ex(hook);
- res.tc=await ex(`const f=document.getElementById('compFrom'),t=document.getElementById('compTo'),h=document.getElementById('compHrs');
-  f.value='CDG';f.dispatchEvent(new Event('change',{bubbles:true}));t.value='ICN';t.dispatchEvent(new Event('change',{bubbles:true}));h.value='5';h.dispatchEvent(new Event('change',{bubbles:true}));
-  return {ver:window.PJTC&&PJTC.version,v600:document.getElementById('compOut').textContent.includes('600'),iw:innerWidth,ov:document.documentElement.scrollWidth-innerWidth}`);
+ await j('POST',S+'/url',{url:'http://127.0.0.1:8766/index.html'});await sleep(2500);await ex(hook);
+ res.tc=await ex(`const navs=document.querySelectorAll('#bnav .nav-btn').length;
+  document.getElementById('quickFx').click();
+  const open=!document.getElementById('qsBackdrop').hidden;
+  const a=document.getElementById('qsFxAmt');a.value='10000';a.dispatchEvent(new Event('input',{bubbles:true}));
+  return {ver:window.PJTC&&PJTC.version,navs:navs,sheet:open,krw:document.getElementById('qsFxKrw').textContent,iw:innerWidth,ov:document.documentElement.scrollWidth-innerWidth}`);
  await sleep(300);res.tcErr=await ex('return __e');
- for(const tab of ['home','plan','money','disrupt']){await ex(`location.hash='${tab}'`);await sleep(400);res['tc_'+tab]=await ex('return document.documentElement.scrollWidth-innerWidth');}
+ for(const tab of ['home','wallet','safe','tools','disrupt']){await ex(`location.hash='${tab}'`);await sleep(400);res['tc_'+tab]=await ex('return document.documentElement.scrollWidth-innerWidth');}
  res.tcErr=await ex('return __e');
  await j('DELETE',S);console.log(JSON.stringify(res,null,1));
 })().catch(e=>{console.error('FAIL',e);process.exit(1)});
