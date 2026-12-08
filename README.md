@@ -9,7 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
-- **v3.4 다이어트**(하단 3탭 · 상단 [🌐 번역] [💱 환율] 시트 · 지연 보상 판정 제거): `reports/2026-12-08/travel-console-diet-report.md`
+- **v3.4 다이어트**(하단 3탭 · 상단 [🌐 번역] [💱 환율] 시트 · 지연 보상 판정 제거): [docs/V34_다이어트-리포트.md](docs/V34_다이어트-리포트.md)
 - **v3.3 리포트**(남은 가족 공유 · 동행 답 왕복 · 홈 정리 · iOS 월 입력): [docs/V33_리포트.md](docs/V33_리포트.md) — `node scripts/e2e/v33-features.js`
 - **v3.2 리포트**(결정 카드 · 결정 도장 · 약사 챙김 알림 · 마케팅 재평가 67점): [docs/V32_리포트.md](docs/V32_리포트.md) — `node scripts/e2e/v32-features.js`
 - **v3.1 리포트**(캘린더 한 번에 · 동행 찌르기 · 실사용 피드백 반영): [docs/V31_리포트.md](docs/V31_리포트.md) — `node scripts/e2e/v31-features.js`
@@ -168,7 +168,8 @@ manifest.webmanifest         PWA 매니페스트(홈 화면 추가)
 sw.js                        서비스워커(비행기 모드·캐시 버전 관리)
 icons/                       앱 아이콘 192·512·apple-touch
 og-image.png                 공유 썸네일 1200×630
-docs/V34_리포트.md            v3.4 리포트(지연 보상 판정 — 2026-12-08 제거됨) · 기록용
+docs/V34_다이어트-리포트.md     v3.4 다이어트 · 하단 3탭 · 번역/환율 시트 · 보상 제거 · 검증
+docs/V34_리포트.md            지연 보상 판정 리포트(2026-12-08 제거됨) · 기록용
 docs/V33_리포트.md            v3.3 리포트 · 남은 가족·동행 답 왕복 · 검증
 docs/V32_리포트.md            v3.2 리포트 · 마케팅 재평가 · 미룬 것
 docs/V31_리포트.md            v3.1 리포트 · 피드백 반영표 · 검증
