@@ -2563,9 +2563,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   /* ---------- 상단 퀵(번역·환율) ---------- */
   .quick-pill {
-    appearance: none; border: 0; background: var(--surface); color: var(--text-2);
+    appearance: none; border: 0; background: var(--accent-soft); color: var(--accent);
     min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px;
-    display: inline-flex; align-items: center; gap: 5px; box-shadow: var(--shadow);
+    display: inline-flex; align-items: center; gap: 5px;
     font-size: 14px; font-weight: 700; letter-spacing: -.02em;
   }
   .quick-pill .qp-i { font-size: 16px; line-height: 1; }
@@ -2573,6 +2573,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   @media (max-width: 600px) {
     .brand-row { flex-wrap: wrap; }
     .head-chips { width: 100%; justify-content: flex-end; }
+    #netChip { display: none; }
   }
 
   /* ---------- 바텀시트(번역·환율 빠른 시트) ---------- */
