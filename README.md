@@ -188,11 +188,11 @@ scripts/e2e/*.js             Playwright 테스트 (v30-features.js 포함)
 ```
 
 ## 함께 들어 있는 페이지
-- `chores/` 우리 집안일 맞춤도 (두 사람이 집안일 25개 기억을 맞춰 보는 한 파일짜리 페이지). 열기: `/travel-console/chores/`. 고치는 법은 `chores/README.md`.
+- `chores/` 우리 집안일 맞춤도는 **작심삼공일 레포로 옮겼어요**: https://angelsanho-cpu.github.io/jaksim301/chores/ (16문항으로 줄인 판).
 - 모바일 점검: `scripts/e2e/mobile-matrix.js`(크롬 엔진 기기 8종 등), `scripts/e2e/webkit-webdriver.js`(사파리 엔진).
 
 ## 보안 자동 점검
 GitHub에 푸시할 때마다 `.github/workflows/security.yml`이 돕니다.
 - 자체 보안 스캔(`scripts/security/scan.py`): 비밀값 패턴, eval·document.write 등 위험한 JS, 외부 스크립트·스타일(본 앱은 CDN 금지), noopener 없는 새 창 링크, 평문 http 주소. 로컬에서도 `python3 scripts/security/scan.py`로 돌릴 수 있음.
-- OWASP ZAP 기본 점검: 여행 콘솔과 맞춤도를 로컬 서버로 띄워 검사. 규칙별 실패·경고·무시는 `.zap/rules.tsv`에서 조정.
+- OWASP ZAP 기본 점검: 여행 콘솔을 로컬 서버로 띄워 검사. 규칙별 실패·경고·무시는 `.zap/rules.tsv`에서 조정.
 - 결과는 GitHub Actions 실행 화면의 요약과 첨부 보고서(zap-reports)에서 확인.
