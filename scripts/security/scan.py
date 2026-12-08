@@ -3,7 +3,7 @@
 
 검사 항목
   1. 비밀값 패턴: 개인키, GitHub·AWS·Slack·Google·OpenAI·Anthropic 키, password= 등
-  2. 위험한 JS: eval(, new Function(, document.write(, 문자열 setTimeout/setInterval
+  2. 위험한 JS: eval(, new Function(, document.write(, 문자열 setTimeout/setInterval, 옛 사파리가 못 읽는 lookbehind 정규식
   3. 외부 스크립트·스타일 로드 (index.html은 CDN 금지 규칙 → FAIL, 그 밖은 WARN)
   4. target="_blank" 에 rel="noopener" 없음
   5. 평문 http:// 주소 (localhost·XML 네임스페이스 제외)
@@ -31,6 +31,7 @@ DANGER = [
     ('new Function 사용', r'\bnew\s+Function\s*\('),
     ('document.write 사용', r'\bdocument\.write(?:ln)?\s*\('),
     ('문자열 setTimeout/setInterval', r'\bset(?:Timeout|Interval)\s*\(\s*[\'"`]'),
+    ('lookbehind 정규식 (iOS 16.3 이하 사파리에서 스크립트 전체가 멈춤)', r'\(\?<[=!]'),
 ]
 EXT_LOAD = re.compile(r'<script\b[^>]*\bsrc\s*=\s*["\'](?:https?:)?//(?!127\.0\.0\.1|localhost)[^"\']+|<link\b(?=[^>]*\brel\s*=\s*["\'][^"\']*(?:stylesheet|preload|modulepreload|import)[^"\']*["\'])[^>]*\bhref\s*=\s*["\'](?:https?:)?//(?!127\.0\.0\.1|localhost)[^"\']+', re.I)
 BLANK = re.compile(r'<a\b[^>]*target\s*=\s*["\']_blank["\'][^>]*>', re.I)

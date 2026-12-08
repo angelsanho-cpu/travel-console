@@ -300,7 +300,7 @@
    "check": {
     "type": "file",
     "path": "sw.js",
-    "value": "const VERSION = 'v3.4.3';"
+    "value": "const VERSION = 'v3.4.4';"
    },
    "no": 32
   },
