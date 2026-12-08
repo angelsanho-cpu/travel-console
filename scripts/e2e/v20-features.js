@@ -50,7 +50,7 @@ async function newPage(b, opts) {
   {
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     const navs = await p.$$eval('.nav-btn', a => a.map(x => x.dataset.tab));
-    ok(JSON.stringify(navs) === JSON.stringify(['home', 'wallet', 'safe', 'talk', 'fx']), 'A1 하단 내비 5개: 오늘·예약·약사 안전·번역·돈', navs);
+    ok(JSON.stringify(navs) === JSON.stringify(['home', 'wallet', 'safe']), 'A1 하단 내비 3개(v3.4 다이어트): 오늘·예약·약사 안전', navs);
     ok(/v3\.[0-9]/.test(await p.title()) && /약사가 만든 여행 지갑/.test(await p.title()), 'A2 제목 v3.x + 소구점'); /* v3.0·v3.1·v3.3: 버전 표기 갱신 */
     ok(/T/.test(await p.textContent('#headTrip')), 'A3 여행이 있으면 헤더 부제에 여행 이름');
     const desc = await p.getAttribute('meta[name="description"]', 'content');
@@ -189,7 +189,7 @@ async function newPage(b, opts) {
   {
     /* E-1 기기 내장 번역 없음 + 동의 전: 외부 요청 0, 동의 안내 */
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
-    await p.click('.nav-btn[data-tab="talk"]'); await p.waitForTimeout(200);
+    await p.click('#quickTalk'); await p.click('#qsFullTalk'); await p.waitForTimeout(200);
     ok(await p.isVisible('#trCard') && await p.isVisible('#trText'), 'E1 번역 탭 첫 카드 = 바로 번역');
     ok(await p.inputValue('#trTarget') === 'ja', 'E2 여행국 일본 → 대상 언어 일본어');
     await p.fill('#trText', '화장실은 어디예요?'); await p.waitForTimeout(100);
@@ -241,7 +241,7 @@ async function newPage(b, opts) {
   {
     /* E-2 기기 내장 번역(Translator API) 있음 → 서버 요청 없이 번역 */
     const { p, st } = await newPage(b, { device: 'yes', trip: { name: 'T', start: iso(3), end: iso(7), country: 'TH' } });
-    await p.click('.nav-btn[data-tab="talk"]'); await p.waitForTimeout(200);
+    await p.click('#quickTalk'); await p.click('#qsFullTalk'); await p.waitForTimeout(200);
     ok(await p.inputValue('#trTarget') === 'th', 'E27 태국 여행 → 태국어');
     await p.fill('#trText', '얼마예요?'); await p.click('#trGo'); await p.waitForTimeout(300);
     ok(await p.textContent('#trOut .tr-res-t') === '[th] 얼마예요?', 'E28 기기 내장 번역 결과');
@@ -253,14 +253,14 @@ async function newPage(b, opts) {
     const { p, st } = await newPage(b, { mm: 'quota', trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('pjtc.v01.v20') || '{}'); v.tr = Object.assign(v.tr || {}, { consent: true }); localStorage.setItem('pjtc.v01.v20', JSON.stringify(v)); });
     await p.reload(); await p.waitForTimeout(300);
-    await p.click('.nav-btn[data-tab="talk"]'); await p.fill('#trText', '안녕'); await p.click('#trGo'); await p.waitForTimeout(400);
+    await p.click('#quickTalk'); await p.click('#qsFullTalk'); await p.fill('#trText', '안녕'); await p.click('#trGo'); await p.waitForTimeout(400);
     ok(/한도/.test(await p.textContent('#trOut')), 'E31 무료 한도 초과 안내 → 파파고·구글로');
     ok(await p.isEnabled('#trGo') && /번역하기/.test(await p.textContent('#trGo')), 'E32 실패 후 버튼 복구');
     ok(st.errs.length === 0, 'E33 콘솔 오류 0', st.errs);
     const q = await newPage(b, { mm: 'fail', trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     await q.p.evaluate(() => { localStorage.setItem('pjtc.v01.v20', JSON.stringify({ tr: { consent: true } })); });
     await q.p.reload(); await q.p.waitForTimeout(300);
-    await q.p.click('.nav-btn[data-tab="talk"]'); await q.p.fill('#trText', '안녕'); await q.p.click('#trGo'); await q.p.waitForTimeout(500);
+    await q.p.click('#quickTalk'); await q.p.click('#qsFullTalk'); await q.p.fill('#trText', '안녕'); await q.p.click('#trGo'); await q.p.waitForTimeout(500);
     ok(/연결하지 못했습니다/.test(await q.p.textContent('#trOut')), 'E34 연결 실패 안내');
     ok(q.st.errs.filter(e => !/ERR_FAILED|Failed to load resource/.test(e)).length === 0, 'E35 연결 실패 시 앱 오류 0', q.st.errs);
   }
@@ -268,7 +268,7 @@ async function newPage(b, opts) {
   /* ---------- F. 동행 정산 ---------- */
   {
     const { p, st } = await newPage(b, { trip: { name: '오사카', start: iso(-1), end: iso(3), country: 'JP' } });
-    await p.click('.nav-btn[data-tab="fx"]'); await p.waitForTimeout(200);
+    await p.click('#quickFx'); await p.click('#qsFullFx'); await p.waitForTimeout(200);
     ok(/돈/.test(await p.textContent('#panel-fx h2, #panel-fx .panel-head, #panel-fx')), 'F1 돈 탭');
     ok(await p.locator('#spWho').isHidden(), 'F2 혼자: 낸 사람 칸 숨김');
     await p.fill('#stName', '민지'); await p.click('#stAdd'); await p.waitForTimeout(150);
@@ -299,7 +299,7 @@ async function newPage(b, opts) {
     ok(/\[오사카 정산\]/.test(clip) && /준호 님이 나 님께 ₩[\d,]+/.test(clip) && /2번이면 끝/.test(clip), 'F9 단톡방용 정산 텍스트', clip);
     await p.click('#stRound'); await p.waitForTimeout(100);
     ok(await p.getAttribute('#stRound', 'aria-pressed') === 'true', 'F10 100원 단위 반올림 토글');
-    await p.reload(); await p.waitForTimeout(400); await p.click('.nav-btn[data-tab="fx"]'); await p.waitForTimeout(200);
+    await p.reload(); await p.waitForTimeout(400); await p.click('#quickFx'); await p.click('#qsFullFx'); await p.waitForTimeout(200);
     ok(/3명/.test(await p.textContent('#settleBadge')), 'F11 새로고침 후 유지');
     await p.click('#stMembers [data-stdel="' + ids[1] + '"]'); await p.waitForTimeout(200);
     const sheetBtn = p.locator('.sheet button:has-text("빼기"), [role="dialog"] button:has-text("빼기")').first();
@@ -353,7 +353,7 @@ async function newPage(b, opts) {
     /* S22·S23 번역 보여주기·돌아오는 길 */
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     await p.evaluate(() => localStorage.setItem('pjtc.v01.v20', JSON.stringify({ tr: { consent: true } }))); await p.reload(); await p.waitForTimeout(300);
-    await p.click('.nav-btn[data-tab="talk"]'); await p.fill('#trText', '물 주세요'); await p.click('#trShow'); await p.waitForTimeout(500);
+    await p.click('#quickTalk'); await p.click('#qsFullTalk'); await p.fill('#trText', '물 주세요'); await p.click('#trShow'); await p.waitForTimeout(500);
     ok(st.mm.length === 1 && await p.isVisible('#showcase'), 'H12 S22 결과 없이 "크게 보여주기" → 먼저 번역 후 보여주기');
     ok(/MM\(ko-KR\|ja-JP\)물 주세요/.test(await p.textContent('#showcase')), 'H13 S22 보여주기 화면에 번역문', await p.textContent('#showcase'));
     ok(await p.getAttribute('#showcase', 'translate') === 'no', 'H14 S28 보여주기 화면 translate="no"');
@@ -570,7 +570,7 @@ async function newPage(b, opts) {
     });
     ok(/Apple SD Gothic Neo/.test(d.ff) && /Noto Sans KR/.test(d.ff) && /Malgun Gothic/.test(d.ff), 'M1 글꼴 우선순위: Pretendard → 기기 한글 글꼴', d.ff);
     ok(new Set(d.acc).size === 4, 'M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)', d.acc);
-    ok(d.svg === 5 && !d.emoji, 'M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음)', d);
+    ok(d.svg === 3 && !d.emoji, 'M3 하단 내비 선 아이콘(SVG 3개, 이모지 없음 · v3.4 다이어트)', d);
     ok(d.hsvg === 2, 'M4 헤더 도구·테마 선 아이콘');
     ok(d.cardBorder === '1px' && d.cardRadius === '24px', 'M5 카드: 옅은 테두리 1px + 반경 24px(작심 스타일)', d);
     ok(Number(d.h2w) >= 800, 'M6 카드 제목 800(작심 스타일)', d.h2w);
@@ -578,7 +578,7 @@ async function newPage(b, opts) {
     const fz = await p.evaluate(() => { const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n'); const urls = css.match(/url\([^)]*\.woff2\)/g) || []; return { link: !!document.querySelector('link[rel=stylesheet], link[as=font]'), imp: /@import/.test(css), n: urls.length, foreign: urls.filter(u => !/^url\(fonts\/pretendard\/PretendardVariable\.subset\.\d+\.woff2\)$/.test(u)), csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]').content.match(/font-src [^;]*/)[0] }; });
     ok(!fz.link && !fz.imp && fz.n === 92 && fz.foreign.length === 0 && fz.csp === "font-src 'self'", 'M8 Pretendard는 같은 사이트 파일만(외부 CSS·CDN 없음, CSP font-src self)', fz);
     const hb = await p.evaluate(() => document.querySelector('.brand-row').getBoundingClientRect().height);
-    ok(hb <= 56, 'M9 390px 헤더 한 줄', hb);
+    ok(hb <= 112, 'M9 390px 헤더 두 줄 이내(v3.4: 600px 이하에서 번역·환율 알약이 둘째 줄)', hb);
     ok(/도구/.test(await p.textContent('#toolsBtn')) && /자동|라이트|다크/.test(await p.textContent('#themeBtn')), 'M10 좁은 화면에서도 버튼 이름은 화면 읽기용으로 유지');
     await p.click('.nav-btn[data-tab="wallet"]'); await p.waitForTimeout(250);
     const pot = await p.evaluate(() => ({ cards: document.querySelectorAll('#walletSum .ws').length, amt: document.querySelector('#walletSum .pot-amount').textContent, fs: parseFloat(getComputedStyle(document.querySelector('#walletSum .pot-amount')).fontSize), right: document.querySelector('#walletSum .pot-right').textContent, foot: document.querySelector('#walletSum .pot-foot').textContent }));
@@ -644,7 +644,7 @@ async function newPage(b, opts) {
   {
     const { p, st } = await newPage(b, { w: 360, trip: { name: 'T', start: iso(-1), end: iso(3), country: 'JP' } });
     for (const t of ['home', 'wallet', 'safe', 'talk', 'fx']) {
-      await p.click('.nav-btn[data-tab="' + t + '"]'); await p.waitForTimeout(200);
+      if (t === 'talk' || t === 'fx') { await p.click(t === 'talk' ? '#quickTalk' : '#quickFx'); await p.click(t === 'talk' ? '#qsFullTalk' : '#qsFullFx'); } else await p.click('.nav-btn[data-tab="' + t + '"]'); await p.waitForTimeout(200);
       const r = await p.evaluate(() => {
         const sec = document.querySelector('main section[id^="panel-"]:not([hidden])');
         const small = [];

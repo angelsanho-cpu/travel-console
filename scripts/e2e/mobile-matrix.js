@@ -11,10 +11,11 @@ async function ctx(n,o={}){const d=dev(n);if(o.ua)d.userAgent=d.userAgent+o.ua;
  return b.newContext({...d,serviceWorkers:'block',timezoneId:o.tz||'Asia/Seoul',locale:'ko-KR',colorScheme:o.dark===false?'light':'dark'});}
 async function probe(p){return p.evaluate(()=>({ov:document.documentElement.scrollWidth-innerWidth,
  small:[...document.querySelectorAll('button,select,input')].filter(e=>{if(!e.offsetParent)return false;const t=e.closest('label')||e;const r=t.getBoundingClientRect();return r.width>0&&r.height<44}).map(e=>e.id||e.className||e.tagName).slice(0,4)}));}
-async function tcFlow(p){ // 보상 판정
- await p.goto(TC+'#disrupt');await p.waitForTimeout(700);
- await p.selectOption('#compFrom','CDG');await p.selectOption('#compTo','ICN');await p.fill('#compHrs','5');await p.dispatchEvent('#compHrs','change');await p.waitForTimeout(200);
- return (await p.textContent('#compOut')).includes('600');}
+async function tcFlow(p){ // v3.4 다이어트: 상단 환율 시트에서 10,000엔 → 원화
+ await p.goto(TC+'#home');await p.waitForTimeout(700);await p.tap('#quickFx');await p.waitForTimeout(300);
+ await p.selectOption('#qsFxCur','JPY');await p.fill('#qsFxAmt','10000');await p.dispatchEvent('#qsFxAmt','input');await p.waitForTimeout(250);
+ const ok=/₩\s?[\d,]{5,}/.test(await p.textContent('#qsFxKrw'));await p.tap('#qsClose');await p.waitForTimeout(200);
+ return ok&&await p.evaluate(()=>document.getElementById('qsBackdrop').hidden);}
 (async()=>{b=await chromium.launch();
  const run=async(name,fn)=>{const t0=Date.now();try{const r=await fn();rows.push({name,ms:Date.now()-t0,...r});}catch(e){rows.push({name,fail:e.message.split('\n')[0].slice(0,140)});}};
  // A. 8대: 흐름·가로넘침·오류·작은버튼 (다크모드)
@@ -27,13 +28,11 @@ async function tcFlow(p){ // 보상 판정
  await run('TC slow',async()=>{const c=await ctx('iPhone 15');const p=await c.newPage();p.setDefaultTimeout(120000);const s=await c.newCDPSession(p);await s.send('Emulation.setCPUThrottlingRate',{rate:4});await s.send('Network.enable');await s.send('Network.emulateNetworkConditions',{offline:false,latency:400,downloadThroughput:50*1024,uploadThroughput:20*1024});
   const t=Date.now();await p.goto(TC,{waitUntil:'load',timeout:120000});const load=Date.now()-t;const ok=await tcFlow(p);await c.close();return {load,ok};});
  // D. 두 번 톡톡
- await run('TC double-tap 보냈어요',async()=>{const c=await ctx('Pixel 7');const p=await c.newPage();await tcFlow(p);const n0=await p.evaluate(()=>PJTC.comp().claims?PJTC.comp().claims.length:null).catch(()=>null);
-  const btn=p.locator('#compOut [data-a="sent"], #compOut button:has-text("보냈")').first();const has=await btn.count();if(has){await btn.dblclick();await p.waitForTimeout(400);}
-  const n=await p.locator('#compClaims li, #compClaims .v34-claim').count();await c.close();return {has,claims:n};});
+  await run('TC double-tap 환율 알약',async()=>{const c=await ctx('Pixel 7');const p=await c.newPage();await p.goto(TC);await p.waitForTimeout(700);await p.locator('#quickFx').dblclick();await p.waitForTimeout(400);const open=await p.evaluate(()=>!document.getElementById('qsBackdrop').hidden);const n=await p.locator('#qsFxAmt').count();await c.close();return {open,inputs:n};});
  // E. 오프라인 → 다시 연결 → 저장 유지
- await run('TC offline',async()=>{const c=await ctx('Galaxy A55');const p=await c.newPage();await p.goto(TC+'#disrupt');await p.waitForTimeout(700);await c.setOffline(true);
-  await p.selectOption('#compFrom','CDG');await p.selectOption('#compTo','ICN');await p.fill('#compHrs','5');await p.dispatchEvent('#compHrs','change');await p.waitForTimeout(200);const off=(await p.textContent('#compOut')).includes('600');
-  await c.setOffline(false);await p.reload();await p.waitForTimeout(700);await p.evaluate(()=>{location.hash='disrupt'});await p.waitForTimeout(300);const kept=await p.inputValue('#compHrs');await c.close();return {off,kept};});
+  await run('TC offline',async()=>{const c=await ctx('Galaxy A55');const p=await c.newPage();await p.goto(TC);await p.waitForTimeout(700);await c.setOffline(true);
+  await p.tap('#quickFx');await p.waitForTimeout(300);await p.fill('#qsFxAmt','5000');await p.dispatchEvent('#qsFxAmt','input');await p.waitForTimeout(250);const off=/₩/.test(await p.textContent('#qsFxKrw'));
+  await c.setOffline(false);await p.reload();await p.waitForTimeout(700);const ver=await p.evaluate(()=>window.PJTC&&PJTC.version);await c.close();return {off,ver};});
  // F. 시계 경계 + LA 시간대
  for(const [lab,iso,tz] of [['02:00 KST','2026-12-08T02:00:00+09:00','Asia/Seoul'],['23:59 KST','2026-12-07T23:59:00+09:00','Asia/Seoul'],['LA 23:59','2026-12-07T23:59:00-08:00','America/Los_Angeles']]){
   await run('TC clock '+lab,async()=>{const c=await ctx('iPhone 15',{tz});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));await p.clock.install({time:new Date(iso)});const ok=await tcFlow(p);await p.goto(TC+'#home');await p.waitForTimeout(500);const pr=await probe(p);await c.close();return {ok,err:er.length,ov:pr.ov};});

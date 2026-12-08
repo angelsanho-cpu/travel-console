@@ -25,7 +25,7 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
   const al = await p.textContent('#homeAlerts');
   ok(/환율 확인 10일 지남/.test(al) && /여행 중에는 3일/.test(al), 'K8 홈: 확인일 10일 지남 경고(여행 중 3일 기준)', al.slice(0, 200));
   ok(/10일 전/.test(await p.textContent('#qfxHint')), 'K8 빠른 환율에 "10일 전" 표시');
-  await p.click('.nav-btn[data-tab="fx"]'); await p.waitForTimeout(250);
+  await p.click('#quickFx'); await p.click('#qsFullFx'); await p.waitForTimeout(250);
   ok(await p.isVisible('#fxStale') && /10일 지남/.test(await p.textContent('#fxStale')), 'K8 환율 탭 경고 배너');
   await p.click('#fxStale [data-openrates]'); await p.waitForTimeout(150);
   await p.fill('#fxr-JPY', '900'); await p.waitForTimeout(200);
@@ -107,7 +107,7 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
 
   /* 공통 */
   for (const t of ['home', 'wallet', 'fx', 'safe']) {
-    await p.click('.nav-btn[data-tab="' + t + '"]'); await p.waitForTimeout(200);
+    if (t === 'fx') { await p.click('#quickFx'); await p.click('#qsFullFx'); } else await p.click('.nav-btn[data-tab="' + t + '"]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390, '390px 가로 넘침 없음: ' + t);
   }
   const small = await p.evaluate(() => [...document.querySelectorAll('#swapCard button, #spendCard button, #medTzCard button, #homeSpend button')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.textContent.trim().slice(0, 12)));

@@ -12799,6 +12799,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const k = kind === 'talk' ? 'talk' : 'fx';
     if (!v35.open) v35.returnFocus = document.activeElement;
     v35.open = k;
+    v35.openedAt = Date.now();
     v35Shell(k);
     $('#qsBackdrop').hidden = false;
     document.body.classList.add('qs-open');
@@ -12823,7 +12824,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (q) { e.preventDefault(); openQuick(q.dataset.quick); return; }
     });
     $('#qsClose').addEventListener('click', closeQuick);
-    $('#qsBackdrop').addEventListener('click', e => { if (e.target === $('#qsBackdrop')) closeQuick(); });
+    /* 알약을 빠르게 두 번 누르면 두 번째 터치가 방금 열린 배경에 떨어져 바로 닫히던 문제: 열린 직후 0.45초는 배경 터치를 무시 */
+    $('#qsBackdrop').addEventListener('click', e => { if (e.target === $('#qsBackdrop') && Date.now() - (v35.openedAt || 0) > 450) closeQuick(); });
     $('#qsBody').addEventListener('click', e => {
       const full = e.target.closest('#qsFullFx, #qsFullTalk');
       if (full) { v35Go(full.id === 'qsFullFx' ? 'fx' : 'talk'); return; }

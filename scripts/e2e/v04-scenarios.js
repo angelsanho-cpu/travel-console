@@ -97,7 +97,7 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   ok('ics events', (ics.match(/UID:(?!care-|kit-|med-)[^\r\n]+/g) || []).length === 5 && /DTSTART:20261220T060000Z/.test(ics), (ics.match(/UID:(?!care-|kit-|med-)[^\r\n]+/g) || []).length + '');
 
   // fx
-  await page.click('.nav-btn[data-tab="fx"]');
+  await page.click('#quickFx'); await page.click('#qsFullFx');
   await page.fill('#fxAmt', '1000*3');
   await page.waitForTimeout(100);
   const krw = await page.textContent('#fxResults .fxr.krw .vv');
@@ -110,7 +110,7 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   await page.screenshot({ path: OUT + 'm-fx.png', fullPage: true });
 
   // talk
-  await page.click('.nav-btn[data-tab="talk"]');
+  await page.click('#quickTalk'); await page.click('#qsFullTalk');
   ok('talk ja default', /ありがとう|こんにちは/.test(await page.textContent('#phraseList')));
   await page.click('#talkCats [data-cat="med"]'); await page.waitForTimeout(100);
   ok('talk med', /薬局/.test(await page.textContent('#phraseList')));
@@ -120,7 +120,7 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   await page.check('#algChips input[data-alg="crust"]');
   await page.waitForTimeout(100);
   ok('allergy text', /ピーナッツ（落花生）・えび・かに/.test(await page.textContent('#algOut')), await page.textContent('#algOut'));
-  await page.click('.nav-btn[data-tab="talk"]'); await page.waitForTimeout(150);
+  await page.click('#quickTalk'); await page.click('#qsFullTalk'); await page.waitForTimeout(150);
   await page.fill('#trText', '이 근처에 맛집 있어요?');
   ok('papago link', /papago\.naver\.com\/\?sk=ko&tk=ja&st=/.test(await page.getAttribute('#trPapago', 'href')));
   await page.click('#talkLang [data-lang="th"]'); await page.waitForTimeout(100);
