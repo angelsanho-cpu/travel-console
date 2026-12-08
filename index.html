@@ -12131,10 +12131,17 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     }
     return L.slice(0, 6);
   }
+  /* 미리보기는 낱말 단위로 자른다. 46자에서 자르면 “공항에 18:…”처럼 꼭 필요한 시각이 잘렸다 */
+  function v31PokeBrief(m) {
+    const s = String(m || '');
+    if (s.length <= 72) return s;
+    return s.slice(0, 71).replace(/[\s,·]+\S*$/, '') + '…';
+  }
   function v31RenderPoke() {
     const box = $('#pokeList'); if (!box) return;
     const L = v31Pokes();
-    box.innerHTML = L.map((x, i) => '<button type="button" class="v31-poke' + (x.hot ? ' is-hot' : '') + '" data-poke="' + i + '"><span><b>' + escapeHtml(x.t) + '</b><small>' + escapeHtml(x.m.length > 46 ? x.m.slice(0, 46) + '…' : x.m) + '</small></span><span class="go">보내기 ›</span></button>').join('');
+    box.innerHTML = L.length ? L.map((x, i) => '<button type="button" class="v31-poke' + (x.hot ? ' is-hot' : '') + '" data-poke="' + i + '"><span><b>' + escapeHtml(x.t) + '</b><small>' + escapeHtml(v31PokeBrief(x.m)) + '</small></span><span class="go">보내기 ›</span></button>').join('')
+      : '<p class="hint" data-noclamp>여행 날짜나 항공·숙소 예약을 넣으면, 지금 보낼 만한 말(취소 마감·공항 집합·체크인 등)이 여기에 나옵니다.</p>';
     const b = $('#pokeBadge'); if (b) b.textContent = L.filter(x => x.hot).length ? '급한 것 ' + L.filter(x => x.hot).length + '개' : '한 번 탭';
   }
   async function v31Poke(i) {
@@ -12756,7 +12763,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v34Pax() { return Math.min(9, Math.max(1, v34.f.pax || 1)); }
   function v34Fill() {
     const f = v34.f;
-    const opts = v34Codes().map(k => '<option value="' + k + '">' + escapeHtml(v34Ap(k).name + ' (' + k + ')') + (v34Reg(k) ? ' · ' + (v34Reg(k) === 'eu' ? '유럽' : '영국') : '') + '</option>').join('');
+    const opts = v34Codes().map(k => '<option value="' + k + '">' + escapeHtml(v34Ap(k).name.replace(/\s*[A-Z]{3}$/, '') + ' (' + k + ')') + (v34Reg(k) ? ' · ' + (v34Reg(k) === 'eu' ? '유럽' : '영국') : '') + '</option>').join('');
     $('#compFrom').innerHTML = opts; $('#compTo').innerHTML = opts;
     const fl = vSorted(wallet).filter(v => v.type === 'flight');
     $('#compPick').innerHTML = '<option value="">직접 입력</option>' + fl.map(v => '<option value="' + v.id + '">' + escapeHtml((v.sd ? mdw(v.sd) + ' ' : '') + v.title) + '</option>').join('');
@@ -12801,6 +12808,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     h += '<p class="hint" data-noclamp>판정은 가능성입니다. 최종 판단은 항공사와 각국 집행기관(NEB)이 합니다. 이 앱은 대신 청구하지 않고, 수수료도 받지 않습니다. 근거 확인일 2026-12.</p>';
     out.innerHTML = h;
     v34RenderClaims();
+    v34Sig = v34StateSig();
   }
   function v34RenderClaims() {
     const box = $('#compClaims'); if (!box) return;
@@ -12895,12 +12903,31 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     box.hidden = false; box.dataset.vid = v.id;
     box.innerHTML = '<p><b>✈️ ' + escapeHtml(v.title) + ', 늦게 도착했나요?</b>유럽·영국 노선은 3시간 넘게 늦게 도착하면 1인 최대 €600(영국 £520)을 받을 수 있습니다. 탑승권은 버리지 마세요.</p><div><button type="button" class="btn btn-primary btn-sm" data-nudge="go">보상 판정하기</button><button type="button" class="btn btn-ghost btn-sm" data-nudge="no">제때 왔어요</button></div>';
   }
+  /* 입력값이 그대로면 다시 그리지 않는다. 입력창에서 손을 떼는 순간(블러)의 change가 */
+  /* 결과 영역을 새로 그리면, 같은 터치로 누른 청구 편지·보냈어요 버튼의 클릭이 사라진다. */
+  let v34Sig = '';
+  function v34StateSig() {
+    const f = v34.f;
+    return [f.from, f.to, f.car, f.kind, f.hrs, f.notice, f.cause, f.flt, f.date, f.pnr, v34Pax()].join('|');
+  }
+  function v34Sync(id) {
+    if (id === 'compCar') v34.f.carName = '';
+    v34Read();
+    if (v34StateSig() !== v34Sig) v34Render();
+  }
   function v34Init() {
     const card = $('#compCard'); if (!card) return;
     v34Fill();
     card.addEventListener('change', e => {
       if (e.target.id === 'compPick') { v34Pick(e.target.value); return; }
-      if (e.target.closest('input, select')) { if (e.target.id === 'compCar') v34.f.carName = ''; v34Read(); v34Render(); }
+      if (e.target.closest('input, select')) v34Sync(e.target.id);
+    });
+    let v34t = 0;
+    card.addEventListener('input', e => {
+      if (!e.target.closest('input')) return;
+      const id = e.target.id;
+      clearTimeout(v34t);
+      v34t = setTimeout(() => v34Sync(id), 150);
     });
     card.addEventListener('click', e => {
       const k = e.target.closest('[data-kind]'); if (k) { v34.f.kind = k.dataset.kind; saveV33(); v34Render(); return; }
