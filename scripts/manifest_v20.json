@@ -367,19 +367,19 @@
   {
    "no": 39,
    "cat": "2. 정보 구조·내비게이션(덜어내기)",
-   "title": "하단 내비 4: 💬 번역",
+   "title": "상단 퀵: 🌐 번역 (v3.4 다이어트로 하단 → 상단)",
    "check": {
     "type": "regex",
-    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"talk\""
+    "value": "id=\"quickTalk\"[^>]*data-quick=\"talk\""
    }
   },
   {
    "no": 40,
    "cat": "2. 정보 구조·내비게이션(덜어내기)",
-   "title": "하단 내비 5: 💰 돈",
+   "title": "상단 퀵: 💱 환율 (v3.4 다이어트로 하단 → 상단)",
    "check": {
     "type": "regex",
-    "value": "class=\"nav-btn[^\"]*\" [^>]*data-tab=\"fx\""
+    "value": "id=\"quickFx\"[^>]*data-quick=\"fx\""
    }
   },
   {

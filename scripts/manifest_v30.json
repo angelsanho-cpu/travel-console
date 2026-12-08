@@ -207,7 +207,7 @@
    "title": "v3.0 새 기능 시트",
    "check": {
     "type": "contains",
-    "value": "v3.4 · 지연·결항 보상 판정"
+    "value": "v3.4 · 돌발 재편 · 새 기능"
    },
    "no": 22
   },
@@ -300,7 +300,7 @@
    "check": {
     "type": "file",
     "path": "sw.js",
-    "value": "const VERSION = 'v3.4.1';"
+    "value": "const VERSION = 'v3.4.3';"
    },
    "no": 32
   },
