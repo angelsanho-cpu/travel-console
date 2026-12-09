@@ -6673,12 +6673,19 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
+  function v35DayIsDemo() {
+    const demo = JSON.stringify(DAY_DEFAULT.items.map(cleanItem));
+    const now = JSON.stringify((dayData && dayData.items || []).map(cleanItem));
+    return now === demo || !(dayData && dayData.items && dayData.items.length);
+  }
   function makePLink() {
     const d = parseDateStr($('#dayDate').value);
     const mask = !!v10.pMask;
     const wl = vSorted(wallet).filter(v => v.sd).slice(0, 20).map(v => mask
       ? [v.type, v.title, v.sd, v.st, v.place, '', '']
       : [v.type, v.title, v.sd, v.st, v.place, v.code || '', String(v.price || '') + '|' + v.cur]);
+    /* 실사용 후기(안심핑·작심): 하루 일정을 만든 적 없으면 기본 예시(도쿄 신주쿠 8개)가 동행 링크로 새던 문제 → 예시면 빼고 보낸다 */
+    const dayIsDemo = v35DayIsDemo();
     const payload = {
       v: 4, d: d ? d.iso : '', c: ($('#dayCity').value || '').slice(0, 20), p: ($('#dayPrep').value || '').slice(0, 80),
       lc: ($('#pickTime').value || '').slice(0, 5),
@@ -6687,6 +6694,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       /* v3.0: 여행 전체 기준 ‘지금 브리핑’ — 다음 일정·도취 마감·도착·지킨 돈 */
       br: (typeof v30Brief === 'function' ? v30Brief() : null)
     };
+    if (dayIsDemo) { payload.d = ''; payload.c = String(trip.name || '').slice(0, 20); payload.p = ''; payload.lc = ''; payload.i = []; }
     return location.href.split('#')[0] + '#p=' + b64enc(JSON.stringify(payload));
   }
   function readPLink(hash) {
@@ -7855,7 +7863,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function cleanVoucher(v) {
     if (!v || typeof v !== 'object') return null;
     const o = {
-      id: /^[a-z0-9]{6,24}$/.test(v.id) ? v.id : uid(),
+      /* 실사용 후기(안심핑): 정규식.test(undefined)는 문자열 'undefined'를 검사해 통과 → 왕복 2번째 구간이 id 없이 저장돼 삭제·수정 불가, ICS UID:undefined */
+      id: typeof v.id === 'string' && /^[a-z0-9]{6,24}$/.test(v.id) ? v.id : uid(),
       type: VTYPES[v.type] ? v.type : 'etc',
       title: str(v.title, 60), provider: str(v.provider, 30), code: str(v.code, 40),
       sd: parseDateStr(v.sd) ? parseDateStr(v.sd).iso : '', st: toMin(v.st, null) != null ? hhmm(toMin(v.st, 0)) : '',
@@ -7866,7 +7875,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       url: /^https?:\/\/[^\s"'<>]{3,490}$/i.test(String(v.url || '')) ? String(v.url) : '',
       memo: str(v.memo, 120),
       sz: v.sz === 'KR' || v.sz === 'L' ? v.sz : '', ez: v.ez === 'KR' || v.ez === 'L' ? v.ez : '',
-      att: Array.isArray(v.att) ? v.att.filter(a => a && /^[a-z0-9]{6,24}$/.test(a.id)).slice(0, 3).map(a => ({ id: a.id, kind: a.kind === 'pdf' ? 'pdf' : 'img', name: str(a.name, 60) })) : [],
+      att: Array.isArray(v.att) ? v.att.filter(a => a && typeof a.id === 'string' && /^[a-z0-9]{6,24}$/.test(a.id)).slice(0, 3).map(a => ({ id: a.id, kind: a.kind === 'pdf' ? 'pdf' : 'img', name: str(a.name, 60) })) : [],
       ts: num(v.ts, Date.now())
     };
     if (!o.title) o.title = (o.provider ? o.provider + ' ' : '') + VTYPES[o.type].n;
@@ -8086,8 +8095,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (tms[0]) seg.st = tms[0].t;
       if (tms[1]) {
         seg.et = tms[1].t;
-        const d2 = ds.find(d => d.idx > tms[0].idx && d !== ds[0]);
-        seg.ed = d2 ? d2.iso : (seg.sd && tms[1].plus ? addDaysIso(seg.sd, 1) : seg.sd);
+        /* 실사용 후기(작심): 마지막 구간 뒤 '무료 취소: 1월 5일'을 도착일로 집어 1/18 23:40 → 1/5 도착이 되던 문제.
+           '+1' 표시가 있으면 그것을 우선하고, 다른 날짜는 출발일~출발일+2일 사이일 때만 도착일로 본다 */
+        const d2 = ds.find(d => d.idx > tms[0].idx && d !== ds[0] && (!seg.sd || (d.iso >= seg.sd && d.iso <= addDaysIso(seg.sd, 2))));
+        seg.ed = seg.sd && tms[1].plus ? addDaysIso(seg.sd, 1) : (d2 ? d2.iso : seg.sd);
       }
       if (seg.sd || seg.st) segs.push(seg);
     });
@@ -8660,7 +8671,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   const talk = Object.assign({ lang: '', cat: 'basic', fav: [], my: [], alg: [] }, store.getJSON('talk', {}));
   if (!LANGS[talk.lang]) talk.lang = tripCountry().lang;
   ['fav', 'alg'].forEach(k => { if (!Array.isArray(talk[k])) talk[k] = []; talk[k] = talk[k].filter(x => typeof x === 'string').slice(0, 60); });
-  talk.my = Array.isArray(talk.my) ? talk.my.filter(x => x && typeof x === 'object').slice(0, 60).map(x => ({ id: /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), ko: str(x.ko, 200), tr: str(x.tr, 300), lang: LANGS[x.lang] ? x.lang : 'en' })) : [];
+  talk.my = Array.isArray(talk.my) ? talk.my.filter(x => x && typeof x === 'object').slice(0, 60).map(x => ({ id: typeof x.id === 'string' && /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), ko: str(x.ko, 200), tr: str(x.tr, 300), lang: LANGS[x.lang] ? x.lang : 'en' })) : [];
   function saveTalk() { store.setJSON('talk', talk); }
   function phrasesFor(cat) {
     const L = talk.lang;
@@ -8816,7 +8827,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           talk.lang = tripCountry().lang; saveTalk();
           fx.from = tripCur(); saveFx();
         }
-        if (trip.start && trip.end && trip.end < trip.start) { if ((ev && ev.type === 'focusout') || t.tagName === 'SELECT') toast('종료일이 시작일보다 빠릅니다', 'bad'); }
+        /* 실사용 후기(안심핑): 종료일이 시작일보다 앞이어도 저장돼 '-5박 -4일'이 표시되던 문제 → 저장하지 않고 칸에 표시 */
+        const badRange = !!(trip.start && trip.end && trip.end < trip.start);
+        if (badRange) { trip.end = ''; toast('종료일이 시작일보다 빠릅니다. 종료일을 다시 넣어 주세요', 'bad'); }
+        const te = $('#tripEnd'); if (te) { te.setAttribute('aria-invalid', badRange ? 'true' : 'false'); if (badRange && t.id === 'tripStart') te.value = ''; }
         saveTrip();
         scheduleRender('home'); scheduleRender('wallet'); scheduleRender('fx'); scheduleRender('talk');
       }
@@ -8995,8 +9009,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (!r && !t) { toast('먼저 문장을 입력하세요', 'bad'); return; }
       /* v2.0 S22: 번역 결과가 없으면 한국어 원문을 크게 띄우지 말고 먼저 번역한다 */
       if (!r && typeof v20ShowLatest === 'function' && await v20ShowLatest(t)) return;
-      if (!r) { toast('번역 결과가 없어 원문을 보여 줍니다 · 번역 서버를 켜거나 파파고·구글로 번역하세요', 'bad'); }
-      openShowcase({ head: '보여주기', big: r || t, ko: r ? t : '', lang: r ? talk.lang : 'ko', say: r || '' });
+      /* 실사용 후기(안심핑): 번역이 없을 때 한국어 원문이 크게 떠서 현지인에게 보여 줄 수 없던 문제 → 띄우지 않고 안내만 */
+      if (!r) { toast('아직 번역 결과가 없어요 · 번역 서버를 켜거나 파파고·구글로 번역한 뒤 결과 칸에 붙여 넣으세요', 'bad'); const rr = $('#trResult'); if (rr) rr.focus(); return; }
+      openShowcase({ head: '보여주기', big: r, ko: t, lang: talk.lang, say: r });
     });
     $('#trSave').addEventListener('click', () => {
       const ko = ($('#trText').value || '').trim(), tr = ($('#trResult').value || '').trim();
@@ -9131,7 +9146,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   const spend = (function () {
     const o = store.getJSON('spend', {}) || {};
     const items = (Array.isArray(o.items) ? o.items : []).filter(x => x && typeof x === 'object').slice(0, 2000).map(x => ({
-      id: /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(),
+      id: typeof x.id === 'string' && /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(),
       d: parseDateStr(x.d) ? parseDateStr(x.d).iso : todayIso(),
       t: toMin(x.t, null) != null ? hhmm(toMin(x.t, 0)) : '',
       amt: Math.max(0, num(x.amt, 0)), cur: CURRENCIES[x.cur] ? x.cur : 'KRW',
@@ -9240,7 +9255,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   const MED_KIND = {}; MED_KINDS.forEach(k => { MED_KIND[k[0]] = { n: k[1], w: k[2] }; });
   const medtz = (function () {
     const o = store.getJSON('medtz', {}) || {};
-    const meds = (Array.isArray(o.meds) ? o.meds : []).filter(x => x && typeof x === 'object').slice(0, 10).map(x => ({ id: /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), name: str(x.name, 30), kind: MED_KIND[x.kind] ? x.kind : 'general', times: str(x.times, 40) }));
+    const meds = (Array.isArray(o.meds) ? o.meds : []).filter(x => x && typeof x === 'object').slice(0, 10).map(x => ({ id: typeof x.id === 'string' && /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), name: str(x.name, 30), kind: MED_KIND[x.kind] ? x.kind : 'general', times: str(x.times, 40) }));
     const off = o.off === '' || o.off == null || !Number.isFinite(Number(o.off)) ? null : clamp(Number(o.off), -23, 23);
     return { off: off, meds: meds.length ? meds : [{ id: uid(), name: '', kind: 'general', times: '08:00' }] };
   })();
@@ -9997,7 +10012,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const sb = $('#v10SampleBar');
     if (sb) {
       sb.hidden = !v10.sample;
-      if (v10.sample) sb.innerHTML = '<div class="note warn" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>샘플 데이터로 보는 중</b> — 실제 기록은 보관되어 있습니다.</span><button class="btn btn-sm btn-ghost" type="button" id="v10SampleExit">원래 기록으로</button></div>';
+      if (v10.sample) sb.innerHTML = '<div class="note warn" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>샘플로 둘러보는 중</b> — 여기서 넣은 내용은 저장되지 않아요. 내 기록이 있다면 그대로 남아 있습니다.</span><button class="btn btn-sm btn-ghost" type="button" id="v10SampleExit">원래 기록으로</button></div>';
     }
     /* 예산 초과 알림 보강 */
     const B = v10BudgetStats();
@@ -10146,7 +10161,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const o = store.getJSON('v20', {}) || {};
     const tr = o.tr && typeof o.tr === 'object' ? o.tr : {};
     const mk = o.mk && typeof o.mk === 'object' ? o.mk : {};
-    const members = (Array.isArray(o.members) ? o.members : []).filter(m => m && typeof m === 'object' && V20_IDRE.test(m.id) && m.id !== 'me').slice(0, 11).map(m => ({ id: m.id, n: str(m.n, 12) || '동행' }));
+    const members = (Array.isArray(o.members) ? o.members : []).filter(m => m && typeof m === 'object' && typeof m.id === 'string' && V20_IDRE.test(m.id) && m.id !== 'me').slice(0, 11).map(m => ({ id: m.id, n: str(m.n, 12) || '동행' }));
     const who = o.spWho && typeof o.spWho === 'object' ? o.spWho : {};
     return {
       members: members,
@@ -10157,11 +10172,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         dir: tr.dir === 'in' ? 'in' : 'out',
         target: typeof tr.target === 'string' ? tr.target : '',
         consent: !!tr.consent,
-        hist: (Array.isArray(tr.hist) ? tr.hist : []).filter(h => h && typeof h === 'object').slice(0, 20).map(h => ({ id: V20_IDRE.test(h.id) ? h.id : uid(), src: str(h.src, 500), out: str(h.out, 1500), from: str(h.from, 6), to: str(h.to, 6), eng: str(h.eng, 8) }))
+        hist: (Array.isArray(tr.hist) ? tr.hist : []).filter(h => h && typeof h === 'object').slice(0, 20).map(h => ({ id: typeof h.id === 'string' && V20_IDRE.test(h.id) ? h.id : uid(), src: str(h.src, 500), out: str(h.out, 1500), from: str(h.from, 6), to: str(h.to, 6), eng: str(h.eng, 8) }))
       },
       mk: {
         country: typeof mk.country === 'string' ? mk.country : '',
-        meds: (Array.isArray(mk.meds) ? mk.meds : []).filter(m => m && typeof m === 'object').slice(0, 20).map(m => ({ id: V20_IDRE.test(m.id) ? m.id : uid(), name: str(m.name, 40), keys: Array.isArray(m.keys) ? m.keys.filter(k => typeof k === 'string').slice(0, 6) : [] }))
+        meds: (Array.isArray(mk.meds) ? mk.meds : []).filter(m => m && typeof m === 'object').slice(0, 20).map(m => ({ id: typeof m.id === 'string' && V20_IDRE.test(m.id) ? m.id : uid(), name: str(m.name, 40), keys: Array.isArray(m.keys) ? m.keys.filter(k => typeof k === 'string').slice(0, 6) : [] }))
       },
       kit: (o.kit && typeof o.kit === 'object') ? Object.keys(o.kit).slice(0, 40).reduce((a, k) => { a[k] = !!o.kit[k]; return a; }, {}) : {},
       lt: { name: str(o.lt && o.lt.name, 40), birth: str(o.lt && o.lt.birth, 10), cond: str(o.lt && o.lt.cond, 80) },
@@ -10238,6 +10253,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     [['세토펜'], 'Setopen', 'acetaminophen', 'acet'], [['써스펜'], 'Suspen', 'acetaminophen', 'acet'],
     [['펜잘'], 'Penzal', 'acetaminophen + ethenzamide + caffeine', 'acet'], [['게보린'], 'Geworin', 'acetaminophen + isopropylantipyrine + caffeine', 'acet'],
     [['이지엔6', '이지엔식스'], 'EZN6', 'ibuprofen or dexibuprofen (varies by product)', 'nsaid'], [['탁센'], 'Tacsen', 'naproxen', 'nsaid'], [['맥시부펜'], 'Maxibupen', 'dexibuprofen', 'nsaid'],
+    /* 실사용 후기(안심핑): 콘택600을 못 알아보고 '일반 의약품 기준'으로 안심시키던 문제. 국내 대표 슈도에페드린 복합 감기약 → 슈도에페드린으로 판정(성분표 확인 안내) */
+    [['콘택600', '콘택 600', '콘택골드', '콘택'], 'Contac 600', 'pseudoephedrine + chlorpheniramine (대표 조성 · 포장 성분표로 확인)', 'pse'],
     [['판콜'], 'Pancol', 'combination cold medicine', 'cold'], [['판피린'], 'Panpyrin', 'combination cold medicine', 'cold'], [['화이투벤'], 'Fightoben', 'combination cold medicine', 'cold'],
     [['테라플루'], 'Theraflu', 'combination cold medicine', 'cold'], [['콜대원'], 'Coldaewon', 'combination cold medicine', 'cold'], [['하벤'], 'Haven', 'combination cold medicine', 'cold'],
     [['넥시움'], 'Nexium', 'esomeprazole', 'rx'], [['케이캡'], 'K-CAB', 'tegoprazan', 'rx'], [['펙수클루'], 'Fexuclue', 'fexuprazan', 'rx'], [['란스톤'], 'Lanston', 'lansoprazole', 'rx'],
@@ -10273,7 +10290,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       qty: '처방약 <b>1개월분</b>, 일반약 <b>2개월분</b>, 외용제(연고·안약) 품목당 <b>24개</b>까지 허가 없이 가능. 넘으면 출국 전 輸入確認証(Yunyu Kakunin-sho)',
       docs: ['처방전 사본·영문 소견서(약 이름·사용 목적)', '기준 초과 시 지방후생국에 輸入確認証 신청(여행 2주 전까지 권장)', '마약 성분은 도착지 관할 마약단속부에 별도 허가'],
       ing: {
-        pse: ['bad', '함량 <b>10% 초과</b> 제품은 각성제 원료로 <b>반입 불가</b>. 10% 이하도 성분표를 확인하고, 가능하면 슈도에페드린 없는 약으로 바꾸세요.'],
+        pse: ['bad', '함량 <b>10% 초과</b> 제품은 각성제 원료로 <b>반입 불가</b>. 10% 이하도 성분표를 확인하고, 가능하면 슈도에페드린 없는 약으로 바꾸세요.', '원칙 불가 · 함량 확인'],
         cod: ['permit', '인산코데인 <b>1% 초과</b> 제품은 일본에서 마약으로 분류되어 양과 관계없이 <b>마약단속부 허가</b>가 필요합니다. 디히드로코데인 기준은 미확인.'],
         amp: ['bad', '암페타민류(애더럴 등)는 처방이 있어도 개인 반입 <b>금지</b>입니다.'],
         ldx: ['bad', '각성제 원료로 분류되어 사실상 반입이 어렵습니다. 출국 전 담당 의사와 대체 약을 상의하세요.'],
@@ -10310,6 +10327,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       src: [['괌 세관검역청', 'https://cqa.guam.gov/'], ['CNMI 세관', 'https://dof.gov.mp/customs-quarantine.php']] },
     TH: { n: '🇹🇭 태국', en: 'Thailand', checked: '2026-12',
       qty: '향정신성의약품(2~4류)·마약 2류 의약품은 처방에 따른 <b>30일분</b>까지 허가 없이 가능, <b>31~90일분은 태국 FDA 허가</b>. 일반 처방약 수량은 미확인',
+      qtyGen: '일반 의약품·처방약의 구체 수량 기준은 미확인 · 개인 사용량만 가져가세요',
       docs: ['내용물이 표시된 원래 처방 용기', '의사 처방전 또는 진단서', '30일분 초과 시 태국 FDA 온라인 허가(출국 15일 전까지 권장)'],
       ing: {
         opi: ['permit', '마약 2류 성분이면 30일분까지, 초과 시 허가. <b>마약 1류는 반입 불가</b> — 태국 FDA 조회 시스템에서 분류를 확인하세요.'],
@@ -10403,6 +10421,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       src: [['정책브리핑(2026-11 시행)', 'https://www.korea.kr/news/policyNewsView.do?newsId=148975557']] }
   };
   const MK_LV = { bad: 3, permit: 2, warn: 1, ok: 0 };
+  const MK_RISKY = ['pse', 'cod', 'dxm', 'mph', 'amp', 'ldx', 'zol', 'bzd', 'tra', 'opi', 'phe', 'cbd', 'pgb'];
   const MK_TAG = { bad: ['🔴', '반입 불가', 't-bad'], permit: ['🟠', '사전 허가·서류', 't-warn'], warn: ['🟡', '조건부 · 확인', 't-warn'], ok: ['🟢', '개인 사용량 가능', 't-good'] };
   function mkCountryKey() {
     if (v20.mk.country && MED_RULES[v20.mk.country]) return v20.mk.country;
@@ -10415,17 +10434,19 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const R = MED_RULES[ck];
     const keys = med.keys && med.keys.length ? med.keys : mkDetect(med.name);
     if (!keys.length) return { lv: 'warn', keys: [], lines: ['성분을 알아보지 못했습니다. 약 봉투·포장의 <b>성분명(영문)</b>을 넣거나 아래 성분 칩을 눌러 주세요. 성분을 모르면 일반 의약품 기준(' + (R.qty || '개인 사용량') + ')만 적용됩니다.'] };
-    let lv = 'ok'; const lines = [];
+    let lv = 'ok', tag = ''; const lines = [];
     const pr = krProd(med.name);
-    if (pr) lines.push('<b>' + v20Esc(pr.al) + '</b> = ' + v20Esc(pr.inn) + ' <small>(' + v20Esc(pr.en) + ')</small>');
+    /* 실사용 후기(산두): '판콜 = combination cold medicine (Pancol)' 영어 줄 노출 → 복합 감기약은 한국어로 */
+    if (pr) lines.push(pr.key === 'cold' ? '<b>' + v20Esc(pr.al) + '</b> = 종합감기약(복합제) · 성분은 제품마다 다름 <small>(영문 ' + v20Esc(pr.en) + ')</small>' : '<b>' + v20Esc(pr.al) + '</b> = ' + v20Esc(pr.inn) + ' <small>(' + v20Esc(pr.en) + ')</small>');
     keys.forEach(k => {
-      const r = (R.ing && R.ing[k]) || MK_ING[k].always || null;
+      /* 실사용 후기(안심핑): 규제 가능성이 큰 성분인데 이 나라 기준을 확인하지 못했으면 🟢 대신 '근거 미확인(🟡)'으로 */
+      const r = (R.ing && R.ing[k]) || MK_ING[k].always || (MK_RISKY.indexOf(k) >= 0 ? ['warn', MK_UNCONF] : null);
       const I = MK_ING[k];
-      if (r) { if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0]; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1]); }
-      else lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (R.qty ? '수량 기준: ' + R.qty : '개인 사용량만 가져가세요.'));
+      if (r) { const was = lv; if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0]; if (lv !== was) tag = r[2] || ''; else if (r[0] === lv && r[2]) tag = r[2]; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1]); }
+      else { const q = R.qtyGen || R.qty; lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (q ? '수량 기준: ' + q : '개인 사용량만 가져가세요.')); }
       if (I.note) lines.push('<small>' + I.note + '</small>');
     });
-    return { lv: lv, keys: keys, lines: lines };
+    return { lv: lv, keys: keys, lines: lines, tag: tag };
   }
   function v20RenderMedkit() {
     const sel = $('#mkCountry');
@@ -10444,7 +10465,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (nb) { nb.hidden = !(bad + permit); nb.textContent = String(bad + permit); }
     $('#mkList').innerHTML = res.length ? res.map(r => {
       const T = MK_TAG[r.j.lv];
-      return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + T[1] + '</span></div>' +
+      return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + (r.j.tag || T[1]) + '</span></div>' +
         '<div class="mk-body">' + r.j.lines.map(l => '<p>' + l + '</p>').join('') + '</div>' +
         (function () { const chips = '<div class="mk-keys" role="group" aria-label="성분 직접 고르기">' + MK_QUICK.concat(r.j.keys.filter(k => MK_QUICK.indexOf(k) < 0)).map(k => '<button type="button" class="chip chip-sm" data-mkkey="' + k + '" aria-pressed="' + (r.j.keys.indexOf(k) >= 0) + '">' + v20Esc(MK_ING[k].ko.split(' (')[0]) + '</button>').join('') + '</div>';
           /* 성분을 알아본 약은 칩을 접어 둔다(목록이 길어지는 것 방지). 모르는 약은 바로 고를 수 있게 펼친다 */
@@ -10675,10 +10696,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     try {
       const T = window.Translator;
       if (!T || typeof T.availability !== 'function') return null;
-      const a = await T.availability({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct });
-      if (!a || a === 'unavailable') return null;
-      const tr = await T.create({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct });
-      const out = await tr.translate(text);
+      /* 실사용 후기(안심핑): 내장 번역을 기다리다 '번역 중…'에서 60초 넘게 멈추던 문제 →
+         모델이 이미 받아져 있을 때만 쓰고, 8초 안에 답이 없으면 포기하고 다음 방법으로 넘어간다 */
+      const giveUp = (p) => Promise.race([p, new Promise(res => setTimeout(() => res(null), 8000))]);
+      const a = await giveUp((async () => await T.availability({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct }))());
+      if (a !== 'available' && a !== 'readily') return null;
+      const tr = await giveUp(T.create({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct }));
+      if (!tr) return null;
+      const out = await giveUp(tr.translate(text));
       try { tr.destroy && tr.destroy(); } catch (e) { /* noop */ }
       return out ? String(out) : null;
     } catch (e) { return null; }
@@ -11141,9 +11166,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const at = Number(store.get('bkAt') || 0);
     const n = wallet.length + spend.items.length;
     const days = at ? Math.floor((Date.now() - at) / 864e5) : null;
+    /* 실사용 후기(산두): 샘플 모드에서는 백업 경고를 띄우지 않는다 */
     const show = n >= 3 && (days == null || days >= 7);
-    el.hidden = !show;
-    if (show) el.innerHTML = '💾 <b>' + (days == null ? '아직 백업한 적이 없습니다' : '마지막 백업 ' + days + '일 전') + '</b> · 예약·QR·지출 ' + n + '건이 이 기기에만 있습니다. <button type="button" class="link-btn" data-bknow="1">지금 백업</button>';
+    const showNag = show && !(typeof v10 !== 'undefined' && v10.sample);
+    el.hidden = !showNag;
+    if (showNag) el.innerHTML = '💾 <b>' + (days == null ? '아직 백업한 적이 없습니다' : '마지막 백업 ' + days + '일 전') + '</b> · 예약·QR·지출 ' + n + '건이 이 기기에만 있습니다. <button type="button" class="link-btn" data-bknow="1">지금 백업</button>';
   }
   /* v2.0: 근거 목록은 접어 두고, 본문 [근거] 링크를 누르면 펼쳐서 해당 항목으로 이동 */
   function v20SrcLink(e) {
@@ -11162,7 +11189,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* =====================================================================
      6) #107 무료 취소로 지킨 돈 · 여행별 저장(이번 여행 / 지난 여행)
      ===================================================================== */
-  const SAVED_BASIS = { fee: '입력한 위약금 기준', price: '위약금 미입력 → 결제 금액 전체 기준(환불 불가였다고 가정)', none: '금액 미입력 → 0원으로 셈' };
+  const SAVED_BASIS = { fee: '입력한 위약금 기준', price: '위약금 미입력 시 결제 금액 전체 기준 · 환불 불가 가정', none: '금액 미입력 → 0원으로 셈' };
   function v20SavedAmt(v) {
     if (v.fee > 0) return { amt: Math.round(v.fee), basis: 'fee' };
     const p = v.price > 0 ? Math.round(toKrw(v.price, v.cur)) : 0;
@@ -11892,7 +11919,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (next) {
       h += '<div class="pb-now"><div class="lbl">지금 다음 일정</div><div class="big">' + v30Esc(next.t || '시간 미정') + ' · ' + v30Esc(next.place || next.title) + '</div>' +
         '<div class="sub">' + v30Esc(next.title) + '</div>' +
-        (leftMin != null && leftMin >= 0 ? '<div class="left">⏱ ' + (leftMin >= 60 ? Math.floor(leftMin / 60) + '시간 ' + (leftMin % 60) + '분' : leftMin + '분') + ' 남음</div>' : '') + '</div>';
+        (leftMin != null && leftMin >= 0 ? '<div class="left">⏱ ' + (leftMin >= 1440 ? Math.floor(leftMin / 1440) + '일 ' + Math.floor((leftMin % 1440) / 60) + '시간' : leftMin >= 60 ? Math.floor(leftMin / 60) + '시간 ' + (leftMin % 60) + '분' : leftMin + '분') + ' 남음</div>' : '') + '</div>';
     } else {
       h += '<div class="pb-now"><div class="lbl">지금</div><div class="big">남은 일정이 없습니다</div><div class="sub">' + v30Esc(br.t && br.t.n || '여행') + ' · 편히 쉬세요</div></div>';
     }
@@ -12218,7 +12245,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (o.dec && typeof o.dec === 'object') Object.keys(o.dec).slice(0, 200).forEach(k => { const d = o.dec[k]; if (/^[A-Za-z0-9_-]{4,40}$/.test(k) && d && (d.d === 'keep' || d.d === 'cancel')) dec[k] = { d: d.d, at: num(d.at, 0), t: str(d.t, 60) }; });
     const have = {};
     if (o.have && typeof o.have === 'object') Object.keys(o.have).slice(0, 40).forEach(k => { const n = Math.floor(num(o.have[k], -1)); if (n >= 0 && n < 10000) have[k] = n; });
-    const kit = (Array.isArray(o.kit) ? o.kit : []).filter(x => x && typeof x === 'object').slice(0, 60).map(x => ({ id: /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), name: str(x.name, 40), exp: /^\d{4}-\d{2}$/.test(x.exp) ? x.exp : '' })).filter(x => x.name);
+    const kit = (Array.isArray(o.kit) ? o.kit : []).filter(x => x && typeof x === 'object').slice(0, 60).map(x => ({ id: typeof x.id === 'string' && /^[a-z0-9]{6,24}$/.test(x.id) ? x.id : uid(), name: str(x.name, 40), exp: /^\d{4}-\d{2}$/.test(x.exp) ? x.exp : '' })).filter(x => x.name);
     return { dec: dec, have: have, kit: kit, focus: '', done: null };
   })();
   function saveV32() { store.setJSON('v32', { dec: v32.dec, have: v32.have, kit: v32.kit }); }
@@ -12301,7 +12328,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const S = v20SavedAmt(v);
     box.innerHTML = '<div class="card-row"><h2 id="decTitle">⏰ 지금 결정할 것 1개</h2><span class="badge t-warn">' + escapeHtml(leftText(left)) + '</span></div>' +
       '<p class="v32-q"><b>' + escapeHtml(v.title) + '</b> 무료 취소 마감 ' + mdw(v.cd) + (v.ct ? ' ' + v.ct : '') + '</p>' +
-      '<p class="hint" data-noclamp>' + (S.amt ? '마감이 지나면 ' + won(S.amt) + '을(를) 잃을 수 있습니다(' + escapeHtml(SAVED_BASIS[S.basis]) + ').' : '위약금을 넣으면 잃을 수 있는 금액을 보여 줍니다.') + ' 실제 취소는 예약한 곳에서 하세요.</p>' +
+      '<p class="hint" data-noclamp>' + (S.amt ? '마감 뒤 취소하면 최대 ' + won(S.amt) + ' (' + escapeHtml(SAVED_BASIS[S.basis]) + ').' : '위약금을 넣으면 마감 뒤 취소할 때 드는 금액을 보여 줍니다.') + ' 실제 취소는 예약한 곳에서 하세요.</p>' +
       (function () {
         const rp = v33.reply[v.id], ak = v33.asked[v.id];
         if (rp) return '<p class="v33-reply">👥 동행 답: <b>' + (rp.a === 'keep' ? '그대로 유지' : '취소·재고') + '</b>' + (rp.at ? ' · ' + mdw(ymd(rp.at)) + ' ' + v33HM(rp.at) : '') + '</p>';
@@ -12770,11 +12797,17 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const pax = clamp(Math.round(num(qsFind('#qsFxPax').value, 2)), 1, 30);
     const tip = clamp(num(qsFind('#qsFxTip').value, 0), 0, 40);
     const tot = v * (1 + tip / 100);
+    /* 실사용 후기(작심): ฿1,250.5÷2 → 합계 ฿1,251·1인당 ฿625로 안 맞던 문제 → 1인당은 표시 단위로 올림(모자라지 않게).
+       원화를 고르면 '₩55,000 · ₩55,000'처럼 두 번 나오던 문제(안심핑) → 원화는 한 번만 */
+    const fxStep = Math.pow(10, -((tot / pax) >= 1000 ? 0 : ((CURRENCIES[from] || CURRENCIES.KRW).dec || 0)));
+    const per = Math.ceil((tot / pax) / fxStep - 1e-9) * fxStep;
+    const both = (x) => from === 'KRW' ? won(x) : fmtCur(x, from) + ' · ' + won(toKrw(x, from));
     qsFind('#qsFxPer').innerHTML = v > 0
-      ? '<div class="qs-row"><span>팁 ' + tip + '% 포함</span><b>' + fmtCur(tot, from) + ' · ' + won(toKrw(tot, from)) + '</b></div>' +
-        '<div class="qs-row"><span>1인당 (' + pax + '명)</span><b>' + fmtCur(tot / pax, from) + ' · ' + won(toKrw(tot / pax, from)) + '</b></div>'
+      ? '<div class="qs-row"><span>팁 ' + tip + '% 포함</span><b>' + both(tot) + '</b></div>' +
+        '<div class="qs-row"><span>1인당 (' + pax + '명)</span><b>' + both(per) + '</b></div>' +
+        (pax > 1 && Math.abs(per * pax - tot) > fxStep / 2 ? '<div class="hint">1인당은 모자라지 않게 올림한 금액이에요.</div>' : '')
       : '<span class="hint">금액을 넣으면 팁과 1인당 금액이 나옵니다.</span>';
-    qsFind('#qsFxHint').textContent = CURRENCIES[from].unit + ' ' + from + ' = ' + won(krwPerOne(from) * CURRENCIES[from].unit) + ' · ' + (fx.date ? '확인일 ' + fx.date : '예시 환율(직접 고칠 수 있습니다)');
+    qsFind('#qsFxHint').textContent = CURRENCIES[from].unit + ' ' + from + ' = ' + won(krwPerOne(from) * CURRENCIES[from].unit) + ' · ' + (fx.date ? '확인일 ' + fx.date : '예시 환율 · ‘전체 보기’에서 고칠 수 있어요');
   }
 
   function v35CatList() {
