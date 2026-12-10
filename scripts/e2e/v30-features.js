@@ -30,7 +30,7 @@ async function newPage(b, opts) {
   {
     const { p, st } = await newPage(b);
     const t = await p.title();
-    ok(/v3\.[0-9]/.test(t) && /* v3.1·v3.3: 버전 표기 갱신 */ /약사가 만든 여행 지갑/.test(t), 'A1 제목 v3.0 + 소구점', t);
+    ok(/약 반입 판정/.test(t) && /* v3.4.6: 검색용 제목 */ /약사가 만든/.test(t), 'A1 제목 검색어 + 소구점', t);
     const head = await p.evaluate(() => ({
       og: document.querySelector('meta[property="og:image"]') && document.querySelector('meta[property="og:image"]').content,
       tw: document.querySelector('meta[name="twitter:card"]').content,

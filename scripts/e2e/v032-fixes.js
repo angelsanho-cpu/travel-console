@@ -104,9 +104,11 @@ const pad = n => String(n).padStart(2, '0');
 
   /* F9 중요도 숫자 저장 */
   await p.evaluate(() => { location.hash = '#day'; }); await p.waitForTimeout(250);
+  /* v3.4.6: 샘플이 아니면 데모 일정이 없으므로 한 줄 넣고 시작 */
+  if (!(await p.$('#itList .it-row'))) { await p.click('#itAdd'); await p.waitForTimeout(150); }
   await p.selectOption('#itList .it-row:first-child select[data-f="pri"]', '3');
   await p.waitForTimeout(100);
-  await p.click('#addItem').catch(() => p.click('text=일정 추가'));
+  await p.click('#itAdd').catch(() => p.click('text=일정 추가'));
   await p.waitForTimeout(200);
   const f9 = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('pjtc.v01.day')); const sel = document.querySelector('#itList .it-row select[data-f="pri"]'); const last = d.items[d.items.length - 1]; return [typeof d.items[0].pri, [...document.querySelectorAll('#itList select[data-f="pri"]')].map(s => s.value), last.dur, last.pri, [...document.querySelectorAll('#itList input[data-f="dur"]')].some(i => i.value === 'undefined')]; });
   ok(f9[0] === 'number' && f9[3] === 2 && f9[2] === 45 && !f9[4], 'F9 중요도 숫자 저장·새 일정 소요 45/중요도 2', f9);

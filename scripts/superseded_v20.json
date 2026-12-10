@@ -25,7 +25,7 @@
    "reason": "제목 v2.0",
    "now": {
     "type": "contains",
-    "value": "<title>파워J 여행 콘솔 v3.4"
+    "value": "<title>해외여행 약 반입 판정"
    }
   },
   {
@@ -34,7 +34,7 @@
    "reason": "OG 제목 v2.0",
    "now": {
     "type": "contains",
-    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v3.4"
+    "value": "property=\"og:title\" content=\"약 반입 판정·예약 정리"
    }
   },
   {

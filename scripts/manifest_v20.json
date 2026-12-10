@@ -28,7 +28,7 @@
    "title": "제목에 소구점 '약사가 만든 여행 지갑'",
    "check": {
     "type": "contains",
-    "value": "<title>파워J 여행 콘솔 v3.4 — 약사가 만든 여행 지갑"
+    "value": "<title>해외여행 약 반입 판정·예약 바우처 정리 — 약사가 만든 파워J 여행 콘솔"
    }
   },
   {
@@ -37,7 +37,7 @@
    "title": "제목에 4대 기능(예약 바우처·약 반입 판정·바로 번역·동행 정산)",
    "check": {
     "type": "contains",
-    "value": "예약 바우처·약 반입 판정·바로 번역·동행 정산</title>"
+    "value": "약 반입 판정·예약 바우처 정리 — 약사가 만든 파워J 여행 콘솔</title>"
    }
   },
   {
@@ -46,7 +46,7 @@
    "title": "meta description: 현직 약사가 만든 여행 지갑",
    "check": {
     "type": "contains",
-    "value": "content=\"현직 약사가 만든 여행 지갑."
+    "value": "content=\"현직 약사가 만든 무료 여행 지갑."
    }
   },
   {
@@ -73,7 +73,7 @@
    "title": "meta description: 오늘 한 장·바로 번역·동행 정산",
    "check": {
     "type": "contains",
-    "value": "오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지"
+    "value": "영문 복약 확인서·바로 번역·동행 정산까지 가입 없이"
    }
   },
   {
@@ -190,7 +190,7 @@
    "title": "OG 제목 v2.0 소구점",
    "check": {
     "type": "contains",
-    "value": "property=\"og:title\" content=\"파워J 여행 콘솔 v3.4 — 약사가 만든 여행 지갑\""
+    "value": "property=\"og:title\" content=\"약 반입 판정·예약 정리 — 약사가 만든 파워J 여행 콘솔\""
    }
   },
   {
@@ -289,7 +289,7 @@
    "title": "탭 제목(SEO): 홈",
    "check": {
     "type": "contains",
-    "value": "home: '파워J 여행 콘솔 v3.4 — 약사가 만든 여행 지갑 · 예약 바우처·약 반입 판정·바로 번역·동행 정산',"
+    "value": "home: '해외여행 약 반입 판정·예약 바우처 정리 — 약사가 만든 파워J 여행 콘솔',"
    }
   },
   {

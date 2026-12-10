@@ -51,7 +51,7 @@ async function newPage(b, opts) {
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     const navs = await p.$$eval('.nav-btn', a => a.map(x => x.dataset.tab));
     ok(JSON.stringify(navs) === JSON.stringify(['home', 'wallet', 'safe']), 'A1 하단 내비 3개(v3.4 다이어트): 오늘·예약·약사 안전', navs);
-    ok(/v3\.[0-9]/.test(await p.title()) && /약사가 만든 여행 지갑/.test(await p.title()), 'A2 제목 v3.x + 소구점'); /* v3.0·v3.1·v3.3: 버전 표기 갱신 */
+    ok(/약 반입 판정/.test(await p.title()) && /약사가 만든/.test(await p.title()), 'A2 제목 검색어(약 반입 판정) + 소구점(약사가 만든)'); /* v3.4.6: 검색용 제목으로 바꾸며 버전 표기는 화면 하단으로 */ /* v3.0·v3.1·v3.3: 버전 표기 갱신 */
     ok(/T/.test(await p.textContent('#headTrip')), 'A3 여행이 있으면 헤더 부제에 여행 이름');
     const desc = await p.getAttribute('meta[name="description"]', 'content');
     ok(/15개국/.test(desc) && /약사/.test(desc), 'A4 meta description 새 포지셔닝', desc);
