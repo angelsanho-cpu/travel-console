@@ -235,7 +235,7 @@
    "title": "첫 실행 안내 라벨 v2.0",
    "check": {
     "type": "contains",
-    "value": "<div class=\"v10-label\">v3.4 · 약사가 만든 여행 지갑</div>"
+    "value": "<div class=\"v10-label\">v' + APP_VER + ' · 약사가 만든 여행 지갑</div>"
    }
   },
   {
@@ -262,7 +262,7 @@
    "title": "푸터 v2.0",
    "check": {
     "type": "contains",
-    "value": "<b>파워J 여행 콘솔 v3.4</b>"
+    "value": "<b id=\"footVer\">파워J 여행 콘솔 v"
    }
   },
   {
@@ -280,7 +280,7 @@
    "title": "테스트 훅 버전 2.0",
    "check": {
     "type": "contains",
-    "value": "version: '3.4',"
+    "value": "version: APP_VER_MM,"
    }
   },
   {
@@ -298,7 +298,7 @@
    "title": "탭 제목(SEO): 약사 안전",
    "check": {
     "type": "contains",
-    "value": "safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · 파워J 여행 콘솔 v3.4',"
+    "value": "safe: '여행 약 반입 판정·약국 증상 카드·영문 복약 확인서 · ' + APP_LABEL,"
    }
   },
   {

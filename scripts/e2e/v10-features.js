@@ -82,7 +82,9 @@ const seed = async (p, opt) => {
   await p.evaluate(() => { location.hash = 'arrival'; }); await p.waitForTimeout(300);
   await p.click('#arrPull'); await p.waitForTimeout(300);
   ok(await p.inputValue('#arrLodge') === '신주쿠 호텔', 'K7: 지갑 숙소 자동 채움');
-  ok(await p.inputValue('#arrTime') === '09:10', 'K7: 지갑 항공 시각 자동 채움');
+  ok(await p.inputValue('#arrTime') === '11:30', 'K7: 지갑 항공 도착 시각 자동 채움(v3.5.0: 출발 09:10이 아니라 도착 11:30)');
+  /* 아래 짐 공백·막차 판정 시나리오는 이른 착륙(09:10)을 가정해 직접 입력 */
+  await p.fill('#arrTime', '09:10'); await p.dispatchEvent('#arrTime', 'change'); await p.waitForTimeout(250);
   const av = await p.textContent('#arrVerdict');
   ok(/짐 공백/.test(av) && /체크인까지/.test(av), 'K7: 체크인 전 짐 공백 판정', av.slice(0, 120));
   await p.fill('#arrLast', '10:00'); await p.dispatchEvent('#arrLast', 'change'); await p.waitForTimeout(250);

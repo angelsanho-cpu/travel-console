@@ -16,7 +16,7 @@
    "reason": "테스트 훅 버전 3.0",
    "now": {
     "type": "contains",
-    "value": "version: '3.4',"
+    "value": "version: APP_VER_MM,"
    }
   },
   {
@@ -61,7 +61,7 @@
    "reason": "테스트 훅 버전 2.0",
    "now": {
     "type": "contains",
-    "value": "version: '3.4',"
+    "value": "version: APP_VER_MM,"
    }
   },
   {
@@ -70,7 +70,7 @@
    "reason": "푸터 v2.0",
    "now": {
     "type": "contains",
-    "value": "<b>파워J 여행 콘솔 v3.4</b>"
+    "value": "<b id=\"footVer\">파워J 여행 콘솔 v"
    }
   },
   {
@@ -97,7 +97,7 @@
    "reason": "인쇄 머리말 버전 v2.0",
    "now": {
     "type": "contains",
-    "value": "파워J 여행 콘솔 v3.4 · 약사 상담 보조용"
+    "value": "' · ' + APP_LABEL + ' · 약사 상담 보조용'"
    }
   },
   {
@@ -115,7 +115,7 @@
    "reason": "새 기능 안내를 v2.0 내용으로",
    "now": {
     "type": "contains",
-    "value": "v3.4 · 약사가 만든 여행 지갑"
+    "value": "v' + APP_VER + ' · 약사가 만든 여행 지갑"
    }
   },
   {

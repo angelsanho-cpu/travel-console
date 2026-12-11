@@ -108,7 +108,7 @@
    "title": "브랜드 버전 v3.0",
    "check": {
     "type": "contains",
-    "value": "<span class=\"brand-ver\">v3.4</span>"
+    "value": "bv.textContent = 'v' + APP_VER;"
    },
    "no": 11
   },
@@ -117,7 +117,7 @@
    "title": "푸터 v3.0",
    "check": {
     "type": "contains",
-    "value": "<b>파워J 여행 콘솔 v3.4</b>"
+    "value": "<b id=\"footVer\">파워J 여행 콘솔 v"
    },
    "no": 12
   },
@@ -135,7 +135,7 @@
    "title": "테스트 훅 버전 3.0",
    "check": {
     "type": "contains",
-    "value": "version: '3.4',"
+    "value": "version: APP_VER_MM,"
    },
    "no": 14
   },
@@ -300,7 +300,7 @@
    "check": {
     "type": "file",
     "path": "sw.js",
-    "value": "const VERSION = 'v3.4.6';"
+    "value": "const VERSION = 'v3.5.0';"
    },
    "no": 32
   },
