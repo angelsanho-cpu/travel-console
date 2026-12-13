@@ -165,6 +165,7 @@ const seed = async (p, opt) => {
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(500);
   ok(!(await p.evaluate(() => document.getElementById('v10Welcome').hidden)), '첫 실행 안내 표시');
   ok(/약 걱정은 약사에게/.test(await p.textContent('#v10Welcome')) && (await p.$$('#v10Welcome .v10-steps > div')).length === 3, '첫 실행 3단계 안내 (v2.0 문구)');
+  await p.click('#v352Wel > summary'); await p.waitForTimeout(150); /* v3.5.2: 웰컴은 접힌 한 줄 */
   await p.click('#welcomeSample'); await p.waitForTimeout(800);
   ok(!(await p.evaluate(() => document.getElementById('v10SampleBar').hidden)), '샘플 배너 표시');
   ok(/도쿄 겨울 샘플/.test(await p.inputValue('#tripName')), '샘플 여행 로드');

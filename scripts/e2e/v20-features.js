@@ -113,7 +113,7 @@ async function newPage(b, opts) {
     const J = await p.evaluate(() => ({
       keys: PJTC.medRuleKeys(),
       sudafed: PJTC.mkJudge('슈다페드', 'JP').lv, concerta: PJTC.mkJudge('콘서타', 'JP').lv, adderall: PJTC.mkJudge('adderall', 'JP').lv,
-      tylenol: PJTC.mkJudge('타이레놀', 'JP').lv, zolpSG: PJTC.mkJudge('졸피뎀', 'SG').lv, unknown: PJTC.mkJudge('비타민젤리', 'JP').lv,
+      tylenol: PJTC.mkJudge('타이레놀', 'JP').lv, zolpSG: PJTC.mkJudge('졸피뎀', 'SG').lv, unknown: PJTC.mkJudge('도토리젤리', 'JP').lv,
       det1: PJTC.mkDetect('코대원포르테(코데인)'), det2: PJTC.mkDetect('Tylenol ER'), det3: PJTC.mkDetect('')
     }));
     ok(J.keys.length >= 15, 'C1 나라 규정 15개 이상', J.keys);
@@ -140,7 +140,7 @@ async function newPage(b, opts) {
     ok(nb === '1', 'C17 내비 약사 안전 배지에 위험 약 수', nb);
     await p.click('#mkQuick [data-mkq="pse"]'); await p.waitForTimeout(200);
     ok(await p.locator('#mkList .mk-item').count() === 3, 'C18 자주 묻는 약 칩으로 추가');
-    await p.fill('#mkName', '비타민'); await p.click('#mkAdd'); await p.waitForTimeout(200);
+    await p.fill('#mkName', '도토리정'); await p.click('#mkAdd'); await p.waitForTimeout(200);
     const last = p.locator('#mkList .mk-item').last();
     ok(/성분을 알아보지 못했습니다/.test(await last.textContent()), 'C19 모르는 약: 성분 입력 안내');
     await last.locator('[data-mkkey="mel"]').click(); await p.waitForTimeout(200);

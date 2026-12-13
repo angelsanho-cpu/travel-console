@@ -1,9 +1,10 @@
-/* 파워J 여행 콘솔 v3.4 서비스워커
+/* 파워J 여행 콘솔 v3.5 서비스워커
    목적: 비행기 모드·지하철에서도 열리게. 업데이트는 ‘네트워크 먼저’로 받아 새 버전이 바로 뜬다.
    캐시 이름에 VERSION을 넣어 두고, activate에서 옛 캐시를 지운다(버전 관리). */
-const VERSION = 'v3.5.1';
+const VERSION = 'v3.5.2';
 const CACHE = 'pjtc-' + VERSION;
-const CORE = ['./', './index.html', './manifest.webmanifest', './og-image.png', './icons/icon-192.png', './icons/icon-512.png'];
+/* v3.5.2: og-image.png(316KB)는 화면에 쓰지 않아 미리 받지 않는다 — 공유 미리보기는 서버에서 바로 읽는다 */
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -36,8 +37,12 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(res => {
-        const cp = res.clone();
-        caches.open(CACHE).then(c => c.put('./index.html', cp)).catch(() => {});
+        /* v3.5.2: 본 앱 문서만 오프라인 캐시에 넣는다(/rx/ 같은 하위 입구 페이지가 index.html 캐시를 덮어쓰지 않게) */
+        const scope = new URL(self.registration.scope).pathname;
+        if (res && res.ok && (url.pathname === scope || url.pathname === scope + 'index.html')) {
+          const cp = res.clone();
+          caches.open(CACHE).then(c => c.put('./index.html', cp)).catch(() => {});
+        }
         return res;
       }).catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
     );
