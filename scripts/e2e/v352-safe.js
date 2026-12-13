@@ -84,7 +84,8 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
   {
     const { ctx, p, errs } = await fresh(b);
     await p.click('#v352Wel > summary'); await W(150);
-    await p.click('#welcomeSample'); await W(800);
+    await p.click('#welcomeSample');
+    await p.waitForFunction(() => /도쿄 겨울 샘플/.test((document.getElementById('tripName') || {}).value || '') && document.getElementById('v10SampleExit'), null, { timeout: 8000 }).catch(() => {});
     ok(/도쿄 겨울 샘플/.test(await p.inputValue('#tripName')), '[4] 접힌 웰컴 안 "샘플로 먼저 보기" 동작');
     await p.evaluate(() => document.getElementById('v10SampleExit').click()); await W(800);
     await p.click('#v352Wel > summary'); await W(150);

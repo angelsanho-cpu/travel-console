@@ -7642,7 +7642,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     document.body.classList.add('rx-mode');
     const bar = $('#rxBar'); if (bar) bar.hidden = false;
     if (code && MED_RULES[code] && v20.mk.country !== code) { v20.mk.country = code; saveV20(); mkSyncTrip(code, true); }
+    const keep = location.hash;
     activateTab('safe', false);
+    /* v3.5.2: activateTab이 해시를 #safe로 바꾸면 새로고침 때 약국 모드가 풀린다 → 원래 #rx 해시 유지 */
+    try { if (keep) history.replaceState(null, '', keep); } catch (e) { /* noop */ }
     scheduleRender('safe');
     setTimeout(() => { const c = $('#mkCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); const n = $('#mkName'); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { /* noop */ } } }, 60);
   }
