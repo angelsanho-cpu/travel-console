@@ -116,6 +116,8 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   ok('talk med', /薬局/.test(await page.textContent('#phraseList')));
   /* v2.0: 알레르기 카드는 💊 약사 안전 탭으로 이동 */
   await page.click('.nav-btn[data-tab="safe"]'); await page.waitForTimeout(150);
+  /* v3.5.1: 식당·약국 카드는 접힘 메뉴 안 */
+  await page.click('#safeFold > summary'); await page.waitForTimeout(150);
   await page.check('#algChips input[data-alg="peanut"]');
   await page.check('#algChips input[data-alg="crust"]');
   await page.waitForTimeout(100);

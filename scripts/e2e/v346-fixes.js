@@ -35,7 +35,7 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
     await ctx.close();
   }
 
-  /* 2) 영문 복약 확인서 목적지 = 여행지(trip.country) */
+  /* 2) 영문 복약 확인서 목적지 — v3.5.1부터 정본은 반입 판정 나라이고, 여행지는 판정 나라를 따라 동기화된다 */
   {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
     const p = await ctx.newPage();
@@ -45,7 +45,8 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
     await p.evaluate(() => { const s = document.getElementById('mkCountry'); s.value = 'JP'; s.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('mkName').value = '타이레놀'; document.getElementById('mkAdd').click(); });
     await W(300);
     const letter = await p.evaluate(() => PJTC.letterText());
-    ok(/to Thailand/.test(letter) && !/to Japan/.test(letter), 'P0-2 확인서 목적지 Thailand (판정 나라 JP 아님)', letter.slice(0, 200));
+    const tc = await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.trip')).country);
+    ok(/to Japan/.test(letter) && !/to Thailand/.test(letter) && tc === 'JP', 'P0-2(v3.5.1) 판정 나라 JP → 확인서 Japan + 여행지도 JP로 동기화(이원화 없음)', { l: letter.slice(0, 200), tc });
     /* 결과 이미지 카드 */
     ok(await p.evaluate(() => !document.getElementById('mkShareRow').hidden), 'SEO-3 판정 결과가 있으면 이미지 저장·공유 버튼 보임');
     const png = await p.evaluate(() => PJTC.medCardPng());

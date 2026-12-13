@@ -65,7 +65,7 @@ async function newPage(b, opts) {
     ok(await p.isVisible('#panel-tools'), 'A9 헤더 🧰로 도구 모음 열기');
     await p.goto(PAGE_URL + '#safe'); await p.waitForTimeout(400);
     ok(await p.isVisible('#panel-safe'), 'A10 #safe 딥링크 직접 진입');
-    ok(await p.isVisible('#mkCard') && await p.isVisible('#symCard') && await p.isVisible('#algCard') && await p.isVisible('#sosCard'), 'A11 약사 안전: 약 반입·증상·알레르기·SOS 카드');
+    ok(await p.isVisible('#mkCard') && await p.isVisible('#symCard') && await p.isVisible('#safeFold') && await p.isVisible('#sosCard'), 'A11 약사 안전: 약 반입·증상·알레르기(접힘, v3.5.1)·SOS 카드');
     ok(!(await p.isVisible('#v20Pitch').catch(() => false)), 'A12 임시 pitch 영역 제거');
     ok(st.ext.length === 0, 'A13 첫 화면·탭 이동 외부 요청 0', st.ext);
     ok(st.errs.length === 0, 'A14 콘솔 오류 0', st.errs);

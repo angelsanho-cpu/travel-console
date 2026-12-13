@@ -74,7 +74,7 @@ async function addMeds(p, names) {
     const tmp = path.join(require('os').tmpdir(), 'v350-box-' + process.pid + '.png');
     fs.writeFileSync(tmp, Buffer.from(png.split(',')[1], 'base64'));
     const ids = await p.$$eval('[data-mkphoto]', bs => bs.map(x => x.dataset.mkphoto));
-    for (const id of ids) { const fc = p.waitForEvent('filechooser'); await p.click('[data-mkphoto="' + id + '"]'); await (await fc).setFiles(tmp); await W(350); }
+    for (const id of ids) { const fc = p.waitForEvent('filechooser'); await p.evaluate(i => { const d = document.querySelector('[data-mkphoto="' + i + '"]').closest('details'); if (d) d.open = true; }, id); await p.click('[data-mkphoto="' + id + '"]'); await (await fc).setFiles(tmp); await W(350); }
     const th = await p.$$eval('.mk-myph-thumb img', is => is.map(i => Math.max(i.naturalWidth, i.naturalHeight)));
     ok(th.length === 5 && th.every(x => x === 640), 'F-02a 약 5개 사진 저장·썸네일(긴 변 640px)', th);
     const tot = await p.evaluate(async () => { const db = await new Promise(r => { const q = indexedDB.open('pjtc.v01.files'); q.onsuccess = () => r(q.result); }); return new Promise(r => { let n = 0; const c = db.transaction('f').objectStore('f').openCursor(); c.onsuccess = () => { const k = c.result; if (k) { if (String(k.key).indexOf('medph:') === 0) n += k.value.data.length; k.continue(); } else r(n); }; }); });
@@ -85,7 +85,7 @@ async function addMeds(p, names) {
     const bk = JSON.parse(fs.readFileSync(await (await dl).path(), 'utf8'));
     ok(Object.keys(bk.files || {}).every(k => k.indexOf('medph:') !== 0), 'F-02a 백업 JSON에 약 사진 없음', Object.keys(bk.files || {}));
     ok(/사진은 이 기기 안에만 저장되고 밖으로 보내지 않습니다/.test(await p.textContent('#mkList')), 'F-02a "기기 밖으로 보내지 않음" 안내');
-    await p.click('[data-mkphdel]'); await W(300);
+    await p.evaluate(() => { document.querySelector('[data-mkphdel]').closest('details').open = true; }); await p.click('[data-mkphdel]'); await W(300);
     ok((await p.$$('.mk-myph-thumb img')).length === 4, 'F-02a 사진 지우기');
     const before = await p.$$eval('[data-mkdel]', x => x.length);
     await p.click('[data-mkdel]'); await W(300);
@@ -107,7 +107,7 @@ async function addMeds(p, names) {
     await p.selectOption('#mkEu', 'IT'); await W(200);
     const it = await st();
     ok(it.note && /이탈리아/.test(it.txt) && /확인하지 못했습니다/.test(it.txt) && /프랑스 세관 기준/.test(it.txt), 'F-06 이탈리아: 미확인 배너', it.txt);
-    ok(/to Europe \(the Schengen Area\)/.test(it.letter), 'F-06 확인서 목적지 불변(Europe)');
+    ok(/to Italy \(the Schengen Area\)/.test(it.letter), 'F-06(v3.5.1) 확인서 목적지 = 실제 방문 나라(Italy, Schengen)', it.letter.slice(0, 200));
     await p.reload(); await W(500); await p.evaluate(() => { location.hash = '#safe'; }); await W(200);
     ok(await p.$eval('#mkEu', e => e.value) === 'IT', 'F-06 선택 유지');
     await p.selectOption('#mkCountry', 'JP'); await W(200);
