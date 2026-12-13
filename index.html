@@ -2695,7 +2695,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.2</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.3</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -4676,7 +4676,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.2</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.3</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -4927,7 +4927,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.5.2';
+  const APP_VER = '3.5.3';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10210,6 +10210,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.5.3 —',
+      '· 🇰🇷 귀국 판정: 덱스트로메토르판 🟢 → 🟠 주의·제한(관세청 불법 수입 의약품 빈번 적발 성분 · 국내 처방·성분표 확인)',
       '— v3.5.2 —',
       '· 🔎 카테고리어(지사제·코막힘약·다이어트약·멀미약)는 단정하지 않고 “성분 확인 필요” + 후보 성분 칩으로',
       '· 💊 자주 쓰는 약 확장: 아스피린·피임약·인공눈물·연고·유산균·비타민·탈모약·이모디움·데이퀼/나이퀼 등',
@@ -10675,7 +10677,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       docs: ['마약류(향정 포함)는 별도로 <b>식약처 사전 승인</b>(약 10영업일)', '해외 처방약은 국내 피해구제에서 제외될 수 있음 — 필요한 만큼만', '출국 때 마약류 휴대 절차는 식약처에 문의(043-719-2652)'],
       ing: { /* v3.5.2 P0: 귀국 판정에서 자주 미확인으로 떨어지던 성분 */
         pse: ['ok', '국내에도 있는 성분입니다. 해외에서 산 것은 자가치료용 <b>총 6병</b>까지(넘으면 용법상 3개월분) 규칙이 그대로 적용됩니다.'],
-        dxm: ['ok', '국내에도 있는 성분입니다. 해외 구매분은 총 6병 규칙을 확인하세요.'],
+        dxm: ['permit', '<b>주의·제한</b> — 덱스트로메토르판은 관세청이 불법 수입 의약품에서 <b>자주 적발하는 성분</b>입니다. 해외에서 산 약은 <b>국내 처방 여부와 성분표</b>를 확인하고, 자가치료용 총 6병 규칙 안에서만 가져오세요.', '주의·제한'], /* v3.5.3: 약사 판단으로 🟢→🟠 */
         cod: ['warn', '코데인은 국내에서 <b>마약</b>으로 관리됩니다. 디히드로코데인이나 저용량 복합제 일부는 <b>한외마약</b>(전문의약품)으로 따로 분류되지만 제품마다 다르니, 해외 구매분 반입은 <b>식약처 확인</b>이 필요합니다(043-719-2652).'],
         opi: ['permit', '마약류 — 귀국 반입 시 식약처 사전 승인.'], mph: ['permit', '마약류(향정) — 식약처 사전 승인.'], zol: ['permit', '향정 — 식약처 사전 승인.'], bzd: ['permit', '향정 — 식약처 사전 승인.'], amp: ['bad', '암페타민은 국내 반입이 매우 엄격히 제한됩니다. 식약처에 문의하세요.'], phe: ['permit', '향정 — 식약처 사전 승인.'], cbd: ['bad', '대마 성분 제품은 국내 반입 금지입니다.'] },
       src: [['정책브리핑(2026-11 시행)', 'https://www.korea.kr/news/policyNewsView.do?newsId=148975557']] }

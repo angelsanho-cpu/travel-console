@@ -47,6 +47,12 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
     /* [3] 귀국 */
     r = await J(p, '콘택콜드', 'KR');
     ok(r.lv === 'ok' && /총 6병/.test(r.t) && !/미확인/.test(r.t), '[3] 콘택콜드@KR → 🟢 + 6병 규칙', r);
+    r = await J(p, '덱스트로메토르판', 'KR');
+    ok(r.lv === 'permit' && r.tag === '주의·제한' && /자주 적발/.test(r.t) && /국내 처방 여부와 성분표/.test(r.t), '[v3.5.3] 덱스트로메토르판@KR → 🟠 주의·제한 + 처방·성분표 확인', r);
+    r = await J(p, '나이퀼', 'KR');
+    ok(r.lv === 'permit', '[v3.5.3] dxm 든 복합제(나이퀼)@KR도 🟠', r);
+    r = await J(p, '덱스트로메토르판', 'JP');
+    ok(r.lv !== 'permit' && r.lv !== 'bad', '[v3.5.3] 다른 나라 dxm 판정은 그대로', r);
     r = await J(p, '코푸정', 'KR');
     ok(r.lv === 'warn' && /한외마약/.test(r.t) && /식약처 확인/.test(r.t) && !/미확인/.test(r.t), '[3] 코푸정@KR → 🟡 + 식약처 확인 문구', r);
     ok(errs.length === 0, '[1~3] 페이지 오류 0', errs);
