@@ -2024,6 +2024,18 @@
   .mk-rulebox ul { margin: 8px 0 0; padding-left: 18px; font-size: 16px; line-height: 1.6; }
   .mk-src { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
   .mk-src a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--brand); }
+  /* v3.5.6: 판정마다 붙는 근거·기준일과 '미확인' 표시, 입력 중 매칭 미리보기 */
+  .mk-prov { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+  .mk-un { display: inline-block; margin: 4px 0 0 6px; padding: 1px 8px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--bad); background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent); }
+  .mk-un.is-part { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+  .mk-un-note { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  .mk-live { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+  .mk-live[hidden] { display: none; }
+  .mk-live b { color: var(--text); }
+  .mk-live .mk-lv { font-weight: 700; }
+  .mk-live .lv-bad { color: var(--bad); }
+  .mk-live .lv-permit, .mk-live .lv-warn { color: var(--warn); }
+  .mk-live .lv-ok { color: var(--good); }
   .sym-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sym-chip { min-height: 52px; display: flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer; }
   .sym-chip span { font-size: 22px; }
@@ -2695,7 +2707,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.5</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.6</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3231,6 +3243,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           <label class="field"><span>약 이름 또는 성분</span><input id="mkName" maxlength="40" autocomplete="off" placeholder="예: 타이레놀, 판콜, 지사제" list="mkSuggest"></label>
           <button class="btn btn-primary" type="button" id="mkAdd">＋ 추가</button>
         </div>
+        <p class="mk-live" id="mkLive" role="status"></p>
         <datalist id="mkSuggest"></datalist>
         <div class="mk-quick mt-6" id="mkQuick" aria-label="자주 묻는 약"></div>
         <div class="mk-list mt-10" id="mkList" aria-live="polite"></div>
@@ -4676,7 +4689,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.5</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.6</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -4927,7 +4940,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.5.5';
+  const APP_VER = '3.5.6';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10210,6 +10223,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.5.6 —',
+      '· 📌 판정마다 근거 출처·기준일을 함께 표시(예: 근거 · 식약처·관세청 (2026-11-12 시행))',
+      '· ⚠️ 공식 확인이 안 된 항목은 추측하지 않고 “미확인 · 출국 전 공식 확인 필요”로 표시',
+      '· ⌨️ 약 이름·성분을 치는 동안 “매칭 3건 · 바로 판정 가능”처럼 바로 아래에 미리 보여 줌',
       '— v3.5.5 —',
       '· ♿ 접근성: 확인서 미리보기 키보드 스크롤, 공항 코드·도구 카드 글자 대비 개선',
       '— v3.5.4 —',
@@ -10676,7 +10693,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       docs: ['처방전 또는 소견서(약 이름·수량)', '조제 라벨이 붙은 원래 포장', '입국 시 <b>ABF에 신고</b>'],
       ing: { pse: ['warn', '호주 국경수비대(ABF)는 슈도에페드린을 <b>국경 통제 감기약</b>으로 봅니다. <b>원래 포장</b>에 담아 입국 시 <b>신고</b>하고, 의사 소견서(약 이름·복용량·개인 사용)를 챙기세요. 공식 수량 상한은 확인하지 못했으니 <b>여행에 필요한 만큼</b>만(개인 사용 3개월분 범위).'], opi: ['warn', '3개월분 이하·처방 증빙·입국 신고.'], mph: ['warn', '3개월분 이하·처방 증빙·입국 신고.'], bzd: ['warn', '3개월분 이하·처방 증빙·입국 신고.'], zol: ['warn', '3개월분 이하·처방 증빙·입국 신고.'], amp: ['warn', '3개월분 이하·처방 증빙·입국 신고.'], tra: ['warn', '3개월분 이하·처방 증빙·입국 신고.'], cod: ['warn', '3개월분 이하·처방 증빙·입국 신고.'] },
       src: [['TGA 여행 의약품', 'https://www.tga.gov.au/products/travelling-medicines-and-medical-devices/entering-australia'], ['Smartraveller 의약품', 'https://www.smartraveller.gov.au/before-you-go/health/medications'], ['ABF 슈도에페드린(국경 통제 감기약)', 'https://www.abf.gov.au/newsroom-subsite/Pages/adelaide-arrest-over-alleged-pseudo-import-17-04-2023.aspx']] },
-    KR: { n: '🇰🇷 한국 귀국 시', en: 'Korea', checked: '2026-12',
+    KR: { n: '🇰🇷 한국 귀국 시', en: 'Korea', checked: '2026-12', basis: '식약처·관세청 (2026-11-12 시행)',
       qty: '해외에서 정상 처방·구매한 자가치료용 의약품은 <b>총 6병</b>까지, 넘으면 <b>용법상 3개월 복용량</b>까지(2026-11-12 시행, 식약처·관세청)',
       docs: ['마약류(향정 포함)는 별도로 <b>식약처 사전 승인</b>(약 10영업일)', '해외 처방약은 국내 피해구제에서 제외될 수 있음 — 필요한 만큼만', '출국 때 마약류 휴대 절차는 식약처에 문의(043-719-2652)'],
       ing: { /* v3.5.2 P0: 귀국 판정에서 자주 미확인으로 떨어지던 성분 */
@@ -10709,36 +10726,76 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const k = map[c] || c;
     return MED_RULES[k] ? k : 'JP';
   }
+  /* v3.5.6: 판정 카드마다 '근거 · 출처 (기준일)'을 붙인다.
+     새 출처·날짜를 만들지 않고 MED_RULES에 이미 있는 src·checked·basis만 쓴다.
+     기준일은 나라 데이터의 확인월(checked)이고, 시행일이 명시된 나라(KR)만 basis에 따로 적혀 있다. */
+  const MK_UNCONF_MSG = '미확인 · 출국 전 공식 확인 필요';
+  const MK_UNCONF_RE = /미확인|확인하지 못|확인 미완/;
+  function mkBasis(ck) {
+    const R = MED_RULES[ck] || MED_RULES.JP;
+    return { src: R.src || [], when: R.basis || ('확인 ' + (R.checked || '2026-12')), checked: R.checked || '' };
+  }
+  function mkSrcShort(ck) {
+    const s = mkBasis(ck).src;
+    if (!s.length) return '';
+    return v20Esc(s[0][0]) + (s.length > 1 ? ' 외 ' + (s.length - 1) + '곳' : '');
+  }
+  function mkUnBadge(un) {
+    if (!un) return '';
+    return '<span class="mk-un' + (un === 'part' ? ' is-part' : '') + '">' + (un === 'part' ? '일부 ' : '') + MK_UNCONF_MSG + '</span>';
+  }
+  function mkProvHtml(ck, un) {
+    const b = mkBasis(ck);
+    const body = MED_RULES[ck] && MED_RULES[ck].basis ? v20Esc(MED_RULES[ck].basis) : (mkSrcShort(ck) || '앱 내 규정 데이터') + ' (' + v20Esc(b.when) + ')';
+    return '<span class="mk-prov">근거 · ' + body + mkUnBadge(un) + '</span>';
+  }
+  /* 유럽을 골랐는데 실제 가는 나라가 프랑스가 아니면 그 나라 세부 기준은 확인하지 못한 상태다 */
+  function mkEuUnconfirmed(ck) {
+    return ck === 'FR' && !!EU_NAMES[v20.mk.euCountry] && v20.mk.euCountry !== 'FR';
+  }
   function mkJudge(med, ck) {
     const R = MED_RULES[ck];
     const auto = !(med.keys && med.keys.length);
     const cat = auto ? mkCatOf(med.name) : null;
     if (cat) {
       /* 성분이 확정되지 않았으므로 나라별 🔴/🟠 문구·소아 금기 줄은 내지 않는다 */
-      return { lv: 'warn', tag: '성분 확인 필요', keys: [], cand: cat.k.slice(),
-        lines: ['여러 성분이 있어 이름만으로 확정할 수 없습니다 — 포장 성분표에서 확인하거나 아래 후보를 눌러 주세요: <b>' + v20Esc(cat.n) + '</b>'],
-        why: [{ k: '', lv: 'warn', t: '성분 확인 필요 · 후보: ' + cat.n }] };
+      return { lv: 'warn', tag: '성분 확인 필요', keys: [], cand: cat.k.slice(), un: 'full',
+        lines: ['여러 성분이 있어 이름만으로 확정할 수 없습니다 — 포장 성분표에서 확인하거나 아래 후보를 눌러 주세요: <b>' + v20Esc(cat.n) + '</b>' + mkProvHtml(ck, 'full')],
+        why: [{ k: '', lv: 'warn', un: 'full', t: '성분 확인 필요 · 후보: ' + cat.n }] };
     }
     const keys = (auto ? mkDetect(med.name) : med.keys).filter(k => MK_ING[k]);
-    if (!keys.length) return { lv: 'warn', keys: [], lines: ['성분을 알아보지 못했습니다. 약 봉투·포장의 <b>성분명(영문)</b>을 넣거나 아래 성분 칩을 눌러 주세요. 성분을 모르면 일반 의약품 기준(' + (R.qty || '개인 사용량') + ')만 적용됩니다.'] };
-    let lv = 'ok', tag = ''; const lines = [], why = [];
+    if (!keys.length) return { lv: 'warn', keys: [], un: 'full', lines: ['성분을 알아보지 못했습니다. 약 봉투·포장의 <b>성분명(영문)</b>을 넣거나 아래 성분 칩을 눌러 주세요. 성분을 모르면 일반 의약품 기준(' + (R.qty || '개인 사용량') + ')만 적용됩니다.' + mkProvHtml(ck, 'full')] };
+    let lv = 'ok', tag = '', un = ''; const lines = [], why = [];
+    const euUn = mkEuUnconfirmed(ck) ? 'part' : '';
+    function markUn(u) { if (!u) return; if (u === 'full') un = 'full'; else if (!un) un = 'part'; }
     const pr = krProd(med.name);
     /* 실사용 후기(산두): '판콜 = combination cold medicine (Pancol)' 영어 줄 노출 → 복합 감기약은 한국어로 */
     /* v3.5.1 P1: '베아제 = digestive enzymes (Bearse)'처럼 한국어 화면에 영어가 앞서던 줄 → 한국어 성분을 앞에, 영문은 약국·확인서용 작은 글씨로 */
     if (pr) lines.push(pr.key === 'cold' ? '<b>' + v20Esc(pr.al) + '</b> = 종합감기약(복합제) · 성분은 제품마다 다름 <small>(영문 ' + v20Esc(pr.en) + ')</small>' : '<b>' + v20Esc(pr.al) + '</b> = ' + v20Esc(mkKoInn(pr)) + ' <small>(영문 표기: ' + v20Esc(pr.en + ' · ' + pr.inn) + ')</small>');
     keys.forEach(k => {
       /* 실사용 후기(안심핑): 규제 가능성이 큰 성분인데 이 나라 기준을 확인하지 못했으면 🟢 대신 '근거 미확인(🟡)'으로 */
-      const r = (R.ing && R.ing[k]) || MK_ING[k].always || (MK_RISKY.indexOf(k) >= 0 ? ['warn', MK_UNCONF] : null);
+      const own = R.ing && R.ing[k];
+      const alw = MK_ING[k].always;
+      const fb = !own && !alw && MK_RISKY.indexOf(k) >= 0 ? ['warn', MK_UNCONF] : null;
+      const r = own || alw || fb;
       const I = MK_ING[k];
-      if (r) { const was = lv; if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0]; if (lv !== was) tag = r[2] || ''; else if (r[0] === lv && r[2]) tag = r[2]; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1]); }
-      else { const q = R.qtyGen || R.qty; lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (q ? '수량 기준: ' + q : '개인 사용량만 가져가세요.')); }
+      /* v3.5.6: 이 항목이 공식 확인된 기준인지 — 아니면 추측하지 않고 '미확인'으로 드러낸다 */
+      let iu = '';
+      if (fb) iu = 'full';
+      else if (r && r[1].indexOf(MK_UNCONF) >= 0) iu = 'full';
+      else if (r && MK_UNCONF_RE.test(r[1])) iu = 'part';
+      else if (alw && !own) iu = 'part';
+      if (!iu && euUn) iu = 'part';
+      if (r) { const was = lv; if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0]; if (lv !== was) tag = r[2] || ''; else if (r[0] === lv && r[2]) tag = r[2]; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1] + mkProvHtml(ck, iu)); }
+      else { const q = R.qtyGen || R.qty; const qu = (MK_UNCONF_RE.test(String(q || '')) ? 'part' : '') || euUn; lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (q ? '수량 기준: ' + q : '개인 사용량만 가져가세요.') + mkProvHtml(ck, qu)); if (qu) markUn(qu); }
+      if (iu) markUn(iu);
       /* v3.5.1 P1: 이미지 카드용 성분별 1줄 근거(수량 문장은 카드 아래 한 번만) */
-      why.push({ k: k, lv: r ? r[0] : 'ok', t: I.ko.split(' (')[0] + ' · ' + (r ? v351FirstSentence(r[1]) : '이 나라 금지 성분으로 안내되지 않음') });
+      why.push({ k: k, lv: r ? r[0] : 'ok', un: iu, t: I.ko.split(' (')[0] + ' · ' + (r ? v351FirstSentence(r[1]) : '이 나라 금지 성분으로 안내되지 않음') });
       if (I.child && I.child.contra) why.push({ k: k, lv: 'warn', t: '👶 ' + I.ko.split(' (')[0] + ' · 소아 금기: ' + I.child.contra });
       if (I.note) lines.push('<small>' + I.note + '</small>');
       if (I.child) lines.push('<span class="mk-child">👶 <b>소아' + (I.child.contra ? ' 금기: ' + v20Esc(I.child.contra) : ' 주의') + '</b> — ' + v20Esc(I.child.note) + ' <a class="src-ref" href="' + v20Esc(I.child.src) + '" target="_blank" rel="noopener noreferrer">[허가사항]</a></span>');
     });
-    return { lv: lv, keys: keys, lines: lines, tag: tag, why: why };
+    return { lv: lv, keys: keys, lines: lines, tag: tag, why: why, un: un };
   }
   function v351FirstSentence(html) {
     const t = String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -10799,6 +10856,31 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     return '<figure class="mk-photo"><img src="' + v20Esc(im.f) + '" alt="' + v20Esc(im.n) + ' 포장 사진(의약품안전나라)" loading="lazy" decoding="async" width="160" height="120">' +
       '<figcaption>포장 사진 출처: 식품의약품안전처 의약품안전나라 · <a href="' + v20Esc(href) + '" target="_blank" rel="noopener noreferrer">nedrug.mfds.go.kr ↗</a></figcaption></figure>';
   }
+  /* v3.5.6: 판정 입력창 아래 실시간 미리보기 — 지금 데이터셋에서 매칭되는 성분 수와 바로 판정 가능한지
+     화면 낭독기를 위해 role="status"(polite)로 두고, 타자 중에는 120ms 묶어 한 번만 갱신한다 */
+  let mkLiveTimer = 0;
+  function mkLiveHtml(q, ck) {
+    const R = MED_RULES[ck] || MED_RULES.JP;
+    const nRule = R.ing ? Object.keys(R.ing).length : 0;
+    const s = String(q || '').trim();
+    if (!s) return '<b>' + v20Esc(R.n) + '</b> 기준 · 성분 규정 ' + nRule + '개 · ' + v20Esc(mkBasis(ck).when);
+    const keys = mkDetect(s).filter(k => MK_ING[k]);
+    if (keys.length) {
+      const j = mkJudge({ name: s, keys: [] }, ck), T = MK_TAG[j.lv];
+      return '<b>매칭 ' + keys.length + '건</b> · 바로 판정 가능 — ' + keys.map(k => v20Esc(MK_ING[k].ko.split(' (')[0])).join(', ') +
+        ' <span class="mk-lv lv-' + j.lv + '">' + T[0] + ' ' + v20Esc(j.tag || T[1]) + '</span>';
+    }
+    const cat = mkCatOf(s);
+    if (cat) return '<b>후보 ' + cat.k.length + '건</b> · 성분 직접 선택 — ' + v20Esc(cat.n);
+    return '<b>후보 0건</b> · 성분 직접 선택 — 아래 성분 칩에서 고르세요';
+  }
+  function mkLiveNow() {
+    const i = $('#mkName'), b = $('#mkLive');
+    if (i && b) { b.innerHTML = mkLiveHtml(i.value, mkCountryKey()); }
+    const qi = $('#v352QuickName'), qb = $('#v352QuickLive'), qs = $('#v352QuickCountry');
+    if (qi && qb) { qb.innerHTML = mkLiveHtml(qi.value, qs && MED_RULES[qs.value] ? qs.value : mkCountryKey()); }
+  }
+  function mkLiveSoon() { clearTimeout(mkLiveTimer); mkLiveTimer = setTimeout(mkLiveNow, 120); }
   function v20RenderMedkit() {
     const sel = $('#mkCountry');
     if (!sel) return;
@@ -10818,7 +10900,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (nb) { nb.hidden = !(bad + permit); nb.textContent = String(bad + permit); }
     $('#mkList').innerHTML = res.length ? res.map(r => {
       const T = MK_TAG[r.j.lv];
-      return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + (r.j.tag || T[1]) + '</span></div>' +
+      return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + (r.j.tag || T[1]) + '</span>' + (r.j.un ? '<span class="badge ' + (r.j.un === 'full' ? 't-bad' : 't-warn') + '">' + (r.j.un === 'full' ? '미확인' : '일부 미확인') + '</span>' : '') + '</div>' +
         '<div class="mk-body">' + r.j.lines.map(l => '<p>' + l + '</p>').join('') + '</div>' + v350MyPhotoHtml(r.m.id) + v352DoseHtml(r.m) + v346MedImgHtml(r.m.name) +
         (function () { const chips = '<div class="mk-keys" role="group" aria-label="성분 직접 고르기">' + (r.j.cand || []).concat(MK_QUICK.filter(k => !(r.j.cand || []).includes(k)), r.j.keys.filter(k => MK_QUICK.indexOf(k) < 0 && !(r.j.cand || []).includes(k))).map(k => '<button type="button" class="chip chip-sm' + ((r.j.cand || []).includes(k) ? ' chip-cand' : '') + '" data-mkkey="' + k + '" aria-pressed="' + (r.j.keys.indexOf(k) >= 0) + '">' + ((r.j.cand || []).includes(k) ? '후보 · ' : '') + v20Esc(MK_ING[k].ko.split(' (')[0]) + '</button>').join('') + '</div>';
           /* 성분을 알아본 약은 칩을 접어 둔다(목록이 길어지는 것 방지). 모르는 약은 바로 고를 수 있게 펼친다 */
@@ -10829,10 +10911,13 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     v350LoadPhotos();
     v350EuRender(ck);
     mkRenderSync(ck);
+    const euUn = mkEuUnconfirmed(ck);
     $('#mkRule').innerHTML = '<div class="mk-rulebox"><div class="card-row"><b>' + (ck === 'FR' ? '솅겐 공통 + 프랑스 세관 기준' : v20Esc(R.n) + ' 기본 규정') + '</b><span class="badge t-muted">확인 ' + v20Esc(R.checked || '2026-12') + '</span></div>' +
       '<ul>' + (R.qty ? '<li><b>수량</b> · ' + R.qty + '</li>' : '') + (R.docs || []).map(d => '<li>' + d + '</li>').join('') + '</ul>' +
+      (euUn ? '<p class="mk-un-note">선택한 ' + v20Esc(EU_NAMES[v20.mk.euCountry]) + '의 세부 기준은 아직 확인하지 못했습니다 — 위 판정은 프랑스 세관·ANSM 기준입니다. ' + mkUnBadge('part') + '</p>' : '') +
       '<div class="mk-src">' + (R.src || []).map(x => '<a href="' + v20Esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + v20Esc(x[0]) + ' ↗</a>').join('') + '</div></div>';
     v20RenderLetter();
+    mkLiveNow();
   }
   /* v3.4.6: 약 반입 판정 결과를 이미지 카드(1080×1350)로 저장·공유. 외부 라이브러리 없이 canvas로 그린다 */
   function v346Plain(h) { const d = document.createElement('div'); d.innerHTML = String(h || ''); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -10988,7 +11073,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     box.innerHTML = '<h2 id="v352QuickTitle">💊 내 약 1분 판정</h2><p class="v352-q-sub">약 이름만 넣으면 그 나라에 가져가도 되는지 바로 봅니다. 여행 날짜는 몰라도 됩니다.</p>' +
       '<div class="v352-q-row"><label class="field"><span>약 이름</span><input id="v352QuickName" maxlength="40" autocomplete="off" placeholder="예: 타이레놀, 판콜, 지사제" enterkeyhint="go"></label>' +
       '<label class="field"><span>목적지</span><select id="v352QuickCountry" aria-label="반입 판정 나라">' + Object.keys(MED_RULES).map(k => '<option value="' + k + '"' + (k === ck ? ' selected' : '') + '>' + v20Esc(MED_RULES[k].n) + '</option>').join('') + '</select></label>' +
-      '<button type="button" class="btn btn-primary" id="v352QuickGo">판정</button></div>';
+      '<button type="button" class="btn btn-primary" id="v352QuickGo">판정</button></div>' +
+      '<p class="mk-live" id="v352QuickLive" role="status"></p>';
+    mkLiveNow();
   }
   function v352QuickGo() {
     const inp = $('#v352QuickName'), sel = $('#v352QuickCountry');
@@ -12056,6 +12143,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     ['#srcBox', '#faqBox'].forEach(sel => { const bx = $(sel); if (bx) bx.addEventListener('toggle', () => { const n = bx.querySelector(':scope > summary .src-n'); if (n) n.textContent = n.textContent.replace(/눌러서 (펼치기|접기)/, bx.open ? '눌러서 접기' : '눌러서 펼치기'); }); });
     const vq = $('#v352Quick'); if (vq) vq.addEventListener('keydown', e => { if (e.target.id === 'v352QuickName' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); v352QuickGo(); } });
     const mk = $('#mkName'); if (mk) mk.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkAdd(mk.value); } });
+    /* v3.5.6: 입력 중·목적지 변경 때 판정 미리보기를 다시 계산(타자 중에는 120ms 묶음) */
+    document.addEventListener('input', e => { const t = e.target; if (t && (t.id === 'mkName' || t.id === 'v352QuickName')) mkLiveSoon(); });
+    document.addEventListener('change', e => { const t = e.target; if (t && (t.id === 'mkCountry' || t.id === 'mkEu' || t.id === 'v352QuickCountry')) mkLiveSoon(); });
     const st = $('#stName'); if (st) st.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#stAdd').click(); } });
     const ta = $('#trText'); if (ta) ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); v20Translate(); } });
     window.addEventListener('online', v20Net); window.addEventListener('offline', v20Net);
@@ -13592,7 +13682,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     readPLink, makePLink: () => makePLink(),
     letterText: () => v20LetterText(), medCardData: () => v346MedCardData(), medCardPng: () => v346DrawMedCard().then(c => c.toDataURL('image/png')), dayInfo: () => ({ date: $('#dayDate').value, city: $('#dayCity').value, n: dayData.items.length }),
     parseVoucherText, evalExpr, convert, analyzeWallet: () => analyzeWallet(), lockerStatus, arrCalc: () => arrCalc(), tripPhase: () => tripPhase(), budgetStats: () => v10BudgetStats(), tzOffsetMin, zonedEpoch, tripZone,
-    mkDetect, mkJudge: (name, ck) => mkJudge({ name: name, keys: [] }, ck), medRuleKeys: () => Object.keys(MED_RULES), settle: () => v20Settle(), trChunks: t => trChunks(t), todayText: () => v20TodayText(), vZoneKey: (v, e) => vZoneKey(cleanVoucher(v), !!e), vStartMs: v => vStart(cleanVoucher(v)),
+    mkDetect, mkJudge: (name, ck) => mkJudge({ name: name, keys: [] }, ck), mkProv: ck => mkBasis(ck), mkLive: (q, ck) => mkLiveHtml(q, ck), medRuleKeys: () => Object.keys(MED_RULES), settle: () => v20Settle(), trChunks: t => trChunks(t), todayText: () => v20TodayText(), vZoneKey: (v, e) => vZoneKey(cleanVoucher(v), !!e), vStartMs: v => vStart(cleanVoucher(v)),
     trips: () => tripsList().map(t => ({ id: t.id, name: t.name, start: t.start, end: t.end, sum: t.sum })), saved: () => ({ cur: v20SavedSum(), n: v20.saved.length, all: v20SavedAll() }), savedAmt: v => v20SavedAmt(cleanVoucher(v)),
     /* v3.0 */
     zoneName: (v, e) => v30ZoneName(cleanVoucher(v), !!e), airCode: s => v30AirCode(s), airZone: k => AIR_ALL[k] || '',
