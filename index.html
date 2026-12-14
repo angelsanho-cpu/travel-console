@@ -425,7 +425,7 @@
   }
   :root[data-theme="dark"] .chip.is-active { color: #06141f; }
   
-  .chip .code { font-family: var(--mono); font-size: 14px; opacity: .72; font-weight: 700; }
+  .chip .code { font-family: var(--mono); font-size: 14px; font-weight: 700; } /* v3.5.5 a11y: 흐린 opacity 대신 글자색 그대로(대비 4.5:1 이상) */
 
   /* ---------- 폼 ---------- */
   .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -1559,7 +1559,7 @@
   .tc-name { font-size: 17px; font-weight: 700; letter-spacing: -.03em; }
   .tc-when { font-size: 14px; color: var(--text-2); line-height: 1.45; }
   .tc-out { font-size: 14px; font-weight: 600; color: var(--tc, var(--accent)); }
-  :root[data-theme="dark"] .tc-out { filter: brightness(1.6); }
+  :root[data-theme="dark"] .tc-out { color: color-mix(in srgb, var(--tc, var(--accent)) 45%, #fff); } /* v3.5.5 a11y: brightness 필터는 어두운 색에서 대비가 모자라 흰색 쪽으로 섞는다 */
 
   /* 지갑 */
   .fab-inline { min-height: 44px; padding: 8px 16px; font-size: 15px; border-radius: 14px; }
@@ -2695,7 +2695,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.4</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.5</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3280,7 +3280,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <label class="field mt-10" id="ltDaysWrap"><span>여행 일수 (여행 날짜가 없을 때만)</span><input id="ltDays" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="예: 5"></label>
         <p class="mk-sync mt-6" id="ltWarn" role="status" hidden></p>
         <label class="field mt-10"><span>진단명·복용 이유 (영문, 선택)</span><input id="ltCond" maxlength="80" autocomplete="off" placeholder="e.g. Hypertension, ADHD"></label>
-        <pre class="lt-out mt-10" id="ltOut" aria-live="polite"></pre>
+        <pre class="lt-out mt-10" id="ltOut" aria-live="polite" tabindex="0" aria-label="영문 확인서 미리보기(키보드로 스크롤)"></pre>
         <div class="tool-row mt-10">
           <p class="hint" id="ltDoseWarn" role="status" hidden>⚠️ 용량·수량이 비어 있어요 — 위 ‘내 약’ 카드의 용량·수량 칸에 적으면 확인서에 들어갑니다.</p>
           <button class="btn btn-soft btn-sm" type="button" id="ltCopy">복사</button>
@@ -4676,7 +4676,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.4</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.5</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -4927,7 +4927,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.5.4';
+  const APP_VER = '3.5.5';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10210,6 +10210,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.5.5 —',
+      '· ♿ 접근성: 확인서 미리보기 키보드 스크롤, 공항 코드·도구 카드 글자 대비 개선',
       '— v3.5.4 —',
       '· 📶 서버가 잠깐 오류(5xx)를 내도 흰 화면 대신 오프라인 앱이 열립니다',
       '— v3.5.3 —',

@@ -23,7 +23,7 @@ const SCREENS = [
   let serious = 0;
   for (const theme of ['light', 'dark']) {
     for (const [name, go] of SCREENS) {
-      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, colorScheme: theme });
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true, colorScheme: theme, reducedMotion: 'reduce' }); /* 패널 등장 애니메이션(opacity) 중 대비 오탐 방지 */
       await ctx.addInitScript(t => { try { if (!sessionStorage.getItem('axeInit')) { sessionStorage.setItem('axeInit', '1'); localStorage.setItem('pjtc.v01.state', JSON.stringify({ theme: t })); } } catch (e) { } }, theme);
       const p = await ctx.newPage();
       await p.goto(URL0); await p.waitForTimeout(500);
