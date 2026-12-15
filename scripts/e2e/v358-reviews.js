@@ -224,9 +224,11 @@ async function clearMeds(p) {
     ok(/나중에 언제든/.test(s1.toast), '[2] 닫을 때 후회 없는 안내(나중에 언제든)', s1.toast);
     await addMed(p, '아스피린');
     ok(await p.evaluate(() => !PJTC.rvAskShown()), '[2] 약을 더 넣어도 다시 묻지 않는다');
-    await p.reload(); await W(800);
+    await p.reload(); await W(1200);
     await addMed(p, '타이레놀');
-    ok(await p.evaluate(() => !PJTC.rvAskShown()), '[2] 새로 고친 뒤에도 다시 묻지 않는다');
+    await W(300);
+    const afterReload = await p.evaluate(() => ({ shown: PJTC.rvAskShown(), keys: PJTC.rvKeys(), n: document.querySelectorAll('#mkList .mk-item').length, elig: PJTC.rvEligible() }));
+    ok(afterReload.shown === false && afterReload.keys.ask === '1', '[2] 새로 고친 뒤에도 다시 묻지 않는다', afterReload);
     await ctx.close();
   }
 
