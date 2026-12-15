@@ -123,7 +123,7 @@ v3.0 마케팅 평가에서 가장 약했던 ‘다시 열 이유’를 고쳤�
 ## 검증
 
 ```bash
-node scripts/e2e/v361-glyph-fx-src.js        # v3.6.1 신규 31 PASS
+node scripts/e2e/v361-glyph-fx-src.js        # v3.6.1 신규 32 PASS
 node scripts/e2e/v360-a11y-source-dup.js     # v3.6.0 68 PASS
 node scripts/e2e/v359-fold-letter-permit.js  # v3.5.9 신규 59 PASS
 node scripts/e2e/v358-reviews.js          # v3.5.8 85 PASS

@@ -9104,6 +9104,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const exm = fxIsExample(el.dataset.src);
       el.textContent = exm ? '예시' : '내 값';
       el.classList.toggle('is-demo', exm);
+      /* v3.6.1: 입력칸은 aria-label이 눈에 보이는 라벨을 덮으므로, 출처를 입력칸 이름에도 넣는다 */
+      const row = el.closest('.fx-rate'), inp = row && row.querySelector('input[data-rate]'), c = CURRENCIES[el.dataset.src];
+      if (inp && c) inp.setAttribute('aria-label', c.unit + ' ' + el.dataset.src + '당 원화 — ' + (exm ? '예시값' : '내가 넣은 값'));
     });
     renderQuickFx();
     renderFxStale();

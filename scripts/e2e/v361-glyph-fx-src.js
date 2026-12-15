@@ -125,6 +125,8 @@ const fxState = p => p.evaluate(() => ({
     const jpy = s.src.find(x => x.k === 'JPY'), usd = s.src.find(x => x.k === 'USD');
     ok(jpy.t === '내 값' && jpy.demo === false, '[4] 직접 넣은 JPY만 ‘내 값’', jpy);
     ok(usd.t === '예시' && usd.demo === true, '[4] 손대지 않은 USD는 ‘예시’', usd);
+    const labels = await p.evaluate(() => ({ jpy: document.getElementById('fxr-JPY').getAttribute('aria-label'), usd: document.getElementById('fxr-USD').getAttribute('aria-label') }));
+    ok(/내가 넣은 값/.test(labels.jpy) && /예시값/.test(labels.usd), '[4] 입력칸 낭독기 이름에도 출처(내가 넣은 값/예시값)', labels);
     ok(/내가 넣은 값 1개/.test(s.sum) && /예시 \d+개/.test(s.sum) && /입력일 \d{4}-\d{2}-\d{2}/.test(s.sum), '[4] 요약줄: 내가 넣은 값·예시 개수·입력일', s.sum);
     ok(s.warnHidden === true, '[4] 쓰는 통화를 직접 넣으면 경고가 사라진다', s.warnHidden);
     ok(/내가 넣은 환율/.test(s.hint), '[4] 빠른 환율 안내도 ‘내가 넣은 환율’', s.hint);
