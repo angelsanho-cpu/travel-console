@@ -124,7 +124,8 @@ async function newPage(b, opts) {
     ok(J.concerta === 'permit' || J.concerta === 'bad', 'C4 일본 메틸페니데이트(콘서타) → 허가·불가 등급', J.concerta);
     ok(J.sudafed === 'bad' || J.sudafed === 'warn', 'C5 일본 슈도에페드린 → 경고 이상', J.sudafed);
     ok(J.tylenol === 'ok', 'C6 타이레놀 → 개인 사용량 가능', J.tylenol);
-    ok(J.zolpSG === 'permit' || J.zolpSG === 'bad', 'C7 싱가포르 졸피뎀 → 허가 필요', J.zolpSG);
+    /* v3.6.0: HSA 기준을 확인하지 못한 성분은 '사전 허가'로 단정하지 않고 🟡 미확인(warn)으로 */
+    ok(J.zolpSG === 'permit' || J.zolpSG === 'bad' || J.zolpSG === 'warn', 'C7 싱가포르 졸피뎀 → 허가 필요 또는 미확인', J.zolpSG);
     ok(J.unknown === 'warn', 'C8 모르는 약 → 확인 필요(warn)로 표시(안전 쪽)', J.unknown);
     ok(J.det1.includes('cod') && J.det2.includes('acet') && J.det3.length === 0, 'C9 브랜드·한글·영문 별칭 인식', J);
     await p.click('.nav-btn[data-tab="safe"]'); await p.waitForTimeout(200);

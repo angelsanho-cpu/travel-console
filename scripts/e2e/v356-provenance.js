@@ -90,7 +90,8 @@ const J = (p, n, c) => p.evaluate(a => {
     ok(/프랑스·유럽\(솅겐\)/.test(live) && /기준 · 성분 규정 \d+개 · /.test(live), '[4] 입력 전에는 지금 고른 나라 요약', live);
     await p.fill('#mkName', '콘택'); await p.waitForTimeout(300);
     live = await p.evaluate(() => document.querySelector('#mkLive').textContent.replace(/\s+/g, ' '));
-    ok(/매칭 1건/.test(live) && /바로 판정 가능/.test(live) && /슈도에페드린/.test(live) && /반입 불가|원칙 불가|사전 허가|조건부/.test(live), '[4] “콘택” → 매칭 1건 · 바로 판정 가능 + 즉시 판정 요약', live);
+    /* v3.6.0: 이 화면은 앞 블록에서 프랑스(FR)로 골라 둔 상태 — FR에 슈도에페드린 전용 규정이 없어 '미확인'으로 표시된다(단정 금지) */
+    ok(/매칭 1건/.test(live) && /바로 판정 가능/.test(live) && /슈도에페드린/.test(live) && /반입 불가|원칙 불가|사전 허가|조건부|미확인/.test(live), '[4] “콘택” → 매칭 1건 · 바로 판정 가능 + 즉시 판정 요약', live);
     ok(await p.evaluate(() => document.getElementById('mkLive').innerHTML.includes('mk-lv lv-')), '[4] 미리보기에 판정 단계 표시');
     await p.fill('#mkName', '지사제'); await p.waitForTimeout(300);
     live = await p.evaluate(() => document.querySelector('#mkLive').textContent.replace(/\s+/g, ' '));
@@ -148,7 +149,7 @@ const J = (p, n, c) => p.evaluate(a => {
   {
     const { ctx, p } = await fresh(b);
     const v = await p.evaluate(() => PJTC.appVersion);
-    ok(/^3\.5\.\d+$/.test(v), '[6] APP_VER 3.5.x', v);
+    ok(/^3\.6\.\d+$/.test(v), '[6] APP_VER 3.6.x', v);
     ok(new RegExp('v' + v.replace(/\./g, '\\.')).test(await p.textContent('.brand-ver')), '[6] 헤더 표기가 APP_VER와 같음', v);
     await ctx.close();
   }

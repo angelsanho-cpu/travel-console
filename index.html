@@ -522,8 +522,9 @@
     min-height: 30px;
   }
   details.adv > summary::-webkit-details-marker { display: none; }
-  details.adv > summary::before { content: "▸"; color: var(--accent); margin-right: 2px; }
-  details.adv[open] > summary::before { content: "▾"; }
+  /* v3.6.0: 펼침 화살표는 장식 — 낭독기에는 빈 이름(alt)으로 알려 읽지 않게 한다(모르는 브라우저는 앞 선언 그대로) */
+  details.adv > summary::before { content: "▸"; content: "▸" / ""; color: var(--accent); margin-right: 2px; }
+  details.adv[open] > summary::before { content: "▾"; content: "▾" / ""; }
   details.adv > summary .sum-val { font-family: var(--mono); font-size: 14px; color: var(--muted); font-weight: 600; }
   details.adv .adv-body { padding-top: 10px; }
 
@@ -807,7 +808,7 @@
   }
   .check input:checked { background: var(--accent); border-color: var(--accent); }
   .check input:checked::after {
-    content: "✓"; position: absolute; inset: 0;
+    content: "✓"; content: "✓" / ""; position: absolute; inset: 0;
     display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 700;
   }
   :root[data-theme="dark"] .check input:checked::after { color: #06141f; } 
@@ -854,7 +855,7 @@
   .seat.window-neutral { border-style: dashed; }
   .seat.rec { outline: 2.5px solid var(--accent); outline-offset: 1px; position: relative; z-index: 1; }
   .seat.rec::after {
-    content: "★"; position: absolute; top: -6px; right: -3px;
+    content: "★"; content: "★" / ""; position: absolute; top: -6px; right: -3px;
     font-size: 14px; color: var(--accent); text-shadow: 0 1px 0 var(--surface);
   }
   .seat-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 9px; font-size: 14px; color: var(--muted); }
@@ -1224,11 +1225,13 @@
   .faq details:first-of-type { border-top: 0; }
   .faq summary { cursor: pointer; font-size: 15px; font-weight: 700; letter-spacing: -.02em; list-style: none; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::before { content: "Q. "; color: var(--accent); }
+  .faq summary::before { content: "Q. "; content: "Q. " / ""; color: var(--accent); }
   .faq details p { font-size: 14px; color: var(--text-2); margin-top: 6px; }
   .src-list { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); line-height: 1.7; }
   .src-list a { word-break: break-all; }
-  .src-ref { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; vertical-align: super; }
+  /* v3.6.0: 근거 링크를 밑줄로 — 작은 위첨자 글씨만으로는 링크인지 알기 어렵다 */
+  .src-ref { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; vertical-align: super; }
+  .sum-val.is-demo { color: var(--warn); }
   .trust { font-size: 14px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
   .trust.confirmed { color: var(--good); background: var(--good-soft); }
   .trust.check { color: var(--warn); background: var(--warn-soft); }
@@ -1523,6 +1526,23 @@
   .qfx-in input { flex: 1; min-width: 0; border: 0; background: transparent; height: 46px; font-size: 22px; font-weight: 700; padding: 0 6px; outline: none; text-align: right; }
   .qfx-eq { color: var(--muted); font-weight: 700; }
   .qfx-out { font-size: 22px; font-weight: 700; letter-spacing: -.03em; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v3.6.0: 예시 환율 경고 — 계산 전에도 보이는 자리(입력칸 바로 아래) */
+  .fx-demo { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 14px; line-height: 1.5; color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 34%, transparent); }
+  .fx-demo[hidden] { display: none; }
+  .fx-demo b { color: var(--warn); }
+  .fx-demo-i { font-size: 15px; line-height: 1.3; }
+  .fx-demo .link-btn { margin-left: auto; color: var(--warn); font-weight: 700; text-decoration: underline; }
+  /* v3.6.0: 바우처 자동 채우기 — 저장 전 확인 블록 */
+  .w-chk { margin-top: 8px; padding: 9px 11px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+  .w-chk[hidden] { display: none; }
+  .w-chk > b { display: block; margin-bottom: 4px; font-size: 14px; color: var(--text); }
+  .w-chk ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  .w-chk li { display: flex; gap: 8px; align-items: baseline; }
+  .w-chk li > span { flex: 0 0 74px; color: var(--muted); font-weight: 600; }
+  .w-chk li > b { min-width: 0; overflow-wrap: anywhere; }
+  .w-chk li.is-guess > b { color: var(--warn); }
+  .w-chk em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 0 7px; }
+  .w-chk p { margin: 6px 0 0; color: var(--text-2); }
   .quick-phrases { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
   .qp { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; appearance: none; border: 1px solid var(--line); background: var(--surface-2); border-radius: 13px; padding: 9px 11px; color: inherit; }
   .qp .qp-t { font-size: 16px; font-weight: 600; }
@@ -2014,6 +2034,9 @@
   .mk-item.lv-permit, .mk-item.lv-warn { border-left-color: var(--warn); }
   .mk-item.lv-ok { border-left-color: var(--good); }
   .mk-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+  /* v3.6.0: 같은 성분이 겹칠 때 카드 안 안내 · 중복으로 막혔을 때 잠깐 강조 */
+  .mk-dup { margin: 8px 0 0; padding: 7px 10px; border-radius: 9px; font-size: 14px; line-height: 1.5; color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); }
+  .mk-item.is-dup-hit { outline: 2px solid var(--accent); outline-offset: 2px; }
   .mk-top b { font-size: 18px; overflow-wrap: anywhere; }
   .mk-body p { margin: 8px 0 0; font-size: 16px; line-height: 1.55; }
   .mk-body small { color: var(--text-2); font-size: 15px; }
@@ -2822,7 +2845,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.9</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.0</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -2953,22 +2976,24 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <section class="card" id="homeAlerts" aria-label="지금 챙길 것"></section>
 
         <section class="card" aria-labelledby="homeFxTitle">
-          <div class="card-row"><h2 id="homeFxTitle">빠른 환율</h2><button class="link-btn" type="button" data-go="fx">전체 보기 ›</button></div>
+          <div class="card-row"><h2 id="homeFxTitle">빠른 환율</h2><button class="link-btn" type="button" data-go="fx">전체 보기 <span aria-hidden="true">›</span></button></div>
           <div class="qfx">
-            <label class="qfx-in"><span class="qfx-cur" id="qfxCur">JPY</span><input id="qfxAmt" inputmode="decimal" autocomplete="off" placeholder="금액" aria-label="현지 금액"></label>
+            <label class="qfx-in"><span class="qfx-cur" id="qfxCur">JPY</span><input id="qfxAmt" inputmode="decimal" autocomplete="off" placeholder="금액" aria-label="현지 금액" aria-describedby="qfxWarn qfxHint"></label>
             <span class="qfx-eq" aria-hidden="true">=</span>
             <output class="qfx-out" id="qfxOut" aria-live="polite">₩0</output>
           </div>
+          <!-- v3.6.0: 예시 환율이면 계산 전부터 눈에 띄게 — 작은 hint 한 줄만으로는 못 보고 계산한다 -->
+          <p class="fx-demo" id="qfxWarn" hidden><span class="fx-demo-i" aria-hidden="true">⚠️</span><span><b>예시 환율</b>로 계산합니다 — 오늘 환율로 고치지 않으면 금액이 틀립니다.</span><button type="button" class="link-btn" data-go="fx">환율 넣기 <span aria-hidden="true">›</span></button></p>
           <p class="hint" id="qfxHint"></p>
         </section>
 
         <section class="card" id="homeSpend" aria-labelledby="homeSpendTitle" hidden>
-          <div class="card-row"><h2 id="homeSpendTitle">지출</h2><button class="link-btn" type="button" data-go="fx" data-anchor="spendCard">기록하기 ›</button></div>
+          <div class="card-row"><h2 id="homeSpendTitle">지출</h2><button class="link-btn" type="button" data-go="fx" data-anchor="spendCard">기록하기 <span aria-hidden="true">›</span></button></div>
           <div id="homeSpendBody"></div>
         </section>
 
         <section class="card" id="homeTalk" aria-labelledby="homeTalkTitle" hidden>
-          <div class="card-row"><h2 id="homeTalkTitle">바로 쓰는 한마디</h2><button class="link-btn" type="button" data-go="talk">문장 더 보기 ›</button></div>
+          <div class="card-row"><h2 id="homeTalkTitle">바로 쓰는 한마디</h2><button class="link-btn" type="button" data-go="talk">문장 더 보기 <span aria-hidden="true">›</span></button></div>
           <div class="quick-phrases" id="homePhrases"></div>
         </section>
 
@@ -2978,7 +3003,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         </section>
 
         <section class="card" id="homeTools" aria-labelledby="homeToolsTitle">
-          <div class="card-row"><h2 id="homeToolsTitle">🧰 도구 모음</h2><button class="link-btn" type="button" data-go="tools">전체 ›</button></div>
+          <div class="card-row"><h2 id="homeToolsTitle">🧰 도구 모음</h2><button class="link-btn" type="button" data-go="tools">전체 <span aria-hidden="true">›</span></button></div>
           <div class="mini-tools">
             <button type="button" class="mini-tool" data-go="arrival"><span aria-hidden="true">🛬</span>도착 첫 1시간</button>
             <button type="button" class="mini-tool" data-go="taxfree"><span aria-hidden="true">🧾</span>택스프리 환급</button>
@@ -3060,6 +3085,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           </label>
           <button class="btn btn-soft btn-sm mt-6" type="button" id="wParseBtn">내용 읽어서 채우기</button>
           <p class="hint" id="wParseMsg"></p>
+          <!-- v3.6.0: 자동으로 채운 값을 저장 전에 한눈에 — 라벨 없이 추정한 칸은 '추정'으로 표시 -->
+          <div class="w-chk" id="wChk" role="status" hidden></div>
           <label class="seg-box" id="wSegBox" hidden><input type="checkbox" id="wSegChk" checked> <span id="wSegTxt"></span></label>
         </div>
 
@@ -3242,7 +3269,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       </section>
 
       <section class="card mt-16 card-hero" id="fxBudget" aria-labelledby="fxBudgetTitle">
-        <div class="card-row"><h2 id="fxBudgetTitle">💰 여행 총지출 · 예산</h2><button class="link-btn" type="button" data-go="home">홈 ›</button></div>
+        <div class="card-row"><h2 id="fxBudgetTitle">💰 여행 총지출 · 예산</h2><button class="link-btn" type="button" data-go="home">홈 <span aria-hidden="true">›</span></button></div>
         <div id="fxBudgetBody"></div>
       </section>
 
@@ -4840,7 +4867,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.9</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.0</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -4848,7 +4875,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <summary><b>근거 목록</b> <span class="src-n">22개 · 눌러서 펼치기</span></summary>
       <ol class="src-list">
         <li id="src-med">일본 후생노동성(MHLW), Information for those who are bringing medicines for personal use into Japan — <a href="https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html" target="_blank" rel="noopener noreferrer">mhlw.go.jp</a></li>
-        <li>후생노동성 지방후생국 Q&amp;A(슈도에페드린 10% 초과 = 각성제 원료, 반입 불가) — <a href="https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/documents/qa.pdf" target="_blank" rel="noopener noreferrer">kouseikyoku.mhlw.go.jp</a></li>
+        <li id="src-pse10">후생노동성 지방후생국 Q&amp;A(슈도에페드린 10% 초과 = 각성제 원료, 반입 불가) — <a href="https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/documents/qa.pdf" target="_blank" rel="noopener noreferrer">kouseikyoku.mhlw.go.jp</a></li>
         <li>일본 마약단속부 휴대 반입 신청 안내(향정·마약 성분) — <a href="https://www.ncd.mhlw.go.jp/en/application2.html" target="_blank" rel="noopener noreferrer">ncd.mhlw.go.jp</a></li>
         <li>주오사카 대한민국 총영사관 의약품 반입 안내 — <a href="https://www.mofa.go.kr/jp-osaka-ko/brd/m_26891/view.do?seq=1945800" target="_blank" rel="noopener noreferrer">mofa.go.kr</a></li>
         <li id="src-battery">대한민국 정책브리핑, 보조배터리 기내 반입 기준(2025.3.1 시행) — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148940158" target="_blank" rel="noopener noreferrer">korea.kr</a></li>
@@ -5097,7 +5124,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.5.9';
+  const APP_VER = '3.6.0';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -5529,7 +5556,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* 약 성분 — 일본 기준. trust: confirmed(공식 출처 확인) / check(확인 필요) */
   const MEDS_JP = [
     { id: 'pseudo', lv: 'bad', tag: '🔴 반입 불가', name: '슈도에페드린 (10% 초과 제품)', sub: '종합감기약·코막힘약', trust: 'confirmed',
-      body: '함량이 10%를 넘는 의약품은 일본에서 <b>각성제 원료</b>로 분류되어 개인 반입이 안 됩니다. 10% 이하라도 공관은 주의를 권하므로 <b>성분표 확인 → 아세트아미노펜 단일제 + 슈도에페드린 없는 코감기약</b>으로 대체 상담을 권합니다.' },
+      body: '함량이 10%를 넘는 의약품은 일본에서 <b>각성제 원료</b>로 분류되어 개인 반입이 안 됩니다. 10% 이하라도 공관은 주의를 권하므로 <b>성분표 확인 → 아세트아미노펜 단일제 + 슈도에페드린 없는 코감기약</b>으로 대체 상담을 권합니다. <a class="src-ref" href="https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/documents/qa.pdf" target="_blank" rel="noopener noreferrer">[지방후생국 Q&amp;A]</a>' },
     { id: 'stim', lv: 'bad', tag: '🔴 반입 불가', name: '암페타민 계열 (애더럴 등)', sub: 'ADHD 처방약', trust: 'check',
       body: '암페타민 성분은 일본 각성제 규제 대상으로, 처방이 있어도 개인 반입이 금지된다고 안내됩니다. 출국 전 담당 의사와 대체 약을 상의하세요.' },
     { id: 'lisdex', lv: 'bad', tag: '🔴 사전 허가', name: '리스덱삼페타민 (바이반스 등)', sub: 'ADHD 처방약', trust: 'check',
@@ -7206,7 +7233,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#b9Plans').innerHTML = ordered.map((p, idx) => {
       const isPick = p === pick;
       return '<article class="replan' + (isPick ? ' is-pick' : '') + '">' +
-        '<h4>' + (isPick ? '★ ' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">' + (chosen ? '확정' : '추천') + '</span>' : '') + '</h4>' +
+        '<h4>' + (isPick ? '<span aria-hidden="true">★ </span>' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">' + (chosen ? '확정' : '추천') + '</span>' : '') + '</h4>' +
         '<div class="big">' + p.kept.length + '개 <span style="font-size:14px;font-weight:700;color:var(--muted)">· 끝 ' + clockAt(p.end) + '</span></div>' +
         '<div class="mini-bar" aria-hidden="true"><span style="width:' + (remain ? (p.kept.length / remain * 100) : 0) + '%"></span></div>' +
         '<ul>' + p.kept.map(k => '<li class="kept">' + clockAt(k.start) + ' ' + escapeHtml(k.title) + '</li>').join('') +
@@ -7937,6 +7964,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     th: '문장 끝 ครับ(크랍)은 남성형입니다. 여성은 ค่ะ(카)로 바꿔 말하세요.',
     en: '', ja: '', vi: '베트남 북부·남부 표현이 다를 수 있습니다(예: 고수 rau mùi / ngò).'
   };
+  /* v3.6.0: '★ 즐겨찾기'의 별은 장식 — 낭독기에는 이름을 읽지 않게 aria-hidden으로 감싼다 */
+  function phCatLabel(t) { return String(t).replace(/^★\s*/, '<span aria-hidden="true">★</span> '); }
   const PH_CATS = [
     ['fav', '★ 즐겨찾기'], ['my', '내 문장'], ['basic', '기본'], ['food', '식당'], ['pay', '쇼핑·결제'],
     ['move', '교통'], ['stay', '숙소'], ['med', '약국·병원'], ['sos', '긴급']
@@ -8469,13 +8498,19 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       codeRe.lastIndex = cm.index + cm[1].length; /* 'confirmation Booking ID ...'처럼 키워드가 이어질 때 다음 키워드를 놓치지 않게 */
     }
     const dates = findDates(s);
+    /* v3.6.0: 날짜 라벨 매핑 — 예약처마다 부르는 이름이 달라 '이용일·사용일·방문일·일시·valid on'까지 잡고,
+       예약일·결제일·발권일 같은 '예약한 날'은 여행 날짜로 쓰지 않는다(라벨 없이 첫 날짜를 쓰던 오류). */
+    const GO_RE = /출발|가는\s*날|탑승일|승차일|이용일|사용일|사용\s*(?:날짜|일자|기한)|방문일|입장일|투어\s*일|체험일|일시|departure|depart|boarding|flight\s*date|date\s*of\s*(?:use|visit)|visit\s*date|tour\s*date|valid\s*(?:on|from)|scheduled/i;
+    const ARR_RE = /도착|돌아오는|귀국|반납|종료|끝나는|arrival|arrive|return|drop-?off|end\s*date|ends\s*on/i;
+    const BOOK_RE = /예약일|예약\s*일자|결제일|주문일|발권일|구매일|신청일|접수일|결제\s*(?:날짜|일)|booked|booking\s*date|order\s*date|order\s*placed|issued|purchase\s*date|payment\s*date|purchased/i;
+    const isBookDate = d => BOOK_RE.test(s.slice(Math.max(s.lastIndexOf('\n', d.idx) + 1, d.idx - 28), d.idx));
     let start = null, end = null;
     if (r.type === 'stay') {
       start = dateNear(dates, s, /체크인|check-?in|입실|チェックイン|入住/i);
       end = dateNear(dates, s, /체크아웃|check-?out|퇴실|チェックアウト|退房/i);
     } else {
-      start = dateNear(dates, s, /출발|가는\s*날|departure|depart|탑승일|이용일|승차일/i);
-      end = dateNear(dates, s, /도착|arrival|arrive|반납/i);
+      start = dateNear(dates, s, GO_RE);
+      end = dateNear(dates, s, ARR_RE);
     }
     let cancelD = null;
     {
@@ -8496,11 +8531,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         }
       }
     }
-    const plain = dates.filter(d => !cancelD || d !== cancelD.src);
+    const plain = dates.filter(d => (!cancelD || d !== cancelD.src) && !isBookDate(d));
     if (start && cancelD && start === cancelD.src) start = null;
     if (end && cancelD && end === cancelD.src) end = null;
-    if (!start) start = plain[0] || null;
-    if (!end) { const rest = plain.filter(d => d !== start && (!start || d.iso >= start.iso)); end = rest[0] || null; }
+    /* 라벨로 못 찾아 첫 날짜를 쓴 칸은 '추정'으로 남겨 저장 전에 확인시킨다.
+       단, 항공은 구간(편명)별로 날짜를 따로 읽으므로 그 값이 있으면 추정이 아니다(아래에서 해제). */
+    let guessS = false, guessE = false;
+    if (!start) { start = plain[0] || null; guessS = !!start; }
+    if (!end) { const rest = plain.filter(d => d !== start && (!start || d.iso >= start.iso)); end = rest[0] || null; guessE = !!end; }
+    if (dates.some(isBookDate)) r.bookSkip = true;
     if (start) { r.sd = start.iso; if (start.t) r.st = start.t; r.found.push('날짜'); }
     if (end && (!start || end.iso >= start.iso)) { r.ed = end.iso; if (end.t) r.et = end.t; }
     if (r.type === 'stay') {
@@ -8556,10 +8595,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (segs.length) {
         const g = segs[0];
         title = g.code + (g.from && g.to ? ' ' + g.from + '→' + g.to : (route ? ' ' + route[1] + '→' + route[2] : ''));
-        if (g.sd) r.sd = g.sd;
+        if (g.sd) { r.sd = g.sd; guessS = false; }
         if (g.st) r.st = g.st;
         /* 도착 시각을 못 읽었으면 끝 칸은 비운다(출발=도착 0분 일정 방지) */
         r.ed = g.ed || ''; r.et = g.et || '';
+        guessE = false;   /* 구간에서 읽은 도착일(또는 없음)이므로 '추정'으로 보지 않는다 */
         if (!g.et) r.needArr = true;
         r.from = g.from; r.to = g.to;
         if (segs.length > 1) { r.segments = segs; r.found.push('여정 ' + segs.length + '구간'); }
@@ -8576,12 +8616,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (route) title = route[1] + '→' + route[2];
     }
     if (title) { r.title = title.slice(0, 60); r.found.push('이름'); }
+    if (guessS) r.guess = (r.guess || []).concat('시작 날짜');
+    if (guessE) r.guess = (r.guess || []).concat('끝 날짜');
     return r;
   }
 
   /* ---------- 지갑 UI ---------- */
   let wEditing = null;      /* 편집 중 id 또는 'new' */
   let wAutoFilled = [];
+  let wGuess = [];   /* v3.6.0: 라벨 없이 추정해 채운 칸(저장 전 확인용) */
   let wExtraSegs = [];      /* v3.1: 왕복·경유 메일의 나머지 구간 */
   let wType = 'stay';
   let wAtt = [];            /* 편집 중 첨부 [{id, kind, name, data?}] */
@@ -8607,6 +8650,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     set('wCancelD', o.cd); set('wCancelT', o.ct); set('wFee', o.fee || ''); set('wUrl', o.url); set('wMemo', o.memo);
     set('wSz', o.sz || ''); set('wEz', o.ez || ''); wAutoFilled = [];
     set('wPaste', ''); $('#wParseMsg').textContent = ''; wExtraSegs = []; $('#wSegBox').hidden = true;
+    wGuess = []; { const c = $('#wChk'); if (c) { c.hidden = true; c.innerHTML = ''; } }
     wAtt = (o.att || []).map(a => Object.assign({}, a));
     renderAttach();
     $('#wForm').hidden = false;
@@ -8650,7 +8694,41 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     }
     renderAttach();
   }
+  /* v3.6.0: 자동으로 채운 값 요약(붙여넣기 상자 아래). 추정한 칸은 색과 '추정' 표시로 구분 */
+  function w360ChkHtml() {
+    const val = id => { const el = $('#' + id); return el ? String(el.value || '').trim() : ''; };
+    const rows = [];
+    const add = (label, v, guess) => { if (v) rows.push('<li' + (guess ? ' class="is-guess"' : '') + '><span>' + label + '</span><b>' + escapeHtml(v) + '</b>' + (guess ? ' <em>추정</em>' : '') + '</li>'); };
+    add('종류', VTYPES[wType] ? VTYPES[wType].n : '');
+    add('이름', val('wTitle')); add('예약처', val('wProvider')); add('예약번호', val('wCode'));
+    add('시작', (val('wStartD') + (val('wStartT') ? ' ' + val('wStartT') : '')).trim(), wGuess.indexOf('시작 날짜') >= 0);
+    add('끝', (val('wEndD') + (val('wEndT') ? ' ' + val('wEndT') : '')).trim(), wGuess.indexOf('끝 날짜') >= 0);
+    add('취소 마감', (val('wCancelD') + (val('wCancelT') ? ' ' + val('wCancelT') : '')).trim());
+    add('금액', val('wPrice') ? val('wPrice') + ' ' + val('wCur') : '');
+    if (!rows.length) return '';
+    return '<b>저장 전 확인 — 자동으로 채운 값</b><ul>' + rows.join('') + '</ul><p>' +
+      (wGuess.length ? '⚠ <b>추정</b> 칸은 메일에 라벨이 없어 첫 날짜로 채웠습니다. 원문과 맞춰 보세요.' : '원문과 다른 칸은 직접 고치세요.') + '</p>';
+  }
+  function w360RenderChk() {
+    const c = $('#wChk'); if (!c) return;
+    const h = w360ChkHtml();
+    c.innerHTML = h; c.hidden = !h;
+  }
+  /* 저장 전 확인: 라벨 없이 추정한 날짜가 남아 있으면 저장 한 번을 더 묻는다(맞으면 그대로 저장) */
+  function w360GuessText() {
+    const val = id => { const el = $('#' + id); return el ? String(el.value || '').trim() : ''; };
+    const parts = [];
+    if (wGuess.indexOf('시작 날짜') >= 0 && val('wStartD')) parts.push('시작 날짜 ' + val('wStartD') + (val('wStartT') ? ' ' + val('wStartT') : ''));
+    if (wGuess.indexOf('끝 날짜') >= 0 && val('wEndD')) parts.push('끝 날짜 ' + val('wEndD') + (val('wEndT') ? ' ' + val('wEndT') : ''));
+    return parts;
+  }
   function saveWForm() {
+    const g = w360GuessText();
+    if (!g.length) { saveWFormNow(); return; }
+    openSheet({ title: '저장 전 확인', body: '메일에 날짜 라벨이 없어 첫 날짜로 추정한 칸이 있습니다 — ' + g.join(' · ') + '. 원문과 맞나요? 틀리면 ‘고치기’로 돌아가 바꿔 주세요.', ok: '맞습니다 · 저장', cancel: '고치기' })
+      .then(ok => { if (ok) { wGuess = []; saveWFormNow(); } });
+  }
+  function saveWFormNow() {
     const title = $('#wTitle').value.trim();
     const provider = $('#wProvider').value.trim();
     if (!title && !provider && !$('#wCode').value.trim()) { toast('이름이나 예약처, 예약번호 중 하나는 넣어 주세요', 'bad'); $('#wTitle').focus(); return; }
@@ -8838,7 +8916,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (imgs.length) {
         const i = Math.min(scPage, imgs.length - 1);
         h += '<img class="sc-img" alt="바우처 ' + (i + 1) + '" src="' + imgs[i].data + '">';
-        if (imgs.length > 1) h += '<div class="sc-pager"><button type="button" data-sc="prev">‹ 이전</button><b>' + (i + 1) + ' / ' + imgs.length + '</b><button type="button" data-sc="next">다음 ›</button></div>';
+        if (imgs.length > 1) h += '<div class="sc-pager"><button type="button" data-sc="prev"><span aria-hidden="true">‹</span> 이전</button><b>' + (i + 1) + ' / ' + imgs.length + '</b><button type="button" data-sc="next">다음 <span aria-hidden="true">›</span></button></div>';
       }
       if (v.code) h += '<div class="sc-code">' + escapeHtml(v.code) + '</div>';
       h += '<div class="sc-mid">' + escapeHtml(v.title) + '</div>';
@@ -8982,7 +9060,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const tk = krwPerOne(tc);
     const vals = [500, 1000, 2000, 3000, 5000, 10000, 15000, 20000, 30000, 50000, 100000, 200000].map(w => niceRound(w / tk)).filter((x, i, a) => x > 0 && a.indexOf(x) === i);
     $('#fxTable').innerHTML = vals.map(x => '<div><span>' + fmtCur(x, tc) + '</span><b>' + won(toKrw(x, tc)) + '</b></div>').join('');
-    $('#fxRateDate').textContent = fx.date ? '확인일 ' + fx.date + ' · 출처: 직접 입력' : '예시값 사용 중';
+    { /* v3.6.0: 예시값이면 접힌 요약줄에서도 경고색으로 보이게 */
+      const rd = $('#fxRateDate');
+      rd.textContent = fx.date ? '확인일 ' + fx.date + ' · 출처: 직접 입력' : '⚠️ 예시값 — 내 환율로 고치세요';
+      rd.classList.toggle('is-demo', !fx.date);
+    }
     $$('#fxRates input[data-rate]').forEach(inp => { if (document.activeElement !== inp) inp.value = fx.rates[inp.dataset.rate]; });
     renderQuickFx();
     renderFxStale();
@@ -9006,6 +9088,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#qfxOut').textContent = won(toKrw(v || 0, c));
     const age = fxAge();
     $('#qfxHint').textContent = (CURRENCIES[c].unit) + ' ' + c + ' = ' + won(num(fx.rates[c], 0)) + ' · ' + (fx.date ? '확인일 ' + fx.date + (age > 0 ? ' (' + age + '일 전)' : ' (오늘)') : '예시 환율(직접 수정 필요)');
+    /* v3.6.0: 날짜를 안 넣은 예시 환율이면 계산 전부터 경고 줄을 띄운다(고치면 사라짐) */
+    const w = $('#qfxWarn'); if (w) w.hidden = !!fx.date;
   }
 
   /* ---------- 번역 UI ---------- */
@@ -9037,7 +9121,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#talkLang').innerHTML = LANG_KEYS.map(k => '<button type="button" data-lang="' + k + '" aria-pressed="' + (k === L) + '">' + LANGS[k].n + '</button>').join('');
     $('#talkCats').innerHTML = PH_CATS.map(c => {
       const n = c[0] === 'fav' ? talk.fav.length : c[0] === 'my' ? talk.my.filter(m => m.lang === L).length : -1;
-      return '<button type="button" class="chip' + (talk.cat === c[0] ? ' is-active' : '') + '" aria-pressed="' + (talk.cat === c[0]) + '" data-cat="' + c[0] + '">' + c[1] + (n >= 0 ? ' ' + n : '') + '</button>';
+      return '<button type="button" class="chip' + (talk.cat === c[0] ? ' is-active' : '') + '" aria-pressed="' + (talk.cat === c[0]) + '" data-cat="' + c[0] + '">' + phCatLabel(c[1]) + (n >= 0 ? ' ' + n : '') + '</button>';
     }).join('');
     const list = phrasesFor(talk.cat);
     const note = LANG_NOTE[L] ? '<div class="note">' + LANG_NOTE[L] + ' 한글 발음은 참고용입니다. 🔊 읽어 주기나 화면 보여주기가 더 정확합니다.</div>' : '';
@@ -9045,7 +9129,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<div class="ph" data-pid="' + escapeHtml(p.id) + '"><div class="ph-ko"><span>' + escapeHtml(p.ko) + '</span></div>' +
       '<div class="ph-tr" lang="' + L + '">' + escapeHtml(p.tr) + '</div>' + (p.pr ? '<div class="ph-pr">' + escapeHtml(p.pr) + '</div>' : '') +
       '<div class="ph-actions"><button type="button" class="show" data-pact="show">보여주기</button><button type="button" data-pact="say">🔊 듣기</button><button type="button" data-pact="copy">복사</button>' +
-      (p.mine ? '<button type="button" data-pact="delmy">삭제</button>' : '<button type="button" class="star" data-pact="fav" aria-pressed="' + (talk.fav.indexOf(p.id) >= 0) + '" aria-label="즐겨찾기">☆</button>') + '</div></div>'
+      (p.mine ? '<button type="button" data-pact="delmy">삭제</button>' : '<button type="button" class="star" data-pact="fav" aria-pressed="' + (talk.fav.indexOf(p.id) >= 0) + '" aria-label="즐겨찾기"><span aria-hidden="true">☆</span></button>') + '</div></div>'
     ).join('') : '<div class="empty"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>' + (talk.cat === 'fav' ? '문장의 ☆를 누르면 여기와 홈에 모입니다.' : '위 ‘내 말 번역하기’에서 번역 결과를 저장하세요.') + '</div>');
     /* 알레르기 */
     $('#algChips').innerHTML = ALLERGENS.map(a => '<label><input type="checkbox" data-alg="' + a.id + '"' + (talk.alg.indexOf(a.id) >= 0 ? ' checked' : '') + '><span>' + a.ko + '</span></label>').join('');
@@ -9054,7 +9138,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       ? '<span lang="' + L + '">' + escapeHtml(ALG_TPL[L](sel.map(a => a[L]).join(ALG_JOIN[L]))) + '</span><small>' + escapeHtml(ALG_TPL.ko(sel.map(a => a.ko).join(', '))) + '</small>'
       : '<small>재료를 하나 이상 고르세요.</small>';
     /* 성분명 */
-    $('#ingList').innerHTML = INGREDIENTS.map((g, i) => '<button type="button" class="ing" data-ing="' + i + '"><span><span class="ik">' + g.ko + ' · ' + g.g + '</span><br><span class="it" lang="' + L + '">' + escapeHtml(g[L]) + '</span></span><span class="ig">보여주기 ›</span></button>').join('');
+    $('#ingList').innerHTML = INGREDIENTS.map((g, i) => '<button type="button" class="ing" data-ing="' + i + '"><span><span class="ik">' + g.ko + ' · ' + g.g + '</span><br><span class="it" lang="' + L + '">' + escapeHtml(g[L]) + '</span></span><span class="ig">보여주기 <span aria-hidden="true">›</span></span></button>').join('');
     /* 긴급 */
     const C = tripCountry();
     $('#sosCountry').textContent = C.n;
@@ -9128,7 +9212,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<div class="alert-list">' + (al.length ? al.map(a => '<button type="button" class="alert-item ' + a[0] + '" data-go="' + (a[4] || (a[2].indexOf('환율') >= 0 ? 'fx' : a[2].indexOf('날짜') >= 0 ? 'home' : 'wallet')) + '"' + (a[2].indexOf('날짜') >= 0 ? ' data-opentrip="1"' : '') + '><span class="ai" aria-hidden="true">' + a[1] + '</span><span><b>' + escapeHtml(a[2]) + '</b><small>' + escapeHtml(a[3]) + '</small></span></button>').join('') : '<div class="alert-item good"><span class="ai">✅</span><span><b>지금 챙길 것이 없습니다</b><small>취소 마감 72시간 이내·숙소 빈 밤·중복 숙소 기준</small></span></div>') + '</div>';
     /* 한마디 */
     const ids = (talk.fav.length ? talk.fav : ['thanks', 'howmuch', 'toilet', 'localcur']).slice(0, 4);
-    $('#homePhrases').innerHTML = ids.map(id => { const p = PH_BY_ID[id]; if (!p) return ''; const tr = (p[talk.lang] || p.en)[0]; return '<button type="button" class="qp" data-qp="' + id + '"><span><span class="qp-t" lang="' + talk.lang + '">' + escapeHtml(tr) + '</span><br><span class="qp-k">' + escapeHtml(p.ko) + ' · ' + LANGS[talk.lang].n + '</span></span><span class="qp-go">보여주기 ›</span></button>'; }).join('');
+    $('#homePhrases').innerHTML = ids.map(id => { const p = PH_BY_ID[id]; if (!p) return ''; const tr = (p[talk.lang] || p.en)[0]; return '<button type="button" class="qp" data-qp="' + id + '"><span><span class="qp-t" lang="' + talk.lang + '">' + escapeHtml(tr) + '</span><br><span class="qp-k">' + escapeHtml(p.ko) + ' · ' + LANGS[talk.lang].n + '</span></span><span class="qp-go">보여주기 <span aria-hidden="true">›</span></span></button>'; }).join('');
     /* 출발 전 점검 */
     const pouch = $$('#pouchCard [data-check]');
     const pouchDone = pouch.filter(b => b.checked).length;
@@ -9274,7 +9358,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (r.needArr) { $('#wEndD').value = ''; $('#wEndT').value = ''; }
       if (r.type === 'flight' && r.from && r.to) { $('#wSz').value = KR_AIR_RE.test(r.from) ? 'KR' : 'L'; $('#wEz').value = KR_AIR_RE.test(r.to) ? 'KR' : 'L'; }
       const got = (r.provider ? ['예약처'] : []).concat(r.type ? ['종류'] : []).concat(r.found);
-      $('#wParseMsg').textContent = '찾음: ' + got.join(' · ') + (cleared.length ? ' · 앞 메일에서 남은 칸 비움: ' + cleared.map(id => FN[id] || id).join('·') : '') + (r.needArr ? ' · ⚠ 도착 시각을 못 찾았습니다. 직접 넣어 주세요' : '') + ' — 틀린 칸은 직접 고친 뒤 저장하세요.';
+      /* v3.6.0: 라벨 없이 추정한 칸은 저장 전에 한 번 더 확인한다 */
+      wGuess = (r.guess || []).slice();
+      w360RenderChk();
+      $('#wParseMsg').textContent = '찾음: ' + got.join(' · ') + (cleared.length ? ' · 앞 메일에서 남은 칸 비움: ' + cleared.map(id => FN[id] || id).join('·') : '') + (r.bookSkip ? ' · 예약일로 보이는 날짜는 여행 날짜에서 뺐습니다' : '') + (r.needArr ? ' · ⚠ 도착 시각을 못 찾았습니다. 직접 넣어 주세요' : '') + (wGuess.length ? ' · ⚠ 추정한 칸: ' + wGuess.join('·') : '') + ' — 틀린 칸은 직접 고친 뒤 저장하세요.';
     });
     $('#wFilter').addEventListener('click', e => { const b = e.target.closest('button[data-wf]'); if (b) { wFilter = b.dataset.wf; scheduleRender('wallet'); } });
     $('#wList').addEventListener('click', e => {
@@ -9415,7 +9502,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (!el) return;
     const s = fxStaleInfo();
     el.hidden = !s;
-    if (s) el.innerHTML = '<b>' + escapeHtml(s.title) + '</b> · ' + escapeHtml(s.sub) + ' <button type="button" class="link-btn" data-openrates="1">환율 고치기 ›</button>';
+    if (s) el.innerHTML = '<b>' + escapeHtml(s.title) + '</b> · ' + escapeHtml(s.sub) + ' <button type="button" class="link-btn" data-openrates="1">환율 고치기 <span aria-hidden="true">›</span></button>';
   }
 
   /* ---------- 최저가 갈아타기 (K6) ---------- */
@@ -9939,14 +10026,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const legend = '<div class="bud-legend"><div><span><i style="background:#0e7490"></i>사전 예약</span><b>' + won(B.booked) + '</b></div><div><span><i style="background:#f59e0b"></i>현지 지출</span><b>' + won(B.spent) + '</b></div><div><span><i style="background:' + (over ? 'var(--bad)' : 'var(--surface-3)') + '"></i>' + (over ? '초과' : '남은 예산') + '</span><b>' + (B.left == null ? '—' : won(Math.abs(B.left))) + '</b></div></div>';
     const meta = B.budget
       ? '<div class="bud-meta">예산의 <b>' + B.pct.toFixed(0) + '%</b> 사용' + (B.perDay != null ? (tripPhase().kind === 'before' ? ' · 여행 ' : ' · 오늘 포함 ') + B.remainDays + '일 하루 <b>' + won(B.perDay) + '</b>' : '') + (over ? ' · <b style="color:var(--bad)">예산을 넘었습니다</b>' : '') + '</div>'
-      : '<div class="bud-meta">총예산을 넣으면 남은 금액과 하루 사용 가능액이 보입니다. <button type="button" class="link-btn" data-opentrip="1">예산 넣기 ›</button></div>';
+      : '<div class="bud-meta">총예산을 넣으면 남은 금액과 하루 사용 가능액이 보입니다. <button type="button" class="link-btn" data-opentrip="1">예산 넣기 <span aria-hidden="true">›</span></button></div>';
     return head + track + legend + meta + (compact ? '' : '<div class="bud-meta">사전 예약은 지갑에 남아 있는 예약의 원화 합계(' + B.priced + '건), 현지 지출은 기록한 금액입니다. 환불·취소한 예약은 지갑에서 지우면 합계에서 빠집니다.</div>');
   }
   function v10RenderBudget() {
     const h = $('#homeBudget');
     if (h) {
       h.hidden = !trip.start && !wallet.length && !spend.items.length;
-      h.innerHTML = '<div class="card-row"><h2>💰 예산</h2><button class="link-btn" type="button" data-go="fx">지출 기록 ›</button></div><div class="bud-card"><div class="bud-main">' + v10BudgetHtml(false) + '</div></div>';
+      h.innerHTML = '<div class="card-row"><h2>💰 예산</h2><button class="link-btn" type="button" data-go="fx">지출 기록 <span aria-hidden="true">›</span></button></div><div class="bud-card"><div class="bud-main">' + v10BudgetHtml(false) + '</div></div>';
     }
     const f = $('#fxBudgetBody');
     if (f) f.innerHTML = v10BudgetHtml(true);
@@ -10180,10 +10267,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       /* v3.5.0 F-07: 숙소 도착 후 6시간이 지나면 '지난 도착'으로 접는다(다음 날 홈에 어제 도착 카드가 크게 남던 문제) */
       const past = show && c.arriveLodge != null && Date.now() > c.arriveLodge + 6 * 3600 * 1000;
       if (past) {
-        home.innerHTML = '<div class="card-row"><h2 class="arr-past-h">🛬 도착 첫 1시간 <span class="badge t-muted">지난 도착</span></h2><button class="link-btn" type="button" data-go="arrival">다시 보기 ›</button></div>' +
+        home.innerHTML = '<div class="card-row"><h2 class="arr-past-h">🛬 도착 첫 1시간 <span class="badge t-muted">지난 도착</span></h2><button class="link-btn" type="button" data-go="arrival">다시 보기 <span aria-hidden="true">›</span></button></div>' +
           '<p class="bud-meta mt-6">' + escapeHtml(v10.arr.airport) + ' ' + escapeHtml(v10.arr.date) + ' ' + escapeHtml(v10.arr.time) + ' 착륙 · 이미 지났습니다</p>';
       } else if (show) {
-        home.innerHTML = '<div class="card-row"><h2>🛬 도착 첫 1시간</h2><button class="link-btn" type="button" data-go="arrival">자세히 ›</button></div>' +
+        home.innerHTML = '<div class="card-row"><h2>🛬 도착 첫 1시간</h2><button class="link-btn" type="button" data-go="arrival">자세히 <span aria-hidden="true">›</span></button></div>' +
           '<div class="kpi-row mt-10"><div class="kpi"><span>숙소 도착</span><b>' + zoneClock(c.arriveLodge, c.zone) + '</b></div><div class="kpi"><span>체크인</span><b>' + (c.checkin ? zoneClock(c.checkin, c.zone) : '—') + '</b></div><div class="kpi"><span>짐 공백</span><b class="' + (c.gap >= 45 * MIN ? 'bad' : 'good') + '">' + (c.gap >= 45 * MIN ? dur(c.gap / MIN) : '없음') + '</b></div><div class="kpi"><span>막차</span><b class="' + (c.missed ? 'bad' : 'good') + '">' + (c.mode === 'taxi' ? '택시 이용' : c.missed ? '택시 필요' : '가능') + '</b></div></div>' +
           '<p class="bud-meta mt-8">' + escapeHtml(v10.arr.airport) + ' ' + escapeHtml(v10.arr.date) + ' ' + escapeHtml(v10.arr.time) + ' 착륙 · ' + escapeHtml(v10.arr.lodge || '숙소 미입력') + '</p>';
       }
@@ -10389,6 +10476,13 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.6.0 —',
+      '· ♿ 화면의 장식 기호(★ 별점·Q.·▸▾·›·●)는 낭독기(스크린리더)가 읽지 않습니다 — 내용만 들립니다',
+      '· 📌 일본 슈도에페드린 10% 초과 판정에 근거(지방후생국 Q&A 원문 PDF)를 바로 걸었습니다',
+      '· ⚠️ 환율이 예시값이면 ‘빠른 환율’ 카드에 계산 전부터 경고 줄이 뜹니다(내 환율로 고치면 사라짐)',
+      '· 💊 같은 약을 두 번 넣으면 막고 기존 카드로 이동, 성분이 겹치는 다른 약이면 카드에 ‘같은 성분’ 안내',
+      '· 🧾 예약 바우처 자동 채우기: 이용일·사용일·방문일 같은 날짜 라벨을 더 읽고, 예약일·결제일은 여행 날짜에서 뺍니다 — 라벨 없이 추정한 칸은 저장 전에 한 번 더 확인',
+      '· 🟡 기준을 확인하지 못한 성분·나라는 ‘사전 허가’로 단정하지 않고 🟡 미확인으로 표시(싱가포르 졸피뎀 등)',
       '— v3.5.9 —',
       '· 💊 ‘자주 묻는 약’ 칩은 기본 5개만 — [＋ 더보기]로 14개를 모두 펼칩니다(첫 화면에서 판정 결과가 바로 보이게)',
       '· ✍️ 영문 확인서를 보는 자리에서 용량·수량을 바로 입력·수정 — 내 약 카드와 서로 맞춰지고 확인서에 바로 반영됩니다',
@@ -10797,7 +10891,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       qty: '처방약 <b>1개월분</b>, 일반약 <b>2개월분</b>, 외용제(연고·안약) 품목당 <b>24개</b>까지 허가 없이 가능. 넘으면 출국 전 輸入確認証(Yunyu Kakunin-sho)',
       docs: ['처방전 사본·영문 소견서(약 이름·사용 목적)', '기준 초과 시 지방후생국에 輸入確認証 신청(여행 2주 전까지 권장)', '마약 성분은 도착지 관할 마약단속부에 별도 허가'],
       ing: {
-        pse: ['bad', '함량 <b>10% 초과</b> 제품은 각성제 원료로 <b>반입 불가</b>. 10% 이하도 성분표를 확인하고, 가능하면 슈도에페드린 없는 약으로 바꾸세요.', '원칙 불가 · 함량 확인'],
+        /* v3.6.0: 판정 문장과 근거를 1:1로 — 출처 목록에 이미 있는 지방후생국 Q&A(qa.pdf)를 판정 안에서 바로 연다 */
+        pse: ['bad', '함량 <b>10% 초과</b> 제품은 각성제 원료로 <b>반입 불가</b>. 10% 이하도 성분표를 확인하고, 가능하면 슈도에페드린 없는 약으로 바꾸세요. <a class="src-ref" href="https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/documents/qa.pdf" target="_blank" rel="noopener noreferrer">[지방후생국 Q&amp;A · 10% 초과 반입 불가]</a>', '원칙 불가 · 함량 확인'],
         meph: ['warn', '메틸에페드린은 일본에서 <b>각성제 원료(覚醒剤原料)</b>로 지정된 성분입니다. 함량 <b>10% 이하 제품은 각성제 원료에서 제외</b>되어 그대로 가져갈 수 있고, 넘으면 반입할 수 없습니다. 감기약 한 병은 보통 1% 미만이지만(예: 판콜에스 30mL에 17.5mg) <b>제품 성분표를 챙겨</b> 세관에서 보여 줄 준비를 하세요. <a class="src-ref" href="https://www.ncd.mhlw.go.jp/dl_data/keitai/guide_srm_jp20241212.pdf" target="_blank" rel="noopener noreferrer">[각성제 원료 휴대 안내]</a>', '함량 확인'],
         cod: ['permit', '인산코데인 <b>1% 초과</b> 제품은 일본에서 마약으로 분류되어 양과 관계없이 <b>마약단속부 허가</b>가 필요합니다. 디히드로코데인 기준은 미확인.'],
         amp: ['bad', '암페타민류(애더럴 등)는 처방이 있어도 개인 반입 <b>금지</b>입니다.'],
@@ -11047,11 +11142,16 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       else if (r && MK_UNCONF_RE.test(r[1])) iu = 'part';
       else if (alw && !own) iu = 'part';
       if (!iu && euUn) iu = 'part';
-      if (r) { const was = lv; if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0]; if (lv !== was) tag = r[2] || ''; else if (r[0] === lv && r[2]) tag = r[2]; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1] + mkProvHtml(ck, iu)); }
+      /* v3.6.0: 기준 자체를 확인하지 못한 성분(MK_UNCONF)은 '사전 허가·서류'(🟠)로 단정하지 않는다.
+         배지·목록 색·공유 문구는 🟡 미확인, 근거 줄도 미확인, 영문 확인서의 Requires prior permit 대상에서도 뺀다. */
+      const unFull = !!(r && r[1].indexOf(MK_UNCONF) >= 0);
+      const rl = !r ? null : (unFull ? 'warn' : r[0]);
+      const rtag = !r ? '' : (unFull ? '미확인' : (r[2] || ''));
+      if (r) { const was = lv; if (MK_LV[rl] > MK_LV[lv]) lv = rl; if (lv !== was) tag = rtag; else if (rl === lv && rtag) tag = rtag; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1] + mkProvHtml(ck, iu)); }
       else { const q = R.qtyGen || R.qty; const qu = (MK_UNCONF_RE.test(String(q || '')) ? 'part' : '') || euUn; lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (q ? '수량 기준: ' + q : '개인 사용량만 가져가세요.') + mkProvHtml(ck, qu)); if (qu) markUn(qu); }
       if (iu) markUn(iu);
       /* v3.5.1 P1: 이미지 카드용 성분별 1줄 근거(수량 문장은 카드 아래 한 번만) */
-      why.push({ k: k, lv: r ? r[0] : 'ok', un: iu, t: I.ko.split(' (')[0] + ' · ' + (r ? v351FirstSentence(r[1]) : '이 나라 금지 성분으로 안내되지 않음') });
+      why.push({ k: k, lv: r ? rl : 'ok', un: iu, t: I.ko.split(' (')[0] + ' · ' + (r ? v351FirstSentence(r[1]) : '이 나라 금지 성분으로 안내되지 않음') });
       if (I.child && I.child.contra) why.push({ k: k, lv: 'warn', t: '👶 ' + I.ko.split(' (')[0] + ' · 소아 금기: ' + I.child.contra });
       if (I.note) lines.push('<small>' + I.note + '</small>');
       if (I.child) lines.push('<span class="mk-child">👶 <b>소아' + (I.child.contra ? ' 금기: ' + v20Esc(I.child.contra) : ' 주의') + '</b> — ' + v20Esc(I.child.note) + ' <a class="src-ref" href="' + v20Esc(I.child.src) + '" target="_blank" rel="noopener noreferrer">[허가사항]</a></span>');
@@ -11120,7 +11220,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (!im) return '';
     const href = im.seq ? 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=' + encodeURIComponent(im.seq) : 'https://nedrug.mfds.go.kr';
     return '<figure class="mk-photo"><img src="' + v20Esc(im.f) + '" alt="' + v20Esc(im.n) + ' 포장 사진(의약품안전나라)" loading="lazy" decoding="async" width="160" height="120">' +
-      '<figcaption>포장 사진 출처: 식품의약품안전처 의약품안전나라 · <a href="' + v20Esc(href) + '" target="_blank" rel="noopener noreferrer">nedrug.mfds.go.kr ↗</a></figcaption></figure>';
+      '<figcaption>포장 사진 출처: 식품의약품안전처 의약품안전나라 · <a href="' + v20Esc(href) + '" target="_blank" rel="noopener noreferrer">nedrug.mfds.go.kr <span aria-hidden="true">↗</span></a></figcaption></figure>';
   }
   /* v3.5.6: 판정 입력창 아래 실시간 미리보기 — 지금 데이터셋에서 매칭되는 성분 수와 바로 판정 가능한지
      화면 낭독기를 위해 role="status"(polite)로 두고, 타자 중에는 120ms 묶어 한 번만 갱신한다 */
@@ -11201,7 +11301,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (!mkEscNeeded(j)) return '';
     const R = MED_RULES[ck] || MED_RULES.JP;
     const en = mkEscEn(m, j);
-    const links = mkEscLinks(ck).map(x => '<a href="' + v20Esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' ↗</a>').join('');
+    const links = mkEscLinks(ck).map(x => '<a href="' + v20Esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' <span aria-hidden="true">↗</span></a>').join('');
     return '<div class="mk-esc" role="group" aria-label="미확인일 때 다음 행동">' +
       '<b>확인이 끝나지 않았습니다 — 여기서 바로 이어서 하세요</b>' +
       '<p class="mk-esc-s">근거가 확인되지 않은 항목은 추측해서 답하지 않습니다. 아래 셋 중 하나로 확인을 끝내면 됩니다.</p>' +
@@ -11238,7 +11338,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function mkShareText() {
     const ck = mkCountryKey(), R = MED_RULES[ck], b = mkBasis(ck);
-    const rows = v20.mk.meds.map(m => { const j = mkJudge(m, ck), T = MK_TAG[j.lv]; return '· ' + m.name + ' — ' + T[0] + ' ' + (j.tag || T[1]) + (j.un === 'full' ? ' (미확인)' : ''); });
+    const rows = v20.mk.meds.map(m => { const j = mkJudge(m, ck), T = MK_TAG[j.lv]; return '· ' + m.name + ' — ' + T[0] + ' ' + (j.tag || T[1]) + (j.un === 'full' && j.tag !== '미확인' ? ' (미확인)' : ''); });
     if (!rows.length) return '';
     const basis = R.basis ? R.basis : ((mkSrcShort(ck) || '앱 내 규정 데이터') + ' (' + b.when + ')');
     return '[해외여행 내 약 반입 판정] ' + R.n + '\n' + rows.join('\n') + '\n근거 · ' + basis +
@@ -11355,7 +11455,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function rvFormHtml() {
     const len = String(rv.text || '').length;
     const starsPick = [1, 2, 3, 4, 5].map(n =>
-      '<button type="button" class="rv-star' + (rv.stars >= n ? ' on' : '') + '" data-rvstar="' + n + '" aria-pressed="' + (rv.stars === n ? 'true' : 'false') + '" aria-label="별 ' + n + '개">★</button>').join('');
+      '<button type="button" class="rv-star' + (rv.stars >= n ? ' on' : '') + '" data-rvstar="' + n + '" aria-pressed="' + (rv.stars === n ? 'true' : 'false') + '" aria-label="별 ' + n + '개"><span aria-hidden="true">★</span></button>').join('');
     const roles = RV_ROLES.map(r =>
       '<button type="button" class="chip' + (rv.role === r ? ' is-active' : '') + '" data-rvrole="' + v20Esc(r) + '" aria-pressed="' + (rv.role === r ? 'true' : 'false') + '">' + v20Esc(r) + '</button>').join('');
     const cons = [['1', '네, 공개해도 돼요'], ['0', '아니요, 참고만 해주세요']].map(c =>
@@ -11559,6 +11659,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v20RenderMedkit() {
     const sel = $('#mkCountry');
     if (!sel) return;
+    mkJC = {};   /* v3.6.0: 이번 그리기의 판정 캐시(중복 성분 검사용) */
     /* v3.5.2: 예전 판에서 '지사제'·'코막힘약'처럼 카테고리어로 넣어 자동 확정된 약은 다시 '성분 확인 필요'로 */
     v20.mk.meds.forEach(m => { const q = String(m.name || '').replace(/\s+/g, ''); if (MK_CAT[q] && m.keys.length === 1 && !m.pick) m.keys = []; });
     /* v3.5.7: 판콜처럼 제품마다 성분이 다른 복합제는 이름만 보고 성분을 정해 두지 않는다(제품을 고를 때까지) */
@@ -11577,8 +11678,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (nb) { nb.hidden = !(bad + permit); nb.textContent = String(bad + permit); }
     $('#mkList').innerHTML = res.length ? res.map(r => {
       const T = MK_TAG[r.j.lv];
-      return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + (r.j.tag || T[1]) + '</span>' + (r.j.un ? '<span class="badge ' + (r.j.un === 'full' ? 't-bad' : 't-warn') + '">' + (r.j.un === 'full' ? '미확인' : '일부 미확인') + '</span>' : '') + '</div>' +
-        '<div class="mk-body">' + r.j.lines.map(l => '<p>' + l + '</p>').join('') + '</div>' +
+      return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + (r.j.tag || T[1]) + '</span>' + (r.j.un && r.j.tag !== '미확인' ? '<span class="badge ' + (r.j.un === 'full' ? 't-bad' : 't-warn') + '">' + (r.j.un === 'full' ? '미확인' : '일부 미확인') + '</span>' : '') + '</div>' +
+        mkDupHtml(r.m, ck) + '<div class="mk-body">' + r.j.lines.map(l => '<p>' + l + '</p>').join('') + '</div>' +
         (r.j.mixPick ? '<div class="mk-mix-pick" role="group" aria-label="제품 고르기">' + r.j.mixPick.map(n => '<button type="button" class="chip chip-sm chip-cand" data-mkmix="' + v20Esc(n) + '">' + v20Esc(n) + '</button>').join('') + '</div>' : '') +
         mkEscHtml(r.m, r.j, ck) + v350MyPhotoHtml(r.m.id) + v352DoseHtml(r.m) + v346MedImgHtml(r.m.name) +
         (function () { const chips = '<div class="mk-keys" role="group" aria-label="성분 직접 고르기">' + (r.j.cand || []).concat(MK_QUICK.filter(k => !(r.j.cand || []).includes(k)), r.j.keys.filter(k => MK_QUICK.indexOf(k) < 0 && !(r.j.cand || []).includes(k))).map(k => '<button type="button" class="chip chip-sm' + ((r.j.cand || []).includes(k) ? ' chip-cand' : '') + '" data-mkkey="' + k + '" aria-pressed="' + (r.j.keys.indexOf(k) >= 0) + '">' + ((r.j.cand || []).includes(k) ? '후보 · ' : '') + v20Esc(MK_ING[k].ko.split(' (')[0]) + '</button>').join('') + '</div>';
@@ -11596,7 +11697,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#mkRule').innerHTML = '<div class="mk-rulebox"><div class="card-row"><b>' + (ck === 'FR' ? '솅겐 공통 + 프랑스 세관 기준' : v20Esc(R.n) + ' 기본 규정') + '</b><span class="badge t-muted">확인 ' + v20Esc(R.checked || '2026-12') + '</span></div>' +
       '<ul>' + (R.qty ? '<li><b>수량</b> · ' + R.qty + '</li>' : '') + (R.docs || []).map(d => '<li>' + d + '</li>').join('') + '</ul>' +
       (euUn ? '<p class="mk-un-note">선택한 ' + v20Esc(EU_NAMES[v20.mk.euCountry]) + '의 세부 기준은 아직 확인하지 못했습니다 — 위 판정은 프랑스 세관·ANSM 기준입니다. ' + mkUnBadge('part') + '</p>' : '') +
-      '<div class="mk-src">' + (R.src || []).map(x => '<a href="' + v20Esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + v20Esc(x[0]) + ' ↗</a>').join('') + '</div></div>';
+      '<div class="mk-src">' + (R.src || []).map(x => '<a href="' + v20Esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + v20Esc(x[0]) + ' <span aria-hidden="true">↗</span></a>').join('') + '</div></div>';
     v20RenderLetter();
     mkLiveNow();
   }
@@ -11731,13 +11832,67 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     }
   }
   let mkOpen = '';
+  /* v3.6.0: 같은 약을 두 번 넣으면 판정 카드가 두 장으로 갈라져 '하나는 🔴, 하나는 🟢'처럼 보인다.
+     · 이름이 같으면(공백·괄호·기호 무시) 넣지 않고 기존 카드로 이동
+     · 다른 제품이라도 성분이 겹치면 넣되, 카드와 토스트로 '같은 성분' 안내(같은 성분 두 번 복용 위험) */
+  function mkNormName(s) { return String(s || '').toLowerCase().replace(/[\s()\[\]{}<>·.,\-_/'"'`~!?]/g, ''); }
+  /* 같은 성분 겹침 검사는 약 20개 × 20개까지 부르므로, 한 번 그릴 때의 판정 결과를 재사용한다 */
+  let mkJC = {};
+  function mkJudgeC(m, ck) { const k = (m.id || '') + '|' + (m.name || '') + '|' + ck; return mkJC[k] || (mkJC[k] = mkJudge(m, ck)); }
+  function mkMedKeys(m, ck) { return (mkJudgeC(m, ck || mkCountryKey()).keys || []); }
+  function mkOverlaps(m, ck) {
+    const mine = mkMedKeys(m, ck);
+    if (!mine.length) return null;
+    const out = [];
+    v20.mk.meds.forEach(o => {
+      if (o.id === m.id) return;
+      const both = mine.filter(k => mkMedKeys(o, ck).indexOf(k) >= 0);
+      if (both.length) out.push({ name: o.name, keys: both });
+    });
+    return out.length ? out : null;
+  }
+  function mkDupHtml(m, ck) {
+    const ov = mkOverlaps(m, ck);
+    if (!ov) return '';
+    const ks = [].concat.apply([], ov.map(o => o.keys)).filter((k, i, a) => a.indexOf(k) === i)
+      .map(k => v20Esc(MK_ING[k] ? MK_ING[k].ko.split(' (')[0] : k)).join(' · ');
+    const nm = ov.map(o => '‘' + v20Esc(o.name) + '’').join(' ');
+    return '<p class="mk-dup"><b>같은 성분이 겹칩니다</b> — ' + ks + ' · 이미 넣은 약 ' + nm + '. 두 제품을 같이 먹으면 같은 성분을 두 번 먹게 되니 약사·의사와 확인하세요.</p>';
+  }
+  function mkFocusItem(id) {
+    const it = document.querySelector('#mkList [data-mkid="' + id + '"]');
+    if (!it) return;
+    it.classList.add('is-dup-hit');
+    setTimeout(() => it.classList.remove('is-dup-hit'), 1600);
+    it.setAttribute('tabindex', '-1');
+    it.scrollIntoView({ block: 'center' });
+    try { it.focus({ preventScroll: true }); } catch (e) { /* noop */ }
+  }
   function mkAdd(name, keys) {
     name = str(name, 40).trim();
     if (!name) { toast('약 이름이나 성분을 넣어 주세요', 'bad'); const i = $('#mkName'); if (i) i.focus(); return; }
     if (v20.mk.meds.length >= 20) { toast('최대 20개까지 점검할 수 있습니다', 'bad'); return; }
-    v20.mk.meds.push({ id: uid(), name: name, keys: mkMixOf(name) ? [] : (keys && keys.length ? keys : mkDetect(name)) });
+    const norm = mkNormName(name);
+    const same = v20.mk.meds.filter(x => mkNormName(x.name) === norm)[0];
+    if (same) {
+      toast('이미 넣은 약입니다 — 그 카드에서 성분·용량을 고쳐 주세요', 'bad');
+      const i0 = $('#mkName'); if (i0) i0.value = '';
+      if (i0) i0.blur();
+      mkFocusItem(same.id);
+      return;
+    }
+    const newKeys = mkMixOf(name) ? [] : (keys && keys.length ? keys : mkDetect(name));
+    v20.mk.meds.push({ id: uid(), name: name, keys: newKeys });
     saveV20(); v20RenderMedkit(); scheduleRender('home');
     const i = $('#mkName'); if (i) i.value = '';
+    /* 성분이 겹치는 다른 약이 있으면 알린다(막지는 않음 — 제품마다 판정이 다를 수 있음) */
+    const added = v20.mk.meds[v20.mk.meds.length - 1];
+    const ov = mkOverlaps(added, mkCountryKey());
+    if (ov) {
+      const ks = [].concat.apply([], ov.map(o => o.keys)).filter((k, i2, a) => a.indexOf(k) === i2)
+        .map(k => (MK_ING[k] ? MK_ING[k].ko.split(' (')[0] : k)).join(' · ');
+      toast('성분이 겹칩니다: ' + ks + ' (이미 넣은 약: ' + ov[0].name + ')', 'bad');
+    }
     /* v3.5.7: QR 집중 모드에서는 방금 판정한 카드가 바로 보이게 */
     if (document.body.classList.contains('rx-mode')) { const it = document.querySelector('#mkList .mk-item:last-child'); if (it && it.scrollIntoView) setTimeout(() => it.scrollIntoView({ block: 'center' }), 40); }
   }
@@ -11837,7 +11992,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (!S) { $('#symOut').innerHTML = '<p class="hint">증상을 고르세요. 약국에 그대로 보여 줄 현지어 카드가 만들어집니다(' + LANGS[L].n + ').</p>'; return; }
     $('#symOut').innerHTML = '<div class="sym-card">' +
       '<div class="sym-say" lang="' + L + '">' + v20Esc(S.say[L] || S.say.en) + '</div>' +
-      '<div class="sym-ings">' + S.ing.map(k => { const g = SYM_ING[k]; return '<button type="button" class="ing" data-symshow="' + k + '"><span><span class="ik">' + v20Esc(g.ko) + '</span><br><span class="it" lang="' + L + '">' + v20Esc(g[L] || g.en) + '</span></span><span class="ig">보여주기 ›</span></button>'; }).join('') + '</div>' +
+      '<div class="sym-ings">' + S.ing.map(k => { const g = SYM_ING[k]; return '<button type="button" class="ing" data-symshow="' + k + '"><span><span class="ik">' + v20Esc(g.ko) + '</span><br><span class="it" lang="' + L + '">' + v20Esc(g[L] || g.en) + '</span></span><span class="ig">보여주기 <span aria-hidden="true">›</span></span></button>'; }).join('') + '</div>' +
       '<p class="sym-tip">💡 ' + v20Esc(S.tip) + '</p>' + (S.red ? '<p class="sym-red">🚨 ' + v20Esc(S.red) + '<a class="src-ref" href="#src-redflag">[근거]</a></p>' : '') +
       '<div class="tool-row mt-10"><button type="button" class="btn btn-primary btn-sm" data-symshow="all">약사에게 보여주기</button><button type="button" class="btn btn-ghost btn-sm" data-symsay="1">🔊 읽어 주기</button></div></div>';
   }
@@ -12199,7 +12354,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const h = o.h; const toL = TRL[h.to] || TRL.en;
     box.innerHTML = '<div class="tr-res"><div class="tr-res-t" lang="' + v20Esc(toL.ct) + '">' + v20Esc(h.out) + '</div><div class="tr-res-s">' + v20Esc(h.src) + '</div>' +
       '<div class="ph-actions"><button type="button" class="show" data-tract="show" data-hid="' + h.id + '">보여주기</button><button type="button" data-tract="say" data-hid="' + h.id + '">🔊 듣기</button><button type="button" data-tract="copy" data-hid="' + h.id + '">복사</button>' +
-      (h.to !== 'ko' && TRL[h.to] && TRL[h.to].ph ? '<button type="button" data-tract="save" data-hid="' + h.id + '">☆ 내 문장</button>' : '') +
+      (h.to !== 'ko' && TRL[h.to] && TRL[h.to].ph ? '<button type="button" data-tract="save" data-hid="' + h.id + '"><span aria-hidden="true">☆</span> 내 문장</button>' : '') +
       '<button type="button" data-tract="reply" data-hid="' + h.id + '">' + (h.to === 'ko' ? '↩ 답하기' : '↩ 상대 말 번역') + '</button></div></div>';
   }
   function trSpeak(text, code) {
@@ -12375,7 +12530,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (D.meds.length) parts.push('<div class="td-sec">복약 (현지 시각)</div>' + D.meds.map(m => row('⏰', v20Esc(m.n) + ' ' + m.t.join(' · '), '한국에서 먹던 간격 기준 · 바꾸는 법은 복약 시차 카드', ' data-go="safe" data-anchor="medTzCard"')).join(''));
       if (D.soon.length) parts.push('<div class="td-sec">마감</div>' + D.soon.map(c => row('⏰', '무료 취소 ' + leftText(c.left), v20Esc(c.v.title), ' data-go="wallet"', c.left <= 24 * HOUR ? 'bad' : 'warn')).join(''));
       const pid = v20TodayPhrase();
-      if (pid) { const p = PH_BY_ID[pid]; const tr = (p[talk.lang] || p.en)[0]; parts.push('<div class="td-sec">오늘의 한마디</div><button type="button" class="qp" data-qp="' + pid + '"><span><span class="qp-t" lang="' + talk.lang + '">' + v20Esc(tr) + '</span><br><span class="qp-k">' + v20Esc(p.ko) + '</span></span><span class="qp-go">보여주기 ›</span></button>'); }
+      if (pid) { const p = PH_BY_ID[pid]; const tr = (p[talk.lang] || p.en)[0]; parts.push('<div class="td-sec">오늘의 한마디</div><button type="button" class="qp" data-qp="' + pid + '"><span><span class="qp-t" lang="' + talk.lang + '">' + v20Esc(tr) + '</span><br><span class="qp-k">' + v20Esc(p.ko) + '</span></span><span class="qp-go">보여주기 <span aria-hidden="true">›</span></span></button>'); }
       if (v20.saved.length) parts.push(row('🛡️', '무료 취소로 지킨 돈 ' + won(v20SavedSum()), v20.saved.length + '건 · 기준은 예약 탭에서 확인', ' data-go="wallet" data-anchor="walletSaved"', 'good'));
       parts.push('<div class="tool-row mt-10"><button type="button" class="btn btn-primary btn-sm" data-go="fx" data-anchor="spendCard">＋ 지출 기록</button><button type="button" class="btn btn-soft btn-sm" data-go="talk">💬 번역</button><button type="button" class="btn btn-soft btn-sm" data-go="safe" data-anchor="symCard">🤒 아플 때</button></div>');
     } else if (ph.kind === 'before') {
@@ -13632,7 +13787,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v31RenderPoke() {
     const box = $('#pokeList'); if (!box) return;
     const L = v31Pokes();
-    box.innerHTML = L.length ? L.map((x, i) => '<button type="button" class="v31-poke' + (x.hot ? ' is-hot' : '') + '" data-poke="' + i + '"><span><b>' + escapeHtml(x.t) + '</b><small>' + escapeHtml(v31PokeBrief(x.m)) + '</small></span><span class="go">보내기 ›</span></button>').join('')
+    box.innerHTML = L.length ? L.map((x, i) => '<button type="button" class="v31-poke' + (x.hot ? ' is-hot' : '') + '" data-poke="' + i + '"><span><b>' + escapeHtml(x.t) + '</b><small>' + escapeHtml(v31PokeBrief(x.m)) + '</small></span><span class="go">보내기 <span aria-hidden="true">›</span></span></button>').join('')
       : '<p class="hint" data-noclamp>여행 날짜나 항공·숙소 예약을 넣으면, 지금 보낼 만한 말(취소 마감·공항 집합·체크인 등)이 여기에 나옵니다.</p>';
     const b = $('#pokeBadge'); if (b) b.textContent = L.filter(x => x.hot).length ? '급한 것 ' + L.filter(x => x.hot).length + '개' : '한 번 탭';
   }
@@ -14259,7 +14414,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const cats = v35CatList();
     if (cats.indexOf(talk.cat) < 0) talk.cat = 'basic';
     const catLabel = {}; PH_CATS.forEach(c => { catLabel[c[0]] = c[1]; });
-    qsFind('#qsCats').innerHTML = cats.map(c => '<button type="button" class="chip' + (c === talk.cat ? ' is-active' : '') + '" data-qcat="' + c + '" aria-pressed="' + (c === talk.cat) + '">' + catLabel[c] + '</button>').join('');
+    qsFind('#qsCats').innerHTML = cats.map(c => '<button type="button" class="chip' + (c === talk.cat ? ' is-active' : '') + '" data-qcat="' + c + '" aria-pressed="' + (c === talk.cat) + '">' + phCatLabel(catLabel[c]) + '</button>').join('');
     const list = phrasesFor(talk.cat);
     qsFind('#qsPhrases').innerHTML = list.length ? list.map(p =>
       '<div class="qs-ph" data-qpid="' + escapeHtml(p.id) + '" role="button" tabindex="0" aria-label="' + escapeHtml(p.ko) + ' 크게 보기">' +

@@ -94,7 +94,8 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 
   /* 의약품안전나라 사진 배관 */
   ok(/\/\* MED_IMG:BEGIN \*\/[\s\S]*const MED_IMG = [\s\S]*\/\* MED_IMG:END \*\//.test(html), '사진 MED_IMG 블록(스크립트가 다시 씀)');
-  ok(/nedrug\.mfds\.go\.kr ↗/.test(html) && /식품의약품안전처 의약품안전나라/.test(html), '사진 출처 표기 + nedrug.mfds.go.kr 링크');
+  /* v3.6.0: 화살표(↗)는 장식이라 aria-hidden 안에 들어간다 */
+  ok(/nedrug\.mfds\.go\.kr <span aria-hidden="true">↗<\/span>/.test(html) && /식품의약품안전처 의약품안전나라/.test(html), '사진 출처 표기 + nedrug.mfds.go.kr 링크');
   ok(fs.existsSync(path.join(ROOT, 'scripts/nedrug_webp.py')), '사진 WebP 변환 스크립트');
 
   console.log(`\n결과 ${pass} PASS / ${fail} FAIL`);

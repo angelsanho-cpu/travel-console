@@ -104,10 +104,10 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
   {
     const { ctx, p, errs } = await fresh(b);
     const v = await p.evaluate(() => ({ btn: document.getElementById('whatsNewBtn').textContent, ver: PJTC.appVersion }));
-    ok(/^v3\.5 새 기능$/.test(v.btn), '[6] 푸터 버튼 "v3.5 새 기능"', v);
+    ok(/^v3\.\d+ 새 기능$/.test(v.btn), '[6] 푸터 버튼 "v3.x 새 기능"', v);
     await p.evaluate(() => document.getElementById('whatsNewBtn').click()); await W(300);
     const sh = await p.evaluate(() => ({ t: document.getElementById('sheetTitle').textContent, b: document.getElementById('sheetBody').textContent }));
-    ok(/^v3\.5\.\d+ 새 기능$/.test(sh.t) && /— v3\.5\.2 —/.test(sh.b) && /— v3\.5\.1 —/.test(sh.b), '[6] 새 기능 시트 제목·v3.5.x 항목', sh.t);
+    ok(/^v3\.\d+\.\d+ 새 기능$/.test(sh.t) && /— v3\.5\.2 —/.test(sh.b) && /— v3\.5\.1 —/.test(sh.b), '[6] 새 기능 시트 제목·v3.5.x 항목', sh.t);
     await p.keyboard.press('Escape'); await W(400);
     await p.evaluate(() => { location.hash = '#safe'; for (const x of ['타이레놀', '로프민']) { document.getElementById('mkName').value = x; document.getElementById('mkAdd').click(); } }); await W(300);
     ok(!(await p.evaluate(() => document.getElementById('ltDoseWarn').hidden)), '[7b] 용량·수량 비면 인쇄 앞 경고');
@@ -146,7 +146,7 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
     ok(/property="og:title" content="내 약, 이 나라에 가져가도 될까\? — 약국에서 2분 판정"/.test(rx) && /og:url" content="https:\/\/angelsanho-cpu\.github\.io\/travel-console\/rx\/"/.test(rx) && /rx-og\.png/.test(rx) && /name="robots" content="noindex"/.test(rx) && /rel="canonical" href="https:\/\/angelsanho-cpu\.github\.io\/travel-console\/"/.test(rx), '[5] /rx/ 자체 OG·noindex·canonical');
     ok(fs.existsSync(path.join(ROOT, 'rx-og.png')), '[5] rx-og.png 존재');
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(!/og-image\.png/.test((/const CORE = \[[^\]]*\]/.exec(sw) || [''])[0]) && /v3\.5 서비스워커/.test(sw), '[7a] sw CORE에서 og-image.png 제거 · 주석 v3.5');
+    ok(!/og-image\.png/.test((/const CORE = \[[^\]]*\]/.exec(sw) || [''])[0]) && /v3\.\d+ 서비스워커/.test(sw), '[7a] sw CORE에서 og-image.png 제거 · 주석 v3.5');
     ok(/url\.pathname === scope/.test(sw), '[5] /rx/ 문서가 index.html 캐시를 덮어쓰지 않음');
     if (!/^file:/.test(URL)) {
       const base = URL.replace(/index\.html$/, '');

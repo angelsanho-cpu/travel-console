@@ -1086,7 +1086,7 @@
    "title": "가장 위험한 성분 기준 판정",
    "check": {
     "type": "contains",
-    "value": "if (MK_LV[r[0]] > MK_LV[lv]) lv = r[0];"
+    "value": "if (MK_LV[rl] > MK_LV[lv]) lv = rl;"
    }
   },
   {

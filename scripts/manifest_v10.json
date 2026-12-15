@@ -597,7 +597,7 @@
       "title": "예산 미설정 안내",
       "check": {
         "type": "contains",
-        "value": "예산 넣기 ›"
+        "value": "예산 넣기 <span aria-hidden=\"true\">›</span>"
       }
     },
     {
