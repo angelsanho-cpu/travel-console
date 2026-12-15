@@ -110,7 +110,7 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
       return { lv: j.lv, tag: j.tag, line: line, hasQa: /qa\.pdf/.test(line), noopener: /rel="noopener noreferrer"/.test(line) && /target="_blank"/.test(line) };
     });
     ok(r.hasQa && r.noopener, '[2] 일본 슈도에페드린 판정 문장에 지방후생국 Q&A(qa.pdf) 직접 링크', r.line);
-    ok(r.lv === 'bad' && /반입 불가/.test(r.line), '[2] 판정은 그대로 🔴 반입 불가(근거만 보강)', { lv: r.lv, tag: r.tag });
+    ok(r.lv === 'warn' && /10%를 넘는/.test(r.line) && /반입 불가/.test(r.line), '[2] v3.6.2 🟡 함량 확인 — 10% 초과 반입 불가 문구 유지', { lv: r.lv, tag: r.tag });
     /* 근거 목록(#src-pse10)과 판정 링크가 같은 주소 = 1:1 */
     const same = await p.evaluate(Q => {
       const li = document.getElementById('src-pse10');
@@ -141,6 +141,8 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
     ok(/예시 환율/.test(before.txt) && /틀립니다|고치/.test(before.txt), '[3] 경고 문구 — 예시값이라는 사실과 고치는 길', before.txt);
     ok(/qfxWarn/.test(before.described), '[3] 금액 입력칸이 경고를 설명으로 가리킨다(aria-describedby)', before.described);
     /* 계산 전(금액 0)에도 보이고, 실제로 계산해도 그대로 */
+    /* v3.6.2: 여행 전 첫 화면은 빠른 환율을 '더 보기'로 접는다 → 펼치고 입력 */
+    if (await p.isVisible('#v362More')) { await p.click('#v362More'); await W(150); }
     await p.fill('#qfxAmt', '1000'); await W(250);
     const during = await p.evaluate(() => ({ hidden: document.getElementById('qfxWarn').hidden, out: document.getElementById('qfxOut').textContent.trim() }));
     ok(during.hidden === false && /₩/.test(during.out), '[3] 계산한 뒤에도 경고 유지(결과는 나옴)', during);
@@ -308,10 +310,10 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
   {
     const { ctx, p } = await fresh(b, '#safe');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.6.1' && v.ver === '3.6', '[7] APP_VER 3.6.1', v);
-    ok(v.brand === 'v3.6.1' && /파워J 여행 콘솔 v3\.6\.1/.test(v.foot), '[7] 헤더·푸터 표기', v);
+    ok(v.app === '3.6.2' && v.ver === '3.6', '[7] APP_VER 3.6.2', v);
+    ok(v.brand === 'v3.6.2' && /파워J 여행 콘솔 v3\.6\.2/.test(v.foot), '[7] 헤더·푸터 표기', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.1';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.6.1');
+    ok(/const VERSION = 'v3\.6\.2';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.6.2');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.6\.0 —/.test(sheet) && /미확인/.test(sheet) && /예시값/.test(sheet), '[7] 새 기능 시트에 v3.6.0 안내', sheet.slice(0, 300));

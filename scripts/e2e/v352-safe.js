@@ -27,7 +27,7 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
     ok(r.lv === 'ok' && /24개월 미만/.test(r.t), '[1] 로페라미드@TH → 🟢 + 소아 금기 24개월 유지', r);
     r = await J(p, '코막힘약', 'JP');
     ok(r.lv === 'warn' && !/반입 불가/.test(r.t), '[1] 코막힘약@JP → warn(bad 아님)', r);
-    ok((await J(p, '슈도에페드린', 'JP')).lv === 'bad', '[1] 슈도에페드린@JP → 🔴 그대로');
+    ok((await J(p, '슈도에페드린', 'JP')).lv === 'warn', '[1] 슈도에페드린@JP → 🟡 함량 확인(v3.6.2)');
     r = await J(p, '다이어트약', 'JP');
     ok(r.lv === 'warn' && !/향정신약입니다/.test(r.t), '[1] 다이어트약@JP → warn(permit 아님)', r);
     ok((await J(p, '펜터민', 'JP')).lv === 'permit', '[1] 펜터민@JP → 🟠 그대로');
@@ -43,7 +43,7 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
     ok(r.keys.join() === 'dq,acet,dxm,dox' && /라벨이 우선/.test(r.t), '[2] 나이퀼 → 아세트아미노펜·덱스트로메토르판·독실아민 후보 + 라벨 우선', r);
     ok((await J(p, 'DayQuil', 'JP')).keys.indexOf('pe') >= 0 && (await J(p, 'DayQuil', 'JP')).keys.indexOf('phe') < 0, '[2] 데이퀼 → 페닐레프린(pe), 펜터민(phe) 아님');
     ok(/24개/.test((await J(p, '인공눈물', 'JP')).t), '[2] 인공눈물@JP → 외용제 품목당 24개 기준');
-    ok((await J(p, '콘택콜드', 'JP')).lv === 'bad' && (await J(p, '타이레놀', 'JP')).lv === 'ok' && (await J(p, '콘서타', 'JP')).lv === 'permit', '[2] 기존 판정 유지(콘택콜드 🔴·타이레놀 🟢·콘서타 🟠)');
+    ok((await J(p, '콘택콜드', 'JP')).lv === 'warn' && (await J(p, '타이레놀', 'JP')).lv === 'ok' && (await J(p, '콘서타', 'JP')).lv === 'permit', '[2] 기존 판정 유지(콘택콜드 🟡·타이레놀 🟢·콘서타 🟠)');
     /* [3] 귀국 */
     r = await J(p, '콘택콜드', 'KR');
     ok(r.lv === 'ok' && /총 6병/.test(r.t) && !/미확인/.test(r.t), '[3] 콘택콜드@KR → 🟢 + 6병 규칙', r);

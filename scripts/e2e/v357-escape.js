@@ -75,7 +75,7 @@ async function clearMeds(p) {
       hAU: PJTC.mkJudge('판콜에이치', 'AU'), sJPtxt: PJTC.mkJudge('판콜에스', 'JP').lines.join(' '),
       famJP: PJTC.mkJudge('판콜', 'JP')
     }));
-    ok(lv.hJP.lv === 'bad' && /슈도에페드린/.test(lv.hJP.lines.join(' ')), '[1] 일본 + 판콜에이치 → 🔴 슈도에페드린', lv.hJP.lv);
+    ok(lv.hJP.lv === 'warn' && /슈도에페드린/.test(lv.hJP.lines.join(' ')), '[1] 일본 + 판콜에이치 → 🟡 슈도에페드린 함량 확인(v3.6.2)', lv.hJP.lv);
     ok(lv.sJP.lv === 'warn' && /각성제 원료/.test(lv.sJPtxt) && /10%/.test(lv.sJPtxt) && /ncd\.mhlw\.go\.jp/.test(lv.sJPtxt), '[1] 일본 + 판콜에스 → 🟡 메틸에페드린 10% 기준 + 공식 안내 링크', lv.sJP.lv);
     ok(lv.aJP.lv === 'ok' && !/슈도에페드린/.test(lv.aJP.lines.join(' ')), '[1] 일본 + 판콜에이 → 🟢(금지 성분 없음)', lv.aJP.lv);
     ok(lv.aKR.lv === 'ok' && /총 6병/.test(lv.aKR.lines.join(' ')), '[1] 귀국 + 판콜에이 → 🟢 6병 규칙', lv.aKR.lv);
@@ -262,10 +262,10 @@ async function clearMeds(p) {
   {
     const { ctx, p } = await fresh(b);
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, mm: PJTC.version, brand: document.querySelector('.brand-ver').textContent, foot: document.getElementById('footVer').textContent }));
-    ok(v.app === '3.6.1' && v.mm === '3.6', '[5] APP_VER 3.6.1 · 화면 버전 3.6', v);
-    ok(v.brand === 'v3.6.1' && /v3\.6\.1/.test(v.foot), '[5] 헤더·푸터 표기 v3.6.1', v);
+    ok(v.app === '3.6.2' && v.mm === '3.6', '[5] APP_VER 3.6.2 · 화면 버전 3.6', v);
+    ok(v.brand === 'v3.6.2' && /v3\.6\.2/.test(v.foot), '[5] 헤더·푸터 표기 v3.6.2', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.1';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 = v3.6.1', '');
+    ok(/const VERSION = 'v3\.6\.2';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 = v3.6.2', '');
     await p.evaluate(() => document.getElementById('whatsNewBtn').click()); await W(300);
     const sheetTxt = await p.evaluate(() => document.getElementById('sheetBody').textContent);
     ok(/— v3\.5\.8 —/.test(sheetTxt) && /후기 벽/.test(sheetTxt), '[5] 새 기능 시트에 v3.5.8 항목', sheetTxt.slice(0, 80));
