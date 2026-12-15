@@ -16,7 +16,8 @@ async function fresh(b, hash, theme) {
   const p = await ctx.newPage(); const errs = [], reqs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-  p.on('request', r => { const u = r.url(); if (!/^(file:|data:|blob:)/.test(u)) reqs.push(u); });
+  /* v3.5.8: 후기 벽이 Supabase 공개 뷰를 한 번 조회한다(설계된 외부 요청) — 그 밖의 외부 요청 0을 본다 */
+  p.on('request', r => { const u = r.url(); if (!/^(file:|data:|blob:)/.test(u) && u.indexOf('dvguhjohruxjlynysams.supabase.co') < 0) reqs.push(u); });
   await p.goto(URL + (hash || '')); await W(700);
   return { ctx, p, errs, reqs };
 }
@@ -242,8 +243,9 @@ async function clearMeds(p) {
     const url = await p.evaluate(() => PJTC.shareUrl());
     ok(/#rx=JP$/.test(url) && !/타이레놀|판콜/.test(url), '[4] 링크에는 약 이름을 담지 않는다(개인정보)', url);
     ok(!/후기|리뷰|이용자\s?[0-9,]+|★|리얼/.test(txt), '[4] 가짜 후기·이용자 수 없음(요약)', txt);
-    const cardTxt = await p.evaluate(() => document.getElementById('mkCard').textContent);
-    ok(!/후기|리뷰|이용자\s?[0-9,]+명|★/.test(cardTxt), '[4] 가짜 후기·이용자 수 없음(카드)', null);
+    /* v3.5.8: 판정 카드 안에 '한 줄 후기 남기기' 요청이 생겼다. 그 블록을 뺀 판정 내용에 가짜 후기·이용자 수가 없는지 본다 */
+    const cardTxt = await p.evaluate(() => { const c = document.getElementById('mkCard').cloneNode(true); const a = c.querySelector('#rvAsk'); if (a) a.remove(); return c.textContent; });
+    ok(!/후기|리뷰|이용자\s?[0-9,]+명|★/.test(cardTxt), '[4] 가짜 후기·이용자 수 없음(카드)', plain(cardTxt).slice(0, 200));
     const c1 = await copyVia(p, '#mkShareCopy');
     ok(/타이레놀/.test(grabbed(c1)) && /#rx=JP/.test(grabbed(c1)), '[4] [판정 요약 복사] 동작', grabbed(c1).slice(0, 60));
     if (!(await p.evaluate(() => document.getElementById('sheet').hidden))) { await p.keyboard.press('Escape'); await W(200); }
@@ -260,13 +262,14 @@ async function clearMeds(p) {
   {
     const { ctx, p } = await fresh(b);
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, mm: PJTC.version, brand: document.querySelector('.brand-ver').textContent, foot: document.getElementById('footVer').textContent }));
-    ok(v.app === '3.5.7' && v.mm === '3.5', '[5] APP_VER 3.5.7 · 화면 버전 3.5', v);
-    ok(v.brand === 'v3.5.7' && /v3\.5\.7/.test(v.foot), '[5] 헤더·푸터 표기 v3.5.7', v);
+    ok(v.app === '3.5.8' && v.mm === '3.5', '[5] APP_VER 3.5.8 · 화면 버전 3.5', v);
+    ok(v.brand === 'v3.5.8' && /v3\.5\.8/.test(v.foot), '[5] 헤더·푸터 표기 v3.5.8', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.5\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 = v3.5.7', '');
+    ok(/const VERSION = 'v3\.5\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 = v3.5.8', '');
     await p.evaluate(() => document.getElementById('whatsNewBtn').click()); await W(300);
     const sheetTxt = await p.evaluate(() => document.getElementById('sheetBody').textContent);
-    ok(/— v3\.5\.7 —/.test(sheetTxt) && /탈출구/.test(sheetTxt) && /판콜/.test(sheetTxt), '[5] 새 기능 시트에 v3.5.7 항목', sheetTxt.slice(0, 80));
+    ok(/— v3\.5\.8 —/.test(sheetTxt) && /후기 벽/.test(sheetTxt), '[5] 새 기능 시트에 v3.5.8 항목', sheetTxt.slice(0, 80));
+    ok(/— v3\.5\.7 —/.test(sheetTxt) && /탈출구/.test(sheetTxt) && /판콜/.test(sheetTxt), '[5] 새 기능 시트에 v3.5.7 항목(이력 유지)', sheetTxt.slice(0, 300));
     await ctx.close();
   }
 

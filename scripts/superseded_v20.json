@@ -49,10 +49,10 @@
   {
    "manifest": "v10",
    "no": 294,
-   "reason": "사용자 결정(외부 번역 서버 허용): connect-src를 번역 서버 한 곳으로만 연다. 동의 전에는 요청 0",
+   "reason": "사용자 결정(외부 번역 서버 허용, v3.5.8 한 줄 후기 서버 추가): connect-src는 번역 서버와 후기 서버 두 곳만 연다(와일드카드 없음). 동의 전 번역 요청 0",
    "now": {
     "type": "contains",
-    "value": "connect-src https://api.mymemory.translated.net;"
+    "value": "connect-src https://api.mymemory.translated.net https://dvguhjohruxjlynysams.supabase.co;"
    }
   },
   {

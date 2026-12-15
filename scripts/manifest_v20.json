@@ -268,10 +268,10 @@
   {
    "no": 28,
    "cat": "1. 소구점·브랜드·검색 노출",
-   "title": "푸터 약속: 외부 요청은 번역 버튼을 누를 때만",
+   "title": "푸터 약속: 외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만",
    "check": {
     "type": "contains",
-    "value": "<span>외부 요청은 번역 버튼을 누를 때만</span>"
+    "value": "<span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span>"
    }
   },
   {
@@ -5301,10 +5301,10 @@
   {
    "no": 528,
    "cat": "9. 바로 번역(파파고·구글 연동 포함)",
-   "title": "CSP: 번역 서버 한 곳만 연결 허용",
+   "title": "CSP: 번역 서버·후기 서버만 연결 허용(와일드카드 없음)",
    "check": {
     "type": "contains",
-    "value": "connect-src https://api.mymemory.translated.net;"
+    "value": "connect-src https://api.mymemory.translated.net https://dvguhjohruxjlynysams.supabase.co;"
    }
   },
   {
@@ -6345,7 +6345,7 @@
    "title": "CSP 와일드카드 없음",
    "check": {
     "type": "contains",
-    "value": "connect-src https://api.mymemory.translated.net;"
+    "value": "connect-src https://api.mymemory.translated.net https://dvguhjohruxjlynysams.supabase.co;"
    }
   },
   {

@@ -12,7 +12,9 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
   const errs = []; let ext = 0;
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  p.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) ext++; });
+  /* v3.5.8: 후기 벽(#review-wall)이 Supabase 공개 뷰를 한 번 조회한다(설계된 외부 요청).
+     그 밖의 외부 요청 0을 본다 — 가짜 후기·가짜 이용자 수를 만들지 않는지 함께 확인한다 */
+  p.on('request', r => { const u = r.url(); if (!/^(file|data|blob):/.test(u) && u.indexOf('dvguhjohruxjlynysams.supabase.co') < 0) ext++; });
   await p.goto(URL);
   await p.evaluate(([s, e, c, old]) => {
     localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '테스트', start: s, end: e, country: 'JP' }));

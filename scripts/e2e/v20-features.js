@@ -20,7 +20,9 @@ async function newPage(b, opts) {
   const st = { errs: [], ext: [], mm: [] };
   p.on('pageerror', e => st.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') st.errs.push(m.text()); });
-  p.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) st.ext.push(r.url()); });
+  /* v3.5.8: 후기 벽(#review-wall)이 Supabase 공개 뷰를 한 번 조회한다(설계된 외부 요청).
+     그 밖의 외부 요청 0을 본다 — 가짜 후기·가짜 이용자 수를 만들지 않는지 함께 확인한다 */
+  p.on('request', r => { const u = r.url(); if (!/^(file|data|blob):/.test(u) && u.indexOf('dvguhjohruxjlynysams.supabase.co') < 0) st.ext.push(u); });
   await p.addInitScript(dev => {
     if (dev === 'yes') {
       window.Translator = { availability: async () => 'available', create: async o => ({ translate: async t => '[' + o.targetLanguage + '] ' + t, destroy() { } }) };
@@ -630,7 +632,7 @@ async function newPage(b, opts) {
     const w = req.filter(u => /\.woff2$/.test(u));
     ok(r.ok && /^"Pretendard Variable"/.test(r.ff), 'O1 웹 서버에서 열면 Pretendard 적용', r);
     ok(w.length > 0 && w.length < 40, 'O2 화면에 나오는 글자 조각만 내려받음(92개 중 일부)', w.length);
-    ok(req.every(u => /^https:\/\/app\.test\//.test(u) || /^(data|blob):/.test(u)), 'O3 글꼴 때문에 다른 서버로 가는 요청 0', req.filter(u => !/^https:\/\/app\.test\//.test(u)));
+    ok(req.every(u => /^https:\/\/app\.test\//.test(u) || /^(data|blob):/.test(u) || /dvguhjohruxjlynysams\.supabase\.co\/rest\/v1\/public_app_reviews/.test(u)), 'O3 글꼴 때문에 다른 서버로 가는 요청 0(후기 뷰 조회 1회는 설계된 요청)', req.filter(u => !/^https:\/\/app\.test\//.test(u)));
     ok(fs.readdirSync(path.join(ROOT, 'fonts/pretendard')).filter(f => /\.woff2$/.test(f)).length === 92 && fs.existsSync(path.join(ROOT, 'fonts/pretendard/OFL.txt')), 'O4 글꼴 파일 92개 + OFL 라이선스 동봉');
     await p.goto('https://app.test/index.html#disrupt'); await p.waitForTimeout(500);
     await p.click('#b9AddCount'); await p.waitForTimeout(150); await p.keyboard.type('렌터카');

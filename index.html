@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.mymemory.translated.net; font-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.mymemory.translated.net https://dvguhjohruxjlynysams.supabase.co; font-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#f4f5f7">
 <meta name="apple-mobile-web-app-title" content="여행 콘솔">
@@ -143,7 +143,7 @@
   @font-face {font-family: 'Pretendard Variable';font-style: normal;font-display: swap;font-weight: 45 920;src: url(fonts/pretendard/PretendardVariable.subset.91.woff2) format('woff2-variations');unicode-range: U+20-22, U+27-2a, U+2c-39, U+3a-3b, U+3f, U+41-4e, U+4f-5d, U+61-7b, U+7d, U+a0-a1, U+ab, U+ad-ae, U+b7, U+bb, U+bf, U+2013-2014, U+201c-201d, U+2122, U+ac00, U+ace0, U+ae30, U+b2e4, U+b85c, U+b9ac, U+c0ac, U+c2a4, U+c2dc, U+c774, U+c778, U+c9c0, U+d558;}
 
   /* =====================================================================
-     파워J 여행 콘솔 v2.0 — 단일 파일, 외부 요청은 번역 버튼을 누를 때만
+     파워J 여행 콘솔 v2.0 — 단일 파일, 외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만
      - 모바일 390px 우선, 넓은 화면 2단 그리드
      - 라이트/다크 자동, safe-area 하단 여백
      - alert/confirm/prompt 없음
@@ -1988,7 +1988,7 @@
   .rx-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--info-soft); border: 1px solid color-mix(in srgb, var(--info) 30%, transparent); font-size: 15px; }
   .rx-bar[hidden] { display: none; }
   .rx-bar span { flex: 1 1 220px; }
-  body.rx-mode #panel-safe > :not(#rxBar):not(#mkCard):not(#letterCard) { display: none !important; }
+  body.rx-mode #panel-safe > :not(#rxBar):not(#mkCard):not(#letterCard):not(#review-wall) { display: none !important; }
   .v352-quick { margin-bottom: 12px; border: 2px solid color-mix(in srgb, var(--info, #0e7490) 40%, var(--line)); }
   .v352-quick h2 { margin: 0 0 4px; font-size: 18px; }
   .v352-q-sub { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
@@ -2697,7 +2697,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   @media (prefers-reduced-motion: reduce) { .qs { animation: none; } }
 
   /* =====================================================================
-     v3.5.7 — 미확인 탈출구 · 복합제 실제 성분 분해 · QR 집중 모드 · 결과 카드 공유
+     v3.5.8 — 한 줄 후기 벽 · 판정 뒤 1회 후기 요청 · 인앱 후기 모달
      ===================================================================== */
   .mk-mix { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
   .mk-mix b { color: var(--text); }
@@ -2728,6 +2728,61 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   body.rx-mode #mkCard { margin-top: 10px; }
   /* QR 집중 모드: 판정에 집중하도록 ‘자주 묻는 약’ 칩 줄은 접는다(검색대에서 결과가 더 위로) */
   body.rx-mode #mkQuick { display: none; }
+
+  /* =====================================================================
+     v3.5.8 — 한 줄 후기: 후기 벽 · 판정 뒤 1회 요청 · 인앱 후기 모달
+     ===================================================================== */
+  .rv-wall-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rv-wall-head h2 { margin: 0; }
+  .rv-who { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .rv-cards { display: grid; gap: 10px; margin-top: 10px; }
+  .rv-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 12px; }
+  .rv-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rv-stars { font-size: 16px; letter-spacing: 1px; color: #b45309; }
+  :root[data-theme="dark"] .rv-stars { color: #fbbf24; }
+  .rv-month { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .rv-text { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+  .rv-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .rv-role, .rv-event { font-size: 14px; font-weight: 600; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--line); color: var(--text-2); }
+  .rv-event { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-soft); }
+  .rv-empty { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .rv-loading { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .rv-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .rv-acts .btn { min-height: 44px; }
+  .rv-fine { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  /* 판정 결과 바로 아래 1회성 요청 */
+  .rv-ask { margin-top: 12px; padding: 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); background: var(--brand-soft); }
+  .rv-ask-t { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--text); }
+  .rv-ask-b { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  .rv-ask-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .rv-ask-acts .btn { min-height: 44px; }
+  /* 인앱 후기 모달 */
+  .rv-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(2, 8, 20, .5); display: flex; align-items: flex-end; justify-content: center; }
+  body.rv-open { overflow: hidden; }
+  .rv-sheet { width: 100%; max-width: 560px; max-height: 90vh; display: flex; flex-direction: column; background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .5); }
+  @media (min-width: 640px) { .rv-backdrop { align-items: center; padding: 20px; } .rv-sheet { border-radius: 22px; max-height: 84vh; } }
+  .rv-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px 4px; flex: 0 0 auto; }
+  .rv-sheet-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+  .rv-sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .rv-sub { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  .rv-field { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .rv-field > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .rv-field textarea, .rv-field input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--text); padding: 10px 11px; font-size: 16px; }
+  .rv-field textarea { min-height: 78px; resize: vertical; line-height: 1.5; }
+  .rv-field textarea:focus, .rv-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .rv-cnt { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .rv-star-pick { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .rv-star { appearance: none; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); border-radius: 10px; width: 44px; height: 44px; font-size: 20px; line-height: 1; padding: 0; }
+  .rv-star.on { color: #b45309; border-color: color-mix(in srgb, #b45309 45%, var(--line)); background: var(--warn-soft); }
+  :root[data-theme="dark"] .rv-star.on { color: #fbbf24; }
+  .rv-star-lab { margin-left: 6px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+  .rv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rv-chips .chip { min-height: 44px; }
+  .rv-chips .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+  .rv-send { width: 100%; min-height: 52px; margin-top: 14px; }
+  .rv-err { margin-top: 8px; font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--bad); }
+  .rv-done b { display: block; font-size: 17px; line-height: 1.55; }
+  .rv-note-fine { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -2740,14 +2795,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.7</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.8</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
       <div class="head-chips">
         <button class="quick-pill" id="quickTalk" type="button" data-quick="talk" aria-haspopup="dialog" aria-controls="qs" aria-label="번역 시트 열기"><span class="qp-i" aria-hidden="true">🌐</span>번역</button>
         <button class="quick-pill" id="quickFx" type="button" data-quick="fx" aria-haspopup="dialog" aria-controls="qs" aria-label="환율 시트 열기"><span class="qp-i" aria-hidden="true">💱</span>환율</button>
-        <span class="live-chip" id="netChip" title="예약·지출·약 기록은 이 기기 안에만 저장합니다. 번역 버튼을 누를 때만 문장을 번역 서버로 보냅니다."><span class="live-dot" aria-hidden="true"></span><span id="netLabel">기기 저장</span></span>
+        <span class="live-chip" id="netChip" title="예약·지출·약 기록은 이 기기 안에만 저장합니다. 한 줄 후기는 보내실 때만 익명으로 서버에 저장하고, 번역은 버튼을 누를 때만 문장을 번역 서버로 보냅니다."><span class="live-dot" aria-hidden="true"></span><span id="netLabel">기기 저장</span></span>
         <button class="icon-btn" id="toolsBtn" type="button" data-go="tools" aria-label="도구 모음 열기"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17M10.5 12.5v2h3v-2"/></svg> <span class="ib-l">도구</span></button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg> <span id="themeLabel">자동</span></button>
       </div>
@@ -3288,6 +3343,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           </div>
           <p class="mk-trust" id="mkTrust"></p>
         </div>
+        <!-- v3.5.8: 판정 결과가 나온 직후 한 번만 묻는 한 줄 후기(미확인 판정에는 묻지 않음) -->
+        <div class="rv-ask" id="rvAsk" role="region" aria-label="한 줄 후기 부탁" hidden>
+          <p class="rv-ask-t"><b>판정 결과가 도움이 됐나요?</b></p>
+          <p class="rv-ask-b">어느 나라, 어떤 약으로 확인하셨는지 한 줄이면 다음 여행자에게 큰 도움이 됩니다.</p>
+          <div class="rv-ask-acts">
+            <button class="btn btn-primary btn-sm" type="button" id="rvAskGo">한 줄 후기 남기기</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="rvAskNo">괜찮아요</button>
+          </div>
+        </div>
         <input type="file" id="mkPhotoIn" accept="image/*" hidden aria-hidden="true" tabindex="-1">
         <div class="tool-row mt-10" id="mkShareRow" hidden><button class="btn btn-soft btn-sm" type="button" id="mkShareImg">📸 판정 결과 이미지로 저장·공유</button></div>
         <div class="mk-rule mt-10" id="mkRule"></div>
@@ -3410,6 +3474,19 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           <button type="button" class="mini-tool" data-go="day" data-anchor="medCard"><span aria-hidden="true">🇯🇵</span>일본 약 반입 상세표</button>
           <button type="button" class="mini-tool" data-go="layover" data-anchor="pouchSection"><span aria-hidden="true">🎒</span>기내·위탁 파우치</button>
         </div>
+      </section>
+
+      <!-- v3.5.8: 후기 벽 — 승인된 공개 후기만 최대 3장. 0건·오프라인이면 정직한 빈 상태 -->
+      <section class="card mt-16 rv-wall" id="review-wall" aria-labelledby="rvWallH">
+        <div class="rv-wall-head"><h2 id="rvWallH">💬 써보신 분의 한 줄</h2><span class="rv-who" id="rvWho" hidden>확인 후 올라온 후기</span></div>
+        <div class="rv-body" id="rvBody" aria-live="polite">
+          <p class="rv-empty">아직 첫 후기를 기다리고 있어요. 써보신 분의 한 줄이 이 자리의 첫 번째가 됩니다.</p>
+        </div>
+        <div class="rv-acts">
+          <button class="btn btn-soft btn-sm" type="button" id="rvWallWrite">한 줄 후기 남기기 (30초)</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="rvWallReload" hidden>다시 불러오기</button>
+        </div>
+        <p class="rv-fine">후기는 남겨 주신 분이 공개에 동의하고 확인을 마친 글만 보여요. 광고·가짜 후기는 올리지 않습니다.</p>
       </section>
     </section>
 
@@ -4730,7 +4807,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.7</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.8</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -4781,6 +4858,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="btn" type="button" id="sheetCancel">취소</button>
       <button class="btn btn-primary" type="button" id="sheetOk">확인</button>
     </div>
+  </div>
+</div>
+<div class="rv-backdrop" id="rvSheet" hidden>
+  <div class="rv-sheet" role="dialog" aria-modal="true" aria-labelledby="rvH" tabindex="-1">
+    <div class="rv-sheet-head"><h2 id="rvH">💬 한 줄 후기</h2><button class="qs-x" type="button" id="rvClose" aria-label="닫기">닫기 ✕</button></div>
+    <div class="rv-sheet-body" id="rvBodyForm"></div>
   </div>
 </div>
 <div class="qs-backdrop" id="qsBackdrop" hidden>
@@ -4981,7 +5064,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.5.7';
+  const APP_VER = '3.5.8';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -9676,6 +9759,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     routeHash(true);
     if (typeof v10Init === 'function') v10Init();
     if (typeof v20Init === 'function') v20Init();
+    rvInit();   /* v3.5.8 한 줄 후기: 후기 벽 불러오기·모달 연결 */
   }
 
   /* =====================================================================
@@ -10272,6 +10356,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.5.8 —',
+      '· 💬 약사 안전 화면 맨 아래에 ‘써보신 분의 한 줄’ 후기 벽 — 공개에 동의하고 확인을 마친 후기만 최대 3장 보여 줍니다',
+      '· ⭐ 판정 결과가 나오면 한 번만 묻습니다 — “판정 결과가 도움이 됐나요?” (미확인 판정에는 묻지 않음, 닫으면 다시 안 물음)',
+      '· ✍️ 후기는 앱 안에서 30초에 남깁니다 — 별점·한 줄·상황·공개 동의, 아쉬운 점은 비공개로 만든 사람만 봅니다',
       '— v3.5.7 —',
       '· 🆘 미확인·못 읽은 약은 결과 카드 안의 탈출구 3단계로 바로 이어집니다 — ① 영문 성분명·세관 문의 문구 복사 ② 목적지 세관·대사관/식약처 공식 링크 ③ 영문 처방전·소견서 준비',
       '· 💊 판콜은 제품마다 성분이 다릅니다 — 판콜에이(페닐레프린)·판콜에스(DL-메틸에페드린)·판콜에이치(슈도에페드린)·판콜아이콜드를 실제 허가 성분으로 나눠 판정',
@@ -11136,6 +11224,242 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const n = (R.src || []).length, k = Object.keys(R.ing || {}).length;
     return '근거 <b>' + n + '곳</b> · 성분별 규정 <b>' + k + '개</b> · ' + v20Esc(b.when) + ' · 약사가 정리한 기준(공식 안내 원문 링크)으로 판정합니다';
   }
+
+  /* =====================================================================
+     v3.5.8 — 한 줄 후기 (공용 표 app_reviews · 공개 불러오기용 뷰 public_app_reviews)
+       · 후기 벽: 약사 안전(#rx) 화면 맨 아래 — 승인·공개 동의를 마친 후기만 최대 3장
+       · 판정 결과 바로 아래 이 기기에서 한 번만 묻는 한 줄 후기(미확인·일부 미확인 판정에는 묻지 않음)
+       · 후기 모달: 별점 · 한 줄(2~160자) · 상황/역할 · 첫 화면 공개 동의 · 아쉬운 점(선택·비공개)
+       · 가짜 후기·가짜 이용자 수는 쓰지 않습니다. 0건이면 정직한 빈 상태만 보여 줍니다.
+       · 나가는 요청은 Supabase 한 곳(후기 조회·작성)뿐입니다. 앱은 표를 직접 읽지 않고 공개 뷰만 읽습니다. */
+  const RV_APP = 'travel-console';
+  const RV_BASE = 'https://dvguhjohruxjlynysams.supabase.co';
+  const RV_KEY = 'sb_publishable_-jX_Oqp3PZ1ZOseT0dbODg_6iUHSsol';
+  const RV_ROLES = ['해외여행 준비 중', '처방약 복용 중', '가족·부모님 약 확인', '기타'];
+  const RV_ASK_KEY = 'review.ask';    /* 이 기기에서 이미 물었는지 */
+  const RV_DONE_KEY = 'review.done';  /* 이 기기에서 후기를 남겼는지 */
+  const RV_EMPTY = '아직 첫 후기를 기다리고 있어요. 써보신 분의 한 줄이 이 자리의 첫 번째가 됩니다.';
+  const RV_ERR = '후기를 불러오지 못했어요. 잠시 뒤 다시 불러와 주세요.';
+  const rv = { list: null, err: '', busy: false, stars: 0, text: '', role: '', consent: '', note: '', sendErr: '', done: '' };
+  let rvReturnFocus = null;
+
+  function rvHeaders(json) {
+    const h = { apikey: RV_KEY, Authorization: 'Bearer ' + RV_KEY };
+    if (json) h['Content-Type'] = 'application/json';
+    return h;
+  }
+  function rvStarsTxt(n) {
+    const k = Math.max(0, Math.min(5, Number(n) || 0));
+    return '★★★★★'.slice(0, k) + '☆☆☆☆☆'.slice(0, 5 - k);
+  }
+  function rvCardHtml(r) {
+    const stars = Math.max(1, Math.min(5, Number(r && r.stars) || 1));
+    return '<article class="rv-card">' +
+      '<div class="rv-card-top"><span class="rv-stars" role="img" aria-label="별점 5점 중 ' + stars + '점">' + rvStarsTxt(stars) + '</span>' +
+        '<span class="rv-month">' + v20Esc((r && r.display_month) || '') + '</span></div>' +
+      '<p class="rv-text">' + v20Esc((r && r.content) || '') + '</p>' +
+      '<div class="rv-meta">' + (r && r.is_event ? '<span class="rv-event">🎁 이벤트 참여 후기</span>' : '') +
+        (r && r.role ? '<span class="rv-role">' + v20Esc(r.role) + '</span>' : '') + '</div>' +
+    '</article>';
+  }
+  /* 후기 벽 본문 — 처음이면 '불러오는 중', 0건·오프라인이면 정직한 빈 상태(가짜로 채우지 않음) */
+  function rvWallBodyHtml() {
+    if (rv.list === null) return '<p class="rv-loading">후기를 불러오는 중…</p>';
+    if (!rv.list.length) return '<p class="rv-empty">' + RV_EMPTY + '</p>';
+    return '<div class="rv-cards">' + rv.list.slice(0, 3).map(rvCardHtml).join('') + '</div>';
+  }
+  function rvPaintWall() {
+    const b = $('#rvBody'), who = $('#rvWho'), rl = $('#rvWallReload');
+    if (!b) return;
+    b.innerHTML = rvWallBodyHtml();
+    if (who) who.hidden = !(rv.list && rv.list.length);
+    if (rl) rl.hidden = !rv.err;
+  }
+  async function rvLoad() {
+    if (rv.busy) return;
+    rv.busy = true; rv.err = '';
+    rvPaintWall();
+    const ac = (typeof AbortController === 'function') ? new AbortController() : null;
+    const tm = ac ? setTimeout(() => { try { ac.abort(); } catch (e) { /* noop */ } }, 10000) : 0;
+    try {
+      const url = RV_BASE + '/rest/v1/public_app_reviews?select=id,app_id,stars,content,role,display_month,is_event,created_at' +
+        '&app_id=eq.' + encodeURIComponent(RV_APP) + '&order=created_at.desc&limit=3';
+      const opt = { method: 'GET', cache: 'no-store', headers: rvHeaders(false) };
+      if (ac) opt.signal = ac.signal;
+      const r = await fetch(url, opt);
+      let rows = null;
+      try { rows = await r.json(); } catch (e) { rows = null; }
+      if (r.ok && Array.isArray(rows)) { rv.list = rows.slice(0, 3); rv.err = ''; }
+      else { rv.list = rv.list || []; rv.err = RV_ERR; }
+    } catch (e) {
+      rv.list = rv.list || []; rv.err = RV_ERR;
+    } finally { if (tm) clearTimeout(tm); }
+    rv.busy = false;
+    rvPaintWall();
+  }
+
+  /* ---- 판정 결과 바로 아래 1회성 요청 ---- */
+  /* 정상·주의·사전허가·반입불가처럼 확정된 판정에서만 묻는다. 미확인·일부 미확인·제품 선택 전에는 묻지 않는다 */
+  function rvAskEligible() {
+    if (!v20.mk.meds.length) return false;
+    const ck = mkCountryKey();
+    return v20.mk.meds.every(m => {
+      const j = mkJudge(m, ck);
+      return j.keys.length > 0 && !j.un && !j.mixPick;
+    });
+  }
+  function rvAskSync() {
+    const el = $('#rvAsk');
+    if (!el) return;
+    el.hidden = !(rvAskEligible() && !store.get(RV_ASK_KEY) && !store.get(RV_DONE_KEY));
+  }
+
+  /* ---- 인앱 후기 모달 ---- */
+  function rvFormHtml() {
+    const len = String(rv.text || '').length;
+    const starsPick = [1, 2, 3, 4, 5].map(n =>
+      '<button type="button" class="rv-star' + (rv.stars >= n ? ' on' : '') + '" data-rvstar="' + n + '" aria-pressed="' + (rv.stars === n ? 'true' : 'false') + '" aria-label="별 ' + n + '개">★</button>').join('');
+    const roles = RV_ROLES.map(r =>
+      '<button type="button" class="chip' + (rv.role === r ? ' is-active' : '') + '" data-rvrole="' + v20Esc(r) + '" aria-pressed="' + (rv.role === r ? 'true' : 'false') + '">' + v20Esc(r) + '</button>').join('');
+    const cons = [['1', '네, 공개해도 돼요'], ['0', '아니요, 참고만 해주세요']].map(c =>
+      '<button type="button" class="chip' + (rv.consent === c[0] ? ' is-active' : '') + '" data-rvconsent="' + c[0] + '" aria-pressed="' + (rv.consent === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>').join('');
+    if (rv.done) {
+      return '<div class="rv-done" role="status"><b>' + v20Esc(rv.done) + '</b>' +
+        '<p class="rv-sub" style="margin-top:8px">남겨 주신 한 줄은 만든 약사가 직접 읽습니다. 광고·가짜 후기는 올리지 않습니다.</p>' +
+        '<button class="btn btn-primary rv-send" type="button" id="rvDoneClose">닫기</button></div>';
+    }
+    return '<p class="rv-sub">써 보신 그대로 한 줄만 남겨 주세요. 확인한 뒤 후기 벽에 올라갑니다.</p>' +
+      '<div class="rv-field"><span>별점</span><div class="rv-star-pick" role="group" aria-label="별점">' + starsPick +
+        '<span class="rv-star-lab">' + (rv.stars ? rv.stars + '점' : '눌러서 고르기') + '</span></div></div>' +
+      '<label class="rv-field"><span>한 줄 후기 <small class="rv-cnt" id="rvCnt">' + len + '/160</small></span>' +
+        '<textarea id="rvText" maxlength="160" placeholder="예: 태국에 타이레놀 가져갔는데 반입 판정이 딱 맞았어요">' + v20Esc(rv.text) + '</textarea></label>' +
+      '<div class="rv-field"><span>어떤 상황이었어요?</span><div class="rv-chips" role="group" aria-label="상황·역할">' + roles + '</div></div>' +
+      '<div class="rv-field"><span>후기 벽에 공개해도 될까요?</span><div class="rv-chips" role="group" aria-label="공개 여부">' + cons + '</div></div>' +
+      '<label class="rv-field"><span>아쉬웠던 점 한 줄 (선택 · 비공개)</span>' +
+        '<input id="rvNote" type="text" maxlength="200" autocomplete="off" placeholder="고쳐졌으면 하는 점" value="' + v20Esc(rv.note) + '"></label>' +
+      '<p class="rv-note-fine">아쉬웠던 점은 앱 화면에 보이지 않고 만든 사람만 확인합니다. 이름·연락처는 적지 마세요.</p>' +
+      '<button class="btn btn-primary rv-send" type="button" id="rvSend"' + (rv.busy ? ' disabled' : '') + '>' +
+        (rv.busy ? '보내는 중…' : '후기 보내기') + '</button>' +
+      (rv.sendErr ? '<p class="rv-err" role="alert">' + v20Esc(rv.sendErr) + '</p>' : '');
+  }
+  function rvPaintSheet() {
+    const b = $('#rvBodyForm');
+    if (!b) return;
+    const st = b.querySelector('#rvText');
+    const keep = st ? st.value : '';
+    b.innerHTML = rvFormHtml();
+    const t = $('#rvText');
+    if (t && keep && !rv.done) t.value = keep;
+  }
+  function rvOpen() {
+    const sh = $('#rvSheet');
+    if (!sh) return;
+    if (sh.hidden) rvReturnFocus = document.activeElement;
+    rv.sendErr = ''; rv.done = '';
+    store.set(RV_ASK_KEY, '1');   /* 물어본 것으로 기록 — 같은 기기에서 다시 묻지 않음 */
+    rvAskSync();
+    rvPaintSheet();
+    sh.hidden = false;
+    document.body.classList.add('rv-open');
+    setTimeout(() => { const f = $('#rvText') || $('#rvSheet .rv-sheet'); if (f && f.focus) f.focus(); }, 30);
+  }
+  function rvClose() {
+    const sh = $('#rvSheet');
+    if (!sh || sh.hidden) return;
+    sh.hidden = true;
+    document.body.classList.remove('rv-open');
+    if (rvReturnFocus && rvReturnFocus.focus) { try { rvReturnFocus.focus(); } catch (e) { /* noop */ } }
+    rvReturnFocus = null;
+  }
+  function rvCollect() {
+    const t = $('#rvText');
+    if (t) rv.text = t.value;
+    const n = $('#rvNote');
+    if (n) rv.note = n.value;
+  }
+  async function rvSend() {
+    if (rv.busy) return;
+    rvCollect();
+    const text = String(rv.text || '').trim();
+    if (!rv.stars) { rv.sendErr = '별점을 먼저 골라 주세요.'; rvPaintSheet(); return; }
+    if (text.length < 2) { rv.sendErr = '한 줄 후기는 2자 이상 적어 주세요.'; rvPaintSheet(); const t = $('#rvText'); if (t) t.focus(); return; }
+    if (text.length > 160) { rv.sendErr = '한 줄 후기는 160자까지예요.'; rvPaintSheet(); return; }
+    if (!rv.role) { rv.sendErr = '어떤 상황이었는지 골라 주세요.'; rvPaintSheet(); return; }
+    if (rv.consent !== '1' && rv.consent !== '0') { rv.sendErr = '후기 벽에 공개해도 될지 골라 주세요.'; rvPaintSheet(); return; }
+    if (navigator.onLine === false) { rv.sendErr = '인터넷이 끊겼어요. 적은 내용은 그대로 있으니 연결되면 다시 눌러 주세요.'; rvPaintSheet(); return; }
+    rv.busy = true; rv.sendErr = '';
+    rvPaintSheet();
+    let okSend = false;
+    try {
+      const r = await fetch(RV_BASE + '/rest/v1/app_reviews', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: rvHeaders(true),
+        body: JSON.stringify({
+          app_id: RV_APP, stars: Number(rv.stars), content: text, role: String(rv.role),
+          consent_public: rv.consent === '1', improvement_note: String(rv.note || '').trim() || null,
+          approved: false, is_event: false
+        })
+      });
+      okSend = r.ok;
+    } catch (e) { okSend = false; }
+    rv.busy = false;
+    if (okSend) {
+      store.set(RV_DONE_KEY, '1');
+      store.set(RV_ASK_KEY, '1');
+      rv.done = '소중한 한 줄 고맙습니다! 확인 후 후기 벽에 반영돼요.';
+      rv.stars = 0; rv.text = ''; rv.role = ''; rv.consent = ''; rv.note = '';
+      rvAskSync();
+      rvPaintSheet();
+      toast('후기를 보냈어요');
+      return;
+    }
+    rv.sendErr = '보내지 못했어요 — 잠시 뒤 다시 눌러 주세요. 적은 내용은 그대로 있어요.';
+    rvPaintSheet();
+  }
+  function rvInit() {
+    const askGo = $('#rvAskGo'), askNo = $('#rvAskNo'), wallWrite = $('#rvWallWrite'), wallReload = $('#rvWallReload');
+    if (askGo) askGo.addEventListener('click', () => { rvOpen(); });
+    if (askNo) askNo.addEventListener('click', () => { store.set(RV_ASK_KEY, '1'); rvAskSync(); toast('괜찮아요 · 나중에 언제든 남길 수 있어요'); });
+    if (wallWrite) wallWrite.addEventListener('click', () => { rvOpen(); });
+    if (wallReload) wallReload.addEventListener('click', () => { rv.list = null; rvLoad(); });
+    const sh = $('#rvSheet');
+    if (sh) {
+      sh.addEventListener('click', e => {
+        if (e.target === sh) { rvClose(); return; }
+        const st = e.target.closest('[data-rvstar]');
+        if (st) { rvCollect(); rv.stars = Number(st.dataset.rvstar) || 0; rvPaintSheet(); return; }
+        const rl = e.target.closest('[data-rvrole]');
+        if (rl) { rvCollect(); rv.role = rl.dataset.rvrole; rvPaintSheet(); return; }
+        const cs = e.target.closest('[data-rvconsent]');
+        if (cs) { rvCollect(); rv.consent = cs.dataset.rvconsent; rvPaintSheet(); return; }
+        if (e.target.id === 'rvSend') { rvSend(); return; }
+        if (e.target.id === 'rvClose' || e.target.id === 'rvDoneClose') { rvClose(); return; }
+      });
+      sh.addEventListener('input', e => {
+        if (e.target.id === 'rvText') {
+          rv.text = e.target.value;
+          const c = $('#rvCnt');
+          if (c) c.textContent = String(e.target.value || '').length + '/160';
+        }
+        if (e.target.id === 'rvNote') rv.note = e.target.value;
+      });
+    }
+    document.addEventListener('keydown', e => {
+      const box = $('#rvSheet');
+      if (!box || box.hidden) return;
+      if (e.key === 'Escape') { rvClose(); return; }
+      if (e.key !== 'Tab') return;
+      const f = $$('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', box).filter(el => !el.hidden && !el.disabled && el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (!box.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    rvLoad();
+  }
+
   function v20RenderMedkit() {
     const sel = $('#mkCountry');
     if (!sel) return;
@@ -11171,6 +11495,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     v350LoadPhotos();
     v350EuRender(ck);
     mkRenderSync(ck);
+    rvAskSync();   /* v3.5.8: 확정된 판정일 때만, 이 기기에서 한 번만 묻는다 */
     const euUn = mkEuUnconfirmed(ck);
     $('#mkRule').innerHTML = '<div class="mk-rulebox"><div class="card-row"><b>' + (ck === 'FR' ? '솅겐 공통 + 프랑스 세관 기준' : v20Esc(R.n) + ' 기본 규정') + '</b><span class="badge t-muted">확인 ' + v20Esc(R.checked || '2026-12') + '</span></div>' +
       '<ul>' + (R.qty ? '<li><b>수량</b> · ' + R.qty + '</li>' : '') + (R.docs || []).map(d => '<li>' + d + '</li>').join('') + '</ul>' +
@@ -13978,7 +14303,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     /* v3.5.7 */
     mixOf: n => { const m = mkMixOf(n); return m ? (m.amb ? { amb: m.fam, list: m.list.map(p => p.name) } : { name: m.p.name, keys: mkMixKeys(m.p), mix: m.p.mix.map(x => x[1]) }) : null; },
     medEsc: (n, ck) => { const c = ck || mkCountryKey(); const m = { id: 'esc', name: n, keys: [] }; const j = mkJudge(m, c); return { need: mkEscNeeded(j), en: mkEscEn(m, j), ask: mkEscAsk(m, c, j), pharm: mkEscPharm(m), doc: mkEscDoc(m, c), links: mkEscLinks(c).map(x => x[1]), lv: j.lv, un: j.un || '' }; },
-    shareText: () => mkShareText(), shareUrl: () => mkShareUrl(), trust: () => mkTrustHtml()
+    shareText: () => mkShareText(), shareUrl: () => mkShareUrl(), trust: () => mkTrustHtml(),
+    /* v3.5.8 한 줄 후기 */
+    rvWall: () => ({ list: rv.list, err: rv.err, busy: rv.busy, html: ($('#rvBody') || {}).innerHTML || '', shown: !!($('#review-wall') && !$('#review-wall').closest('[hidden]')) }),
+    rvEligible: () => rvAskEligible(), rvAskShown: () => { const el = $('#rvAsk'); return !!(el && !el.hidden); },
+    rvOpen: () => { rvOpen(); return !$('#rvSheet').hidden; }, rvClose: () => { rvClose(); return $('#rvSheet').hidden; },
+    rvForm: () => { rvCollect(); return { stars: rv.stars, text: rv.text, role: rv.role, consent: rv.consent, note: rv.note, done: rv.done, err: rv.sendErr, busy: rv.busy }; },
+    rvSet: o => { Object.assign(rv, o || {}); rvPaintSheet(); return true; }, rvSend: () => rvSend(), rvPaintSheet: () => { rvPaintSheet(); return true; },
+    rvReload: () => { rv.list = null; rv.err = ''; return rvLoad().then(() => ({ n: (rv.list || []).length, err: rv.err })); },
+    rvKeys: () => ({ ask: store.get(RV_ASK_KEY), done: store.get(RV_DONE_KEY) }), rvReset: () => { rv.list = null; rv.err = ''; rv.stars = 0; rv.text = ''; rv.role = ''; rv.consent = ''; rv.note = ''; rv.sendErr = ''; rv.done = ''; return true; }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

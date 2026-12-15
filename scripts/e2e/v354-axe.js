@@ -15,7 +15,11 @@ const SCREENS = [
   ['환율', async p => { await p.evaluate(() => { location.hash = '#fx'; }); }],
   ['도구', async p => { await p.evaluate(() => { location.hash = '#tools'; }); }],
   ['항공', async p => { await p.evaluate(() => { location.hash = '#flight'; }); }],
-  ['돌발 재편', async p => { await p.evaluate(() => { location.hash = '#disrupt'; }); }]
+  ['돌발 재편', async p => { await p.evaluate(() => { location.hash = '#disrupt'; }); }],
+  /* v3.5.8 한 줄 후기 */
+  ['후기 벽(빈 상태)', async p => { await p.evaluate(() => { location.hash = '#safe'; }); await p.waitForTimeout(300); await p.evaluate(() => document.getElementById('review-wall').scrollIntoView({ block: 'center' })); }],
+  ['후기 모달', async p => { await p.evaluate(() => { location.hash = '#safe'; }); await p.waitForTimeout(200); await p.click('#rvWallWrite'); await p.waitForTimeout(250); }],
+  ['판정 뒤 후기 요청', async p => { await p.evaluate(() => { location.hash = '#safe'; }); await p.fill('#mkName', '타이레놀'); await p.click('#mkAdd'); await p.waitForTimeout(300); }]
 ];
 (async () => {
   const b = await chromium.launch();

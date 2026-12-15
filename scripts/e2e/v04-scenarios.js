@@ -14,7 +14,9 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   const ext = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  page.on('request', r => { const u = r.url(); if (!u.startsWith('file:') && !u.startsWith('data:') && !u.startsWith('blob:')) ext.push(u); });
+  /* v3.5.8: 후기 벽(#review-wall)이 Supabase 공개 뷰를 한 번 조회한다(설계된 외부 요청).
+     그 밖의 외부 요청 0을 본다 — 가짜 후기·가짜 이용자 수를 만들지 않는지 함께 확인한다 */
+  page.on('request', r => { const u = r.url(); if (!u.startsWith('file:') && !u.startsWith('data:') && !u.startsWith('blob:') && u.indexOf('dvguhjohruxjlynysams.supabase.co') < 0) ext.push(u); });
   await page.goto(URL);
   await page.waitForTimeout(400);
   ok('default tab home', await page.isVisible('#panel-home'));
