@@ -19,7 +19,7 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
   await p.evaluate(([s, e, c, old]) => {
     localStorage.setItem('pjtc.v01.trip', JSON.stringify({ name: '테스트', start: s, end: e, country: 'JP' }));
     localStorage.setItem('pjtc.v01.wallet', JSON.stringify([{ id: 'hotelaaa01', type: 'stay', title: '신주쿠 호텔', provider: '아고다', code: '1658432907', sd: e, st: '15:00', ed: '', et: '', price: 389000, cur: 'KRW', cd: c, ct: '23:59', att: [] }]));
-    localStorage.setItem('pjtc.v01.fx', JSON.stringify({ rates: { JPY: 930 }, date: old }));
+    localStorage.setItem('pjtc.v01.fx', JSON.stringify({ rates: { JPY: 926 }, mine: { JPY: true }, date: old }));
   }, [iso(-1), iso(4), iso(2), iso(-10)]);
   await p.reload(); await p.waitForTimeout(500);
 

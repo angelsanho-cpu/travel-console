@@ -1561,7 +1561,10 @@
   details.trip-set > summary::-webkit-details-marker { display: none; }
   details.trip-set .adv-body { padding-top: 12px; }
   .sum-val { font-family: var(--mono); font-size: 14px; color: var(--muted); font-weight: 600; }
-  details > summary.adv-sum { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 700; }
+  details > summary.adv-sum { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; font-size: 15px; font-weight: 700; }
+  /* v3.6.1: 제목은 한 줄로 두고, 상태(예시값·내가 넣은 값)는 자리가 모자라면 다음 줄 오른쪽으로 내린다 */
+  details > summary.adv-sum > span:first-child { white-space: nowrap; }
+  details > summary.adv-sum .sum-val { margin-left: auto; text-align: right; }
   details > summary.adv-sum::-webkit-details-marker { display: none; }
 
   /* 계산기 목록 */
@@ -1667,10 +1670,16 @@
   .fx-table div b { font-weight: 700; white-space: nowrap; }
   .fx-rates { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
   @media (min-width: 640px) { .fx-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .fx-rate { display: grid; grid-template-columns: 28px minmax(0, 1fr) 120px; gap: 8px; align-items: center; font-size: 14px; }
+  .fx-rate { display: grid; grid-template-columns: 28px minmax(0, 1fr) 104px; gap: 8px; align-items: center; font-size: 14px; }
+  @media (min-width: 900px) { .fx-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fx-rate { grid-template-columns: 28px minmax(0, 1fr) 96px; } }
+  /* v3.6.1: 좁은 폰에서는 값 칸을 줄여 통화 이름과 ‘예시/내 값’ 배지가 한 줄에 들어가게 */
+  @media (max-width: 380px) { .fx-rate { grid-template-columns: 22px minmax(0, 1fr) 84px; gap: 5px; } }
   .fx-rate input { height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); padding: 0 8px; font-size: 16px; font-weight: 600; text-align: right; min-width: 0; }
   .fx-rate label { display: flex; align-items: center; gap: 6px; font-weight: 600; min-width: 0; }
   .fx-rate small { color: var(--muted); font-weight: 600; }
+  /* v3.6.1: 칸 마다 값의 출처 — '예시'인지 '내 값'인지(글자는 최소 13px 규칙 유지) */
+  .fx-rate .fx-src { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .fx-rate .fx-src.is-demo { color: var(--warn); }
 
   /* 번역 */
   .lang-seg button { font-size: 15px; }
@@ -2022,6 +2031,8 @@
   .trip-hero.is-fold { background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0; }
   .v352-th-line { width: 100%; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; min-height: 48px; padding: 8px 14px; border: 1px dashed color-mix(in srgb, var(--info, #0e7490) 45%, var(--line)); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
   .v352-th-line small { font-weight: 400; color: var(--muted); font-size: 14px; }
+  /* v3.6.1: summary는 flex라 글자와 화살표 사이 공백이 사라진다 — 장식 화살표만 살짝 띄운다 */
+  .v352-fold > summary > span[aria-hidden="true"] { margin-left: 4px; }
   #ltDoseWarn { flex-basis: 100%; margin: 0; }
   .mk-dose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 6px; }
   .chip.chip-cand { border-color: var(--warn, #ca8a04); background: color-mix(in srgb, #facc15 16%, var(--surface)); font-weight: 600; }
@@ -2846,7 +2857,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.0</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.1</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3283,7 +3294,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <details class="card mt-16" id="fxRatesBox">
         <summary class="adv-sum"><span>📝 환율 직접 맞추기</span><span class="sum-val" id="fxRateDate"></span></summary>
         <div class="adv-body">
-          <div class="note warn">이 앱은 인터넷으로 환율을 가져오지 않습니다(외부 요청 0 원칙). 아래 값은 <b>화면 확인용 예시값</b>이니 출발 전·환전 직후 실제 환율로 바꾸세요. 환전 영수증의 적용 환율을 넣으면 가장 정확합니다.</div>
+          <div class="note warn">이 앱은 인터넷으로 환율을 가져오지 않습니다(외부 요청 0 원칙). 아래 값은 <b>화면 확인용 예시값</b>이니 출발 전·환전 직후 실제 환율로 바꾸세요. 환전 영수증의 적용 환율을 넣으면 가장 정확합니다. <b>칸마다 ‘예시’·‘내 값’</b>으로 출처를 표시합니다 — ‘예시’인 칸의 숫자는 시장 환율이 아닙니다.</div>
           <div class="fx-rates" id="fxRates"></div>
           <div class="tool-row mt-10">
             <a class="btn btn-soft btn-sm" href="https://search.naver.com/search.naver?query=%ED%99%98%EC%9C%A8" target="_blank" rel="noopener noreferrer">오늘 환율 검색 열기</a>
@@ -4868,7 +4879,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.0</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.1</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -4904,7 +4915,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 </div>
 
 <div class="showcase" id="showcase" translate="no" hidden role="dialog" aria-modal="true" aria-labelledby="scHead">
-  <div class="sc-top"><b id="scHead"></b><button class="sc-close" id="scClose" type="button">닫기 ✕</button></div>
+  <div class="sc-top"><b id="scHead"></b><button class="sc-close" id="scClose" type="button">닫기 <span aria-hidden="true">✕</span></button></div>
   <div class="sc-body" id="scBody"></div>
 </div>
 <div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
@@ -4923,7 +4934,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 </div>
 <div class="rv-backdrop" id="rvSheet" hidden>
   <div class="rv-sheet" role="dialog" aria-modal="true" aria-labelledby="rvH" tabindex="-1">
-    <div class="rv-sheet-head"><h2 id="rvH">💬 한 줄 후기</h2><button class="qs-x" type="button" id="rvClose" aria-label="닫기">닫기 ✕</button></div>
+    <div class="rv-sheet-head"><h2 id="rvH">💬 한 줄 후기</h2><button class="qs-x" type="button" id="rvClose" aria-label="닫기">닫기 <span aria-hidden="true">✕</span></button></div>
     <div class="rv-sheet-body" id="rvBodyForm"></div>
   </div>
 </div>
@@ -4932,7 +4943,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     <div class="qs-grab" aria-hidden="true"></div>
     <div class="qs-head">
       <div><b id="qsTitle">번역</b><small id="qsSub"></small></div>
-      <button class="qs-x" type="button" id="qsClose">닫기 ✕</button>
+      <button class="qs-x" type="button" id="qsClose">닫기 <span aria-hidden="true">✕</span></button>
     </div>
     <div class="qs-body" id="qsBody"></div>
   </div>
@@ -5125,7 +5136,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.6.0';
+  const APP_VER = '3.6.1';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -6076,8 +6087,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const realOpts = P.opts.filter(o => !o.skip);
       const skipped = P.opts.filter(o => o.skip);
       const alts = (realOpts.length > 1 || skipped.length) ? '<div class="alt-list" aria-label="이동 수단 비교">' + realOpts.map((o, i) =>
-        '<span' + (i === 0 ? ' class="pick"' : '') + '>' + (i === 0 ? '✓ ' : '· ') + escapeHtml(o.label) + ' — 돈 <b>' + won(o.money) + '</b> · 숙소 <b>' + clock(o.lodge) + '</b>' + (S.timeValue > 0 ? ' · 합계 <b>' + won(o.score) + '</b>' : '') + '</span>').join('') +
-        skipped.map(o => '<span class="muted">✕ ' + escapeHtml(o.label) + '</span>').join('') + '</div>' : '';
+        '<span' + (i === 0 ? ' class="pick"' : '') + '>' + (i === 0 ? '<span aria-hidden="true">✓</span> ' : '· ') + escapeHtml(o.label) + ' — 돈 <b>' + won(o.money) + '</b> · 숙소 <b>' + clock(o.lodge) + '</b>' + (S.timeValue > 0 ? ' · 합계 <b>' + won(o.score) + '</b>' : '') + '</span>').join('') +
+        skipped.map(o => '<span class="muted"><span aria-hidden="true">✕</span> ' + escapeHtml(o.label) + '</span>').join('') + '</div>' : '';
       return '<article class="result-card' + (isWinner ? ' is-winner' : '') + '">' +
         '<div class="rc-head"><span class="key">' + P.key.toUpperCase() + '</span><h3>' + label + '</h3><span class="badge ' + P.badgeCls + '">' + P.badgeText + '</span></div>' +
         '<div class="rc-total">' + won(P.real) + '<small>' + kind + '</small></div>' +
@@ -8211,11 +8222,29 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function tripCur() { const c = tripCountry().cur; return c === 'KRW' ? 'USD' : c; }
 
   /* ---------- 환율 ---------- */
-  const fx = Object.assign({ rates: {}, date: '', from: '', amt: '1000', fee: '1.2', dcc: '5', pax: '2', tip: '0' }, store.getJSON('fx', {}));
+  const fxStored = store.getJSON('fx', {}) || {};
+  const fx = Object.assign({ rates: {}, date: '', mine: {}, from: '', amt: '1000', fee: '1.2', dcc: '5', pax: '2', tip: '0' }, fxStored);
   CUR_KEYS.forEach(k => { if (!(num(fx.rates[k], 0) > 0)) fx.rates[k] = CURRENCIES[k].rate; });
   fx.rates.KRW = 1;
+  if (!fxStored.mine || typeof fxStored.mine !== 'object') {
+    /* 이전 버전 기록에는 '손으로 넣었는지'가 없다 → 기본 예시값과 다른 값만 '내 값'으로 보아 넘긴다 */
+    fx.mine = {};
+    CUR_KEYS.forEach(k => { if (k !== 'KRW' && CURRENCIES[k] && num(fx.rates[k], 0) !== CURRENCIES[k].rate) fx.mine[k] = true; });
+  }
   if (!CURRENCIES[fx.from]) fx.from = tripCur();
   function saveFx() { store.setJSON('fx', fx); }
+  /* v3.6.1: 환율 값의 출처를 숨기지 않는다.
+     예전에는 한 칸만 고쳐도 모든 통화에 '확인일'이 붙어, 손대지 않은 예시값까지 오늘 환율처럼 보였다.
+     값이 기본 예시값 그대로인지(CURRENCIES[k].rate)로 구분해, 예시값에는 어떤 경우에도 날짜를 붙이지 않는다. */
+  const FX_EDIT_KEYS = CUR_KEYS.filter(k => k !== 'KRW');
+  function fxIsExample(cur) { return !!CURRENCIES[cur] && !(fx.mine && fx.mine[cur]); }
+  function fxExampleCount() { return FX_EDIT_KEYS.filter(fxIsExample).length; }
+  function fxUserCount() { return FX_EDIT_KEYS.length - fxExampleCount(); }
+  function fxBasisText() {   /* 문장 속에 넣는 짧은 표기 — '예시값' 또는 '내가 넣은 값 2026-12-15' */
+    const us = fxUserCount();
+    if (!us) return '예시값';
+    return '내가 넣은 값' + (fx.date ? ' ' + fx.date : '');
+  }
   function krwPerOne(cur) { const c = CURRENCIES[cur]; return c ? num(fx.rates[cur], c.rate) / c.unit : 0; }
   function toKrw(amount, cur) { return amount * krwPerOne(cur); }
   function convert(amount, from, to) { const k = krwPerOne(to); return k > 0 ? toKrw(amount, from) / k : 0; }
@@ -8791,8 +8820,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     ws.innerHTML = '<div class="card pot" role="group" aria-label="예약 요약"><div class="pot-head"><div style="min-width:0"><div class="pot-label">예약 총액 · 원화 환산</div>' +
       (A.priced ? '<div class="pot-amount">' + NF.format(Math.round(A.krw)) + '<small>원</small></div>' : '<div class="pot-amount is-empty">금액 미입력</div>') +
       '</div><div class="pot-right"><b>' + wallet.length + '건</b><span>다가오는 ' + A.upcoming.length + '건</span></div></div>' +
-      '<div class="pot-foot">' + (alerts ? '<button type="button" class="pot-alert" id="potAlert">챙길 것 ' + alerts + '개 →</button>' : '<span class="pot-ok">✓ 챙길 것 없음</span>') +
-      '<span class="pot-note">' + (A.priced ? A.priced + '건 합산 · 환율 ' + escapeHtml(fx.date || '예시값') : '금액을 넣으면 합산합니다') + (alerts ? ' · 취소 마감·빈 밤·중복' : '') + '</span></div></div>';
+      '<div class="pot-foot">' + (alerts ? '<button type="button" class="pot-alert" id="potAlert">챙길 것 ' + alerts + '개 →</button>' : '<span class="pot-ok"><span aria-hidden="true">✓</span> 챙길 것 없음</span>') +
+      '<span class="pot-note">' + (A.priced ? A.priced + '건 합산 · 환율 ' + escapeHtml(fxBasisText()) : '금액을 넣으면 합산합니다') + (alerts ? ' · 취소 마감·빈 밤·중복' : '') + '</span></div></div>';
     void krwTxt;
     const b = $('#navWalletBadge');
     b.hidden = !alerts; b.textContent = alerts > 9 ? '9+' : String(alerts);
@@ -9045,8 +9074,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const card = base * (1 + fee / 100), cardDcc = card * (1 + dcc / 100);
     $('#fxCardOut').innerHTML = amt > 0
       ? '<div class="fco"><span>현금(환율 그대로)</span><b>' + won(base) + '</b></div>' +
-        '<div class="fco good"><span>카드 · 현지 통화 결제 ✓</span><b>' + won(card) + '</b></div>' +
-        '<div class="fco bad"><span>카드 · 원화(KRW) 결제 ✕</span><b>' + won(cardDcc) + '</b></div>' +
+        '<div class="fco good"><span>카드 · 현지 통화 결제 <span aria-hidden="true">✓</span></span><b>' + won(card) + '</b></div>' +
+        '<div class="fco bad"><span>카드 · 원화(KRW) 결제 <span aria-hidden="true">✕</span></span><b>' + won(cardDcc) + '</b></div>' +
         '<p class="hint">원화 결제를 고르면 약 <b>' + won(cardDcc - card) + '</b>를 더 냅니다(가정: 해외 수수료 ' + fee + '%, 원화결제 ' + dcc + '%).</p>'
       : '<p class="hint">위에서 금액을 넣으면 계산됩니다.</p>';
     /* 나눠 내기 */
@@ -9061,12 +9090,21 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const tk = krwPerOne(tc);
     const vals = [500, 1000, 2000, 3000, 5000, 10000, 15000, 20000, 30000, 50000, 100000, 200000].map(w => niceRound(w / tk)).filter((x, i, a) => x > 0 && a.indexOf(x) === i);
     $('#fxTable').innerHTML = vals.map(x => '<div><span>' + fmtCur(x, tc) + '</span><b>' + won(toKrw(x, tc)) + '</b></div>').join('');
-    { /* v3.6.0: 예시값이면 접힌 요약줄에서도 경고색으로 보이게 */
+    { /* v3.6.0: 예시값이면 접힌 요약줄에서도 경고색으로 보이게
+         v3.6.1: 예시값에는 날짜를 붙이지 않는다 — 내가 넣은 값만 '입력일'을 말한다 */
       const rd = $('#fxRateDate');
-      rd.textContent = fx.date ? '확인일 ' + fx.date + ' · 출처: 직접 입력' : '⚠️ 예시값 — 내 환율로 고치세요';
-      rd.classList.toggle('is-demo', !fx.date);
+      const us = fxUserCount(), ex = fxExampleCount();
+      rd.textContent = us
+        ? '내가 넣은 값 ' + us + '개' + (ex ? ' · 예시 ' + ex + '개' : '') + (fx.date ? ' · 입력일 ' + fx.date : '')
+        : '⚠️ 예시값 — 내 환율로 고치세요';
+      rd.classList.toggle('is-demo', !us);
     }
     $$('#fxRates input[data-rate]').forEach(inp => { if (document.activeElement !== inp) inp.value = fx.rates[inp.dataset.rate]; });
+    $$('#fxRates .fx-src[data-src]').forEach(el => {
+      const exm = fxIsExample(el.dataset.src);
+      el.textContent = exm ? '예시' : '내 값';
+      el.classList.toggle('is-demo', exm);
+    });
     renderQuickFx();
     renderFxStale();
     renderSpend();
@@ -9076,7 +9114,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#fxFrom').innerHTML = CUR_KEYS.map(k => '<option value="' + k + '">' + CURRENCIES[k].fl + ' ' + k + '</option>').join('');
     $('#fxRates').innerHTML = CUR_KEYS.filter(k => k !== 'KRW').map(k => {
       const c = CURRENCIES[k];
-      return '<div class="fx-rate"><span aria-hidden="true">' + c.fl + '</span><label for="fxr-' + k + '">' + c.unit + ' ' + k + ' =<small>' + c.n + '</small></label><input id="fxr-' + k + '" data-rate="' + k + '" inputmode="decimal" maxlength="10" aria-label="' + c.unit + ' ' + k + '당 원화"></div>';
+      return '<div class="fx-rate"><span aria-hidden="true">' + c.fl + '</span><label for="fxr-' + k + '">' + c.unit + ' ' + k + ' =<small>' + c.n + '</small><em class="fx-src" data-src="' + k + '"></em></label><input id="fxr-' + k + '" data-rate="' + k + '" inputmode="decimal" maxlength="10" aria-label="' + c.unit + ' ' + k + '당 원화"></div>';
     }).join('');
     $('#wCur').innerHTML = CUR_KEYS.map(k => '<option value="' + k + '">' + k + ' ' + CURRENCIES[k].sym + '</option>').join('');
     $('#fxAmt').value = fx.amt;
@@ -9088,9 +9126,13 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const v = evalExpr($('#qfxAmt').value);
     $('#qfxOut').textContent = won(toKrw(v || 0, c));
     const age = fxAge();
-    $('#qfxHint').textContent = (CURRENCIES[c].unit) + ' ' + c + ' = ' + won(num(fx.rates[c], 0)) + ' · ' + (fx.date ? '확인일 ' + fx.date + (age > 0 ? ' (' + age + '일 전)' : ' (오늘)') : '예시 환율(직접 수정 필요)');
-    /* v3.6.0: 날짜를 안 넣은 예시 환율이면 계산 전부터 경고 줄을 띄운다(고치면 사라짐) */
-    const w = $('#qfxWarn'); if (w) w.hidden = !!fx.date;
+    const exm = fxIsExample(c);
+    $('#qfxHint').textContent = (CURRENCIES[c].unit) + ' ' + c + ' = ' + won(num(fx.rates[c], 0)) + ' · ' +
+      (exm ? '예시 환율 — 내 환율로 고치세요(앱이 가져오지 않음)'
+        : '내가 넣은 환율' + (fx.date ? ' ' + fx.date + (age > 0 ? ' · ' + age + '일 전 입력' : ' · 오늘 입력') : ''));
+    /* v3.6.0: 예시 환율이면 계산 전부터 경고 줄을 띄운다
+       v3.6.1: 날짜가 붙어 있어도 값이 예시값 그대로면 경고를 그대로 둔다 */
+    const w = $('#qfxWarn'); if (w) w.hidden = !exm;
   }
 
   /* ---------- 번역 UI ---------- */
@@ -9131,7 +9173,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<div class="ph-tr" lang="' + L + '">' + escapeHtml(p.tr) + '</div>' + (p.pr ? '<div class="ph-pr">' + escapeHtml(p.pr) + '</div>' : '') +
       '<div class="ph-actions"><button type="button" class="show" data-pact="show">보여주기</button><button type="button" data-pact="say">🔊 듣기</button><button type="button" data-pact="copy">복사</button>' +
       (p.mine ? '<button type="button" data-pact="delmy">삭제</button>' : '<button type="button" class="star" data-pact="fav" aria-pressed="' + (talk.fav.indexOf(p.id) >= 0) + '" aria-label="즐겨찾기"><span aria-hidden="true">☆</span></button>') + '</div></div>'
-    ).join('') : '<div class="empty"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>' + (talk.cat === 'fav' ? '문장의 ☆를 누르면 여기와 홈에 모입니다.' : '위 ‘내 말 번역하기’에서 번역 결과를 저장하세요.') + '</div>');
+    ).join('') : '<div class="empty"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>' + (talk.cat === 'fav' ? '문장의 즐겨찾기 버튼을 누르면 여기와 홈에 모입니다.' : '위 ‘내 말 번역하기’에서 번역 결과를 저장하세요.') + '</div>');
     /* 알레르기 */
     $('#algChips').innerHTML = ALLERGENS.map(a => '<label><input type="checkbox" data-alg="' + a.id + '"' + (talk.alg.indexOf(a.id) >= 0 ? ' checked' : '') + '><span>' + a.ko + '</span></label>').join('');
     const sel = ALLERGENS.filter(a => talk.alg.indexOf(a.id) >= 0);
@@ -9182,7 +9224,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     else { dday = '여행 끝'; sub = '수고했어요. 영수증·지출 정리는 예약 지갑 총액에서 확인하세요.'; pct = 100; }
     /* v3.5.2 P0: 날짜가 비어 있으면 큰 파란 블록 대신 접힌 1줄(날짜 없이도 판정은 된다) */
     $('#tripHero').classList.toggle('is-fold', ph.kind === 'none');
-    if (ph.kind === 'none') $('#tripHero').innerHTML = '<button type="button" class="v352-th-line" data-opentrip="1"><span>📅 여행 날짜 넣기(선택) ▾</span><small>넣으면 D-day·숙소 빈 밤·취소 마감을 같이 챙깁니다</small></button>';
+    if (ph.kind === 'none') $('#tripHero').innerHTML = '<button type="button" class="v352-th-line" data-opentrip="1"><span><span aria-hidden="true">📅</span> 여행 날짜 넣기(선택) <span aria-hidden="true">▾</span></span><small>넣으면 D-day·숙소 빈 밤·취소 마감을 같이 챙깁니다</small></button>';
     else $('#tripHero').innerHTML = '<div class="th-top"><div><div class="th-name">' + (trip.name ? escapeHtml(name) + ' · ' + escapeHtml(C.n) : escapeHtml(name)) + '</div><div class="th-dday' + (ph.kind === 'none' ? ' is-text' : '') + '">' + (ph.kind === 'none' ? '여행 날짜를<br>넣어 주세요' : escapeHtml(dday)) + '</div><div class="th-sub">' + escapeHtml(sub) + '</div></div><button type="button" class="th-btn" data-opentrip="1">' + (ph.kind === 'none' ? '날짜 넣기' : '설정') + '</button></div>' + (ph.kind === 'during' || ph.kind === 'after' ? '<div class="th-bar" aria-hidden="true"><i style="width:' + pct.toFixed(0) + '%"></i></div>' : '');
     $('#headTrip').textContent = ph.kind === 'none' ? '약사가 만든 여행 지갑' : name + ' · ' + dday;
     $('#tripSetSum').textContent = (trip.start ? trip.start + ' ~ ' + (trip.end || '') : '날짜 미설정') + ' · ' + C.n;
@@ -9274,7 +9316,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       if (ownFx4(t, ev)) return;
       if (t.dataset.rate) {
         const v = num(t.value, 0);
-        if (v > 0) { fx.rates[t.dataset.rate] = v; fx.date = todayIso(); saveFx(); }
+        if (v > 0) { fx.rates[t.dataset.rate] = v; fx.mine[t.dataset.rate] = true; fx.date = todayIso(); saveFx(); }
         scheduleRender('fx'); scheduleRender('home');
         return;
       }
@@ -9414,7 +9456,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       $('#fxAmt').value = b.dataset.fxkey === 'clear' ? '' : b.dataset.fxkey;
       OWN.fx($('#fxAmt'));
     });
-    $('#fxStamp').addEventListener('click', () => { fx.date = todayIso(); saveFx(); scheduleRender('fx'); scheduleRender('home'); toast('직접 확인한 날짜(오늘)로 표시했습니다 · 출처: 직접 입력'); });
+    $('#fxStamp').addEventListener('click', () => {
+      fx.date = todayIso(); saveFx(); scheduleRender('fx'); scheduleRender('home');
+      toast(fxUserCount()
+        ? '내가 확인한 날짜로 표시했습니다 · 출처: 직접 입력'
+        : '날짜만 표시했습니다 — 위 값은 아직 예시값입니다. 확인한 환율을 직접 넣어 주세요', fxUserCount() ? undefined : 'bad');
+    });
 
     /* 번역 */
     $('#talkLang').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) { talk.lang = b.dataset.lang; saveTalk(); scheduleRender('talk'); scheduleRender('home'); } });
@@ -9494,7 +9541,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const age = fxAge();
     const during = tripPhase().kind === 'during';
     const limit = during ? 3 : 7;
-    if (age == null) return { lv: 'warn', title: '환율이 예시값입니다', sub: '환율 탭에서 오늘 환율이나 환전 영수증 환율로 바꾸세요' };
+    /* v3.6.1: date(날짜 표시)만으로 경고를 끝내지 않는다 — 값이 예시값 그대로면 계속 알린다 */
+    if (!fxUserCount()) return { lv: 'warn', title: '환율이 예시값입니다', sub: '환율 탭에서 오늘 환율이나 환전 영수증 환율로 바꾸세요' };
+    if (fxIsExample(tripCur())) return { lv: 'warn', title: '쓰는 통화(' + tripCur() + ') 환율이 예시값입니다', sub: '환율 탭에서 ' + tripCur() + ' 값을 직접 넣어야 원화 금액이 맞습니다' };
+    if (age == null) return { lv: 'warn', title: '환율 입력일이 없습니다', sub: '환율 탭에서 내가 확인한 날짜로 표시해 두세요' };
     if (age > limit) return { lv: 'warn', title: '환율 확인 ' + age + '일 지남', sub: (during ? '여행 중에는 3일' : '출발 전에는 7일') + '마다 다시 확인하세요 · 지금 값 ' + fx.date + ' 기준' };
     return null;
   }
@@ -9547,7 +9597,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     else if (R.left <= 0 && R.fee === 0) warns.push('기존 예약의 무료 취소 마감이 <b>지났습니다</b>. 취소 수수료를 넣어야 정확합니다.');
     else if (R.left > 0 && R.left <= 24 * HOUR) warns.push('무료 취소 마감까지 <b>' + escapeHtml(leftText(R.left)) + '</b>. 오늘 처리하세요.');
     if (R.nonref) warns.push('새 예약은 <b>환불 불가</b>입니다. 일정이 바뀌면 이번에 아끼는 금액보다 더 잃을 수 있습니다.');
-    if (R.cur !== R.v.cur || R.v.cur !== 'KRW') warns.push('통화 환산은 환율 탭 값(' + (fx.date ? '확인일 ' + fx.date : '예시값') + ') 기준입니다. 카드 결제 시 실제 청구액은 해외 결제 수수료만큼 달라질 수 있습니다.');
+    if (R.cur !== R.v.cur || R.v.cur !== 'KRW') warns.push('통화 환산은 환율 탭 값(' + fxBasisText() + ') 기준입니다. 카드 결제 시 실제 청구액은 해외 결제 수수료만큼 달라질 수 있습니다.');
     const small = R.save > 0 && (R.save < 10000 || R.save < R.oldK * 0.03);
     const cls = R.save <= 0 ? 'is-bad' : small || R.nonref ? 'is-warn' : 'is-good';
     const verdict = R.save <= 0 ? '갈아타면 ' + won(-R.save) + ' 손해' : '갈아타면 ' + won(R.save) + ' 아낌';
@@ -10457,7 +10507,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const show = !v10.welcomeSeen && !trip.start && !wallet.length;
       w.hidden = !show;
       /* v3.5.2 P0: 첫 화면은 '내 약 1분 판정'이 먼저 — 웰컴은 한 줄로 접는다(닫기는 지금처럼 welcomeSeen 저장) */
-      if (show) w.innerHTML = '<details class="v352-fold" id="v352Wel"><summary>이 앱은 이렇게 씁니다 ▾</summary><div class="v10-welcome"><div class="v10-label">v' + APP_VER + ' · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div></details>';
+      if (show) w.innerHTML = '<details class="v352-fold" id="v352Wel"><summary>이 앱은 이렇게 씁니다 <span aria-hidden="true">▾</span></summary><div class="v10-welcome"><div class="v10-label">v' + APP_VER + ' · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div></details>';
     }
     /* 샘플 모드 배너 */
     const sb = $('#v10SampleBar');
@@ -10477,6 +10527,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.6.1 —',
+      '· ♿ 남은 장식 기호까지 정리 — ‘이 앱은 이렇게 씁니다 ▾’, ‘여행 날짜 넣기(선택) ▾’의 화살표와 📅를 낭독기가 읽지 않습니다',
+      '· 💱 환율 칸마다 값의 출처 표시(‘예시’·‘내 값’) — 앱은 환율을 가져오지 않으며, 예시값에는 날짜를 붙이지 않습니다',
+      '· ⚠️ 날짜만 표시해도 예시값 경고는 남습니다 — 실제 환율을 넣어야 사라집니다',
       '— v3.6.0 —',
       '· ♿ 화면의 장식 기호(★ 별점·Q.·▸▾·›·●)는 낭독기(스크린리더)가 읽지 않습니다 — 내용만 들립니다',
       '· 📌 일본 슈도에페드린 10% 초과 판정에 근거(지방후생국 Q&A 원문 PDF)를 바로 걸었습니다',
@@ -13949,7 +14003,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (act === 'keep') {
       v32.dec[v.id] = { d: 'keep', at: Date.now(), t: str(v.title, 60) }; saveV32();
       v32.done = { d: 'keep', t: v.title }; v32.focus = '';
-      toast('✓ 마감 전에 결정함 · 결정 도장 ' + v32Stamps() + '개');
+      toast('마감 전에 결정함 · 결정 도장 ' + v32Stamps() + '개');
       v32RenderDec(); return;
     }
     if (act === 'cancel') {
@@ -14397,7 +14451,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         '<div class="qs-row"><span>1인당 (' + pax + '명)</span><b>' + both(per) + '</b></div>' +
         (pax > 1 && Math.abs(per * pax - tot) > fxStep / 2 ? '<div class="hint">1인당은 모자라지 않게 올림한 금액이에요.</div>' : '')
       : '<span class="hint">금액을 넣으면 팁과 1인당 금액이 나옵니다.</span>';
-    qsFind('#qsFxHint').textContent = CURRENCIES[from].unit + ' ' + from + ' = ' + won(krwPerOne(from) * CURRENCIES[from].unit) + ' · ' + (fx.date ? '확인일 ' + fx.date : '예시 환율 · ‘전체 보기’에서 고칠 수 있어요');
+    qsFind('#qsFxHint').textContent = CURRENCIES[from].unit + ' ' + from + ' = ' + won(krwPerOne(from) * CURRENCIES[from].unit) + ' · ' + (fxIsExample(from) ? '예시 환율 · ‘전체 보기’에서 고칠 수 있어요' : '내가 넣은 환율' + (fx.date ? ' ' + fx.date : ''));
   }
 
   function v35CatList() {
@@ -14423,7 +14477,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<span class="tr" lang="' + L + '">' + escapeHtml(p.tr) + '</span>' +
       (p.pr ? '<span class="pr">' + escapeHtml(p.pr) + '</span>' : '') +
       '<span class="acts"><button type="button" data-qpact="say" aria-label="읽어 주기">🔊</button><button type="button" data-qpact="copy" aria-label="복사">📋</button></span></div>'
-    ).join('') : '<div class="empty" style="margin-top:10px"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>문장의 ☆를 누르면 여기에 모습니다.</div>';
+    ).join('') : '<div class="empty" style="margin-top:10px"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>문장의 즐겨찾기 버튼을 누르면 여기에 모습니다.</div>';
     const tg = LANGS[L];
     qsFind('#qsPapago').href = 'https://papago.naver.com/?sk=ko&tk=' + tg.pp;
     qsFind('#qsGoogle').href = 'https://translate.google.com/?sl=ko&tl=' + tg.gg + '&op=translate';

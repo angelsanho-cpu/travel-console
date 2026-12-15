@@ -9,6 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
+- **v3.6.1 남은 장식 화살표 · 환율 값의 출처(예시/내 값)**: [docs/V361_CHANGES.md](docs/V361_CHANGES.md) — `node scripts/e2e/v361-glyph-fx-src.js`
 - **v3.6.0 접근성(장식 기호) · 슈도에페드린 근거 1:1 · 예시 환율 경고 · 중복 성분 방어 · 파서/저장 전 확인**: [docs/V360_CHANGES.md](docs/V360_CHANGES.md) — `node scripts/e2e/v360-a11y-source-dup.js`
 - **v3.5.9 칩 접기 · 확인서 자리 용량·수량 · 사전 허가 표시**: [docs/V359_CHANGES.md](docs/V359_CHANGES.md) — `node scripts/e2e/v359-fold-letter-permit.js`
 - **v3.5.8 한 줄 후기**(후기 벽 · 판정 뒤 1회 요청 · 인앱 후기 모달): [docs/V358_CHANGES.md](docs/V358_CHANGES.md) — `node scripts/e2e/v358-reviews.js`
@@ -122,7 +123,8 @@ v3.0 마케팅 평가에서 가장 약했던 ‘다시 열 이유’를 고쳤�
 ## 검증
 
 ```bash
-node scripts/e2e/v360-a11y-source-dup.js     # v3.6.0 신규 63 PASS
+node scripts/e2e/v361-glyph-fx-src.js        # v3.6.1 신규 31 PASS
+node scripts/e2e/v360-a11y-source-dup.js     # v3.6.0 68 PASS
 node scripts/e2e/v359-fold-letter-permit.js  # v3.5.9 신규 59 PASS
 node scripts/e2e/v358-reviews.js          # v3.5.8 85 PASS
 node scripts/e2e/v357-escape.js           # v3.5.7 85 PASS
@@ -175,6 +177,7 @@ manifest.webmanifest         PWA 매니페스트(홈 화면 추가)
 sw.js                        서비스워커(비행기 모드·캐시 버전 관리)
 icons/                       앱 아이콘 192·512·apple-touch
 og-image.png                 공유 썸네일 1200×630
+docs/V361_CHANGES.md         v3.6.1 남은 장식 화살표 · 환율 값 출처(예시/내 값) · 경고 판정 · 검증
 docs/V360_CHANGES.md         v3.6.0 장식 기호 접근성 · 근거 1:1 · 예시 환율 경고 · 중복 방어 · 파서 · 검증
 docs/V358_CHANGES.md         v3.5.8 한 줄 후기 · 후기 벽 · 1회성 요청 · 모달 · 검증
 docs/V34_다이어트-리포트.md     v3.4 다이어트 · 하단 3탭 · 번역/환율 시트 · 보상 제거 · 검증

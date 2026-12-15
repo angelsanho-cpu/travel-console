@@ -154,14 +154,26 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
       return Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100;
     });
     ok(contrast >= 4.5, '[3] 경고 글자 대비 4.5:1 이상', contrast);
-    /* 내 환율로 고치면 경고가 사라진다 */
+    /* v3.6.1: 날짜만 표시(fxStamp)해서는 경고가 사라지지 않는다 — 값이 예시값 그대로면 그대로 알린다 */
     await p.evaluate(() => { location.hash = '#fx'; }); await W(400);
     /* 환율 직접 맞추기는 접힌 <details> 안에 있다 — 펼친 뒤 누른다 */
     await p.evaluate(() => { const d = document.getElementById('fxRateDate'); if (d && d.closest('details')) d.closest('details').open = true; }); await W(300);
     await p.click('#fxStamp'); await W(400);
     await p.evaluate(() => { location.hash = '#home'; }); await W(400);
+    const stamped = await p.evaluate(() => ({ hidden: document.getElementById('qfxWarn').hidden, hint: document.getElementById('qfxHint').textContent.replace(/\s+/g, ' ').trim(), sum: document.getElementById('fxRateDate').textContent.replace(/\s+/g, ' ').trim() }));
+    ok(stamped.hidden === false && /예시 환율/.test(stamped.hint) && !/20\d\d-\d\d-\d\d/.test(stamped.hint), '[3] 날짜만 표시해도 예시 환율 경고가 남는다(예시값에 날짜 안 붙임)', stamped);
+    ok(/예시값/.test(stamped.sum), '[3] 접힌 요약줄도 예시값이라고 말한다', stamped.sum);
+    /* 실제 환율을 넣으면 그때 경고가 사라지고 '내가 넣은 환율'로 바뀐다 */
+    await p.evaluate(() => { location.hash = '#fx'; }); await W(400);
+    await p.evaluate(() => { const d = document.getElementById('fxRateDate'); if (d && d.closest('details')) d.closest('details').open = true; }); await W(300);
+    await p.fill('#fxr-JPY', '9.45'); await W(400);
+    const flagged = await p.evaluate(() => ({ src: [...document.querySelectorAll('#fxRates .fx-src')].map(e => ({ k: e.dataset.src, t: e.textContent, d: e.classList.contains('is-demo') })), sum: document.getElementById('fxRateDate').textContent.replace(/\s+/g, ' ').trim() }));
+    ok(flagged.src.some(x => x.k === 'JPY' && x.t === '내 값' && !x.d), '[3] 내가 넣은 칸은 ‘내 값’', flagged.src.slice(0, 3));
+    ok(flagged.src.some(x => x.k !== 'JPY' && x.t === '예시' && x.d), '[3] 손대지 않은 칸은 ‘예시’', flagged.src.slice(0, 3));
+    ok(/내가 넣은 값 1개/.test(flagged.sum) && /예시 \d+개/.test(flagged.sum) && /입력일/.test(flagged.sum), '[3] 요약줄: 내가 넣은 값·예시 개수·입력일', flagged.sum);
+    await p.evaluate(() => { location.hash = '#home'; }); await W(400);
     const after = await p.evaluate(() => ({ hidden: document.getElementById('qfxWarn').hidden, hint: document.getElementById('qfxHint').textContent.replace(/\s+/g, ' ').trim() }));
-    ok(after.hidden === true && /확인일/.test(after.hint), '[3] 확인일을 넣으면 경고가 사라진다', after);
+    ok(after.hidden === true && /내가 넣은 환율/.test(after.hint), '[3] 실제 환율을 넣으면 경고가 사라진다', after);
     ok(errs.length === 0, '[3] 페이지 오류 0', errs);
     await ctx.close();
   }
@@ -296,10 +308,10 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
   {
     const { ctx, p } = await fresh(b, '#safe');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.6.0' && v.ver === '3.6', '[7] APP_VER 3.6.0', v);
-    ok(v.brand === 'v3.6.0' && /파워J 여행 콘솔 v3\.6\.0/.test(v.foot), '[7] 헤더·푸터 표기', v);
+    ok(v.app === '3.6.1' && v.ver === '3.6', '[7] APP_VER 3.6.1', v);
+    ok(v.brand === 'v3.6.1' && /파워J 여행 콘솔 v3\.6\.1/.test(v.foot), '[7] 헤더·푸터 표기', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.0';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.6.0');
+    ok(/const VERSION = 'v3\.6\.1';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.6.1');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.6\.0 —/.test(sheet) && /미확인/.test(sheet) && /예시값/.test(sheet), '[7] 새 기능 시트에 v3.6.0 안내', sheet.slice(0, 300));

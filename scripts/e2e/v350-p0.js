@@ -150,7 +150,9 @@ async function addMeds(p, names) {
 
   /* F-07 ③ 환율 문구 · ④ 버전 단일 소스 */
   ok(/id="fxStamp"[^>]*>내가 확인한 날짜로 표시</.test(html) && !/오늘 날짜로 확인 표시/.test(html), 'F-07 환율 버튼 "내가 확인한 날짜로 표시"');
-  ok(/'확인일 ' \+ fx\.date \+ ' · 출처: 직접 입력'/.test(html), 'F-07 환율 확인일 옆 "출처: 직접 입력"');
+  /* v3.6.1: 환율값의 출처를 칸마다 표시한다 — 예시값에 날짜를 붙이지 않는다(직접 입력·예시 구분) */
+  ok(/class="fx-src" data-src=/.test(html) && /'예시' : '내 값'/.test(html), 'F-07 환율 칸마다 ‘예시/내 값’ 출처 표시');
+  ok(/내가 넣은 값 ' \+ us \+ '개'/.test(html) && !/'확인일 ' \+ fx\.date/.test(html), 'F-07 예시값에는 날짜(확인일)를 붙이지 않는다');
   {
     const { ctx, p } = await fresh(b);
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, mm: PJTC.version, head: document.querySelector('.brand-ver').textContent, foot: document.getElementById('footVer').textContent }));

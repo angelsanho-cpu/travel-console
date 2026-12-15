@@ -7408,7 +7408,7 @@
    "title": "예약 요약: 챙길 것 칩/버튼",
    "check": {
     "type": "contains",
-    "value": "'<button type=\"button\" class=\"pot-alert\" id=\"potAlert\">챙길 것 ' + alerts + '개 →</button>' : '<span class=\"pot-ok\">✓ 챙길 것 없음</span>'"
+    "value": "'<button type=\"button\" class=\"pot-alert\" id=\"potAlert\">챙길 것 ' + alerts + '개 →</button>' : '<span class=\"pot-ok\"><span aria-hidden=\"true\">✓</span> 챙길 것 없음</span>'"
    }
   },
   {

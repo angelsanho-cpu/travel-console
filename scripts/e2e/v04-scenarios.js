@@ -108,7 +108,7 @@ const ok = (name, cond, info) => { results.push((cond ? 'PASS ' : 'FAIL ') + nam
   await page.fill('#fxr-JPY', '900');
   await page.waitForTimeout(100);
   ok('fx rate edit', (await page.textContent('#fxResults .fxr.krw .vv')) === '₩27,000', await page.textContent('#fxResults .fxr.krw .vv'));
-  ok('fx date stamped', /확인일/.test(await page.textContent('#fxRateDate')));
+  ok('fx date stamped', /입력일/.test(await page.textContent('#fxRateDate')) && /내가 넣은 값/.test(await page.textContent('#fxRateDate')));
   await page.screenshot({ path: OUT + 'm-fx.png', fullPage: true });
 
   // talk

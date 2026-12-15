@@ -262,10 +262,10 @@ async function clearMeds(p) {
   {
     const { ctx, p } = await fresh(b);
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, mm: PJTC.version, brand: document.querySelector('.brand-ver').textContent, foot: document.getElementById('footVer').textContent }));
-    ok(v.app === '3.6.0' && v.mm === '3.6', '[5] APP_VER 3.6.0 · 화면 버전 3.6', v);
-    ok(v.brand === 'v3.6.0' && /v3\.6\.0/.test(v.foot), '[5] 헤더·푸터 표기 v3.6.0', v);
+    ok(v.app === '3.6.1' && v.mm === '3.6', '[5] APP_VER 3.6.1 · 화면 버전 3.6', v);
+    ok(v.brand === 'v3.6.1' && /v3\.6\.1/.test(v.foot), '[5] 헤더·푸터 표기 v3.6.1', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.0';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 = v3.6.0', '');
+    ok(/const VERSION = 'v3\.6\.1';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 = v3.6.1', '');
     await p.evaluate(() => document.getElementById('whatsNewBtn').click()); await W(300);
     const sheetTxt = await p.evaluate(() => document.getElementById('sheetBody').textContent);
     ok(/— v3\.5\.8 —/.test(sheetTxt) && /후기 벽/.test(sheetTxt), '[5] 새 기능 시트에 v3.5.8 항목', sheetTxt.slice(0, 80));
