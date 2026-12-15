@@ -60,12 +60,17 @@ async function bsDriver(caps) {
   caps['bstack:options'] = Object.assign({ projectName: 'travel-console', buildName: 'real-device ' + new Date().toISOString().slice(0, 10), sessionName: 'pre-launch check' }, caps['bstack:options']);
   const s = await call('POST', '/session', { capabilities: { alwaysMatch: caps } });
   const S = '/session/' + s.sessionId;
-  const el = async css => (await call('POST', S + '/element', { using: 'css selector', value: css }))['element-6066-11e4-a952-4ae47e7cdd2c'] || null;
+  /* 실기기는 W3C 키 대신 옛 'ELEMENT' 키로 돌려줄 때가 있다 */
+  const el = async css => { const v = await call('POST', S + '/element', { using: 'css selector', value: css }); const id = v && (v['element-6066-11e4-a952-4ae47e7cdd2c'] || v.ELEMENT); if (!id) throw new Error('요소 없음: ' + css + ' ' + JSON.stringify(v).slice(0, 120)); return id; };
   return {
     goto: async u => { await call('POST', S + '/url', { url: u }); },
     js: async (code, ...args) => call('POST', S + '/execute/sync', { script: 'return (function(args){' + code + '})(arguments[0]);', args: [args] }),
-    click: async css => { const e = await el(css); await call('POST', S + '/element/' + e + '/click', {}); },
-    type: async (css, t) => { const e = await el(css); await call('POST', S + '/element/' + e + '/clear', {}); await call('POST', S + '/element/' + e + '/value', { text: t }); },
+    /* 사람처럼: 먼저 화면 가운데로 가져온 뒤 누른다(아래쪽 고정 탭 막대에 가려진 자리를 누르지 않게) */
+    click: async css => { const e = await el(css); await call('POST', S + '/execute/sync', { script: 'var x=document.querySelector(arguments[0]); if(x) x.scrollIntoView({block:"center"}); return true;', args: [css] }); await sleep(600);
+      try { await call('POST', S + '/element/' + e + '/click', {}); }
+      catch (err) { if (!/intercepted/.test(err.message)) throw err; const who = await call('POST', S + '/execute/sync', { script: 'var r=document.querySelector(arguments[0]).getBoundingClientRect(); var t=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2); return {y:Math.round(r.top), h:innerHeight, top:t?(t.id||t.className||t.tagName):null};', args: [css] }); throw new Error('가려서 못 누름 ' + css + ' ' + JSON.stringify(who)); } },
+    /* 입력 뒤 키보드가 닫히며 화면이 움직이는 순간에 탭하면 빗나간다(작심 실기기 점검에서 확인) → blur + 1.5초 */
+    type: async (css, t) => { const e = await el(css); await call('POST', S + '/element/' + e + '/clear', {}); await call('POST', S + '/element/' + e + '/value', { text: t }); await call('POST', S + '/execute/sync', { script: 'document.activeElement && document.activeElement.blur(); return true;', args: [] }); await sleep(1500); },
     shot: async f => { const b64 = await call('GET', S + '/screenshot'); fs.writeFileSync(f, Buffer.from(b64, 'base64')); },
     close: async () => { await call('DELETE', S).catch(() => {}); },
     mark: async (ok, why) => call('POST', S + '/execute/sync', { script: 'browserstack_executor: ' + JSON.stringify({ action: 'setSessionStatus', arguments: { status: ok ? 'passed' : 'failed', reason: String(why).slice(0, 250) } }), args: [] }).catch(() => {})
