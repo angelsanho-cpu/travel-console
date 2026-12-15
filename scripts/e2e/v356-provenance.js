@@ -144,11 +144,12 @@ const J = (p, n, c) => p.evaluate(a => {
     await ctx.close();
   }
 
-  /* [6] 버전·서비스워커 */
+  /* [6] 버전·서비스워커 (v3.5.7부터: 버전 번호는 그 판의 상수가 아니라 '헤더·APP_VER 일치'로 검사) */
   {
     const { ctx, p } = await fresh(b);
-    ok(await p.evaluate(() => PJTC.appVersion) === '3.5.6', '[6] APP_VER 3.5.6');
-    ok(/v3\.5\.6/.test(await p.textContent('.brand-ver')), '[6] 헤더 v3.5.6');
+    const v = await p.evaluate(() => PJTC.appVersion);
+    ok(/^3\.5\.\d+$/.test(v), '[6] APP_VER 3.5.x', v);
+    ok(new RegExp('v' + v.replace(/\./g, '\\.')).test(await p.textContent('.brand-ver')), '[6] 헤더 표기가 APP_VER와 같음', v);
     await ctx.close();
   }
 

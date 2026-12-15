@@ -43,7 +43,8 @@ const W = ms => new Promise(r => setTimeout(r, ms));
   ok(J.pseSG.lv !== 'ok', '싱가포르 슈도에페드린 🟢 아님', J.pseSG);
   ok(J.contacTH.lv !== 'ok', '태국 콘택600 🟢 아님', J.contacTH);
   ok(J.tyTH.lv === 'ok' && !/향정신성/.test(J.tyTH.t), '태국 타이레놀 카드에 향정 30일분 문구 없음', J.tyTH);
-  ok(!/combination cold medicine/.test(J.pancol.t.split('(영문')[0]) && /종합감기약/.test(J.pancol.t), '판콜: 영어 줄 대신 한국어', J.pancol.t.slice(0, 80));
+  /* v3.5.7: 판콜은 '종합감기약' 한 줄이 아니라 제품의 실제 허가 성분으로 분해한다 — 한국어가 먼저, 영문은 괄호 안 */
+  ok(/^판콜에이내복액 = 아세트아미노펜/.test(J.pancol.t) && /\(1병 30mL 기준 · 영문 Pancol-A Solution\)/.test(J.pancol.t) && J.pancol.t.indexOf('combination cold medicine') < 0, '판콜에이: 실제 성분 한 줄(한국어 먼저, 영문은 괄호)', J.pancol.t.slice(0, 120));
 
   /* 환율 시트: 원화 중복·1인당 반올림 */
   const fx = await p.evaluate(async () => {
