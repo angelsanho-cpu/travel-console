@@ -2726,8 +2726,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   body.rx-mode .rx-t { display: block; font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; }
   body.rx-mode .rx-sub { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; }
   body.rx-mode #mkCard { margin-top: 10px; }
-  /* QR 집중 모드: 판정에 집중하도록 ‘자주 묻는 약’ 칩 줄은 접는다(검색대에서 결과가 더 위로) */
-  body.rx-mode #mkQuick { display: none; }
+  /* QR 집중 모드에서도 ‘자주 묻는 약’ 칩은 기본 5개만 — 접힌 상태 그대로 쓴다(v3.5.9).
+     검색대에서 바로 눌러 볼 수 있게 두되 세로는 차지하지 않게 한다 */
+  body.rx-mode .mk-quick { margin-top: 2px; }
 
   /* =====================================================================
      v3.5.8 — 한 줄 후기: 후기 벽 · 판정 뒤 1회 요청 · 인앱 후기 모달
@@ -2783,6 +2784,32 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   .rv-err { margin-top: 8px; font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--bad); }
   .rv-done b { display: block; font-size: 17px; line-height: 1.55; }
   .rv-note-fine { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+  /* =====================================================================
+     v3.5.9 — 자주 묻는 약 칩 접기 · 확인서 자리에서 용량·수량 · 사전 허가 표시
+     ===================================================================== */
+  .mk-quick-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1 1 100%; min-width: 0; }
+  .mk-quick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1 1 100%; }
+  /* 기본은 앞 5개만 — 14개가 세로를 다 먹어 첫 판정 결과가 화면 밖으로 밀리던 문제(6번째 칩부터 숨김) */
+  .mk-quick.is-collapsed .mk-quick-list .chip:nth-of-type(n+6) { display: none; }
+  .mk-quick .chip.mk-quick-more { min-height: 44px; font-weight: 700; flex: 0 0 auto; }
+  .mk-quick .chip.mk-quick-more::before { content: '▾'; margin-right: 6px; }
+  .mk-quick:not(.is-collapsed) .chip.mk-quick-more::before { content: '▴'; }
+  /* 확인서 자리에서 바로 넣는 용량·수량 */
+  .lt-dose { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+  .lt-dose-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .lt-dose-head > b { font-size: 15px; }
+  .lt-dose-head > small { font-size: 14px; color: var(--text-2); }
+  .lt-dose-rows { display: grid; gap: 8px; margin-top: 8px; }
+  .lt-drow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; align-items: end; padding-top: 8px; border-top: 1px dashed var(--line-2); }
+  .lt-drow:first-child { padding-top: 0; border-top: 0; }
+  .lt-dname { grid-column: 1 / -1; font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  .lt-dname .mk-tag { font-size: 13px; font-weight: 700; color: var(--warn); }
+  .lt-drow .field > span { font-size: 13px; }
+  .lt-drow input { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); padding: 8px 10px; font-size: 16px; }
+  .lt-drow input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .lt-permit { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.55; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); }
+  .lt-permit > b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -2795,7 +2822,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.8</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.5.9</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3398,9 +3425,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <label class="field mt-10" id="ltDaysWrap"><span>여행 일수 (여행 날짜가 없을 때만)</span><input id="ltDays" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="예: 5"></label>
         <p class="mk-sync mt-6" id="ltWarn" role="status" hidden></p>
         <label class="field mt-10"><span>진단명·복용 이유 (영문, 선택)</span><input id="ltCond" maxlength="80" autocomplete="off" placeholder="e.g. Hypertension, ADHD"></label>
+        <!-- v3.5.9: 확인서를 보고 있는 자리에서 용량·수량을 바로 고친다(위 ‘내 약’ 카드까지 되돌아가지 않게) -->
+        <div class="lt-dose mt-10" id="ltDose" hidden>
+          <div class="lt-dose-head"><b>✍️ 확인서에 들어갈 용량·수량</b><small>여기서 고치면 아래 확인서에 바로 반영됩니다</small></div>
+          <div class="lt-dose-rows" id="ltDoseRows"></div>
+        </div>
         <pre class="lt-out mt-10" id="ltOut" aria-live="polite" tabindex="0" aria-label="영문 확인서 미리보기(키보드로 스크롤)"></pre>
+        <p class="lt-permit" id="ltPermitNote" hidden></p>
         <div class="tool-row mt-10">
-          <p class="hint" id="ltDoseWarn" role="status" hidden>⚠️ 용량·수량이 비어 있어요 — 위 ‘내 약’ 카드의 용량·수량 칸에 적으면 확인서에 들어갑니다.</p>
+          <p class="hint" id="ltDoseWarn" role="status" hidden>⚠️ 용량·수량이 비어 있어요 — 위 확인서 자리의 ‘용량·수량’ 칸에 적으면 확인서에 들어갑니다.</p>
           <button class="btn btn-soft btn-sm" type="button" id="ltCopy">복사</button>
           <button class="btn btn-ghost btn-sm" type="button" id="ltPrint">인쇄 / PDF 저장</button>
         </div>
@@ -4807,7 +4840,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.8</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.5.9</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden>● 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5064,7 +5097,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.5.8';
+  const APP_VER = '3.5.9';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10356,6 +10389,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.5.9 —',
+      '· 💊 ‘자주 묻는 약’ 칩은 기본 5개만 — [＋ 더보기]로 14개를 모두 펼칩니다(첫 화면에서 판정 결과가 바로 보이게)',
+      '· ✍️ 영문 확인서를 보는 자리에서 용량·수량을 바로 입력·수정 — 내 약 카드와 서로 맞춰지고 확인서에 바로 반영됩니다',
+      '· 🟠 사전 허가 대상 약은 영문 확인서 품목 옆에 “Requires prior permit”으로 표시하고, 아래에 서면 허가 안내를 붙였습니다',
       '— v3.5.8 —',
       '· 💬 약사 안전 화면 맨 아래에 ‘써보신 분의 한 줄’ 후기 벽 — 공개에 동의하고 확인을 마친 후기만 최대 3장 보여 줍니다',
       '· ⭐ 판정 결과가 나오면 한 번만 묻습니다 — “판정 결과가 도움이 됐나요?” (미확인 판정에는 묻지 않음, 닫으면 다시 안 물음)',
@@ -11460,6 +11497,65 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     rvLoad();
   }
 
+  /* v3.5.9: ‘자주 묻는 약’ 칩 14개가 첫 화면 세로를 다 먹어 판정 결과가 화면 밖으로 밀리던 문제.
+     기본은 앞 5개(MK_QUICK_SHOW)만 보이고 [＋ 더보기]로 나머지를 펼친다. 펼침 상태는 화면을 보는 동안 기억한다. */
+  let mkQuickAll = false;
+  const MK_QUICK_SHOW = 5;   /* 기본 노출 개수(모바일 폭 390에서 칩 2줄) */
+  function v359QuickState() {
+    const q = $('#mkQuick'), more = $('#mkQuickMore');
+    if (!q || !more) return;
+    q.classList.toggle('is-collapsed', !mkQuickAll);
+    more.setAttribute('aria-expanded', String(mkQuickAll));
+    more.textContent = mkQuickAll ? '접기' : '＋ 더보기 (' + (MK_QUICK.length - MK_QUICK_SHOW) + ')';
+  }
+  function v359RenderQuick() {
+    const q = $('#mkQuick'); if (!q) return;
+    q.innerHTML = '<div class="mk-quick-head"><span class="hint">자주 묻는 약:</span>' +
+      '<button type="button" class="chip chip-sm mk-quick-more" id="mkQuickMore" aria-controls="mkQuickList" aria-expanded="false">＋ 더보기</button></div>' +
+      '<div class="mk-quick-list" id="mkQuickList">' +
+      MK_QUICK.map(k => '<button type="button" class="chip chip-sm" data-mkq="' + k + '">' + v20Esc(MK_ING[k].ko.split(' (')[0]) + '</button>').join('') + '</div>';
+    v359QuickState();
+  }
+  function v359DoseSync(id) {
+    const m = v20.mk.meds.find(x => x.id === id); if (!m) return;
+    [['mkdose', 'ltdose', 'dose'], ['mkqty', 'ltqty', 'qty']].forEach(t => {
+      const els = $$('[data-' + t[0] + '="' + id + '"],[data-' + t[1] + '="' + id + '"]');
+      els.forEach(el => { if (el.value !== (m[t[2]] || '')) el.value = m[t[2]] || ''; });
+    });
+  }
+  /* v3.5.9: 확인서를 보는 자리에서 용량·수량을 바로 — 위아래로 되돌아가지 않게 */
+  function v359Permit(m, ck) {
+    const j = mkJudge(m, ck);
+    const keys = (j.why || []).filter(w => w.lv === 'permit').map(w => w.k);
+    return { lv: j.lv, keys: keys, on: j.lv === 'permit' || keys.length > 0 };
+  }
+  function v359RenderDose() {
+    const box = $('#ltDoseRows'), wrap = $('#ltDose');
+    if (!box || !wrap) return;
+    const meds = v20.mk.meds, ck = mkCountryKey();
+    wrap.hidden = !meds.length;
+    const sig = meds.map(m => m.id).join('|');
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig;
+      box.innerHTML = meds.map(m => '<div class="lt-drow" data-ltrow="' + v20Esc(m.id) + '">' +
+        '<span class="lt-dname">' + v20Esc(m.name) + (v359Permit(m, ck).on ? ' <span class="mk-tag">🟠 사전 허가</span>' : '') + '</span>' +
+        '<label class="field"><span>용량</span><input data-ltdose="' + v20Esc(m.id) + '" maxlength="20" autocomplete="off" placeholder="예: 1정" value="' + v20Esc(m.dose || '') + '" aria-label="' + v20Esc(m.name) + ' 용량"></label>' +
+        '<label class="field"><span>수량</span><input data-ltqty="' + v20Esc(m.id) + '" maxlength="20" autocomplete="off" placeholder="예: 14정" value="' + v20Esc(m.qty || '') + '" aria-label="' + v20Esc(m.name) + ' 수량"></label></div>').join('');
+    } else {
+      meds.forEach(m => v359DoseSync(m.id));
+    }
+    v359RenderPermit();
+  }
+  /* v3.5.9: 사전 허가 대상이 있으면 영문 확인서에 어떻게 찍혔는지 한국어로 한 줄 알린다 */
+  function v359RenderPermit() {
+    const el = $('#ltPermitNote'); if (!el) return;
+    const ck = mkCountryKey();
+    const on = v20.mk.meds.filter(m => v359Permit(m, ck).on);
+    el.hidden = !on.length;
+    el.innerHTML = on.length
+      ? '🟠 <b>사전 허가 대상 ' + on.length + '개</b>(' + v20Esc(on.map(m => m.name).join(' · ')) + ') — 영문 확인서 품목 옆에 <b>Requires prior permit</b>으로 표시했습니다. 출국 전 목적지 당국(식약청·세관)의 서면 허가를 받아 이 확인서와 함께 지참하세요.'
+      : '';
+  }
   function v20RenderMedkit() {
     const sel = $('#mkCountry');
     if (!sel) return;
@@ -11473,7 +11569,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const R = MED_RULES[ck];
     const dl = $('#mkSuggest');
     if (dl && !dl.options.length) dl.innerHTML = MK_KEYS.map(k => '<option value="' + v20Esc(MK_ING[k].ko) + '"></option>').join('');
-    $('#mkQuick').innerHTML = '<span class="hint">자주 묻는 약:</span> ' + MK_QUICK.map(k => '<button type="button" class="chip chip-sm" data-mkq="' + k + '">' + v20Esc(MK_ING[k].ko.split(' (')[0]) + '</button>').join('');
+    v359RenderQuick();
     const res = v20.mk.meds.map(m => ({ m: m, j: mkJudge(m, ck) }));
     $('#mkBadge').textContent = res.length + '개 점검';
     const bad = res.filter(r => r.j.lv === 'bad').length, permit = res.filter(r => r.j.lv === 'permit').length;
@@ -11813,6 +11909,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const dob = parseBirthStr(v20.lt.birth) ? parseBirthStr(v20.lt.birth).iso : '____-__-__';
     const days = v351LetterDays();
     const ck = mkCountryKey();
+    let permitN = 0;
     const lines = meds.length ? meds.map((m, i) => {
       /* v3.1: 영문 서류에 한글 상품명이 찍히지 않게 — 상품명 사전 → 영문 제품명 + 성분, 모르면 빈칸으로 남긴다 */
       const pr = krProd(m.name);
@@ -11820,13 +11917,17 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const hangul = /[가-힣]/.test(m.name);
       const nm = pr ? (pr.en.toLowerCase() === pr.inn ? pr.en : pr.en + ' (' + pr.inn + ')') : hangul ? (ks.length ? ks.join(' / ') + ' (brand name: ____________)' : '____________ (generic name, in English) [INCOMPLETE]') : m.name + (ks.length ? ' (' + ks.join(', ') + ')' : ' (generic name: ____________)');
       /* v3.5.2 P2: 약 카드에 적은 용량·수량이 있으면 채운다(없으면 빈칸 유지) */
-      return (i + 1) + '. ' + nm + ' — dose: ' + (m.dose ? v352EnUnit(m.dose) : '______') + '  quantity: ' + (m.qty ? v352EnUnit(m.qty) : '______');
+      /* v3.5.9: 사전 허가 대상(🟠 permit)은 품목 옆에 한 줄로 명시한다 — 세관·의료진이 바로 보게 */
+      const pm = v359Permit(m, ck);
+      if (pm.on) permitN++;
+      return (i + 1) + '. ' + nm + ' — dose: ' + (m.dose ? v352EnUnit(m.dose) : '______') + '  quantity: ' + (m.qty ? v352EnUnit(m.qty) : '______') + (pm.on ? '  — Requires prior permit' : '');
     }).join('\n') : '1. ____________ (generic name) — dose: ______  quantity: ______';
     return 'TO WHOM IT MAY CONCERN\n\n' +
       'This is to certify that ' + nm + ' (date of birth: ' + dob + ') is carrying the following medicines for personal use only' +
       (days ? ' during a ' + days + '-day trip' : ' during a trip of ____ days') + (v346LetterDest(ck) ? ' to ' + v346LetterDest(ck) : '') + '.' +
       (v20.lt.cond ? '\nCondition: ' + v20.lt.cond + '.' : '') + '\n\n' + lines + '\n\n' +
       'The quantity does not exceed the amount needed for the duration of the trip. The medicines are kept in their original packaging.\n\n' +
+      (permitN ? 'NOTE: ' + (permitN > 1 ? permitN + ' items are' : '1 item is') + ' marked "Requires prior permit". Written approval from the importing country\'s authority must be obtained before travel and carried with this letter.\n\n' : '') +
       'Prescribing physician: ____________________\nHospital / clinic: ____________________\nContact (phone / email): ____________________\nSignature: ____________________   Date: ____________\n\n' +
       '(Draft prepared with PowerJ Travel Console. Not valid without the physician\'s signature.)';
   }
@@ -11835,6 +11936,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     ['ltName', 'ltBirth', 'ltCond'].forEach(id => { const el = $('#' + id); if (el && document.activeElement !== el) el.value = v20.lt[id === 'ltName' ? 'name' : id === 'ltBirth' ? 'birth' : 'cond'] || ''; });
     o.textContent = v20LetterText();
     v351LetterWarn();
+    v359RenderDose();   /* v3.5.9: 확인서 자리의 용량·수량 칸 + 사전 허가 안내 */
   }
   function v351LetterWarn() {
     const hasTrip = tripPhase().total > 0;
@@ -12346,9 +12448,13 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (t.id === 'trConsent') { if (v20.tr.consent === !!t.checked) return true; v20.tr.consent = !!t.checked; saveV20(); v20RenderTr(); toast(v20.tr.consent ? '번역 서버를 켰습니다 · 번역할 때만 문장을 보냅니다' : '번역 서버를 껐습니다'); return true; }
     if (t.id === 'mkEu' && EU_NAMES[t.value]) { if (v20.mk.euCountry === t.value) return true; v20.mk.euCountry = t.value; saveV20(); v20RenderMedkit(); return true; }
     if (t.id === 'mkCountry' && MED_RULES[t.value]) { if (v20.mk.country === t.value) return true; v20.mk.country = t.value; saveV20(); mkSyncTrip(t.value); v20RenderMedkit(); scheduleRender('home'); return true; }
-    if (t.dataset && (t.dataset.mkdose || t.dataset.mkqty)) {
-      const id = t.dataset.mkdose || t.dataset.mkqty; const m = v20.mk.meds.find(x => x.id === id); if (!m) return true;
-      m[t.dataset.mkdose ? 'dose' : 'qty'] = str(t.value, 20); saveV20();
+    if (t.dataset && (t.dataset.mkdose || t.dataset.mkqty || t.dataset.ltdose || t.dataset.ltqty)) {
+      const ds = t.dataset;
+      const id = ds.mkdose || ds.mkqty || ds.ltdose || ds.ltqty;
+      const which = ds.mkdose ? 'dose' : ds.mkqty ? 'qty' : ds.ltdose ? 'dose' : 'qty';
+      const m = v20.mk.meds.find(x => x.id === id); if (!m) return true;
+      m[which] = str(t.value, 20); saveV20();
+      v359DoseSync(id);   /* v3.5.9: 내 약 카드와 확인서 자리의 용량·수량을 서로 맞춘다 */
       const o = $('#ltOut'); if (o) o.textContent = v20LetterText();
       v351LetterWarn();
       return true;
@@ -12389,6 +12495,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (t.id === 'mkAdd') { mkAdd($('#mkName').value); return; }
     if (t.id === 'mkShareImg') { v346ShareMedCard(); return; }
     if (d.mkq) { const k = d.mkq; mkAdd(MK_ING[k].ko.split(' (')[0], [k]); return; }
+    /* v3.5.9: 자주 묻는 약 칩 접기·펼치기(화면만 바뀌고 입력 상태는 그대로) */
+    if (t.id === 'mkQuickMore') { mkQuickAll = !mkQuickAll; v359QuickState(); return; }
     if (t.id === 'v352QuickGo') { v352QuickGo(); return; }
     if (t.id === 'v352QuickMore') { v352QuickOpen = true; v352RenderQuick(); const i = $('#v352QuickName'); if (i) i.focus(); return; }
     if (t.id === 'rxExit') { v351ExitRx(); try { history.replaceState(null, '', '#safe'); } catch (e) { /* noop */ } scheduleRender('safe'); return; }
@@ -14311,7 +14419,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     rvForm: () => { rvCollect(); return { stars: rv.stars, text: rv.text, role: rv.role, consent: rv.consent, note: rv.note, done: rv.done, err: rv.sendErr, busy: rv.busy }; },
     rvSet: o => { Object.assign(rv, o || {}); rvPaintSheet(); return true; }, rvSend: () => rvSend(), rvPaintSheet: () => { rvPaintSheet(); return true; },
     rvReload: () => { rv.list = null; rv.err = ''; return rvLoad().then(() => ({ n: (rv.list || []).length, err: rv.err })); },
-    rvKeys: () => ({ ask: store.get(RV_ASK_KEY), done: store.get(RV_DONE_KEY) }), rvReset: () => { rv.list = null; rv.err = ''; rv.stars = 0; rv.text = ''; rv.role = ''; rv.consent = ''; rv.note = ''; rv.sendErr = ''; rv.done = ''; return true; }
+    rvKeys: () => ({ ask: store.get(RV_ASK_KEY), done: store.get(RV_DONE_KEY) }), rvReset: () => { rv.list = null; rv.err = ''; rv.stars = 0; rv.text = ''; rv.role = ''; rv.consent = ''; rv.note = ''; rv.sendErr = ''; rv.done = ''; return true; },
+    /* v3.5.9 자주 묻는 약 칩 접기 · 확인서 자리 용량·수량 · 사전 허가 표시 */
+    quickAll: () => mkQuickAll, quickToggle: () => { mkQuickAll = !mkQuickAll; v359QuickState(); return mkQuickAll; },
+    quickShown: () => { const q = $('#mkQuick'); if (!q) return 0; return $$('#mkQuickList .chip[data-mkq]', q).filter(b => b.offsetParent !== null).length; },
+    permitOf: (name, ck) => { const c = ck || mkCountryKey(); const m = { id: 'p' + Math.random().toString(36).slice(2, 6), name: name, keys: [] }; const p = v359Permit(m, c); return { on: p.on, lv: p.lv, keys: p.keys }; },
+    ltRows: () => $$('#ltDoseRows [data-ltrow]').map(r => ({ id: r.dataset.ltrow, name: (r.querySelector('.lt-dname') || {}).textContent || '', permit: !!r.querySelector('.mk-tag') }))
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

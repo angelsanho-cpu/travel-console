@@ -9,6 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
+- **v3.5.9 칩 접기 · 확인서 자리 용량·수량 · 사전 허가 표시**: [docs/V359_CHANGES.md](docs/V359_CHANGES.md) — `node scripts/e2e/v359-fold-letter-permit.js`
 - **v3.5.8 한 줄 후기**(후기 벽 · 판정 뒤 1회 요청 · 인앱 후기 모달): [docs/V358_CHANGES.md](docs/V358_CHANGES.md) — `node scripts/e2e/v358-reviews.js`
 - **v3.4 다이어트**(하단 3탭 · 상단 [🌐 번역] [💱 환율] 시트 · 지연 보상 판정 제거): [docs/V34_다이어트-리포트.md](docs/V34_다이어트-리포트.md)
 - **v3.3 리포트**(남은 가족 공유 · 동행 답 왕복 · 홈 정리 · iOS 월 입력): [docs/V33_리포트.md](docs/V33_리포트.md) — `node scripts/e2e/v33-features.js`
@@ -120,6 +121,9 @@ v3.0 마케팅 평가에서 가장 약했던 ‘다시 열 이유’를 고쳤�
 ## 검증
 
 ```bash
+node scripts/e2e/v359-fold-letter-permit.js  # v3.5.9 신규 59 PASS
+node scripts/e2e/v358-reviews.js          # v3.5.8 85 PASS
+node scripts/e2e/v357-escape.js           # v3.5.7 85 PASS
 node scripts/e2e/v33-features.js          # v3.3 65 PASS
 node scripts/e2e/v32-features.js          # v3.2 신규 57 PASS
 node scripts/e2e/v31-features.js          # v3.1 신규 61 PASS
