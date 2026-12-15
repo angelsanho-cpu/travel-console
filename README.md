@@ -122,7 +122,7 @@ v3.0 마케팅 평가에서 가장 약했던 ‘다시 열 이유’를 고쳤�
 ## 검증
 
 ```bash
-node scripts/e2e/v360-a11y-source-dup.js     # v3.6.0 신규 61 PASS
+node scripts/e2e/v360-a11y-source-dup.js     # v3.6.0 신규 63 PASS
 node scripts/e2e/v359-fold-letter-permit.js  # v3.5.9 신규 59 PASS
 node scripts/e2e/v358-reviews.js          # v3.5.8 85 PASS
 node scripts/e2e/v357-escape.js           # v3.5.7 85 PASS

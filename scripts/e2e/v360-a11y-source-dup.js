@@ -59,6 +59,10 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
     ok(css.some(t => /"★"/.test(t)), '[1] 추천 좌석 별(★) 장식 — 대체 텍스트 없음', css.length);
     ok(css.some(t => /"▸"/.test(t)) && css.some(t => /"▾"/.test(t)), '[1] 접기 화살표(▸▾) — 대체 텍스트 없음', css.length);
     ok(css.some(t => /"✓"/.test(t)), '[1] 체크 표시(✓) — 대체 텍스트 없음', css.length);
+    /* 접힘 화살표를 쓰는 나머지 자리(근거 목록·더보기·옵션·자주 묻는 약 토글)도 같이 */
+    const arrows = css.filter(t => /"▴"|"▾"/.test(t));
+    ok(arrows.length >= 3, '[1] 근거 목록·더보기·옵션·칩 토글 화살표도 대체 텍스트 없음', arrows.length);
+    ok(css.length >= 8, '[1] CSS 장식 전부(8곳 이상)에 대체 텍스트', css.length);
 
     /* 1b. 글자로 넣은 별·점·화살표는 aria-hidden 안에 있다 */
     const srcHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

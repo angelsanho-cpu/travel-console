@@ -2141,7 +2141,8 @@
   .saved-tip { margin-top: 8px; }
   .src-box > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
   .src-box > summary::-webkit-details-marker { display: none; }
-  .src-box > summary::after { content: '▾'; color: var(--muted); margin-left: auto; transition: transform .15s; }
+  /* v3.6.0: 접힘 화살표는 장식 — 낭독기에는 빈 이름 */
+  .src-box > summary::after { content: '▾'; content: '▾' / ''; color: var(--muted); margin-left: auto; transition: transform .15s; }
   .src-box[open] > summary::after { transform: rotate(180deg); }
   .src-box .src-n { font-size: 14px; color: var(--muted); font-weight: 600; }
   .src-box[open] .src-n::after { content: ''; }
@@ -2432,7 +2433,7 @@
   .is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .is-clamped.is-open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
   .more-btn { appearance: none; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 2px; margin: -8px 0 -6px; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; letter-spacing: -.01em; }
-  .more-btn::after { content: '▾'; font-size: 14px; transition: transform .15s; }
+  .more-btn::after { content: '▾'; content: '▾' / ''; font-size: 14px; transition: transform .15s; }
   .more-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
   @media print { .is-clamped { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; } .more-btn { display: none !important; } }
 
@@ -2483,8 +2484,8 @@
 .v33-opts { margin: 10px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .v33-opts > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer; list-style: none; font-size: 15px; }
 .v33-opts > summary::-webkit-details-marker { display: none; }
-.v33-opts > summary::after { content: '▾'; color: var(--muted); font-size: 14px; }
-.v33-opts[open] > summary::after { content: '▴'; }
+.v33-opts > summary::after { content: '▾'; content: '▾' / ''; color: var(--muted); font-size: 14px; }
+.v33-opts[open] > summary::after { content: '▴'; content: '▴' / ''; }
 .v33-opts > summary b { flex: none; }
 .v33-opts > summary span { min-width: 0; color: var(--muted); font-size: 14px; line-height: 1.4; text-align: right; }
 .v33-opts .v31-opts { padding: 0 8px 8px; }
@@ -2816,8 +2817,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* 기본은 앞 5개만 — 14개가 세로를 다 먹어 첫 판정 결과가 화면 밖으로 밀리던 문제(6번째 칩부터 숨김) */
   .mk-quick.is-collapsed .mk-quick-list .chip:nth-of-type(n+6) { display: none; }
   .mk-quick .chip.mk-quick-more { min-height: 44px; font-weight: 700; flex: 0 0 auto; }
-  .mk-quick .chip.mk-quick-more::before { content: '▾'; margin-right: 6px; }
-  .mk-quick:not(.is-collapsed) .chip.mk-quick-more::before { content: '▴'; }
+  .mk-quick .chip.mk-quick-more::before { content: '▾'; content: '▾' / ''; margin-right: 6px; }
+  .mk-quick:not(.is-collapsed) .chip.mk-quick-more::before { content: '▴'; content: '▴' / ''; }
   /* 확인서 자리에서 바로 넣는 용량·수량 */
   .lt-dose { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
   .lt-dose-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
