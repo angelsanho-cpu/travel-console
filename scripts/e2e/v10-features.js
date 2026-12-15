@@ -51,7 +51,7 @@ const seed = async (p, opt) => {
   await p.evaluate(() => { location.hash = 'disrupt'; }); await p.waitForTimeout(250);
   const cs = await p.textContent('#b9Counts');
   ok(/지갑 연동/.test(cs) && /위약금 ₩194,500/.test(cs), 'B9: 지갑 연동 + 위약금', cs.slice(0, 140));
-  ok(/한국 12\//.test(cs), 'B9: 한국 시각 병기');
+  ok(/한국 \d{1,2}\/\d{1,2}/.test(cs), 'B9: 한국 시각 병기');  /* 월을 12로 박지 않음 — 날짜가 지나도 깨지지 않게 */
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.state')).counts.some(c => c.wid === 'hotelaaa01')), 'B9: state.counts에 wid 저장');
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('pjtc.v01.state')).counts.filter(c => c.wid).length === 1), 'B9: 지갑 연동 1건(중복 없음)');
   ok(/지갑 연동 1건/.test(await p.textContent('#countsLinked')), 'B9: 연동 현황 패널');

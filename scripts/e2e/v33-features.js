@@ -119,7 +119,7 @@ const seed = ([s, e, cd]) => {
     await p.click('[data-ans="keep"]'); await p.waitForTimeout(250);
     const out = await p.textContent('.v33-out');
     ok(/내 답: 그대로 유지/.test(out) && /#r=/.test(out), 'D6 답 문장 + 회신 링크', out.slice(0, 120));
-    ok(/12\//.test(out), 'D7 마감을 문장에 적음');
+    ok(/\d{1,2}\/\d{1,2}/.test(out), 'D7 마감을 문장에 적음');  /* 월을 12로 박지 않음 */
     const replyLink = out.split('전달: ')[1].trim();
     /* J 기기로 돌아와 회신 링크 열기 */
     await p.goto('about:blank'); await p.goto(replyLink); await p.waitForTimeout(450);

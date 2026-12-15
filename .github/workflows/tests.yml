@@ -1,0 +1,52 @@
+# 전체 검사 자동 실행 — 정적 검사 + E2E 전부 (scripts/test_all.js)
+#  - main에 올라갈 때, PR, 수동 실행
+#  - 매일 한 번(한국 시각 06:17)도 돈다: 코드가 안 바뀌어도 "날짜가 지나서" 깨지는 테스트를 잡기 위해
+#  - 수동 실행 때 shift(일)·tz를 넣으면 시각 흔들기 프로브로 돈다
+# 결과: Actions 실행 화면의 요약(Summary) 표, 실패 시 첨부(test-logs)
+name: 전체 검사
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+    inputs:
+      shift:
+        description: '날짜를 N일 뒤로(0 = 오늘)'
+        default: '0'
+      tz:
+        description: '시간대'
+        default: 'Asia/Seoul'
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  all:
+    name: 전체 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 도구 설치(Playwright·axe-core·한글 글꼴)
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          npm init -y > /dev/null
+          npm i --no-audit --no-fund playwright@1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk > /dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/tools/node_modules" >> "$GITHUB_ENV"
+      - name: 전체 검사
+        run: node scripts/test_all.js --jobs=2 --shift="${{ inputs.shift || '0' }}" --tz="${{ inputs.tz || 'Asia/Seoul' }}"
+      - name: 로그 첨부
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: /tmp/tc-test-logs*/
+          if-no-files-found: ignore

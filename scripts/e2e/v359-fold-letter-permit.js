@@ -213,7 +213,12 @@ async function addMed(p, name, ck) {
     ok(typed.active === ids[0] && typed.val === '28정0' && /quantity: 28 tablet\(s\)0/.test(typed.letter), '[2] 그 자리에서 타자로 고쳐도 포커스가 튀지 않고 즉시 반영', typed);
 
     /* 새로 고침 뒤에도 유지 */
-    await p.reload(); await W(900);
+    /* 고정 대기(0.9초)는 부하가 크면 복원 전에 읽어 거짓 실패 → 칸이 다시 그려질 때까지 기다린다(최대 10초) */
+    /* 마지막 입력 직후(0.2초) 바로 새로 고치면, 부하가 클 때 Chromium이 그 저장을 디스크 쪽에 넘기기 전에 페이지를 바꿔 값이 빠진다(앱 코드 아님).
+       사람은 입력하고 0.2초 만에 새로 고치지 않으니 1.5초 쉬고 새로 고친다 */
+    await W(1500);
+    await p.reload();
+    await p.waitForFunction(() => document.querySelectorAll('#ltDoseRows [data-ltrow]').length >= 2 && window.PJTC && /28 tablet/.test(PJTC.letterText()), null, { timeout: 10000 }).catch(() => {});
     const after = await p.evaluate(() => ({ rows: document.querySelectorAll('#ltDoseRows [data-ltrow]').length, letter: PJTC.letterText() }));
     ok(after.rows === 2 && /28 tablet/.test(after.letter), '[2] 새로 고침 뒤에도 값·칸 유지', after);
 

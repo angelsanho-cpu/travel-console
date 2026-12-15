@@ -2,7 +2,7 @@
    먼저: python3 -m http.server 8766 --bind 127.0.0.1 &
    (맞춤도는 작심삼공일 레포로 옮겼습니다 — https://angelsanho-cpu.github.io/jaksim301/chores/) */
 const {chromium,devices}=require('playwright');
-const TC='http://127.0.0.1:8766/index.html';
+const TC=process.env.TC_URL||'http://127.0.0.1:8766/index.html';  /* TC_URL로 라이브 1회전 가능 */
 const DEV=['Galaxy S24','Galaxy A55','Galaxy Z Fold 6','Galaxy Tab S9','Pixel 7','iPhone SE (3rd gen)','iPhone 15','iPhone 15 Pro Max'];
 const UAS=[' KAKAOTALK 10.8.0',' NAVER(inapp; search; 2000; 12.0.0)',' BAND/10.0.0',' SamsungBrowser/27.0',' Whale/4.29'];
 const rows=[];let b;
