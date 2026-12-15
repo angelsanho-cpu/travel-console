@@ -58,6 +58,19 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 - **결과**: Actions 실행 화면 요약(Summary)에 표로 나온다. 실패하면 `test-logs`가 첨부된다.
 - **함께 도는 검사**: 기존 `security.yml`(자체 보안 스캔 + OWASP ZAP)도 그대로 돈다.
 
+## 3-1. 실기기 점검(BrowserStack) — `scripts/e2e/real-device.js`
+- **로컬 흉내(기본)**: 전체 검사에 들어 있다. 같은 흐름으로 선택자를 맞춘다.
+- **실기기**: `BS=1 TC_BASE=https://angelsanho-cpu.github.io/travel-console/ node scripts/e2e/real-device.js`
+  - 기기는 아이폰15 사파리(iOS 17)와 갤럭시 S23 크롬이다. 순서대로 한 대씩, 각 세션 1개만 쓴다.
+  - 키는 환경의 network secret(hub-cloud.browserstack.com)을 쓴다. 코드와 명령에는 키를 넣지 않는다. 결제·플랜은 건드리지 않는다.
+- **흐름**
+  - 여행 전 첫 화면 → 더 보기
+  - 일본 + 콘택콜드 → 노랑 「함량 확인 필요」
+  - `/japan-medicine/` → 앱 열기 → 약국 모드
+  - 화면마다 가로 넘침·JS 오류 0을 보고, 스크린샷 3장을 남긴다.
+- **데이터**: 서버에는 아무것도 보내지 않는다. 끝나면 기기의 localStorage를 지운다.
+- **사람이 하는 점검**: `docs/qa/실제폰_30분_점검표.docx`(PDF도 같은 폴더에 있다)
+
 ## 4. 출시 직전 동결 규칙(2026-12-15부터)
 1. **P0만 고친다.** P0는 다음 넷이다.
    - 기록이 틀리거나 사라짐
