@@ -21,7 +21,10 @@
   - 사용자 이메일을 커밋·문서·외부 요청에 넣지 않는다.
 - **근거 규칙**: 숫자·규정을 지어내지 않는다. 약사 판단에 필요한 주장은 공식 출처를 단다. 판정을 바꾸는 결정은 사용자(약사)가 한다.
 - **PR 규칙**: 사용자가 요청할 때만 만든다. main에는 사용자가 "메인 반영"을 말했을 때 올린다.
-- **HawkScan**: HAWK_API_KEY가 없으면 돌리지 못한다고만 적는다.
+- **HawkScan**: HAWK_API_KEY가 없어 돌리지 못한다. 대신 키 없이 도는 `.github/workflows/security.yml`(자체 보안 스캔 + OWASP ZAP 기본 점검)이 main에 올릴 때마다 돈다(피클이 생일부르밍에 같은 방식을 넣었다고 슬랙에 올림).
+  - 결과는 `gh api repos/angelsanho-cpu/travel-console/actions/runs?branch=main`로 보고, ZAP 작업의 「실패 판정」 단계가 skipped면 FAIL 규칙 0건이다(`.zap/rules.tsv`).
+  - 경고(WARN) 표와 zap-reports 첨부는 Actions 화면에서만 보인다. 첨부 파일 저장소(blob.core.windows.net)는 이 환경 네트워크가 막는다.
+  - 자체 스캔은 로컬에서 `python3 scripts/security/scan.py`로 돌릴 수 있다.
 
 ## 1. 출시 직전 동결 규칙(2026-12-15부터, 안심핑 제안·사용자 수용)
 1. **P0만 고친다.** P0는 다음 넷이다.
