@@ -1725,6 +1725,12 @@
   /* 토스트를 내비 위로 */
   .toast-host { bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px)); }
   @media (min-width: 900px) { .toast-host { bottom: 24px; } }
+  /* v3.6.2 동결 예외(사용자 지시): 다른 화면으로 건너뛴 뒤 돌아오는 「← 이전」 버튼 */
+  .back-fab { position: fixed; left: 12px; bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom, 0px)); z-index: 60; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; }
+  .back-fab[hidden] { display: none; }
+  @media (min-width: 900px) { .back-fab { bottom: 24px; left: 24px; } }
+  @media print { .back-fab { display: none !important; } }
+  body.p-only .back-fab { display: none !important; }
 
   /* P 전용·인쇄 시 새 내비 숨김 */
   body.p-only .bnav, body.p-only .subnav { display: none !important; }
@@ -4927,6 +4933,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   <div class="sc-body" id="scBody"></div>
 </div>
 <div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
+<button class="back-fab" id="backFab" type="button" hidden aria-label="이전 화면으로 돌아가기">← 이전</button>
 <div class="sheet-backdrop" id="sheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <h2 id="sheetTitle">확인</h2>
@@ -9291,6 +9298,20 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function renderTools() { renderMedTz(); if (typeof v10RenderTools === 'function') v10RenderTools(); }
 
   /* ---------- 이동 ---------- */
+  /* v3.6.2 동결 예외(사용자 지시): 화면 안 링크로 다른 화면에 건너뛰면 「← 이전」으로 원래 화면·위치로 돌아온다.
+     하단 탭을 직접 누르면 기록을 비운다(사용자가 고른 이동). 브라우저 기록(history)은 건드리지 않는다 */
+  const backStack = [];
+  function backSync() { const b = $('#backFab'); if (b) b.hidden = backStack.length === 0 || document.body.classList.contains('rx-mode'); }
+  function backPush() { backStack.push({ tab: state.tab || 'home', y: window.scrollY || 0 }); if (backStack.length > 10) backStack.shift(); backSync(); }
+  function backClear() { backStack.length = 0; backSync(); }
+  function backPop() {
+    const prev = backStack.pop(); backSync();
+    if (!prev) return;
+    activateTab(prev.tab, false);
+    /* 건너뛸 때 시작한 부드러운 스크롤이 남아 있어도 끊고 원래 위치로(그리기가 끝난 뒤 한 번 더 맞춘다) */
+    const to = () => { try { window.scrollTo({ top: prev.y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, prev.y); } };
+    to(); setTimeout(to, 60); setTimeout(to, 300);
+  }
   function go(name, anchor) {
     activateTab(name, !anchor);
     if (anchor === 'pouchSection' && typeof setPouch === 'function') setPouch(true);
@@ -9356,9 +9377,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   function bindV3() {
     document.addEventListener('click', e => {
+      const bf = e.target.closest('#backFab');
+      if (bf) { backPop(); return; }
       const g = e.target.closest('[data-go]');
       if (g && !g.closest('#showcase')) {
         e.preventDefault();
+        if (g.dataset.go !== state.tab) backPush();
         go(g.dataset.go, g.dataset.anchor);
         if (g.dataset.wnew) setTimeout(() => openWForm(null), 80);
         if (g.dataset.opentrip) { const d = $('#tripSet'); d.open = true; setTimeout(() => { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#tripStart').focus({ preventScroll: true }); }, 80); }
@@ -9373,7 +9397,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const qp = e.target.closest('[data-qp]');
       if (qp) { const p = phraseById(qp.dataset.qp); if (p) openShowcase({ head: LANGS[p.lang].n + ' · 보여주기', big: p.tr, ko: p.ko, lang: p.lang, say: p.tr }); }
     });
-    NAVS.forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+    NAVS.forEach(t => t.addEventListener('click', () => { backClear(); go(t.dataset.tab); }));
 
     /* 지갑 */
     $('#wTypeChips').innerHTML = Object.keys(VTYPES).map(k => '<button type="button" data-t="' + k + '" aria-pressed="false">' + VTYPES[k].ico + ' ' + VTYPES[k].n + '</button>').join('');

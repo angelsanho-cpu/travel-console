@@ -92,7 +92,7 @@ function build(P, d, appVer) {
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 main{max-width:860px;margin:0 auto;padding:20px 16px 56px}
-.crumb{font-size:14px;color:var(--mut)}.crumb a{color:inherit}
+.crumb{font-size:14px;color:var(--mut)}.crumb a{color:inherit}.back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:0 0 6px -14px;font-weight:700;color:inherit;text-decoration:none}
 h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:10px 0 12px}
 h2{font-size:22px;margin:36px 0 10px}
 h3{font-size:18px;margin:0 0 8px}
@@ -119,6 +119,7 @@ footer{margin-top:40px;font-size:14px;color:var(--mut)}
 </head>
 <body>
 <main>
+<a class="back" href="../">← 앱으로 돌아가기</a>
 <p class="crumb"><a href="../">파워J 여행 콘솔</a> › 나라별 약 반입 › ${esc(P.name)}</p>
 <h1>${esc(P.name)}에 감기약·상비약 가져가도 될까? <br>성분 ${ing.length}종 판정표</h1>
 <p class="lead">현직 약사가 ${esc(P.name)} 정부 공식 안내를 기준으로 정리했습니다. 규정 확인 ${esc(d.checked)} · 앱과 같은 판정을 씁니다.</p>
