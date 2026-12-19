@@ -8,7 +8,8 @@
       "mcp__claude-code-remote__get_event",
       "mcp__claude_ai_Slack",
       "mcp__slack",
-      "mcp__plugin_slack_slack"
+      "mcp__plugin_slack_slack",
+      "mcp__Slack"
     ]
   }
 }
