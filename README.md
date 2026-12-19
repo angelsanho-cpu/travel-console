@@ -9,6 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
+- **v3.6.3 한 줄 후기 '내가 남긴 후기 · 확인 중'**(보낸 이 기기에만 승인 전 미리보기 · 승인되면 중복 제거): [docs/V363_CHANGES.md](docs/V363_CHANGES.md) — `node scripts/e2e/v363-review-mine.js`
 - **v3.6.1 남은 장식 화살표 · 환율 값의 출처(예시/내 값)**: [docs/V361_CHANGES.md](docs/V361_CHANGES.md) — `node scripts/e2e/v361-glyph-fx-src.js`
 - **v3.6.0 접근성(장식 기호) · 슈도에페드린 근거 1:1 · 예시 환율 경고 · 중복 성분 방어 · 파서/저장 전 확인**: [docs/V360_CHANGES.md](docs/V360_CHANGES.md) — `node scripts/e2e/v360-a11y-source-dup.js`
 - **v3.5.9 칩 접기 · 확인서 자리 용량·수량 · 사전 허가 표시**: [docs/V359_CHANGES.md](docs/V359_CHANGES.md) — `node scripts/e2e/v359-fold-letter-permit.js`
