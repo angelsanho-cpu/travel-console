@@ -4,7 +4,7 @@
    [3] 별점이 다르면 승인으로 보지 않음
    [4] 다시 보내면 새 값으로 덮어쓰기·실패하면 저장하지 않음
    [5] 불러오기 실패 때도 내 카드 유지
-   [6] 390px 넘침 0 · 대비 · 버전 3.6.3 */
+   [6] 390px 넘침 0 · 대비 · 버전 3.6.4 */
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
@@ -100,9 +100,9 @@ const wallState = p => p.evaluate(() => {
     await sendReview(p, 5, '태국 여행 전에 확인했어요', '해외여행 준비 중');
     const stored = await p.evaluate(k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, MINE_KEY);
     ok(got.posts.length === 1, '[1] 후기 1건 저장 요청', got.posts.length);
-    ok(stored && stored.stars === 5 && stored.content === '태국 여행 전에 확인했어요' && stored.role === '해외여행 준비 중' && typeof stored.at === 'number' && stored.at > 0,
-      '[1] 성공하면 localStorage에 {stars, content, role, at} 저장', stored);
-    ok(Object.keys(stored || {}).sort().join(',') === 'at,content,role,stars', '[1] 저장값은 네 칸만', stored);
+    ok(stored && stored.stars === 5 && stored.content === '태국 여행 전에 확인했어요' && stored.role === '해외여행 준비 중' && stored.consent === '1' && typeof stored.at === 'number' && stored.at > 0,
+      '[1] 성공하면 localStorage에 {stars, content, role, consent, at} 저장', stored);
+    ok(Object.keys(stored || {}).sort().join(',') === 'at,consent,content,role,stars', '[1] 저장값은 다섯 칸(별점·한 줄·역할·공개 동의·시각)', stored);
     await p.click('#rvDoneClose'); await W(250);
 
     const after = await wallState(p);
@@ -226,10 +226,10 @@ const wallState = p => p.evaluate(() => {
   {
     const { ctx, p } = await fresh(b, {});
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.replace(/\s+/g, ' ').trim(), foot: document.getElementById('footVer').textContent.replace(/\s+/g, ' ').trim() }));
-    ok(v.app === '3.6.3' && v.ver === '3.6', '[6] APP_VER 3.6.3', v);
-    ok(v.brand === 'v3.6.3' && /파워J 여행 콘솔 v3\.6\.3/.test(v.foot), '[6] 헤더·푸터 표기 v3.6.3', v);
+    ok(v.app === '3.6.4' && v.ver === '3.6', '[6] APP_VER 3.6.4', v);
+    ok(v.brand === 'v3.6.4' && /파워J 여행 콘솔 v3\.6\.4/.test(v.foot), '[6] 헤더·푸터 표기 v3.6.4', v);
     const sw = require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.3';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.6.3', '');
+    ok(/const VERSION = 'v3\.6\.4';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.6.4', '');
     await ctx.close();
   }
 

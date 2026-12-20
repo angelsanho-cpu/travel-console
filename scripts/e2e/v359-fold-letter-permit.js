@@ -272,10 +272,10 @@ async function addMed(p, name, ck) {
   {
     const { ctx, p } = await fresh(b, '#safe');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: plain(document.querySelector('.brand-ver').textContent), foot: plain(document.getElementById('footVer').textContent) }));
-    ok(v.app === '3.6.3' && v.ver === '3.6', '[4] APP_VER 3.6.3', v);
-    ok(v.brand === 'v3.6.3' && /파워J 여행 콘솔 v3\.6\.3/.test(v.foot), '[4] 헤더·푸터 표기', v);
+    ok(v.app === '3.6.4' && v.ver === '3.6', '[4] APP_VER 3.6.4', v);
+    ok(v.brand === 'v3.6.4' && /파워J 여행 콘솔 v3\.6\.4/.test(v.foot), '[4] 헤더·푸터 표기', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.3';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[4] sw.js 캐시 키 v3.6.3');
+    ok(/const VERSION = 'v3\.6\.4';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[4] sw.js 캐시 키 v3.6.4');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.5\.9 —/.test(sheet) && /더보기/.test(sheet) && /Requires prior permit/.test(sheet), '[4] 새 기능 시트에 v3.5.9 안내', sheet.slice(0, 300));

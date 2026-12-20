@@ -9,6 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
+- **v3.6.4 한 줄 후기 비공개 '전달완료' 배지**(공개 동의 '아니요, 참고만 해주세요'로 보낸 후기는 '내가 남긴 후기 · 전달완료' · '후기는 공개되지 않아요' · consent 필드 없는 예전 값은 공개 동의로 유지): [docs/V364_CHANGES.md](docs/V364_CHANGES.md) — `node scripts/e2e/v364-review-mine-consent.js`
 - **v3.6.3 한 줄 후기 '내가 남긴 후기 · 확인 중'**(보낸 이 기기에만 승인 전 미리보기 · 승인되면 중복 제거): [docs/V363_CHANGES.md](docs/V363_CHANGES.md) — `node scripts/e2e/v363-review-mine.js`
 - **v3.6.1 남은 장식 화살표 · 환율 값의 출처(예시/내 값)**: [docs/V361_CHANGES.md](docs/V361_CHANGES.md) — `node scripts/e2e/v361-glyph-fx-src.js`
 - **v3.6.0 접근성(장식 기호) · 슈도에페드린 근거 1:1 · 예시 환율 경고 · 중복 성분 방어 · 파서/저장 전 확인**: [docs/V360_CHANGES.md](docs/V360_CHANGES.md) — `node scripts/e2e/v360-a11y-source-dup.js`
