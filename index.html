@@ -429,7 +429,7 @@
   #panel-home.v362-pre #calCard, #panel-home.v362-pre #pokeCard, #panel-home.v362-pre #homeAlerts, #panel-home.v362-pre #homePrepCard, #panel-home.v362-pre #tripsCard { display: none; }
   #panel-home.v362-pre:not(.v362-open) #hkitCard, #panel-home.v362-pre:not(.v362-open) #homeFx, #panel-home.v362-pre:not(.v362-open) #homeTools { display: none; }
   .v362-more { display: flex; width: 100%; min-height: 48px; margin: 0 0 12px; padding: 10px 14px; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border: 1px dashed var(--line); border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
-  .v362-more small { font-weight: 500; color: var(--muted); }
+  .v362-more small { font-weight: 500; color: var(--muted); font-size: 14px; }
   .v362-more[hidden] { display: none; }
   .chip .code { font-family: var(--mono); font-size: 14px; font-weight: 700; } /* v3.5.5 a11y: 흐린 opacity 대신 글자색 그대로(대비 4.5:1 이상) */
 
@@ -567,7 +567,7 @@
     text-wrap: balance;
   }
   .verdict h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .verdict h2 .small { font-size: .62em; font-weight: 600; color: var(--muted); }
+  .verdict h2 .small { font-size: max(14px, .62em); font-weight: 600; color: var(--muted); }
   .verdict p { color: var(--text-2); font-size: 14px; max-width: 720px; }
   .verdict .v-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .v-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 11px; font-size: 14px; color: var(--muted); }
@@ -1682,9 +1682,9 @@
   @media (max-width: 380px) { .fx-rate { grid-template-columns: 22px minmax(0, 1fr) 84px; gap: 5px; } }
   .fx-rate input { height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); padding: 0 8px; font-size: 16px; font-weight: 600; text-align: right; min-width: 0; }
   .fx-rate label { display: flex; align-items: center; gap: 6px; font-weight: 600; min-width: 0; }
-  .fx-rate small { color: var(--muted); font-weight: 600; }
+  .fx-rate small { color: var(--muted); font-weight: 600; font-size: 14px; }
   /* v3.6.1: 칸 마다 값의 출처 — '예시'인지 '내 값'인지(글자는 최소 13px 규칙 유지) */
-  .fx-rate .fx-src { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .fx-rate .fx-src { font-style: normal; font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .fx-rate .fx-src.is-demo { color: var(--warn); }
 
   /* 번역 */
@@ -1730,6 +1730,15 @@
   .back-fab[hidden] { display: none; }
   @media (min-width: 900px) { .back-fab { bottom: 24px; left: 24px; } }
   @media print { .back-fab { display: none !important; } }
+  /* 동결 예외(2026-12-21, 사용자 지시) 출시 전 가독성: 자주 안 쓰는 도구 카드는 접어서 첫 스크롤을 줄인다.
+     제목 줄과 한 줄 설명(card-sub)만 보이고, 「펼치기」로 연다. 연 카드는 이 기기에 기억한다 */
+  .fc-tg { display: flex; width: 100%; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line, #ddd); border-radius: 999px; background: var(--surface-2, transparent); color: var(--text, inherit); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .fc-tg:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .fc.is-folded > :not(.fc-head):not(.card-sub):not(.fc-tg) { display: none !important; }
+  .fc.is-folded > .card-sub { margin-bottom: 0; }
+  body.rx-mode .fc.is-folded > :not(.fc-head):not(.card-sub):not(.fc-tg) { display: revert !important; }
+  body.rx-mode .fc-tg { display: none; }
+  @media print { .fc.is-folded > :not(.fc-head):not(.card-sub):not(.fc-tg) { display: revert !important; } .fc-tg { display: none !important; } }
   body.p-only .back-fab { display: none !important; }
 
   /* P 전용·인쇄 시 새 내비 숨김 */
@@ -2091,7 +2100,7 @@
   .sym-ings { display: grid; gap: 8px; margin-top: 10px; }
   .sym-tip { font-size: 16px; line-height: 1.55; margin: 10px 0 0; }
   .sym-red { font-size: 16px; line-height: 1.55; margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bad-soft); color: var(--text); }
-  .lt-out { white-space: pre-wrap; font: 13.5px/1.6 var(--mono, ui-monospace, monospace); background: var(--surface-2); border-radius: 12px; padding: 12px; max-height: 320px; overflow: auto; overflow-wrap: anywhere; }
+  .lt-out { white-space: pre-wrap; font: 14px/1.6 var(--mono, ui-monospace, monospace); background: var(--surface-2); border-radius: 12px; padding: 12px; max-height: 320px; overflow: auto; overflow-wrap: anywhere; }
   .kit-list { display: grid; gap: 8px; }
   .kit-row { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; min-height: 56px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .kit-ck { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line-2); display: grid; place-items: center; font-weight: 700; color: #fff; }
@@ -2856,8 +2865,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   .lt-drow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; align-items: end; padding-top: 8px; border-top: 1px dashed var(--line-2); }
   .lt-drow:first-child { padding-top: 0; border-top: 0; }
   .lt-dname { grid-column: 1 / -1; font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
-  .lt-dname .mk-tag { font-size: 13px; font-weight: 700; color: var(--warn); }
-  .lt-drow .field > span { font-size: 13px; }
+  .lt-dname .mk-tag { font-size: 14px; font-weight: 700; color: var(--warn); }
+  .lt-drow .field > span { font-size: 14px; }
   .lt-drow input { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); padding: 8px 10px; font-size: 16px; }
   .lt-drow input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .lt-permit { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.55; background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); }
@@ -3304,7 +3313,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <div id="fxBudgetBody"></div>
       </section>
 
-      <section class="card mt-16" aria-labelledby="fxTableTitle">
+      <section class="card mt-16" id="fxTableCard" aria-labelledby="fxTableTitle">
         <h2 id="fxTableTitle">암산표 <span class="badge t-muted" id="fxTableCur">JPY</span></h2>
         <p class="card-sub">가게 앞에서 보는 용도. 캡처해 두면 오프라인에서도 봅니다.</p>
         <div class="fx-table" id="fxTable"></div>
@@ -9344,7 +9353,41 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       toast('한 번 더 누르면 앱을 나갑니다');
     });
   }
+  /* 동결 예외(2026-12-21) 접는 카드 */
+  const FOLD_IDS = ['kitCard', 'medTzCard', 'medTlCard', 'secCard', 'settleCard', 'fxTableCard'];
+  let foldOpen = {};
+  function foldSet(card, open, remember) {
+    if (!card || !card.classList.contains('fc')) return;
+    card.classList.toggle('is-folded', !open);
+    const b = card.querySelector('.fc-tg');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.innerHTML = open ? '접기 <span aria-hidden="true">▴</span>' : '펼쳐서 쓰기 <span aria-hidden="true">▾</span>'; }
+    if (remember) { if (open) foldOpen[card.id] = 1; else delete foldOpen[card.id]; store.setJSON('fold', foldOpen); }
+  }
+  function foldReveal(el) { const c = el && el.closest && el.closest('.fc.is-folded'); if (c) foldSet(c, true, false); }
+  function foldInit() {
+    foldOpen = store.getJSON('fold', {}) || {};
+    const allOpen = !!globalThis.__PJTC_FOLD_OPEN__;   /* 자동 검사용: 예전 검사는 카드를 연 상태로 돈다 */
+    FOLD_IDS.forEach(id => {
+      const card = document.getElementById(id); if (!card) return;
+      const head = card.firstElementChild; if (!head) return;
+      head.classList.add('fc-head');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fc-tg'; b.setAttribute('aria-controls', id);
+      b.addEventListener('click', () => foldSet(card, card.classList.contains('is-folded'), true));
+      const sub = head.nextElementSibling && head.nextElementSibling.classList.contains('card-sub') ? head.nextElementSibling : head;
+      sub.after(b);
+      card.classList.add('fc');
+      foldSet(card, allOpen || !!foldOpen[id], false);
+    });
+    /* 앱 안 링크(#카드)나 근거 링크로 접힌 카드 안을 가리키면 먼저 연다 */
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      const id = a.getAttribute('href').slice(1); if (!id) return;
+      let t = null; try { t = document.getElementById(id); } catch (x) { /* noop */ } foldReveal(t);
+    }, true);
+  }
   function go(name, anchor) {
+    if (anchor) foldReveal(document.getElementById(anchor));
     activateTab(name, !anchor);
     if (anchor === 'pouchSection' && typeof setPouch === 'function') setPouch(true);
     if (anchor) setTimeout(() => { const el = $('#' + anchor); if (!el) return; const fd = el.closest && el.closest('details'); if (fd) fd.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -9995,6 +10038,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     setPHelp(false);
     updateEchoes(document);
     Object.keys(RENDER).forEach(safeRender);
+    foldInit();
     routeHash(true);
     hbInit();
     if (typeof v10Init === 'function') v10Init();
@@ -10452,7 +10496,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         '<div class="tf-line"><span>최소 구매액</span><b>' + (d.min ? fmtCur(d.min, d.cur) + (d.minPre ? ' (세전)' : ' (세금 포함)') : '없음') + '</b></div>' +
         '<div class="tf-line"><span>환급 판정</span><b style="color:' + (c.eligible ? 'var(--good)' : 'var(--bad)') + '">' + (c.eligible ? '가능' : c.overLimit ? '소모품 한도 초과' : '금액 부족') + '</b></div>' +
         (v10.tf.country === 'JP' ? '<div class="tf-line"><span>소모품 한도 (세전 50만 엔)</span><b>' + (v10.tf.kind === 'consumable' ? (c.overLimit ? '초과' : '이내') : '일반 상품') + '</b></div>' : '') +
-        '<div class="tf-net"><span>예상 환급액 · 수수료 ' + c.feePct + '% 반영</span><b>' + fmtCur(c.refund, c.cur) + '</b><small style="color:var(--muted);font-weight:700">≈ ' + won(c.krw) + ' · 구매액의 ' + c.rate.toFixed(1) + '%</small></div>';
+        '<div class="tf-net"><span>예상 환급액 · 수수료 ' + c.feePct + '% 반영</span><b>' + fmtCur(c.refund, c.cur) + '</b><small style="color:var(--muted);font-weight:700;font-size:14px">≈ ' + won(c.krw) + ' · 구매액의 ' + c.rate.toFixed(1) + '%</small></div>';
     }
     const b = $('#tfBadge');
     if (b) { b.className = 'badge ' + (c.eligible ? 't-good' : 't-bad'); b.textContent = c.eligible ? '환급 가능' : c.overLimit ? '소모품 한도 초과' : '최소 금액 미달'; }

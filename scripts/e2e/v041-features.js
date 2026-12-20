@@ -7,7 +7,7 @@ const ok = (c, m, x) => { if (c) { pass++; console.log('PASS', m); } else { fail
 const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 (async () => {
   const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
   const p = await ctx.newPage();
   const errs = []; let ext = 0;
   p.on('pageerror', e => errs.push(e.message));

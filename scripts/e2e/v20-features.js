@@ -14,7 +14,7 @@ const OPEN_CTX = [];
 async function newPage(b, opts) {
   opts = opts || {};
   while (OPEN_CTX.length >= 1) { const old = OPEN_CTX.shift(); try { await old.close(); } catch (e) { /* noop */ } }
-  const ctx = await b.newContext({ viewport: { width: opts.w || 390, height: 844 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
+  const ctx = await b.newContext({ viewport: { width: opts.w || 390, height: 844 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
   OPEN_CTX.push(ctx);
   const p = await ctx.newPage();
   const st = { errs: [], ext: [], mm: [] };
@@ -386,7 +386,7 @@ async function newPage(b, opts) {
     ok(await p.locator('#bkNag').isHidden(), 'H21 백업 후 알림 사라짐');
     ok(await p.locator('#inAppBar').isHidden(), 'H22 일반 브라우저에서는 인앱 안내 없음');
     ok(st.errs.length === 0, 'H23 콘솔 오류 0', st.errs);
-    const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 KAKAOTALK 10.4.0', viewport: { width: 390, height: 844 } });
+    const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 KAKAOTALK 10.4.0', viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
     const q = await ctx.newPage(); await q.goto(PAGE_URL); await q.waitForTimeout(400);
     ok(await q.isVisible('#inAppBar') && /크롬·사파리로 열기/.test(await q.textContent('#inAppBar')), 'H24 안심[22]·작심 S11 카톡 인앱 브라우저 → 외부 브라우저 안내');
     await q.click('#inAppClose'); await q.waitForTimeout(100);
@@ -619,7 +619,7 @@ async function newPage(b, opts) {
   {
     const fs = require('fs');
     const ROOT = path.resolve(__dirname, '../..');
-    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
     await ctx.route('https://app.test/**', route => {
       const f = path.join(ROOT, decodeURIComponent(new URL(route.request().url()).pathname));
       if (!f.startsWith(ROOT) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: '' });

@@ -11,7 +11,7 @@ const iso = n => { const d = new Date(Date.now() + n * 864e5); return d.getFullY
 
 async function newPage(b, opts) {
   opts = opts || {};
-  const ctx = await b.newContext({ viewport: { width: opts.w || 390, height: 844 }, acceptDownloads: true });
+  const ctx = await b.newContext({ viewport: { width: opts.w || 390, height: 844 }, acceptDownloads: true }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
   const p = await ctx.newPage();
   const st = { errs: [], ext: [] };
   p.on('pageerror', e => st.errs.push(e.message));
@@ -245,7 +245,7 @@ async function newPage(b, opts) {
     /* 같은 출처에서는 스스로 최상위로 빠져나오고(frame busting), 못 나오면 경고 오버레이를 덮는다 */
     const wrap = path.join(ROOT, '.frame-test-' + process.pid + '.html');
     fs.writeFileSync(wrap, '<!DOCTYPE html><html><body><iframe src="index.html" style="width:380px;height:800px;border:0"></iframe></body></html>');
-    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
     const p = await ctx.newPage();
     await p.goto('file://' + wrap);
     await p.waitForTimeout(1200);

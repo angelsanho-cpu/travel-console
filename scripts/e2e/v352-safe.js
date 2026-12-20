@@ -8,7 +8,7 @@ let pass = 0, fail = 0;
 const ok = (c, m, extra) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m, extra === undefined ? '' : JSON.stringify(extra)); } };
 const W = ms => new Promise(r => setTimeout(r, ms));
 async function fresh(b, hash) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.goto(URL + (hash || '')); await W(600);
@@ -150,7 +150,7 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
     ok(/url\.pathname === scope/.test(sw), '[5] /rx/ 문서가 index.html 캐시를 덮어쓰지 않음');
     if (!/^file:/.test(URL)) {
       const base = URL.replace(/index\.html$/, '');
-      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { globalThis.__PJTC_FOLD_OPEN__ = 1; }); /* 2026-12-21 접는 카드: 이 검사는 카드를 모두 연 상태 기준(저장소는 건드리지 않음) */ const p = await ctx.newPage();
       await p.goto(base + 'rx/'); await W(1500);
       const s = await p.evaluate(() => ({ h: location.hash, rx: document.body.classList.contains('rx-mode'), f: document.activeElement && document.activeElement.id }));
       ok(s.h === '#rx' && s.rx && s.f === 'mkName', '[5] 브라우저로 /rx/ → 0.5초 뒤 #rx 모드·입력칸 포커스', s);
