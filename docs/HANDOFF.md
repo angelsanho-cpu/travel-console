@@ -43,7 +43,10 @@
    - 3일 동안 새 P0 없음
 
 ## 2. 현재 상태
-- **라이브**: https://angelsanho-cpu.github.io/travel-console/ (v3.6.2)
+- **라이브**: https://angelsanho-cpu.github.io/travel-console/ (v3.6.3)
+- **v3.6.3**(2026-12-20, `f3f9ada`): 한 줄 후기 「내가 남긴 후기 · 확인 중」(이 기기에만 미리보기, `docs/V363_CHANGES.md`). 피클(산뚜기) 쪽에서 main에 올렸고, `scripts/manifest_v30.json`의 sw 버전 기대값을 안 맞춰 CI가 실패했다 → 트래블 세션이 기대값을 v3.6.3으로 고쳐 복구했다.
+  - 동결 규칙 2(트래블 main에는 트래블 세션만)와 어긋난다. 다음에 다른 세션이 올리면 산호 님께 알린다.
+  - 버전을 올릴 때는 `scripts/manifest_v30.json` 32번(sw.js `VERSION`)도 같이 고친다.
 - **main 최신**: `6600043`
 - **작업 브랜치**: `ccr-66331a7f-uk7gih`(지난 세션). 새 세션은 시스템이 정해 준 브랜치를 쓴다.
 - **v3.6.2 변경**(`docs/V362_CHANGES.md`)
