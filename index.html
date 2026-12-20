@@ -5751,7 +5751,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     Object.keys(PANELS).forEach(k => { PANELS[k].hidden = k !== name; });
     state.tab = name;
     saveState();
-    try { history.replaceState(null, '', '#' + name); } catch (e) { /* noop */ }
+    try { history.replaceState(history.state, '', '#' + name); } catch (e) { /* noop */ }
     if (doScroll) window.scrollTo(0, 0);
     const titles = {
       home: '해외여행 약 반입 판정·예약 바우처 정리 — 약사가 만든 파워J 여행 콘솔',
@@ -7877,7 +7877,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     /* v3.5.7: QR 유일 목적이 3초 안에 보이게 — 탭 제목도 추상적인 '여행 콘솔'이 아니라 목적을 쓴다 */
     document.title = '해외여행 내 약 반입 판정 — ' + APP_LABEL;
     /* v3.5.2: activateTab이 해시를 #safe로 바꾸면 새로고침 때 약국 모드가 풀린다 → 원래 #rx 해시 유지 */
-    try { if (keep) history.replaceState(null, '', keep); } catch (e) { /* noop */ }
+    try { if (keep) history.replaceState(history.state, '', keep); } catch (e) { /* noop */ }
     scheduleRender('safe');
     setTimeout(() => { window.scrollTo(0, 0); const n = $('#mkName'); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { /* noop */ } } }, 60);
   }
@@ -8815,7 +8815,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (typeof syncCountsFromWallet === 'function') { syncCountsFromWallet(true); renderCounts(); }
     wEditing = null; wAtt = [];
     $('#wForm').hidden = true; $('#wAddBtn').hidden = false;
-    toast(prev ? '수정했습니다' : '‘' + v.title + '’ 저장' + (extraN ? ' + 나머지 ' + extraN + '구간' : ''));
+    /* 동결 예외(2026-12-20): 저장한 예약이 「다가오는」 보기에서 빠지면(끝난 날짜) 「지난」 보기로 바꿔 바로 보이게 한다 */
+    const vE = vEnd(v), toPast = wFilter === 'up' && vE != null && vE < Date.now();
+    if (toPast) wFilter = 'past';
+    toast((prev ? '수정했습니다' : '‘' + v.title + '’ 저장' + (extraN ? ' + 나머지 ' + extraN + '구간' : '')) + (toPast ? ' · 날짜가 지나 「지난」 보기로 옮겼어요' : ''));
     if (!prev && typeof v31Offer === 'function') v31Offer(v);
     scheduleRender('wallet'); scheduleRender('home');
   }
@@ -9316,6 +9319,30 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     /* 건너뛸 때 시작한 부드러운 스크롤이 남아 있어도 끊고 원래 위치로(그리기가 끝난 뒤 한 번 더 맞춘다) */
     const to = () => { try { window.scrollTo({ top: prev.y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, prev.y); } };
     to(); setTimeout(to, 60); setTimeout(to, 300);
+  }
+  /* 동결 예외(2026-12-20, 사용자 지시): 폰의 뒤로가기 버튼을 누르면 앱이 바로 꺼지던 문제.
+     맨 위에 '지킴이' 기록 한 칸(pjtcGuard)을 둔다. 뒤로가기로 그 칸이 빠지면 앱 안에서 처리한다:
+     열린 시트 닫기 → 「← 이전」 기록 → 홈으로 → 홈에서는 "한 번 더 누르면 나갑니다" 안내 후 다음 뒤로가기에 나간다.
+     크롬은 사용자 조작 없이 넣은 기록 칸을 건너뛰므로, 지킴이 칸이 빠져 있으면 다음 터치·클릭 때 다시 넣는다 */
+  function hbOnGuard() { return !!(history.state && history.state.pjtcGuard); }
+  function hbOnBase() { return !!(history.state && history.state.pjtcBase); }
+  /* 지킴이 칸은 맨 아래 칸(pjtcBase) 위에만 넣는다. 해시 이동으로 생긴 칸(state 없음)은 hashchange가 처리한다 */
+  function hbArm() { if (pOnly || !hbOnBase()) return; try { history.pushState({ pjtcGuard: 1 }, '', location.href); } catch (e) { /* file: 등 */ } }
+  function hbInit() {
+    if (pOnly) return;
+    try { history.replaceState(Object.assign({}, history.state || {}, { pjtcBase: 1 }), '', location.href); } catch (e) { return; }
+    hbArm();
+    document.addEventListener('pointerdown', hbArm, true);
+    document.addEventListener('keydown', hbArm, true);
+    window.addEventListener('popstate', () => {
+      /* 크롬은 해시만 바뀌어도 popstate를 보낸다 → 맨 아래 칸으로 돌아온 진짜 뒤로가기만 처리 */
+      if (!hbOnBase() || pOnly) return;
+      const sh = $('#sheet');
+      if (sh && !sh.hidden) { closeSheet(false); hbArm(); return; }
+      if (backStack.length) { backPop(); hbArm(); return; }
+      if (state.tab !== 'home' && !document.body.classList.contains('rx-mode')) { backClear(); activateTab('home', true); hbArm(); return; }
+      toast('한 번 더 누르면 앱을 나갑니다');
+    });
   }
   function go(name, anchor) {
     activateTab(name, !anchor);
@@ -9969,6 +9996,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     updateEchoes(document);
     Object.keys(RENDER).forEach(safeRender);
     routeHash(true);
+    hbInit();
     if (typeof v10Init === 'function') v10Init();
     if (typeof v20Init === 'function') v20Init();
     rvInit();   /* v3.5.8 한 줄 후기: 후기 벽 불러오기·모달 연결 */
@@ -12802,7 +12830,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (t.id === 'mkQuickMore') { mkQuickAll = !mkQuickAll; v359QuickState(); return; }
     if (t.id === 'v352QuickGo') { v352QuickGo(); return; }
     if (t.id === 'v352QuickMore') { v352QuickOpen = true; v352RenderQuick(); const i = $('#v352QuickName'); if (i) i.focus(); return; }
-    if (t.id === 'rxExit') { v351ExitRx(); try { history.replaceState(null, '', '#safe'); } catch (e) { /* noop */ } scheduleRender('safe'); return; }
+    if (t.id === 'rxExit') { v351ExitRx(); try { history.replaceState(history.state, '', '#safe'); } catch (e) { /* noop */ } scheduleRender('safe'); return; }
     if (d.mksync) { mkSyncTrip(mkCountryKey()); v20RenderMedkit(); return; }
     if (d.mkphoto) { medPhotoTarget = d.mkphoto; const fi = $('#mkPhotoIn'); if (fi) { fi.value = ''; fi.click(); } return; }
     if (d.mkphdel) { v350DropPhoto(d.mkphdel); v20RenderMedkit(); toast('약 사진을 지웠습니다'); return; }
@@ -14194,7 +14222,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (!b && !k) return false;
     if (b) v32.focus = b[1];
     activateTab('home', false);
-    try { history.replaceState(null, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
+    try { history.replaceState(history.state, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
     setTimeout(() => {
       if (b) { v32RenderDec(); const c = $('#decCard'); if (c && !c.hidden) { c.scrollIntoView({ block: 'start' }); c.focus && c.setAttribute('tabindex', '-1'); c.focus({ preventScroll: true }); } else toast('그 예약의 마감이 지났거나 지갑에 없습니다', 'bad'); }
       else { const c = $('#hkitCard'); if (c) { c.scrollIntoView({ block: 'start' }); $('#hkitName').focus({ preventScroll: true }); } }
@@ -14269,7 +14297,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v33Home() {
     v33ExitShare(); v33.share = null;
     activateTab('home', false);
-    try { history.replaceState(null, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
+    try { history.replaceState(history.state, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
     if (typeof scheduleRender === 'function') scheduleRender('home');
   }
   function v33RenderFam(F, own) {
@@ -14369,7 +14397,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     v33ExitShare(); v33.share = null;
     v32.focus = id; v32.done = null;
     activateTab('home', false);
-    try { history.replaceState(null, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
+    try { history.replaceState(history.state, '', location.href.split('#')[0] + '#home'); } catch (e) { /* file: 등 */ }
     v32RenderDec();
     const c = $('#decCard');
     if (c && !c.hidden) { c.scrollIntoView({ block: 'start' }); c.setAttribute('tabindex', '-1'); try { c.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
