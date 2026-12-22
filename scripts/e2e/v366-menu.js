@@ -6,7 +6,8 @@
    [5] 빠른 환율·번역 시트, 테마는 전체 메뉴에서 연다
    [6] 홈 빠른 메뉴 4칸: 최근 약·다음 예약·오늘 환율(예시값 표시)·긴급 번호 · 누르면 그 화면 · 글자 이스케이프
    [7] 탭을 옮겨도 입력 값 유지 · 도구/번역 화면에서는 「전체」 탭이 선택
-   [8] 약국 모드·P카드에선 빠른 메뉴 없음 · 1280px에선 위쪽 5탭 · 390/360 넘침 0 · 페이지 오류 0 */
+   [8] 약국 모드·P카드에선 빠른 메뉴 없음 · 1280px에선 위쪽 5탭 · 390/360 넘침 0 · 페이지 오류 0
+   [9] 「크롬·사파리로 열기」가 # 뒤(동행 P카드 #p=, 약국 모드 #rx)를 버리지 않는다(폴드7 실기기 점검 2026-12-23) */
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
@@ -195,6 +196,33 @@ const W = ms => new Promise(r => setTimeout(r, ms));
     const am = await p2.evaluate(() => { const r = document.getElementById('allMenu').getBoundingClientRect(); return { w: r.width, l: r.left }; });
     ok(am.w <= 720 && am.l > 100, '[8] 1280px: 전체 메뉴는 가운데 좁은 시트', am);
     await c2.close();
+  }
+
+  /* [9] 바깥 브라우저로 열기 */
+  {
+    const { ctx, p } = await fresh('#day');
+    const plink = await p.evaluate(() => PJTC.makePLink());
+    const r = await p.evaluate(u => {
+      const K = 'Mozilla/5.0 (Linux; Android 15; SM-F966N) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 KAKAOTALK 10.8.0';
+      const A = 'Mozilla/5.0 (Linux; Android 15; SM-F966N) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 NAVER(inapp; search; 2000; 12.0.0)';
+      const I = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 KAKAOSTORY';
+      const base = u.split('#')[0];
+      return { k: PJTC.externalTarget(K, u), kRx: PJTC.externalTarget(K, base + '#rx=JP'), a: PJTC.externalTarget(A, u), aTab: PJTC.externalTarget(A, base + '#safe'), i: PJTC.externalTarget(I, u), u };
+    }, plink);
+    const dec = r.k.url.replace('kakaotalk://web/openExternal?url=', '');
+    ok(r.k.kind === 'go' && decodeURIComponent(dec) === r.u, '[9] 카톡: 동행 P카드 주소 전체(# 포함)를 넘김', r.k.url.slice(0, 120));
+    ok(decodeURIComponent(r.kRx.url.split('url=')[1]).endsWith('#rx=JP'), '[9] 카톡: 약국 모드 #rx=JP도 그대로', r.kRx.url);
+    ok(r.a.kind === 'copy' && r.a.url === r.u && r.a.app === '크롬', '[9] 안드로이드 다른 앱: 담긴 내용이 있으면 주소 전체 복사(intent는 # 뒤를 못 실음)', r.a);
+    ok(r.aTab.kind === 'go' && /^intent:\/\//.test(r.aTab.url) && !/#safe/.test(r.aTab.url), '[9] 안드로이드 다른 앱: 일반 탭 주소는 전처럼 크롬으로 바로', r.aTab.url);
+    ok(r.i.kind === 'copy' && r.i.url === r.u && r.i.app === '사파리', '[9] 아이폰: 주소 전체 복사', r.i);
+    ok(!/[?&](p|go)=/.test(r.k.url.split('url=')[1] ? decodeURIComponent(r.k.url.split('url=')[1]).split('#')[0] : ''), '[9] 내용을 쿼리(?)로 옮기지 않음 — # 뒤는 서버로 가지 않는 자리');
+    /* 카톡 안에서 동행 링크를 열면 P카드가 보인다(빈 일정이어도) */
+    const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-F966N) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 KAKAOTALK 10.8.0' });
+    const q = await c2.newPage(); q.on('pageerror', e => errs.push(e.message));
+    await q.goto(plink); await W(700);
+    const pv = await q.evaluate(() => ({ p: document.body.classList.contains('p-only') && !document.getElementById('pView').hidden, bar: !document.getElementById('inAppBar').hidden, hq: document.getElementById('homeQuick').offsetParent === null }));
+    ok(pv.p && pv.bar && pv.hq, '[9] 카톡 안: 빈 일정 동행 링크도 P카드 · 바깥 열기 안내 · 빠른 메뉴 숨김', pv);
+    await c2.close(); await ctx.close();
   }
 
   ok(errs.length === 0, '[8] 페이지 오류 0', errs);

@@ -13126,11 +13126,20 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     bar.hidden = false;
     return m;
   }
+  /* v3.6.5 실기기(폴드7): # 뒤를 잘라 보내서 동행 P카드(#p=)·약국 모드(#rx) 링크가 첫 화면으로 열리던 문제.
+     카톡은 주소 전체(# 포함)를 넘긴다. 안드로이드 크롬 intent는 # 뒤를 실을 수 없어서, 담긴 내용이 있는 링크는 주소 전체를 복사해 준다.
+     # 뒤 내용은 서버로 가지 않는 자리라 쿼리(?)로 옮기지 않는다 */
+  function v20ExternalTarget(ua, href) {
+    const full = String(href || ''), i = full.indexOf('#'), base = i < 0 ? full : full.slice(0, i), h = i < 0 ? '' : full.slice(i);
+    const carries = h.length > 1 && !/^#[a-z]+$/.test(h);
+    if (/KAKAOTALK/i.test(ua)) return { kind: 'go', url: 'kakaotalk://web/openExternal?url=' + encodeURIComponent(full) };
+    if (/Android/i.test(ua) && !carries) return { kind: 'go', url: 'intent://' + base.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end' };
+    return { kind: 'copy', url: carries ? full : base, app: /Android/i.test(ua) ? '크롬' : '사파리' };
+  }
   function v20OpenExternal() {
-    const ua = navigator.userAgent || '', url = location.href.split('#')[0];
-    if (/KAKAOTALK/i.test(ua)) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url); return; }
-    if (/Android/i.test(ua)) { location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end'; return; }
-    copyText(url); toast('주소를 복사했습니다 · 사파리에 붙여넣어 여세요');
+    const t = v20ExternalTarget(navigator.userAgent || '', location.href);
+    if (t.kind === 'go') { location.href = t.url; return; }
+    copyText(t.url); toast('주소 전체를 복사했습니다 · ' + t.app + ' 주소창에 붙여넣어 여세요');
   }
   function v20BackupNag() {
     const el = $('#bkNag'); if (!el) return;
@@ -14945,6 +14954,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     calcB9: () => renderB9(), b9Inputs, b9Items, b9Plan, countStatus, fmtLeft,
     offsetAt, localToUtc, toDuration, toMin, activeMinutes, AIRPORTS, FLIGHT, LAYOVER,
     readPLink, makePLink: () => makePLink(),
+    externalTarget: (ua, href) => v20ExternalTarget(ua, href),
     letterText: () => v20LetterText(), medCardData: () => v346MedCardData(), medCardPng: () => v346DrawMedCard().then(c => c.toDataURL('image/png')), dayInfo: () => ({ date: $('#dayDate').value, city: $('#dayCity').value, n: dayData.items.length }),
     parseVoucherText, evalExpr, convert, analyzeWallet: () => analyzeWallet(), lockerStatus, arrCalc: () => arrCalc(), tripPhase: () => tripPhase(), budgetStats: () => v10BudgetStats(), tzOffsetMin, zonedEpoch, tripZone,
     mkDetect, mkJudge: (name, ck) => mkJudge({ name: name, keys: [] }, ck),
