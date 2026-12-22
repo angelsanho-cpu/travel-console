@@ -4,7 +4,7 @@
        · 새로고침 유지 · 공개 목록에 같은 글이 있어도 지우지 않음
    [3] consent 필드 없는 예전 저장값 → 공개 동의로 취급 (publicConsent:false 는 비공개로 읽음)
    [4] 공개 저장값 → 비공개로 다시 보내면 덮어쓰기
-   [5] 390px 넘침 0 · 대비 4.5:1 이상 · 글씨 14px 이상 · 버전 3.6.4 */
+   [5] 390px 넘침 0 · 대비 4.5:1 이상 · 글씨 14px 이상 · 버전 3.6.5 */
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -196,17 +196,17 @@ const storedOf = p => p.evaluate(k => { try { return JSON.parse(localStorage.get
     await ctx.close();
   }
 
-  /* ── [6] 버전 3.6.4 · sw.js ─────────────────────────────────── */
+  /* ── [6] 버전 3.6.5 · sw.js ─────────────────────────────────── */
   {
     const { ctx, p } = await fresh(b, {});
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.replace(/\s+/g, ' ').trim(), foot: document.getElementById('footVer').textContent.replace(/\s+/g, ' ').trim() }));
-    ok(v.app === '3.6.4' && v.ver === '3.6', '[6] APP_VER 3.6.4', v);
-    ok(v.brand === 'v3.6.4' && /파워J 여행 콘솔 v3\.6\.4/.test(v.foot), '[6] 헤더·푸터 표기 v3.6.4', v);
+    ok(v.app === '3.6.5' && v.ver === '3.6', '[6] APP_VER 3.6.5', v);
+    ok(v.brand === 'v3.6.5' && /파워J 여행 콘솔 v3\.6\.5/.test(v.foot), '[6] 헤더·푸터 표기 v3.6.5', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.4';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.6.4', '');
+    ok(/const VERSION = 'v3\.6\.5';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.6.5', '');
     const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/manifest_v30.json'), 'utf8'));
     const item32 = (man.items || []).find(x => x.no === 32);
-    ok(item32 && item32.check && item32.check.value === "const VERSION = 'v3.6.4';", '[6] manifest v3.0 sw 버전 기대값 v3.6.4', item32 && item32.check);
+    ok(item32 && item32.check && item32.check.value === "const VERSION = 'v3.6.5';", '[6] manifest v3.0 sw 버전 기대값 v3.6.5', item32 && item32.check);
     await ctx.close();
   }
 

@@ -1730,10 +1730,10 @@
   .back-fab[hidden] { display: none; }
   @media (min-width: 900px) { .back-fab { bottom: 24px; left: 24px; } }
   @media print { .back-fab { display: none !important; } }
-  /* ===== 메뉴 개편 시안(브랜치 claude/menu-proto): 하단 5탭 · 홈 빠른 메뉴 · 상단 검색/전체 ===== */
+  /* ===== v3.6.5 메뉴 개편: 하단 5탭 · 홈 빠른 메뉴 · 상단 검색/전체 ===== */
   .am-search #amQ { border: 0; background: transparent; box-shadow: none; }
   .am-search:focus-within { outline: 3px solid var(--accent, #0e6b85); outline-offset: 2px; }
-  .proto-old { display: none !important; }
+  .hd-legacy { display: none !important; }
   .hd-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .hd-btn .hi { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .hd-btn:focus-visible, .hq-tile:focus-visible, .am-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -2915,14 +2915,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.4</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.5</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
       <div class="head-chips">
         <button class="hd-btn" id="hdSearch" type="button" aria-haspopup="dialog" aria-controls="allMenu" aria-label="기능 검색"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="hd-l">검색</span></button>
         <button class="hd-btn" id="hdMenu" type="button" aria-haspopup="dialog" aria-controls="allMenu" aria-label="전체 메뉴 열기"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span class="hd-l">전체</span></button>
-        <span class="proto-old">
+        <span class="hd-legacy">
         <button class="quick-pill" id="quickTalk" type="button" data-quick="talk" aria-haspopup="dialog" aria-controls="qs" aria-label="번역 시트 열기"><span class="qp-i" aria-hidden="true">🌐</span>번역</button>
         <button class="quick-pill" id="quickFx" type="button" data-quick="fx" aria-haspopup="dialog" aria-controls="qs" aria-label="환율 시트 열기"><span class="qp-i" aria-hidden="true">💱</span>환율</button>
         <span class="live-chip" id="netChip" title="예약·지출·약 기록은 이 기기 안에만 저장합니다. 한 줄 후기는 보내실 때만 익명으로 서버에 저장하고, 번역은 버튼을 누를 때만 문장을 번역 서버로 보냅니다."><span class="live-dot" aria-hidden="true"></span><span id="netLabel">기기 저장</span></span>
@@ -4945,7 +4945,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.4</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.5</b> <span>약사가 만든 여행 지갑 · 기록은 모두 이 기기 안에</span> <span>외부 요청은 후기 조회·작성과 번역 버튼을 누를 때만</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5211,7 +5211,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.6.4';
+  const APP_VER = '3.6.5';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -9295,7 +9295,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     return { kind: 'during', day: -d0 + 1, total: total };
   }
   function renderHome() {
-    try { renderHomeQuick(); } catch (e) { /* 시안 빠른 메뉴 */ }
+    try { renderHomeQuick(); } catch (e) { /* 홈 빠른 메뉴 */ }
     const now = Date.now();
     const C = tripCountry();
     const ph = tripPhase();
@@ -9393,9 +9393,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     window.addEventListener('popstate', () => {
       /* 크롬은 해시만 바뀌어도 popstate를 보낸다 → 맨 아래 칸으로 돌아온 진짜 뒤로가기만 처리 */
       if (!hbOnBase() || pOnly) return;
+      /* 지킴이 칸에서 탭을 옮겼으면 맨 아래 칸 주소는 옛 탭 그대로다 → 시트·메뉴만 닫을 때는 주소를 지금 탭으로 맞춰 화면이 옛 탭으로 튀지 않게 */
+      const keep = () => { if (PANELS[state.tab] && !document.body.classList.contains('rx-mode') && location.hash !== '#' + state.tab) { try { history.replaceState(history.state, '', '#' + state.tab); } catch (e) { /* noop */ } } };
       const sh = $('#sheet');
-      if (sh && !sh.hidden) { closeSheet(false); hbArm(); return; }
-      if (!$('#amBackdrop').hidden) { amClose(); hbArm(); return; }
+      if (sh && !sh.hidden) { keep(); closeSheet(false); hbArm(); return; }
+      if (!$('#amBackdrop').hidden) { keep(); amClose(); hbArm(); return; }
+      if (!$('#qsBackdrop').hidden) { keep(); closeQuick(); hbArm(); return; }
       if (backStack.length) { backPop(); hbArm(); return; }
       if (state.tab !== 'home' && !document.body.classList.contains('rx-mode')) { backClear(); activateTab('home', true); hbArm(); return; }
       toast('한 번 더 누르면 앱을 나갑니다');
@@ -9434,7 +9437,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       let t = null; try { t = document.getElementById(id); } catch (x) { /* noop */ } foldReveal(t);
     }, true);
   }
-  /* ===== 메뉴 개편 시안(브랜치 claude/menu-proto) =====
+  /* ===== v3.6.5 메뉴 개편: 하단 5탭 + 전체 메뉴 + 홈 빠른 메뉴 =====
      전체 메뉴: [아이콘, 이름, 이동할 화면, 카드(anchor), 검색어] — 검색은 이름+검색어에서 찾는다 */
   const AM_GROUPS = [
     ['💊 약 확인', [
@@ -9458,6 +9461,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     ]],
     ['💱 돈·말', [
       ['💱', '환율 계산', 'fx', '', '환율 원화 엔 달러'],
+      ['⚡', '빠른 환율 (화면 그대로)', '', 'qfx', '빠른 환율 시트 금액 팁 인원'],
+      ['⚡', '빠른 번역 (화면 그대로)', '', 'qtalk', '빠른 번역 시트 회화'],
       ['🧾', '지출 기록', 'fx', 'spendCard', '지출 가계부 예산'],
       ['🤝', '동행 정산', 'fx', 'settleCard', '정산 n빵 송금'],
       ['🧮', '암산표', 'fx', 'fxTableCard', '암산 가격표'],
@@ -9508,6 +9513,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const name = b.dataset.amGo, a = b.dataset.amA;
     amClose(true);
     if (a === 'theme') { $('#themeBtn').click(); return; }
+    if (a === 'qfx' || a === 'qtalk') { openQuick(a === 'qfx' ? 'fx' : 'talk'); return; }
     if (a === 'privacy') { const c = $('#netChip'); toast(c ? c.getAttribute('title') : '기록은 이 기기 안에만 저장합니다'); return; }
     if (name !== state.tab) backPush();
     if (a === 'tripSet') { go(name); setTimeout(() => { const d = $('#tripSet'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 80); return; }
@@ -10795,6 +10801,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.6.5 —',
+      '· 🧭 메뉴를 새로 짰어요 — 아래 탭 5개(오늘 · 약 확인 · 예약 · 환율 · 전체), 위에는 검색 · 전체만. 번역 · 도구 · 테마는 ‘전체’ 안에 있고, 이름이나 ‘졸피뎀’ · ‘택스프리’처럼 찾을 수도 있습니다',
+      '· 🏠 홈에 내 상태 바로가기 4칸 — 최근 확인한 약 · 다음 예약 · 오늘 환율(내가 맞추기 전엔 ‘예시값’ 표시) · 긴급 번호',
       '— v3.6.4 —',
       '· 💬 ‘아니요, 참고만 해주세요’로 보낸 비공개 후기는 이 기기 후기 벽에 ‘내가 남긴 후기 · 전달완료’ · ‘후기는 공개되지 않아요’로 보입니다 — 공개에 동의한 후기만 ‘확인 후기’ 카드로 보여 줍니다',
       '— v3.6.3 —',
