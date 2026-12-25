@@ -159,9 +159,9 @@ const fxState = p => p.evaluate(() => ({
     const { ctx, p, errs, reqs } = await fresh(b, '#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent, foot: document.getElementById('footVer').textContent }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(v.app === '3.6.6' && v.ver === '3.6', '[6] APP_VER 3.6.6', v);
-    ok(v.brand === 'v3.6.6' && /파워J 여행 콘솔 v3\.6\.6/.test(v.foot), '[6] 헤더·푸터 표기', v);
-    ok(/const VERSION = 'v3\.6\.6';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 v3.6.6');
+    ok(v.app === '3.6.7' && v.ver === '3.6', '[6] APP_VER 3.6.7', v);
+    ok(v.brand === 'v3.6.7' && /파워J 여행 콘솔 v3\.6\.7/.test(v.foot), '[6] 헤더·푸터 표기', v);
+    ok(/const VERSION = 'v3\.6\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 v3.6.7');
     ok(errs.length === 0, '[7] 페이지 오류 0', errs);
     ok(reqs.length === 0, '[7] 외부 요청 0(후기 조회 제외)', reqs.slice(0, 3));
     await ctx.close();

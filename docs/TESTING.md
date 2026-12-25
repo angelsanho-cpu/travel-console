@@ -126,3 +126,6 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 
 ## 2026-12-25 v3.6.6 긴급 패치
 - `v366-hotfix.js` 22/22 (고치기 전 코드에서 16개 실패로 재현 확인). 전체 검사 + 서버가 필요한 real-device·mobile-pages 개별 재실행 통과.
+
+## 2026-12-25 v3.6.7 P1 묶음
+- `v366-p1.js` 25/25. 전체 검사 통과 40 · 실패 0 · 건너뜀 2. 목록 대조 4종 PASS.

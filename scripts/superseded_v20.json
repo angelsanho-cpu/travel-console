@@ -153,6 +153,15 @@
     "type": "contains",
     "value": "mask: o.v === 3 || o.v === 4 ? !!o.mk : true"
    }
+  },
+  {
+   "manifest": "v03",
+   "no": 189,
+   "reason": "v3.6.7: 푸터 백업 버튼 이름이 '전체 백업 저장'·'백업에서 복원'으로 바뀐 뒤 FAQ에만 남아 있던 옛 이름 '데이터 내보내기'를 실제 버튼 이름으로 정정",
+   "now": {
+    "type": "contains",
+    "value": "id=\"dataExportBtn\">전체 백업 저장</button>"
+   }
   }
  ]
 }
