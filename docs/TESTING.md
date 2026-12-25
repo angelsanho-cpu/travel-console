@@ -123,3 +123,6 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 
 ## 6. 출시 후 목록
 - (비어 있음 — 2026-12-20 남은 3건을 동결 예외로 고침, 5-1 참고)
+
+## 2026-12-25 v3.6.6 긴급 패치
+- `v366-hotfix.js` 22/22 (고치기 전 코드에서 16개 실패로 재현 확인). 전체 검사 + 서버가 필요한 real-device·mobile-pages 개별 재실행 통과.
