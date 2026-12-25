@@ -1311,7 +1311,7 @@
    "title": "성분 'CBD(칸나비디올)' (Cannabidiol (CBD)) 별칭 사전",
    "check": {
     "type": "contains",
-    "value": "cbd: { ko: 'CBD(칸나비디올)', en: 'Cannabidiol (CBD)'"
+    "value": "cbd: { ko: 'CBD·THC (대마 유래 성분)', en: 'Cannabidiol (CBD) / THC / Hemp'"
    }
   },
   {

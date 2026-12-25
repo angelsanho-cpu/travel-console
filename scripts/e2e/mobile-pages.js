@@ -27,7 +27,7 @@ const ok = (c, m, x) => { if (c) pass++; else { fail++; console.log('FAIL', m, x
     });
     ok(r && r.status() === 200, lab + ' 페이지 200', r && r.status());
     ok(pg.ov <= 0, lab + ' 가로 넘침 없음', pg.ov);
-    ok(/성분 39종/.test(pg.h1), lab + ' 제목', pg.h1);
+    ok(/성분 40종/.test(pg.h1), lab + ' 제목', pg.h1);
     ok(pg.small === 0, lab + ' 12px 미만 글자 없음', pg.small);
     ok(pg.cta === 2 && pg.ctaH.every(h => h >= 44), lab + ' 앱 열기 버튼 2개 · 44px 이상', pg.ctaH);
     ok(pg.tiny === 0, lab + ' 문장 밖 누를 곳 24px 이상(푸터 제외)', pg.tiny);
