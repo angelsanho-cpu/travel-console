@@ -1,6 +1,6 @@
 /* v3.6.6 P1 묶음 회귀 테스트 (12/25 300점 검수)
    [1] 부분 일치 오탐: 대마도·ambient·cbdc·「슈도에페드린 없는」은 그 성분으로 잡지 않는다 / 진짜 성분은 그대로
-   [2] 성분 6개까지 · 규제 성분을 앞에(5번째에 넣은 대마가 빠지지 않음)
+   [2] 성분 6개까지 · 규제 성분을 앞에(5번째에 넣은 대마가 빠지지 않음 — v3.7.1 일본 대마 유래는 🟠 조건부)
    [3] 일본 향정신약: 「허가 신청」 대신 처방전 사본·소견서 지참 + 1개월분 초과·주사제 수입확인증 / 영문 확인서 Psychotropic
    [4] FAQ·JSON-LD·푸터가 실제 전송(후기·번역)과 맞음 · 방침·약관 링크
    [5] privacy.html·terms.html: 열림 · 스크립트 0 · 필수 항목(수집·목적·보관·위탁·권리·문의) · 390px 넘침 0 */
@@ -34,7 +34,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
   }
   /* [2] */
   const five = await J('아세트아미노펜 이부프로펜 세티리진 멜라토닌 대마');
-  ok(five.lv === 'bad' && /Cannabidiol/.test(five.en), '[2] 5번째에 넣은 대마도 잡혀 🔴', five);
+  ok(five.lv === 'permit' && /Cannabidiol/.test(five.en), '[2] 5번째에 넣은 대마도 잡혀 🟠 조건부(v3.7.1 확정)', five);
   /* [3] */
   const z = await p.evaluate(() => { const m = { id: 'z', name: '졸피뎀', keys: [] }; return PJTC.permitOf('졸피뎀', 'JP'); });
   ok(z.on === false && z.doc === true, '[3] 일본 졸피뎀 = 서류 지참(사전 허가 아님)', z);

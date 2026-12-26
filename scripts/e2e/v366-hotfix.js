@@ -2,7 +2,7 @@
    [1] #p= 동행 링크: 예약번호(mk:0)에 넣은 HTML이 실행·삽입되지 않는다(XSS)
    [2] #p= br(남은 일정 요약) 객체 형식 검사: 문자열·HTML이 들어와도 숫자로 정리, 삽입 없음
    [3] 지르텍-D·알레그라-D·클라리틴-D → 슈도에페드린 함께 잡힘
-   [4] THC·헴프·씨비디·마리화나 → 대마 유래 성분군 / 에페드린·마황 → 🟢 아님 / 슈도에페드린만 넣으면 에페드린 중복 없음
+   [4] THC·헴프·씨비디·마리화나 → 대마 유래 성분군(일본은 v3.7.1부터 🟠 조건부) / 에페드린·마황 → 🟢 아님 / 슈도에페드린만 넣으면 에페드린 중복 없음
    [5] 성분을 모를 때 「일반 의약품 기준만 적용」으로 안심시키지 않는다 */
 const { chromium } = require('playwright');
 const path = require('path');
@@ -57,7 +57,7 @@ const enc = o => Buffer.from(JSON.stringify(o), 'utf8').toString('base64').repla
   ok(!/pseudoephedrine/i.test(zy.en), '[3] 그냥 지르텍은 슈도에페드린 없음', zy.en);
   for (const n of ['THC 젤리', '헴프 오일', '씨비디 오일', '마리화나', 'hemp seed oil']) {
     const j = await J(n);
-    ok(j.lv === 'bad', '[4] 일본 × ' + n + ' → 🔴', j.lv);
+    ok(j.lv === 'permit', '[4] 일본 × ' + n + ' → 🟠 조건부(서류 확인 · v3.7.1 확정)', j.lv);
   }
   for (const n of ['에페드린', '마황', 'ephedra']) {
     const j = await J(n);

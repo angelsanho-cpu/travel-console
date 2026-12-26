@@ -310,10 +310,10 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
   {
     const { ctx, p } = await fresh(b, '#safe');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.0' && v.ver === '3.7', '[7] APP_VER 3.7.0', v);
-    ok(v.brand === 'v3.7.0' && /파워J 여행 콘솔 v3\.7\.0/.test(v.foot), '[7] 헤더·푸터 표기', v);
+    ok(v.app === '3.7.1' && v.ver === '3.7', '[7] APP_VER 3.7.1', v);
+    ok(v.brand === 'v3.7.1' && /파워J 여행 콘솔 v3\.7\.1/.test(v.foot), '[7] 헤더·푸터 표기', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.0';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.7.0');
+    ok(/const VERSION = 'v3\.7\.1';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.7.1');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.6\.0 —/.test(sheet) && /미확인/.test(sheet) && /예시값/.test(sheet), '[7] 새 기능 시트에 v3.6.0 안내', sheet.slice(0, 300));

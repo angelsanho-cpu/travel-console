@@ -130,3 +130,7 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 
 ## 2026-12-25 v3.6.7 P1 묶음
 - `v366-p1.js` 25/25. 전체 검사 통과 40 · 실패 0 · 건너뜀 2. 목록 대조 4종 PASS.
+
+## 2026-12-26 v3.7.1 P0 패치
+- `v371-p0.js` 57/57 — 첫 화면 입구 하나 · 일본 약 판정 4건(CBD·헴프씨드 오일 🟠 · CBN 🔴 · 인슐린 펜 🟡) · 출처·확인일 2026-12-26 · 「다음 행동」 · P 공유 경고·확인 시트 · privacy·terms 항목 · 버전 v3.7.1.
+- 정적 8종 통과 · 전체 E2E 중 핵심 묶음 통과(v370-sync 104 포함). 버전 기대값과 판정 기대값을 함께 갱신(v356·v366-hotfix·v366-p1·mobile-pages·real-device·manifest_v20/v30).

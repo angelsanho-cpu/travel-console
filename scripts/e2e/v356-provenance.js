@@ -30,11 +30,11 @@ const J = (p, n, c) => p.evaluate(a => {
 
     /* [1] 근거·기준일 */
     const jpBasis = await p.evaluate(() => PJTC.mkProv('JP'));
-    ok(jpBasis.when === '확인 2026-12' && jpBasis.src.length === 3, '[1] 일본 기준일 = 데이터의 확인월, 출처 3곳', jpBasis);
+    ok(jpBasis.when === '확인 2026-12-26' && jpBasis.src.length === 6, '[1] 일본 기준일 = 데이터의 확인일(2026-12-26), 출처 6곳(마약단속부 CBD 안내 포함)', jpBasis);
     const krBasis = await p.evaluate(() => PJTC.mkProv('KR'));
     ok(krBasis.when === '식약처·관세청 (2026-11-12 시행)', '[1] 한국 기준일 = 데이터에 있는 시행일', krBasis.when);
     let r = await J(p, '콘택콜드', 'JP');
-    ok(/근거 · 일본 후생노동성\(영문\) 외 2곳 \(확인 2026-12\)/.test(r.t), '[1] 카드마다 근거 출처·기준일', r.t);
+    ok(/근거 · 일본 후생노동성\(영문\) 외 5곳 \(확인 2026-12-26\)/.test(r.t), '[1] 카드마다 근거 출처·기준일', r.t);
     r = await J(p, '코푸정', 'KR');
     ok(/근거 · 식약처·관세청 \(2026-11-12 시행\)/.test(r.t), '[1] 귀국 판정 근거 = 식약처·관세청 (2026-11-12 시행)', r.t);
     r = await J(p, '타이레놀', 'JP');
@@ -53,7 +53,7 @@ const J = (p, n, c) => p.evaluate(a => {
       }
       return { dates: [...dates].sort(), nProv: provs.size, noProv, n: cks.length * names.length, names: names.length, cks: cks.length };
     });
-    ok(scan.dates.every(d => d === '2026-12' || d === '2026-11-12'), '[1] 근거 줄에 새 날짜 위조 0 (나오는 날짜는 2026-12·2026-11-12뿐)', scan.dates);
+    ok(scan.dates.every(d => d === '2026-12' || d === '2026-12-26' || d === '2026-11-12'), '[1] 근거 줄에 새 날짜 위조 0 (나오는 날짜는 2026-12·2026-12-26·2026-11-12뿐)', scan.dates);
     ok(scan.noProv === 0, '[1] 모든 판정 카드에 근거 줄이 붙음', scan);
 
     /* [2] 미확인 */
