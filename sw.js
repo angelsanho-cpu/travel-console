@@ -1,7 +1,7 @@
 /* 파워J 여행 콘솔 v3.6 서비스워커
    목적: 비행기 모드·지하철에서도 열리게. 업데이트는 ‘네트워크 먼저’로 받아 새 버전이 바로 뜬다.
    캐시 이름에 VERSION을 넣어 두고, activate에서 옛 캐시를 지운다(버전 관리). */
-const VERSION = 'v3.6.7';
+const VERSION = 'v3.6.8';
 const CACHE = 'pjtc-' + VERSION;
 /* v3.5.2: og-image.png(316KB)는 화면에 쓰지 않아 미리 받지 않는다 — 공유 미리보기는 서버에서 바로 읽는다 */
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];

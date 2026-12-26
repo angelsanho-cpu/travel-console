@@ -28,13 +28,35 @@ const W = ms => new Promise(r => setTimeout(r, ms));
     const j = await J(n);
     ok(!bad.test(j.en), '[1] 「' + n + '」 오탐 없음', j.en);
   }
-  for (const [n, want] of [['ambien 10mg', /Zolpidem/], ['cbd오일', /Cannabidiol/], ['CBD oil', /Cannabidiol/], ['대마초', /Cannabidiol/], ['슈도에페드린 60mg', /Pseudoephedrine/], ['Tylenol', /Acetaminophen/], ['sudafed', /Pseudoephedrine/]]) {
+  for (const [n, want] of [['ambien 10mg', /Zolpidem/], ['cbd오일', /Cannabidiol/], ['CBD oil', /Cannabidiol/], ['대마초', /Cannabis/], ['슈도에페드린 60mg', /Pseudoephedrine/], ['Tylenol', /Acetaminophen/], ['sudafed', /Pseudoephedrine/]]) {
     const j = await J(n);
     ok(want.test(j.en), '[1] 「' + n + '」 진짜 성분은 그대로 잡힘', j.en);
   }
   /* [2] */
   const five = await J('아세트아미노펜 이부프로펜 세티리진 멜라토닌 대마');
-  ok(five.lv === 'bad' && /Cannabidiol/.test(five.en), '[2] 5번째에 넣은 대마도 잡혀 🔴', five);
+  ok(five.lv === 'bad' && /Cannabis/.test(five.en), '[2] 5번째에 넣은 대마도 잡혀 🔴', five);
+  /* [2b] v3.6.7 약사 판단 4건(공식 원문 기준) */
+  for (const [n, lv, re, m] of [
+    ['CBD 오일', 'warn', /Cannabidiol/, 'CBD = 🟡 THC 잔류 기준 조건부'],
+    ['THC 젤리', 'bad', /Cannabis/, '대마·THC = 🔴 그대로'],
+    ['CBN 수면 젤리', 'bad', /Cannabinol \(CBN\)/, 'CBN = 🔴 지정약물(2026-06-01)'],
+    ['란투스', 'warn', /Insulin/, '인슐린 = 🟡 1개월분 이내'],
+    ['위고비', 'warn', /Insulin/, 'GLP-1 = 🟡 1개월분 이내']]) {
+    const j = await J(n);
+    ok(j.lv === lv && re.test(j.en), '[2b] 일본 ' + n + ' — ' + m, j);
+  }
+  for (const n of ['hemp seed oil', '헴프씨드 오일', '대마씨 단백질']) {
+    const j = await J(n);
+    ok(!/Cannab/.test(j.en) && j.lv !== 'bad', '[2b] 식품용 「' + n + '」은 대마 성분으로 안 잡힘', j);
+  }
+  const hs = await J('헴프씨드 CBD 오일');
+  ok(/Cannabidiol/.test(hs.en), '[2b] 헴프씨드라도 CBD가 들어 있으면 CBD로 잡힘', hs);
+  const thx = await J('테트라히드로칸나비놀');
+  ok(!/\(CBN\)/.test(thx.en) && /Cannabis/.test(thx.en), '[2b] THC 화학명 안의 「칸나비놀」로 CBN 중복 없음', thx);
+  const sg = await J('CBD 오일', 'SG');
+  ok(sg.lv === 'bad', '[2b] 싱가포르 CBD는 그대로 🔴', sg.lv);
+  const html0 = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  ok(/10ppm/.test(html0) && /0\.1ppm/.test(html0) && /로트별 성분분석서/.test(html0) && /FAX1806/.test(html0) && /CBN_shitei/.test(html0), '[2b] 판정 문장에 기준치·출처 링크', '');
   /* [3] */
   const z = await p.evaluate(() => { const m = { id: 'z', name: '졸피뎀', keys: [] }; return PJTC.permitOf('졸피뎀', 'JP'); });
   ok(z.on === false && z.doc === true, '[3] 일본 졸피뎀 = 서류 지참(사전 허가 아님)', z);

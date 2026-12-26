@@ -2917,7 +2917,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.7</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.6.8</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -4947,7 +4947,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.7</b> <span>약사가 만든 여행 지갑 · 기록은 이 기기 안에</span> <span>외부 전송은 후기 목록·후기 보내기·번역뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.6.8</b> <span>약사가 만든 여행 지갑 · 기록은 이 기기 안에</span> <span>외부 전송은 후기 목록·후기 보내기·번역뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5214,7 +5214,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.6.7';
+  const APP_VER = '3.6.8';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10818,6 +10818,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.6.8 —',
+      '· 🌿 일본 CBD: 🔴 → 🟡 조건부 — Δ9-THC 잔류 기준(오일·분말 10ppm · 음료 0.1ppm · 그 밖 1ppm) 이하이고 로트별 성분분석서가 있을 때만. 대마·THC는 따로 나눠 그대로 🔴',
+      '· 🚫 CBN(칸나비놀) 추가 — 일본 2026-06-01 지정약물, 🔴 금지',
+      '· 💉 일본 인슐린·GLP-1 주사제: 처방약 1개월분 이내면 수입확인증 없이 휴대(일본 세관 1806), 넘으면 수입확인증',
+      '· 🥜 헴프씨드 오일·대마씨 단백질 같은 식품은 CBD·CBG가 없으면 대마 성분으로 잡지 않습니다',
       '— v3.6.7 —',
       '· 📄 개인정보 처리방침·이용약관 페이지를 열고, 푸터에 방침·약관·오류·문의 링크를 달았습니다',
       '· 🔒 「어디에 저장되나요?」 답을 실제와 맞췄습니다 — 기록은 기기에만, 한 줄 후기·번역(켰을 때)만 서버로 갑니다',
@@ -11075,7 +11080,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     opi: { ko: '마약성 진통제 (옥시코돈·모르핀·펜타닐 등)', en: 'Opioid analgesics', al: ['옥시코돈', 'oxycodone', '모르핀', 'morphine', '펜타닐', 'fentanyl', '하이드로모르폰', 'hydromorphone', '타펜타돌', 'tapentadol'] },
     phe: { ko: '펜터민 (식욕억제제)', en: 'Phentermine', al: ['펜터민', '펜타민', 'phentermine', '디에타민', '아디펙스', '식욕억제제'] },
     mel: { ko: '멜라토닌', en: 'Melatonin', al: ['멜라토닌', 'melatonin', '서카딘', 'circadin'] },
-    cbd: { ko: 'CBD·THC (대마 유래 성분)', en: 'Cannabidiol (CBD) / THC / Hemp', al: ['cbd', '씨비디', '칸나비디올', 'cannabidiol', '대마', 'thc', '테트라히드로칸나비놀', 'tetrahydrocannabinol', 'hemp', '헴프', '마리화나', 'marijuana', 'cannabis', '칸나비스'] },
+    /* v3.6.7: 일본은 2024-12 개정 대마법부터 CBD 제품을 THC 잔류 기준으로 나눈다 → CBD·CBG(cbd)와 대마·THC(thc)를 나눔. 다른 나라는 thc가 cbd와 같은 판정을 이어받는다 */
+    cbd: { ko: 'CBD·CBG (칸나비디올 제품)', en: 'Cannabidiol (CBD) / CBG / Hemp extract', al: ['cbd', '씨비디', '칸나비디올', 'cannabidiol', 'cbg', '칸나비게롤', 'cannabigerol', 'hemp', '헴프'] },
+    thc: { ko: '대마·THC (마리화나)', en: 'Cannabis / THC (marijuana)', al: ['대마', 'thc', '테트라히드로칸나비놀', 'tetrahydrocannabinol', '마리화나', 'marijuana', 'cannabis', '칸나비스'] },
+    /* v3.6.7: CBN(칸나비놀) — 일본 2026-06-01 지정약물(후생노동성령 2026년 제24호) */
+    cbn: { ko: 'CBN (칸나비놀)', en: 'Cannabinol (CBN)', al: ['cbn', '씨비엔', '칸나비놀', 'cannabinol'] },
     /* v3.6.6 P0: 에페드린·마황(에페드라)은 성분군이 없어 🟢로 빠지던 구멍. 나라별 규정은 새로 만들지 않고 MK_RISKY로 🟡 미확인 처리 */
     eph: { ko: '에페드린·마황 (에페드라)', en: 'Ephedrine / Ephedra (Ma Huang)', al: ['에페드린', 'ephedrine', '마황', 'ephedra', 'mahuang'] },
     ins: { ko: '인슐린·주사제', en: 'Insulin / injectables', al: ['인슐린', 'insulin', '주사', '펜형', 'glp-1', '위고비', 'wegovy', '오젬픽', 'ozempic', '삭센다', 'saxenda', '마운자로', 'mounjaro'] },
@@ -11223,7 +11232,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   /* v3.6.6 P1: 부분 일치 오탐 — 짧은 영문 별칭은 단어 경계로만(ambient≠ambien, cbdc≠cbd),
      지명(대마도)은 빼고, 「슈도에페드린 없는」처럼 바로 뒤가 부정어면 그 성분은 잡지 않는다 */
-  const MK_NOT_MED = /대마도|쓰시마|tsushima/g;
+  /* v3.6.7: 헴프씨드 오일·단백질은 CBD·CBG가 들어 있을 때만 대마 규제 대상(일본 마약단속부 형상 구분 예시 2026-06-01) → 식품용 대마씨는 성분으로 잡지 않는다 */
+  const MK_NOT_MED = /대마도|쓰시마|tsushima|(?:헴프|햄프|hemp)\s*(?:씨드|시드|씨앗|seeds?)|대마\s*(?:씨앗|씨|종자)|麻の実/g;
   const MK_NEG = /^(?:없는|없음|없이|무첨가|제외|빠진|뺀|프리|free|미함유|불포함)/;
   function mkAliasHit(q, sp, a) {
     const al = a.toLowerCase();
@@ -11247,6 +11257,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (keys.indexOf('eph') >= 0) {
       const rest = MK_ING.pse.al.concat(MK_ING.meph.al).reduce((t, a) => t.split(a.toLowerCase()).join(''), q);
       if (!MK_ING.eph.al.some(a => rest.indexOf(a) >= 0)) keys.splice(keys.indexOf('eph'), 1);
+    }
+    /* v3.6.7: 테트라히드로칸나비놀(THC) 안의 '칸나비놀'만으로 CBN을 따로 잡지 않는다 */
+    if (keys.indexOf('cbn') >= 0) {
+      const rest = q.split('테트라히드로칸나비놀').join('').split('tetrahydrocannabinol').join('');
+      if (!MK_ING.cbn.al.some(a => mkAliasHit(rest, rest, a))) keys.splice(keys.indexOf('cbn'), 1);
     }
     /* v3.6.6 P0: 지르텍-D·알레그라-D·클라리틴-D는 항히스타민 + 슈도에페드린 복합제 */
     if (/(지르텍|zyrtec|알레그라|allegra|클라리틴|claritin)-?(d|디)(?![a-z])/.test(q) && keys.indexOf('pse') < 0) keys.unshift('pse');
@@ -11299,7 +11314,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         opi: ['permit', '마약 성분은 <b>마약단속부 사전 허가</b>가 필요합니다.'],
         tra: ['warn', MK_UNCONF],
         phe: ['permit', '향정신약입니다. 일본 마약단속부 공식 표에 성분별로 <b>서류 없이 휴대할 수 있는 양</b>이 정해져 있습니다. ① 아래 ‘마약단속부 휴대 안내(향정신약 표)’ 링크에서 성분명을 찾고 ② <b>1회 용량 × 하루 횟수 × 여행 일수</b>를 표의 양과 비교해 ③ 넘으면 <b>처방전 사본·영문 소견서를 함께 지니세요</b>(마약단속부 신청은 필요 없습니다). 다만 <b>1개월분을 넘거나 주사제</b>면 출국 전 <b>수입확인증(輸入確認証)</b>을 신청합니다. 이 앱은 표의 숫자를 아직 공식 원문으로 확인하지 못해 수치를 적지 않습니다.'],
-        cbd: ['bad', '대마·THC는 의료용을 포함해 모두 <b>금지</b>입니다. THC가 없는 CBD 제품의 기준은 미확인이니 가져가지 않는 편이 안전합니다.'],
+        cbd: ['warn', '<b>THC 잔류 기준 이하</b>인 CBD·CBG 제품만 가져갈 수 있습니다(2024-12 개정 대마법). Δ9-THC 기준은 오일·분말 <b>10ppm</b>, 음료 같은 수용액 <b>0.1ppm</b>, 젤리·정제·전자담배 등 그 밖 <b>1ppm</b>이고, 넘으면 <b>마약</b>으로 처벌됩니다. 제품 <b>로트별 성분분석서</b>(THC 분석 결과·분석법·검출한계 포함)로 확인할 수 없으면 가져가지 않는 편이 안전합니다. 마약단속부 사전 확인은 선택이지만, 받아도 세관 검사는 면제되지 않습니다. <b>CBN</b>이 든 제품은 금지입니다. <a class="src-ref" href="https://www.ncd.mhlw.go.jp/cbd.html" target="_blank" rel="noopener noreferrer">마약단속부 CBD 안내</a>'],
+        thc: ['bad', '대마·THC는 의료용을 포함해 모두 <b>금지</b>입니다. 대마 잎·꽃·THC 제품은 가져가지 마세요.'],
+        cbn: ['bad', 'CBN(칸나비놀)은 <b>2026-06-01부터 지정약물</b>입니다. 들어 있는 제품의 수입·소지·사용이 <b>금지</b>됩니다(의료 목적 예외는 후생노동성 확인서가 있어야 함). <a class="src-ref" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/yakubuturanyou/other/CBN_shitei.html" target="_blank" rel="noopener noreferrer">후생노동성 CBN 지정</a>'],
+        ins: ['warn', '인슐린·GLP-1 주사제는 처방약이라 <b>1개월분 이내</b>면 수입확인증 없이 휴대할 수 있습니다(일본 세관 1806). 넘으면 출국 전 <b>수입확인증</b>을 신청하세요. 처방전 사본·영문 소견서를 지니고 <b>기내 가방</b>에 넣으세요. <a class="src-ref" href="https://www.customs.go.jp/tetsuzuki/c-answer/pdf/FAX1806.pdf" target="_blank" rel="noopener noreferrer">일본 세관 1806</a>'],
         mel: ['warn', MK_UNCONF]
       },
       src: [['일본 후생노동성(영문)', 'https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html'], ['마약단속부 휴대 안내(향정신약 표)', 'https://www.ncd.mhlw.go.jp/en/application2.html'], ['일본 세관', 'https://www.customs.go.jp/english/c-answer_e/sonota/9005_e.htm']] },
@@ -11434,7 +11452,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       src: [['정책브리핑(2026-11 시행)', 'https://www.korea.kr/news/policyNewsView.do?newsId=148975557']] }
   };
   const MK_LV = { bad: 3, permit: 2, warn: 1, ok: 0 };
-  const MK_RISKY = ['pse', 'meph', 'eph', 'cod', 'dxm', 'mph', 'amp', 'ldx', 'zol', 'bzd', 'tra', 'opi', 'phe', 'cbd', 'pgb'];
+  /* v3.6.7: 대마·THC는 cbd와 같은 판정을 이어받는다(일본만 따로 정함) */
+  Object.keys(MED_RULES).forEach(ck => { const r = MED_RULES[ck].ing; if (r && r.cbd && !r.thc) r.thc = r.cbd; });
+  const MK_RISKY = ['pse', 'meph', 'eph', 'cod', 'dxm', 'mph', 'amp', 'ldx', 'zol', 'bzd', 'tra', 'opi', 'phe', 'cbd', 'thc', 'cbn', 'pgb'];
   const MK_TAG = { bad: ['🔴', '반입 불가', 't-bad'], permit: ['🟠', '사전 허가·서류', 't-warn'], warn: ['🟡', '조건부 · 확인', 't-warn'], ok: ['🟢', '개인 사용량 가능', 't-good'] };
   /* v3.5.0 F-06: 유럽은 여전히 프랑스 세관 기준으로 판정하지만, 실제로 가는 나라를 고르게 하고 그 나라 기준은 '미확인'임을 밝힌다.
      나라별 기준을 확인하면 MED_RULES.FR.euAlt[코드]에 채운다(지금은 빈 자리) */

@@ -55,9 +55,14 @@ const enc = o => Buffer.from(JSON.stringify(o), 'utf8').toString('base64').repla
   }
   const zy = await J('지르텍');
   ok(!/pseudoephedrine/i.test(zy.en), '[3] 그냥 지르텍은 슈도에페드린 없음', zy.en);
-  for (const n of ['THC 젤리', '헴프 오일', '씨비디 오일', '마리화나', 'hemp seed oil']) {
+  /* v3.6.7: 일본 CBD는 THC 잔류 기준 조건부(🟡)로 바뀜 — 대마·THC는 그대로 🔴, 헴프씨드 식품은 성분으로 잡지 않음 */
+  for (const n of ['THC 젤리', '마리화나', '대마초']) {
     const j = await J(n);
     ok(j.lv === 'bad', '[4] 일본 × ' + n + ' → 🔴', j.lv);
+  }
+  for (const n of ['헴프 오일', '씨비디 오일']) {
+    const j = await J(n);
+    ok(j.lv === 'warn' && /Cannabidiol/.test(j.en), '[4] 일본 × ' + n + ' → 🟡 CBD 조건부', j);
   }
   for (const n of ['에페드린', '마황', 'ephedra']) {
     const j = await J(n);

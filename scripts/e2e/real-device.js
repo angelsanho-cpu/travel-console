@@ -105,7 +105,7 @@ async function flow(d, lab, ok) {
   /* 3) /japan-medicine/ → 앱 열기 */
   await d.goto(BASE + 'japan-medicine/'); await sleep(2000); await d.js(HOOK);
   const j = await d.js("var a=document.querySelectorAll('a[href=\"../#rx=JP\"]');return {h1:(document.querySelector('h1')||{}).textContent||'',cta:a.length,ctaH:Math.round(a.length?a[0].getBoundingClientRect().height:0),ov:document.documentElement.scrollWidth-innerWidth};");
-  ok(/성분 40종/.test(j.h1) && j.cta === 2 && j.ctaH >= 44, lab + ' /japan-medicine/ 제목 · 앱 열기 버튼', j);
+  ok(/성분 42종/.test(j.h1) && j.cta === 2 && j.ctaH >= 44, lab + ' /japan-medicine/ 제목 · 앱 열기 버튼', j);
   ok(j.ov <= 0, lab + ' /japan-medicine/ 가로 넘침 없음', j.ov);
   await d.shot(path.join(OUT, tag + '-3-japan-medicine.png'));
   const e2 = await d.js('return window.__e||[];');

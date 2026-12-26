@@ -226,10 +226,10 @@ const wallState = p => p.evaluate(() => {
   {
     const { ctx, p } = await fresh(b, {});
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.replace(/\s+/g, ' ').trim(), foot: document.getElementById('footVer').textContent.replace(/\s+/g, ' ').trim() }));
-    ok(v.app === '3.6.7' && v.ver === '3.6', '[6] APP_VER 3.6.7', v);
-    ok(v.brand === 'v3.6.7' && /파워J 여행 콘솔 v3\.6\.7/.test(v.foot), '[6] 헤더·푸터 표기 v3.6.7', v);
+    ok(v.app === '3.6.8' && v.ver === '3.6', '[6] APP_VER 3.6.8', v);
+    ok(v.brand === 'v3.6.8' && /파워J 여행 콘솔 v3\.6\.8/.test(v.foot), '[6] 헤더·푸터 표기 v3.6.8', v);
     const sw = require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.6\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.6.7', '');
+    ok(/const VERSION = 'v3\.6\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.6.8', '');
     await ctx.close();
   }
 
