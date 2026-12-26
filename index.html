@@ -1234,7 +1234,8 @@
   .faq summary::before { content: "Q. "; content: "Q. " / ""; color: var(--accent); }
   .faq details p { font-size: 14px; color: var(--text-2); margin-top: 6px; }
   .src-list { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); line-height: 1.7; }
-  .src-list a { word-break: break-all; }
+  /* v3.7.4: 접힌 근거 목록 안 링크 터치 높이 24px 이상(WCAG 2.2 목표 크기) */
+  .src-list a { display: inline-block; min-height: 24px; padding-block: 2px; word-break: break-all; }
   /* v3.6.0: 근거 링크를 밑줄로 — 작은 위첨자 글씨만으로는 링크인지 알기 어렵다 */
   .src-ref { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; vertical-align: super; }
   .sum-val.is-demo { color: var(--warn); }
@@ -2088,7 +2089,9 @@
   .v352-q-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .v352-q-see { flex: 1 1 220px; display: flex; gap: 8px; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .v352-q-see small { color: var(--muted); font-size: 14px; }
-  .v352-fold > summary { min-height: 44px; display: flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .v352-fold > summary { min-height: 44px; display: flex; flex-wrap: wrap; row-gap: 2px; align-items: center; padding: 8px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  /* v3.7.4: 접힌 웰컴 한 줄에 부제(무료 · 가입 없음 · 15개국) — 펼치지 않아도 무엇인지 보이게 */
+  .v352-fold > summary > .v352-fold-sub { flex-basis: 100%; font-weight: 400; font-size: 14px; color: var(--muted); }
   .trip-hero.is-fold { background: none !important; box-shadow: none !important; padding: 0 !important; min-height: 0; }
   .v352-th-line { width: 100%; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; min-height: 48px; padding: 8px 14px; border: 1px dashed color-mix(in srgb, var(--info, #0e7490) 45%, var(--line)); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
   .v352-th-line small { font-weight: 400; color: var(--muted); font-size: 14px; }
@@ -2947,7 +2950,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.3</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.4</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3010,6 +3013,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   </div>
 
   <main id="main" tabindex="-1">
+    <!-- v3.7.3: 문서 제목 위계(h1) — 화면에는 보이지 않고 낭독기에만 읽힌다(axe page-has-heading-one 해소) -->
+    <h1 class="sr-only">파워J 여행 콘솔 — 약사가 만든 여행 지갑</h1>
     <!-- ============================================================
          HOME — 여행 대시보드
          ============================================================ -->
@@ -3129,7 +3134,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <details class="card trip-set mt-16" id="tripSet">
         <summary><span>⚙️ 여행 설정</span><span class="sum-val" id="tripSetSum"></span></summary>
         <div class="adv-body">
-          <div class="field"><span>여행 이름</span><input id="tripName" maxlength="30" placeholder="예: 겨울 도쿄·오사카"></div>
+          <label class="field"><span>여행 이름</span><input id="tripName" maxlength="30" placeholder="예: 겨울 도쿄·오사카"></label>
           <div class="field-row mt-10">
             <label class="field"><span>시작일</span><input id="tripStart" class="date-input" inputmode="numeric" placeholder="2026-12-20" maxlength="10"></label>
             <label class="field"><span>종료일(귀국일)</span><input id="tripEnd" class="date-input" inputmode="numeric" placeholder="2026-12-27" maxlength="10"></label>
@@ -4988,7 +4993,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.3</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.4</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5255,7 +5260,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.7.3';
+  const APP_VER = '3.7.4';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -9376,6 +9381,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     else { dday = '여행 끝'; sub = '수고했어요. 영수증·지출 정리는 예약 지갑 총액에서 확인하세요.'; pct = 100; }
     /* v3.5.2 P0: 날짜가 비어 있으면 큰 파란 블록 대신 접힌 1줄(날짜 없이도 판정은 된다) */
     $('#tripHero').classList.toggle('is-fold', ph.kind === 'none');
+    /* v3.7.4: 날짜가 없을 때는 바로 아래 「오늘 한 장」의 첫 타일(여행 날짜·나라 넣기)과 같은 입구라 중복 → 접힌 날짜 행을 숨긴다 */
+    $('#tripHero').hidden = (ph.kind === 'none');
     if (ph.kind === 'none') $('#tripHero').innerHTML = '<button type="button" class="v352-th-line" data-opentrip="1"><span><span aria-hidden="true">📅</span> 여행 날짜 넣기(선택) <span aria-hidden="true">▾</span></span><small>넣으면 D-day·숙소 빈 밤·취소 마감을 같이 챙깁니다</small></button>';
     else $('#tripHero').innerHTML = '<div class="th-top"><div><div class="th-name">' + (trip.name ? escapeHtml(name) + ' · ' + escapeHtml(C.n) : escapeHtml(name)) + '</div><div class="th-dday' + (ph.kind === 'none' ? ' is-text' : '') + '">' + (ph.kind === 'none' ? '여행 날짜를<br>넣어 주세요' : escapeHtml(dday)) + '</div><div class="th-sub">' + escapeHtml(sub) + '</div></div><button type="button" class="th-btn" data-opentrip="1">' + (ph.kind === 'none' ? '날짜 넣기' : '설정') + '</button></div>' + (ph.kind === 'during' || ph.kind === 'after' ? '<div class="th-bar" aria-hidden="true"><i style="width:' + pct.toFixed(0) + '%"></i></div>' : '');
     $('#headTrip').textContent = ph.kind === 'none' ? '약사가 만든 여행 지갑' : name + ' · ' + dday;
@@ -9567,15 +9574,25 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#amBody').innerHTML = html || '<p class="am-count">찾는 기능이 없어요. 다른 말로 찾아 보세요.</p>';
     $('#amCount').textContent = t ? n + '개 찾음' : '';
   }
+  /* v3.7.4: 전체 메뉴 다이얼로그(aria-modal="true") — 열려 있는 동안 배경(.wrap)을 inert로 막는다.
+     막지 않으면 Shift+Tab·Tab으로 배경 버튼에 포커스가 빠져나가고 aria-modal 고지가 거짓이 된다(12/25 검수 P1-1).
+     aria-hidden은 쓰지 않는다 — 여는 순간 포커스가 .wrap 안에 있어 브라우저가 경고한다. 닫을 때 포커스는 amReturn으로 돌아간다. */
+  function amSetBgInert(on) {
+    const w = document.querySelector('.wrap');
+    if (!w) return;
+    if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
+  }
   function amOpen(focusSearch) {
     amReturn = document.activeElement;
     $('#amQ').value = ''; amRender('');
     $('#amBackdrop').hidden = false; document.body.classList.add('am-open');
+    amSetBgInert(true);
     setTimeout(() => { (focusSearch ? $('#amQ') : $('#amClose')).focus(); }, 30);
   }
   function amClose(keepFocus) {
     if ($('#amBackdrop').hidden) return;
     $('#amBackdrop').hidden = true; document.body.classList.remove('am-open');
+    amSetBgInert(false);
     if (!keepFocus && amReturn && amReturn.focus) { try { amReturn.focus(); } catch (e) { /* noop */ } }
     amReturn = null;
   }
@@ -9614,7 +9631,20 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#amBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) amClose(); });
     $('#amQ').addEventListener('input', e => amRender(e.target.value));
     $('#amBody').addEventListener('click', e => { const b = e.target.closest('[data-am-go]'); if (b) amPick(b); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#amBackdrop').hidden) amClose(); });
+    document.addEventListener('keydown', e => {
+      const bd = $('#amBackdrop');
+      if (!bd || bd.hidden) return;
+      if (e.key === 'Escape') { amClose(); return; }
+      if (e.key !== 'Tab') return;
+      /* v3.7.4: 포커스 트랩 — rvSheet(후기 모달)와 같은 방식으로 다이얼로그 안에서만 순환 */
+      const box = $('#allMenu');
+      const f = $$('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', box).filter(el => !el.hidden && !el.disabled && el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (!box.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
   function go(name, anchor) {
     if (anchor) foldReveal(document.getElementById(anchor));
@@ -9884,9 +9914,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const during = tripPhase().kind === 'during';
     const limit = during ? 3 : 7;
     /* v3.6.1: date(날짜 표시)만으로 경고를 끝내지 않는다 — 값이 예시값 그대로면 계속 알린다 */
-    if (!fxUserCount()) return { lv: 'warn', title: '환율이 예시값입니다', sub: '환율 탭에서 오늘 환율이나 환전 영수증 환율로 바꾸세요' };
-    if (fxIsExample(tripCur())) return { lv: 'warn', title: '쓰는 통화(' + tripCur() + ') 환율이 예시값입니다', sub: '환율 탭에서 ' + tripCur() + ' 값을 직접 넣어야 원화 금액이 맞습니다' };
-    if (age == null) return { lv: 'warn', title: '환율 입력일이 없습니다', sub: '환율 탭에서 내가 확인한 날짜로 표시해 두세요' };
+    if (!fxUserCount()) return { lv: 'warn', title: '환율이 예시값입니다', sub: '「환율 고치기」에서 오늘 환율이나 환전 영수증 환율로 바꾸세요' }; /* v3.7.4: 환율 화면 안에서도 자연스럽게 */
+    if (fxIsExample(tripCur())) return { lv: 'warn', title: '쓰는 통화(' + tripCur() + ') 환율이 예시값입니다', sub: '「환율 고치기」에서 ' + tripCur() + ' 값을 직접 넣어야 원화 금액이 맞습니다' };
+    if (age == null) return { lv: 'warn', title: '환율 입력일이 없습니다', sub: '「환율 고치기」에서 내가 확인한 날짜로 표시해 두세요' };
     if (age > limit) return { lv: 'warn', title: '환율 확인 ' + age + '일 지남', sub: (during ? '여행 중에는 3일' : '출발 전에는 7일') + '마다 다시 확인하세요 · 지금 값 ' + fx.date + ' 기준' };
     return null;
   }
@@ -10854,7 +10884,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const show = !v10.welcomeSeen && !trip.start && !wallet.length;
       w.hidden = !show;
       /* v3.5.2 P0: 첫 화면은 '내 약 1분 판정'이 먼저 — 웰컴은 한 줄로 접는다(닫기는 지금처럼 welcomeSeen 저장) */
-      if (show) w.innerHTML = '<details class="v352-fold" id="v352Wel"><summary>이 앱은 이렇게 씁니다 <span aria-hidden="true">▾</span></summary><div class="v10-welcome"><div class="v10-label">v' + APP_VER + ' · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div></details>';
+      if (show) w.innerHTML = '<details class="v352-fold" id="v352Wel"><summary>이 앱은 이렇게 씁니다 <span aria-hidden="true">▾</span><span class="v352-fold-sub">무료 · 가입 없음 · 15개국 약 반입 판정</span></summary><div class="v10-welcome"><div class="v10-label">v' + APP_VER + ' · 약사가 만든 여행 지갑</div><h2>예약은 한 화면에, 약 걱정은 약사에게.</h2><p>확인 메일을 붙여넣으면 예약번호·QR·취소 마감이 한곳에 모이고(비행기 모드 OK), 챙겨 갈 약은 15개국 반입 규정으로 판정합니다. 여행 중에는 ‘오늘 한 장’만 보면 됩니다.</p><div class="v10-steps"><div><i>1</i><span>여행 기간·나라를 넣습니다.</span></div><div><i>2</i><span>항공·숙소 확인 메일을 예약 지갑에 붙여넣습니다.</span></div><div><i>3</i><span>💊 약사 안전에서 챙길 약을 판정합니다.</span></div></div><div class="v10-actions mt-12"><button class="btn btn-primary btn-sm" type="button" data-opentrip="1">여행 설정 시작</button><button class="btn btn-soft btn-sm" type="button" id="welcomeSample">샘플로 먼저 보기</button><button class="btn btn-ghost btn-sm" type="button" id="welcomeClose">닫기</button></div></div></details>';
     }
     /* 샘플 모드 배너 */
     const sb = $('#v10SampleBar');
@@ -10874,6 +10904,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.7.4 —',
+      '· ♿ 전체 메뉴가 열려 있는 동안 배경을 잠그고 Tab 포커스를 메뉴 안에 가둡니다(닫으면 누른 자리로 돌아옴) · 낭독기용 문서 제목(h1) 추가 · 근거 목록 링크 터치 높이 24px',
+      '· 📵 오프라인에서 아직 열지 않은 주소는 앱 화면 대신 저장된 안내 화면을 보여 줍니다 — 일본 약 반입 판정표는 오프라인용으로 미리 저장합니다',
+      '· 💊 일본 밖 나라에서 CBD·헴프씨드 오일이 미확인일 때 「다음 행동」을 처방전 대신 제품 라벨·성분표(THC 함량)·시험성적서 확인으로 바꿨습니다',
+      '· 🏠 첫 화면: 날짜를 넣기 전에는 같은 입구가 두 번 보이던 날짜 행을 숨기고 오늘 한 장의 첫 타일 하나로 · 접힌 「이 앱은 이렇게 씁니다」 한 줄에 부제(무료 · 가입 없음 · 15개국)',
+      '· 💱 환율 예시값 안내를 「환율 고치기」 기준으로 정리 · 홈 화면 바로가기(기내 반입 판정)가 해당 위치를 열도록 수정 · 「은(는)」 조사 정리',
       '— v3.7.3 —',
       '· 🌿 일본 CBD 판정 문구를 현행법에 맞췄습니다 — 2024-12 개정 뒤로는 줄기·종자 등 부위가 아니라 Δ9-THC 잔류 한도(기름·분말 10ppm · 수용액 0.1ppm · 그 밖 1ppm)와 로트별 성분분석서로 판단합니다(일본 세관 2005)',
       '· 🥜 헴프씨드 오일: 라벨에 CBD·CBG가 있으면 CBD 제품과 같은 서류, 씨앗 자체는 발아불능 확인서·식물검사 증명서가 필요하니 가져가지 마세요',
@@ -11128,6 +11164,16 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v20Members() { return [{ id: 'me', n: '나' }].concat(v20.members); }
   function v20MemberName(id) { const m = v20Members().find(x => x.id === id); return m ? m.n : '나'; }
   function v20Esc(x) { return escapeHtml(String(x == null ? '' : x)); }
+  /* v3.7.4: 받침에 따라 은/는을 고른다 — "…은(는)" 자동 문구 제거(이름 끝이 ')·이모지'면 마지막 글자 기준) */
+  function v373JosaEun(word) {
+    const s = String(word == null ? '' : word).replace(/<[^>]*>/g, '').replace(/[^\uAC00-\uD7A3A-Za-z0-9]+$/, '');
+    const ch = s.slice(-1);
+    if (!ch) return '는';
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 ? '은' : '는';
+    if (/[0-9]/.test(ch)) return '013678'.indexOf(ch) >= 0 ? '은' : '는';
+    return '는';
+  }
 
   /* =====================================================================
      1) 약사 여행 약 키트 — 성분 사전 + 나라별 규정
@@ -11567,6 +11613,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     return ck === 'FR' && !!EU_NAMES[v20.mk.euCountry] && v20.mk.euCountry !== 'FR';
   }
   /* v3.7.1 P0 ②: '확인 필요' 상태(미확인·함량 확인·조건부 등)이면 무엇을 다음에 할지 한 줄 — 규정 문구에 따로 적은 다음 행동(r[3])이 우선 */
+  /* v3.7.4: 일본 밖 나라에서 대마 유래 제품(CBD·헴프씨드 오일·CBN)이 🟡 미확인일 때 — 처방전·소견서 대상이 아니므로 다음 행동을 제품 기준으로 쓴다 */
+  const MK_CANNA_KEYS = ['cbd', 'hsd', 'cbn'];
+  function mkIsCanna(keys) { return !!(keys && keys.length) && keys.every(k => MK_CANNA_KEYS.indexOf(k) >= 0); }
+  const MK_CANNA_NEXT = '대마 유래 제품(CBD·헴프씨드 오일)은 나라마다 규정이 크게 다릅니다. 이 앱은 일본 기준만 공식 출처로 확인했습니다 — 출국 전 목적지 세관·대사관에 제품 라벨·성분표(THC 함량)를 보여 주고 확인하고, 확인 전에는 가져가지 마세요.';
+  const MK_ESC_CANNA = 'CBD·헴프씨드 오일은 처방약이 아니라 처방전·영문 소견서 대상이 아닙니다. 대신 <b>제품 라벨·성분표(THC 함량)</b>와 구입처의 <b>시험성적서(THC 불검출 증명)</b>를 챙기고, 나라에 따라 처방·허가가 필요할 수 있으니 목적지 세관 안내를 먼저 확인하세요.';
   function mkNextDefault(ck) {
     if (ck === 'JP') return '영문 처방전·영문 소견서(약 이름·용량·복용 목적)를 준비하고, 출국 전 일본 지방후생국·세관(공항 세관)에 이 약을 가져가도 되는지 확인하세요.';
     const R = MED_RULES[ck] || MED_RULES.JP;
@@ -11636,7 +11687,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       else { const q = R.qtyGen || R.qty; const qu = (MK_UNCONF_RE.test(String(q || '')) ? 'part' : '') || euUn; lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (q ? '수량 기준: ' + q : '개인 사용량만 가져가세요.') + mkProvHtml(ck, qu)); if (qu) markUn(qu); }
       if (iu) markUn(iu);
       /* v3.7.1: 확인 필요·조건부·미확인은 다음에 할 일 한 줄을 붙인다 */
-      if (!nextAct && (iu || rl === 'warn')) nextAct = mkNextDefault(ck);
+      if (!nextAct && (iu || rl === 'warn')) nextAct = (MK_CANNA_KEYS.indexOf(k) >= 0 ? MK_CANNA_NEXT : mkNextDefault(ck));
       /* v3.5.1 P1: 이미지 카드용 성분별 1줄 근거(수량 문장은 카드 아래 한 번만) */
       why.push({ k: k, lv: r ? rl : 'ok', un: iu, t: I.ko.split(' (')[0] + ' · ' + (r ? v351FirstSentence(r[1]) : '이 나라 금지 성분으로 안내되지 않음') });
       if (I.child && I.child.contra) why.push({ k: k, lv: 'warn', t: '👶 ' + I.ko.split(' (')[0] + ' · 소아 금기: ' + I.child.contra });
@@ -11788,6 +11839,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (!mkEscNeeded(j)) return '';
     const R = MED_RULES[ck] || MED_RULES.JP;
     const en = mkEscEn(m, j);
+    /* v3.7.4: 대마 유래 제품만 있는 약은 ③이 처방전·영문 확인서가 아니라 제품 라벨·성분표·시험성적서다 */
+    const canna = mkIsCanna(j && j.keys);
     const links = mkEscLinks(ck).map(x => '<a href="' + v20Esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' <span aria-hidden="true">↗</span></a>').join('');
     return '<div class="mk-esc" role="group" aria-label="미확인일 때 다음 행동">' +
       '<b>확인이 끝나지 않았습니다 — 여기서 바로 이어서 하세요</b>' +
@@ -11800,9 +11853,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         '</div></div>' +
       '<div class="mk-esc-step"><b>② 공식 확인처 — 목적지 정부·세관 · 외교부 재외공관 · 식약처</b>' +
         '<div class="mk-esc-links">' + links + '</div></div>' +
-      '<div class="mk-esc-step"><b>③ 영문 처방전·소견서 준비</b><p>' + MK_ESC_DOC + '</p>' +
-        '<div class="mk-esc-row"><button type="button" class="btn btn-primary btn-sm" data-go="safe" data-anchor="letterCard">📄 영문 확인서 초안 만들기</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-mkesc="doc" data-mkesc-med="' + v20Esc(m.id) + '">약국·병원 요청 문구 복사</button></div></div>' +
+      (canna
+        ? '<div class="mk-esc-step"><b>③ 제품 라벨·성분표 준비</b><p>' + MK_ESC_CANNA + '</p></div>'
+        : '<div class="mk-esc-step"><b>③ 영문 처방전·소견서 준비</b><p>' + MK_ESC_DOC + '</p>' +
+          '<div class="mk-esc-row"><button type="button" class="btn btn-primary btn-sm" data-go="safe" data-anchor="letterCard">📄 영문 확인서 초안 만들기</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-mkesc="doc" data-mkesc-med="' + v20Esc(m.id) + '">약국·병원 요청 문구 복사</button></div></div>') +
       '</div>';
   }
   function mkEscCopy(id, kind) {
@@ -12585,7 +12640,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     b.hidden = false;
     b.innerHTML = tk
       ? '⚠️ 여행지 설정은 <b>' + v20Esc(tripCountry().n) + '</b>인데 판정 나라는 <b>' + v20Esc(MED_RULES[ck].n) + '</b>입니다. 긴급 번호·약국 카드 언어가 다른 나라 기준으로 나옵니다. <button type="button" class="btn btn-ghost btn-sm" data-mksync="1">여행지도 ' + v20Esc(COUNTRIES[tk].n) + '(으)로 맞추기</button>'
-      : '⚠️ <b>' + v20Esc(MED_RULES[ck].n) + '</b>은(는) 여행지 목록에 없어 긴급 번호·번역 언어는 <b>' + v20Esc(tripCountry().n) + '</b> 기준 그대로입니다. 현지 긴급 번호는 외교부 해외안전여행에서 확인하세요.';
+      : '⚠️ <b>' + v20Esc(MED_RULES[ck].n) + '</b>' + v373JosaEun(MED_RULES[ck].n) + ' 여행지 목록에 없어 긴급 번호·번역 언어는 <b>' + v20Esc(tripCountry().n) + '</b> 기준 그대로입니다. 현지 긴급 번호는 외교부 해외안전여행에서 확인하세요.';
   }
   /* v3.5.2: 확인서는 영문 — '1정'·'14캡슐'처럼 쓴 단위를 영어로 옮긴다(모르는 말은 그대로) */
   function v352EnUnit(t) {
@@ -14423,7 +14478,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (/흡입|inhaler|벤톨린|ventolin|심비코트|symbicort|세레타이드|seretide/.test(all)) hot.push('흡입기');
     if (/니트로|nitro|니트로글리세린/.test(all)) hot.push('니트로글리세린');
     if (/에피펜|epipen|에피네프린|epinephrine/.test(all)) hot.push('에피네프린 자가주사');
-    return '💊 약은 모두 기내 가방에(위탁 수하물 분실·화물칸 저온 대비, 여행 일수 + 3일분).' + (hot.length ? ' 특히 ' + hot.join('·') + '은(는) 위탁 수하물에 넣지 마세요.' : '');
+    return '💊 약은 모두 기내 가방에(위탁 수하물 분실·화물칸 저온 대비, 여행 일수 + 3일분).' + (hot.length ? ' 특히 ' + hot.join('·') + v373JosaEun(hot[hot.length - 1]) + ' 위탁 수하물에 넣지 마세요.' : '');
   }
   function v32TripDays() { return trip.start && trip.end ? Math.max(1, dayDiff(trip.end, trip.start) + 1) : 0; }
   function v32Spare() {

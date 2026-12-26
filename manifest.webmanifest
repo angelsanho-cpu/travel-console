@@ -19,6 +19,6 @@
   "shortcuts": [
     { "name": "오늘 한 장", "url": "./#home" },
     { "name": "약사 안전", "url": "./#safe" },
-    { "name": "기내 반입 판정", "url": "./#safe" }
+    { "name": "기내 반입 판정", "url": "./#secCard" }
   ]
 }

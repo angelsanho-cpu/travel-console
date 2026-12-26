@@ -52,10 +52,16 @@ const fxState = p => p.evaluate(() => ({
     ok(!/<summary>이 앱은 이렇게 씁니다 ▾<\/summary>/.test(html), '[1] 화살표가 글자로 남은 summary 0', '');
 
     const { ctx, p, errs } = await fresh(b, '#home');
-    const hero = await p.locator('#tripHero').ariaSnapshot();
-    ok(/여행 날짜 넣기\(선택\)/.test(hero) && !/[▾▼▶]/.test(hero) && !/📅/.test(hero), '[1] 여행 날짜 버튼의 낭독기 이름에 화살표·이모지 없음', hero);
+    /* v3.7.3: 날짜가 없을 때는 중복되는 접힌 날짜 행을 숨긴다(두 번째 날짜 입구는 오늘 한 장 첫 타일) — 화살표는 마크업에서 aria-hidden 유지 */
+    const hv = await p.evaluate(() => { const e = document.getElementById('tripHero'); return { hidden: e.hidden, h: e.innerHTML.replace(/\s+/g, ' ') }; });
+    ok(hv.hidden && /여행 날짜 넣기\(선택\) <span aria-hidden="true">▾<\/span>/.test(hv.h), '[1] 날짜 없을 때 접힌 날짜 행 숨김 · 화살표 aria-hidden 유지', hv.hidden);
     const wel = await p.locator('#v352Wel').ariaSnapshot().catch(() => '');
     ok(/이 앱은 이렇게 씁니다/.test(wel) && !/▾/.test(wel), '[1] ‘이 앱은 이렇게 씁니다’ 낭독기 이름에 화살표 없음', wel);
+    /* 날짜를 넣으면 파란 D-day 히어로가 뜬다(그때는 날짜 행이 아니라 여행 요약) */
+    await p.evaluate(() => document.getElementById('tripSet').setAttribute('open', '')); await W(150);
+    await p.fill('#tripStart', '2026-12-20'); await W(300);
+    const hero2 = await p.locator('#tripHero').ariaSnapshot().catch(() => '');
+    ok(!/여행 날짜 넣기\(선택\)/.test(hero2) && !/[▾▼▶]/.test(hero2), '[1] 날짜를 넣으면 D-day 히어로로 바뀌고 장식 화살표 없음', hero2.slice(0, 120));
     ok(errs.length === 0, '[1] 페이지 오류 0', errs);
     await ctx.close();
   }
@@ -159,9 +165,9 @@ const fxState = p => p.evaluate(() => ({
     const { ctx, p, errs, reqs } = await fresh(b, '#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent, foot: document.getElementById('footVer').textContent }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(v.app === '3.7.3' && v.ver === '3.7', '[6] APP_VER 3.7.3', v);
-    ok(v.brand === 'v3.7.3' && /파워J 여행 콘솔 v3\.7\.3/.test(v.foot), '[6] 헤더·푸터 표기', v);
-    ok(/const VERSION = 'v3\.7\.3';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 v3.7.3');
+    ok(v.app === '3.7.4' && v.ver === '3.7', '[6] APP_VER 3.7.4', v);
+    ok(v.brand === 'v3.7.4' && /파워J 여행 콘솔 v3\.7\.4/.test(v.foot), '[6] 헤더·푸터 표기', v);
+    ok(/const VERSION = 'v3\.7\.4';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 v3.7.4');
     ok(errs.length === 0, '[7] 페이지 오류 0', errs);
     ok(reqs.length === 0, '[7] 외부 요청 0(후기 조회 제외)', reqs.slice(0, 3));
     await ctx.close();
