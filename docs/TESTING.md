@@ -134,3 +134,7 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 ## 2026-12-26 v3.7.1 P0 패치
 - `v371-p0.js` 57/57 — 첫 화면 입구 하나 · 일본 약 판정 4건(CBD·헴프씨드 오일 🟠 · CBN 🔴 · 인슐린 펜 🟡) · 출처·확인일 2026-12-26 · 「다음 행동」 · P 공유 경고·확인 시트 · privacy·terms 항목 · 버전 v3.7.1.
 - 정적 8종 통과 · 전체 E2E 중 핵심 묶음 통과(v370-sync 104 포함). 버전 기대값과 판정 기대값을 함께 갱신(v356·v366-hotfix·v366-p1·mobile-pages·real-device·manifest_v20/v30).
+
+## 2026-12-26 v3.7.2 헤더 로그인 버튼
+- `v372-header-login.js` 28/28 — 상단 헤더 오른쪽 「로그인」(아웃라인 알약·44px·14px·390/360/320 넘침 0) · 누르면 기존 계정·기기 동기화 카드(`#accountCard`)가 열림(홈·다른 탭) · 로그인 상태 「계정」 · p-only/rx/인쇄/share-only 숨김 · 버전 v3.7.2.
+- 기대값 갱신: 버전(v357~v371·v370-sync·manifest_v30) · `v366-menu.js` [2] 상단 버튼 3개(검색·전체·로그인).

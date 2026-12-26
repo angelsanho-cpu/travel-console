@@ -1737,6 +1737,9 @@
   .hd-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .hd-btn .hi { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .hd-btn:focus-visible, .hq-tile:focus-visible, .am-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* v3.7.2: 상단 헤더 우측 로그인(보조 톤 아웃라인) — 누르면 계정·기기 동기화 카드(#accountCard)를 바로 연다 · 로그인 뒤에는 「계정」 */
+  .hd-btn.hd-auth { padding: 0 10px; background: transparent; color: var(--text-2); font-weight: 600; }
+  .hd-btn.hd-auth.is-on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
   .hq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0 12px; }
   @media (min-width: 640px) { .hq { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .hq-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 60px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; min-width: 0; }
@@ -2944,13 +2947,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.1</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.2</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
       <div class="head-chips">
         <button class="hd-btn" id="hdSearch" type="button" aria-haspopup="dialog" aria-controls="allMenu" aria-label="기능 검색"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="hd-l">검색</span></button>
         <button class="hd-btn" id="hdMenu" type="button" aria-haspopup="dialog" aria-controls="allMenu" aria-label="전체 메뉴 열기"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span class="hd-l">전체</span></button>
+        <button class="hd-btn hd-auth" id="hdAuth" type="button" data-go="home" data-anchor="accountCard" aria-label="로그인 · 계정과 기기 동기화">로그인</button>
         <span class="hd-legacy">
         <button class="quick-pill" id="quickTalk" type="button" data-quick="talk" aria-haspopup="dialog" aria-controls="qs" aria-label="번역 시트 열기"><span class="qp-i" aria-hidden="true">🌐</span>번역</button>
         <button class="quick-pill" id="quickFx" type="button" data-quick="fx" aria-haspopup="dialog" aria-controls="qs" aria-label="환율 시트 열기"><span class="qp-i" aria-hidden="true">💱</span>환율</button>
@@ -4984,7 +4988,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.1</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.2</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5251,7 +5255,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.7.1';
+  const APP_VER = '3.7.2';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10870,6 +10874,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.7.2 —',
+      '· 🔐 상단 헤더 오른쪽에 작은 「로그인」 버튼을 달았습니다 — 누르면 계정·기기 동기화(카카오·이메일 로그인) 카드가 바로 열리고, 로그인한 뒤에는 「계정」으로 바뀝니다',
       '— v3.7.1 —',
       '· 💊 첫 화면 입구를 약 판정 하나로 — 맨 위 「일본 약 판정 · 여행 약 체크」가 주 입구, 다른 바로가기는 「여행 관리 바로가기」로 보조로 내렸습니다',
       '· 💊 일본 약 판정 확정 4건: CBD·헴프씨드 오일 🟠 조건부(종자·줄기 유래 + THC 불검출 서류, 꽃·잎·추출물 불가) · CBN 🔴 지정약물(2026-06-01) · 인슐린 펜 🟡 조건부(프리필드·키트, 1개월분 이내) · 판정마다 확인일·출처와 「다음 행동」 한 줄',
@@ -15750,10 +15756,20 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function syMsgHtml() { return '<p class="acct-msg" id="acctMsg" role="alert"' + (SY.msg ? '' : ' hidden') + '>' + escapeHtml(SY.msg || '') + '</p>'; }
   function syMsg(m) { SY.msg = m || ''; const el = $('#acctMsg'); if (el) { el.textContent = SY.msg; el.hidden = !SY.msg; } }
+  /* v3.7.2: 헤더 로그인 버튼 글자 — 로그인 전 「로그인」 · 로그인 후 「계정」 */
+  function syPaintHeadAuth() {
+    const h = $('#hdAuth');
+    if (!h) return;
+    const on = !!sySession();
+    h.textContent = on ? '계정' : '로그인';
+    h.classList.toggle('is-on', on);
+    h.setAttribute('aria-label', on ? '계정 · 기기 동기화' : '로그인 · 계정과 기기 동기화');
+  }
   function syPaint() {
     const sum = $('#acctSum'), body = $('#acctBody');
     if (sum) sum.textContent = sySumText();
     if (body) body.innerHTML = syAcctHtml();
+    syPaintHeadAuth();
   }
   function syPaintStatus() {
     const sum = $('#acctSum'), st = $('#acctStat');
