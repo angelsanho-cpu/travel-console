@@ -1,9 +1,9 @@
-/* v3.7.2 상단 헤더 로그인 버튼 회귀 테스트 (2026-12-26)
+/* v3.7.3 상단 헤더 로그인 버튼 회귀 테스트 (2026-12-26)
    [1] 첫 화면 — 상단 헤더 오른쪽에 작은 「로그인」 버튼 1개 · 검색·전체와 같은 줄 · 44px 이상 · 글씨 14px · 헤더 두 줄 이내 · 가로 넘침 0
    [2] 누르면 기존 계정·기기 동기화 카드(#accountCard)가 바로 열리고 로그인 UI(동의·카카오·이메일)가 보인다 — 다른 탭에서 눌러도 홈으로 와서 열린다
    [3] 로그인한 상태 — 버튼이 「계정」으로 바뀌고, 누르면 계정 카드(지금 동기화·로그아웃)가 열린다
    [4] 숨김 — p-only · rx-mode · 인쇄 · share-only 에서는 헤더(로그인 버튼)를 숨긴다
-   [5] 390 · 360 · 320 가로 넘침 0 · 버전 v3.7.2 · 페이지 오류 0 */
+   [5] 390 · 360 · 320 가로 넘침 0 · 버전 v3.7.3 · 페이지 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -157,7 +157,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
     await ctx.close();
   }
 
-  /* [5] 좁은 화면 넘침 0 · 버전 v3.7.2 */
+  /* [5] 좁은 화면 넘침 0 · 버전 v3.7.3 */
   {
     for (const w of [360, 320]) {
       const { ctx, p } = await fresh('#home', w);
@@ -168,10 +168,10 @@ const W = ms => new Promise(r => setTimeout(r, ms));
     }
     const { ctx, p } = await fresh('#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.3' && v.ver === '3.7', '[5] APP_VER 3.7.3', v);
-    ok(v.brand === 'v3.7.3' && /파워J 여행 콘솔 v3\.7\.3/.test(v.foot), '[5] 헤더·푸터 v3.7.3', v);
+    ok(v.app === '3.7.4' && v.ver === '3.7', '[5] APP_VER 3.7.4', v);
+    ok(v.brand === 'v3.7.4' && /파워J 여행 콘솔 v3\.7\.4/.test(v.foot), '[5] 헤더·푸터 v3.7.4', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.3';/.test(sw), '[5] sw.js 캐시 키 v3.7.3', '');
+    ok(/const VERSION = 'v3\.7\.4';/.test(sw), '[5] sw.js 캐시 키 v3.7.4', '');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = (await p.textContent('#sheetBody')).replace(/\s+/g, ' ');
     ok(/— v3\.7\.2 —/.test(sheet) && /로그인/.test(sheet) && /헤더/.test(sheet), '[5] 새 기능 안내에 v3.7.2 항목', sheet.slice(0, 140));
