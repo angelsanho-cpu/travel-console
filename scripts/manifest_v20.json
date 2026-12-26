@@ -1311,7 +1311,7 @@
    "title": "성분 'CBD(칸나비디올)' (Cannabidiol (CBD)) 별칭 사전",
    "check": {
     "type": "contains",
-    "value": "cbd: { ko: 'CBD·THC (대마 유래 성분)', en: 'Cannabidiol (CBD) / THC / Hemp'"
+    "value": "cbd: { ko: 'CBD·THC (대마 유래 성분)', en: 'Cannabidiol (CBD) / THC'"
    }
   },
   {
@@ -1551,12 +1551,12 @@
   {
    "no": 164,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇯🇵 일본 × CBD(칸나비디올) → 반입 불가",
+   "title": "🇯🇵 일본 × CBD(칸나비디올) → 조건부(종자·줄기 유래·THC 불검출 서류 — v3.7.1 산호 님 확정)",
    "check": {
     "type": "blockcount",
     "start": "    JP: { n: '🇯🇵 일본'",
     "end": "    US: { n: ",
-    "value": "cbd: ['bad'",
+    "value": "cbd: ['permit'",
     "min": 1
    }
   },

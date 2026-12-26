@@ -1737,11 +1737,11 @@
   .hd-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .hd-btn .hi { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .hd-btn:focus-visible, .hq-tile:focus-visible, .am-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .hq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .hq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0 12px; }
   @media (min-width: 640px) { .hq { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .hq-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 76px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; min-width: 0; }
-  .hq-tile .hq-k { font-size: 14px; font-weight: 700; color: var(--muted); }
-  .hq-tile .hq-v { font-size: 16px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  .hq-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 60px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; min-width: 0; }
+  .hq-tile .hq-k { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .hq-tile .hq-v { font-size: 15px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
   .hq-tile .hq-s { font-size: 14px; color: var(--text-2); overflow-wrap: anywhere; }
   .am-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
   .am-backdrop[hidden] { display: none; }
@@ -1759,8 +1759,8 @@
   .am-item { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
   .am-item .am-i { flex: 0 0 auto; }
   body.am-open { overflow: hidden; }
-  body.rx-mode .hq, body.p-only .hq { display: none !important; }
-  @media print { .hq, .am-backdrop { display: none !important; } }
+  body.rx-mode .hq, body.p-only .hq, body.rx-mode .hq-cap, body.p-only .hq-cap { display: none !important; }
+  @media print { .hq, .hq-cap, .am-backdrop { display: none !important; } }
 
   /* 동결 예외(2026-12-21, 사용자 지시) 출시 전 가독성: 자주 안 쓰는 도구 카드는 접어서 첫 스크롤을 줄인다.
      제목 줄과 한 줄 설명(card-sub)만 보이고, 「펼치기」로 연다. 연 카드는 이 기기에 기억한다 */
@@ -2071,11 +2071,16 @@
   .rx-bar[hidden] { display: none; }
   .rx-bar span { flex: 1 1 220px; }
   body.rx-mode #panel-safe > :not(#rxBar):not(#mkCard):not(#letterCard):not(#review-wall) { display: none !important; }
-  .v352-quick { margin-bottom: 12px; border: 2px solid color-mix(in srgb, var(--info, #0e7490) 40%, var(--line)); }
-  .v352-quick h2 { margin: 0 0 4px; font-size: 18px; }
+  .v352-quick { margin-bottom: 12px; border: 2px solid var(--brand); }
+  .v352-quick h2 { margin: 0 0 4px; font-size: 20px; }
+  .v352-quick .v352-cty { color: var(--brand); }
   .v352-q-sub { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
   .v352-q-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; }
-  .v352-q-row .btn { min-height: 48px; min-width: 72px; }
+  .v352-q-row .btn { min-height: 48px; min-width: 72px; font-weight: 800; }
+  .v352-q-row .field:first-child input { min-height: 48px; font-size: 16px; }
+  /* v3.7.1: 빠른 메뉴는 보조 — 주 입구(약 판정)보다 눈에 덜 띄게 */
+  .hq-cap { margin: 14px 0 0; font-size: 14px; font-weight: 800; color: var(--muted); }
+  .hq-cap span { font-weight: 500; margin-left: 6px; }
   @media (max-width: 480px) { .v352-q-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .v352-q-row .field:first-child { grid-column: 1 / -1; } }
   .v352-q-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .v352-q-see { flex: 1 1 220px; display: flex; gap: 8px; align-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -2116,6 +2121,9 @@
   .mk-un { display: inline-block; margin: 4px 0 0 6px; padding: 1px 8px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--bad); background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent); }
   .mk-un.is-part { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
   .mk-un-note { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  /* v3.7.1: 판정 카드 안 '확인 필요'일 때 다음 행동 한 줄 */
+  .mk-next { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--warn); border-radius: 8px; background: var(--surface-2); font-size: 14px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+  .mk-next b { font-weight: 800; color: var(--text); }
   .mk-live { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
   .mk-live[hidden] { display: none; }
   .mk-live b { color: var(--text); }
@@ -2806,6 +2814,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   .mk-share-now .btn { min-height: 44px; }
   .mk-share-now .mk-trust { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
   .mk-share-now .mk-trust b { color: var(--text); }
+  /* v3.7.1: 공유 버튼 자리 개인정보 경고 */
+  .p-priv-warn, .mk-priv-warn { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--warn); border-radius: 8px; background: var(--surface-2); font-size: 14px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+  .p-priv-warn b, .mk-priv-warn b { font-weight: 800; color: var(--text); }
   /* QR 집중 모드: 목적이 첫 화면에 바로 보이게 앱 머리·탭·꼬리를 숨기고 판정 화면만 남긴다 */
   body.rx-mode .app-head, body.rx-mode #bnav, body.rx-mode .tabbar-wrap, body.rx-mode #subnav,
   body.rx-mode .app-foot, body.rx-mode .safe-jump { display: none !important; }
@@ -2933,7 +2944,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.0</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.1</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -2999,9 +3010,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
          HOME — 여행 대시보드
          ============================================================ -->
     <section class="panel" id="panel-home" aria-label="홈" tabindex="-1" hidden>
-      <!-- v3.5.2 P0: 첫 화면에서 바로 약 판정(웰컴·날짜 안내보다 위) -->
+      <!-- v3.5.2 P0: 첫 화면에서 바로 약 판정(웰컴·날짜 안내보다 위) · v3.7.1 P0: 이 카드 하나가 첫 화면 주 입구 -->
       <section class="card v352-quick" id="v352Quick" aria-labelledby="v352QuickTitle"></section>
-      <section class="hq" id="homeQuick" aria-label="빠른 메뉴"></section>
       <div id="v10Welcome" hidden></div>
       <div id="v10SampleBar" class="mb-10" hidden></div>
       <section class="card v32-dec" id="decCard" aria-labelledby="decTitle" role="region" hidden></section>
@@ -3017,6 +3027,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           <button class="btn btn-ghost btn-sm" type="button" data-go="safe" data-anchor="sosCard">🆘 긴급</button>
         </div>
       </section>
+      <!-- v3.7.1 P0: 첫 화면 주 입구는 위 약 판정 하나. 나머지 바로가기는 보조로 내린다(여행 관리 진입은 그대로) -->
+      <p class="hq-cap" id="homeQuickCap">여행 관리 바로가기 <span>약 판정 다음으로 자주 쓰는 것</span></p>
+      <section class="hq" id="homeQuick" aria-label="여행 관리 바로가기"></section>
       <!-- v3.6.2: 여행(날짜·예약·기록)이 없으면 '오늘 한 장'까지만 — 여행 없이도 쓰는 도구는 한 줄로 접는다 -->
       <button type="button" class="v362-more" id="v362More" aria-expanded="false" aria-controls="hkitCard homeFx homeTools" hidden><span><span aria-hidden="true">🧰</span> 여행 없이 쓰는 도구 더 보기</span><small>집 상비약 · 빠른 환율 · 도구 모음 <span aria-hidden="true">▾</span></small></button>
       <section class="card v31-card" id="calCard" aria-labelledby="calTitle">
@@ -3496,6 +3509,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
             <button class="btn btn-soft btn-sm" type="button" id="mkShareCopy">📋 판정 요약 복사</button>
             <button class="btn btn-ghost btn-sm" type="button" id="mkShareLink">🔗 링크 복사</button>
           </div>
+          <p class="mk-priv-warn" id="mkPrivWarn" role="note">⚠️ <b>공유 전 확인</b> — ‘동행자에게 보내기’·‘판정 요약 복사’에는 내가 넣은 약 이름과 판정 결과가 그대로 담깁니다(링크 주소에는 나라 기준만 들어가고 약 목록은 담기지 않습니다). 믿는 사람에게만 보내세요.</p>
           <p class="mk-trust" id="mkTrust"></p>
         </div>
         <!-- v3.5.8: 판정 결과가 나온 직후 한 번만 묻는 한 줄 후기(미확인 판정에는 묻지 않음) -->
@@ -4513,6 +4527,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <section class="card mt-12" id="dayShareCard">
         <div class="card-row"><h2>🤝 동행자(P)에게 공유</h2><span class="privacy-badge" id="pMaskBadge">개인정보 가림</span></div>
         <p class="card-sub">오늘 일정과 <b>지갑 예약 요약</b>을 링크 하나로 보냅니다. 예약번호·금액은 기본으로 가리고, 필요할 때만 보여 주세요.</p>
+        <p class="p-priv-warn" id="pPrivWarn1" role="note">⚠️ <b>공유 전 확인</b> — 이 링크 주소에는 내가 적은 일정(제목·장소·메모), 여행 이름, 예약 요약(예약명·날짜·장소)이 담깁니다. ‘예약번호·금액 숨기기’를 끄면 예약번호·금액도 그대로 들어가고, 메모에 적은 약 이름·이름·연락처도 보입니다. 약 목록은 링크에 담기지 않습니다. 서버에 저장되지는 않지만 링크를 받은 사람은 누구나 볼 수 있으니 믿는 사람에게만 보내세요.</p>
         <label class="mask-row mt-10"><span>예약번호·금액 숨기기<small>끄면 동행자에게 예약번호와 금액이 그대로 보입니다.</small></span><input type="checkbox" id="pMask" checked></label>
         <div class="tool-row mt-10">
           <button class="btn btn-primary btn-sm" type="button" id="pLinkBtn2">공유 링크 만들기</button>
@@ -4527,6 +4542,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           </label>
           <div class="field"><span class="field-label">P에게 보내기</span><button class="btn btn-primary" type="button" id="pLinkBtn">링크 만들기</button></div>
         </div>
+        <p class="p-priv-warn p-share" id="pPrivWarn2" role="note" style="max-width:390px;margin:0 auto 10px">⚠️ <b>공유 전 확인</b> — 이 링크 주소에는 내가 적은 일정(제목·장소·메모), 여행 이름, 예약 요약(예약명·날짜·장소)이 담깁니다. ‘예약번호·금액 숨기기’를 끄면 예약번호·금액도 그대로 들어가고, 메모에 적은 약 이름·이름·연락처도 보입니다. 약 목록은 링크에 담기지 않습니다. 서버에는 저장되지 않지만 링크를 받은 사람은 누구나 볼 수 있으니 믿는 사람에게만 보내세요.</p>
         <label class="mask-row p-share" style="max-width:390px;margin:0 auto 10px"><span>예약번호·금액 숨기기<small>링크를 받은 동행자에게 가려서 보입니다.</small></span><input type="checkbox" id="pMask2" checked></label>
         <div class="phone-wrap">
           <div class="phone">
@@ -4968,7 +4984,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.0</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.1</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5235,7 +5251,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.7.0';
+  const APP_VER = '3.7.1';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -7130,6 +7146,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const now = JSON.stringify((dayData && dayData.items || []).map(cleanItem));
     return now === demo || !(dayData && dayData.items && dayData.items.length);
   }
+  /* v3.7.1 P0 ③: 동행 P카드 공유 링크 개인정보 경고 — 공유 버튼 자리와 누를 때 확인에 같은 내용을 쓴다 */
+  const P_LINK_WARN_TEXT = '이 링크 주소에는 내가 적은 일정(제목·장소·메모), 여행 이름, 예약 요약(예약명·날짜·장소)이 담깁니다. ‘예약번호·금액 숨기기’를 끄면 예약번호·금액도 그대로 들어가고, 메모에 적은 약 이름·이름·연락처도 보입니다. 약 목록은 이 링크에 담기지 않습니다. 서버에는 저장되지 않지만 링크를 받은 사람은 누구나 볼 수 있으니 믿는 사람에게만 보내세요.';
+  async function pShareConfirm() {
+    return await openSheet({ title: '공유 전에 확인하세요', body: '⚠️ ' + P_LINK_WARN_TEXT + '\n\n계속하면 이 내용을 담은 공유 링크를 만듭니다.', ok: '계속 — 링크 만들기', cancel: '취소' });
+  }
   function makePLink() {
     const d = parseDateStr($('#dayDate').value);
     const mask = !!v10.pMask;
@@ -7906,11 +7927,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#pCopyBtn').addEventListener('click', () => copyText($('#pHelpText').value, $('#pCopyBtn')));
     if ($('#pHelpReset')) $('#pHelpReset').addEventListener('click', () => { helpDirty = false; store.del('phelp-' + (parseDateStr($('#dayDate').value) || { iso: 'x' }).iso); const p = pOnly || { date: parseDateStr($('#dayDate').value), city: $('#dayCity').value, prep: $('#dayPrep').value, pick: $('#pickTime').value, items: dayData.items }; renderP(p, !!pOnly); toast('문구를 다시 만들었습니다'); });
     $('#pLinkBtn').addEventListener('click', async () => {
+      if (!(await pShareConfirm())) return;
       const url = makePLink();
       if (navigator.share) {
         try { await navigator.share({ title: '오늘 카드', text: '오늘 일정 카드야. 설치 없이 열면 돼.', url: url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
       }
-      const ok = await openSheet({ title: 'P에게 보낼 링크', body: '일정이 링크 주소 안에 담깁니다(서버 저장 없음). 일정이 바뀌면 다시 만드세요.', text: url, ok: '복사', cancel: '닫기' });
+      const ok = await openSheet({ title: 'P에게 보낼 링크', body: '일정이 링크 주소 안에 담깁니다(서버 저장 없음). 일정이 바뀌면 다시 만드세요.\n\n⚠️ ' + P_LINK_WARN_TEXT, text: url, ok: '복사', cancel: '닫기' });
       if (ok) copyText(url);
     });
     $('#printBtn').addEventListener('click', () => { setDayView('j'); window.print(); });
@@ -10761,10 +10783,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       }).join('');
     if (mask) el.innerHTML += '<p class="hint" style="margin-top:6px">예약번호와 금액은 링크에 담지 않았습니다.</p>';
   }
-  function v10PShare() {
+  async function v10PShare() {
+    if (!(await pShareConfirm())) return;
     const url = makePLink();
     const mask = v10.pMask;
-    openSheet({ title: '동행자(P)에게 보낼 링크', body: '오늘 일정과 지갑 예약 요약이 링크 주소 안에 담깁니다(서버 저장 없음). ' + (mask ? '예약번호·금액은 가려서 전송합니다.' : '예약번호·금액이 그대로 보입니다.') + ' 길이 ' + url.length + '자.', text: url, ok: '복사', cancel: '닫기' }).then(ok => { if (ok) copyText(url); });
+    openSheet({ title: '동행자(P)에게 보낼 링크', body: '오늘 일정과 지갑 예약 요약이 링크 주소 안에 담깁니다(서버 저장 없음). ' + (mask ? '예약번호·금액은 가려서 전송합니다.' : '예약번호·금액이 그대로 보입니다.') + ' 길이 ' + url.length + '자.\n\n⚠️ ' + P_LINK_WARN_TEXT, text: url, ok: '복사', cancel: '닫기' }).then(ok => { if (ok) copyText(url); });
   }
 
   /* ---------- 9. 샘플 · 안전 초기화 · 첫 실행 ---------- */
@@ -10847,6 +10870,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.7.1 —',
+      '· 💊 첫 화면 입구를 약 판정 하나로 — 맨 위 「일본 약 판정 · 여행 약 체크」가 주 입구, 다른 바로가기는 「여행 관리 바로가기」로 보조로 내렸습니다',
+      '· 💊 일본 약 판정 확정 4건: CBD·헴프씨드 오일 🟠 조건부(종자·줄기 유래 + THC 불검출 서류, 꽃·잎·추출물 불가) · CBN 🔴 지정약물(2026-06-01) · 인슐린 펜 🟡 조건부(프리필드·키트, 1개월분 이내) · 판정마다 확인일·출처와 「다음 행동」 한 줄',
+      '· 🔒 동행 P카드 공유 버튼 자리에 개인정보 경고 — 링크에 담기는 내용(일정·여행 이름·예약 요약)을 다시 보여 주고, 누르면 한 번 더 확인합니다',
+      '· 📄 개인정보 처리방침·이용약관: 파기 절차·방법, 개인정보 보호책임자, 변경 공지 방식, 공유 링크에 담기는 정보 범위, 번역 주의 문구를 보완했습니다',
       '— v3.7.0 —',
       '· 🔐 계정·기기 동기화(선택): 카카오 또는 이메일로 로그인하면 여행 기록을 계정에 저장해 다른 기기에서도 이어서 봅니다. 로그인하지 않아도 지금처럼 이 기기에 저장됩니다',
       '· 💾 저장하면 1.5초 묶어서 계정에 올리고, 마지막 동기화 시각·상태를 보여 줍니다. 다른 기기 기록과 다르면 덮어쓰지 않고 어느 쪽을 쓸지 묻고, 고르지 않은 쪽은 되돌릴 수 있게 보관합니다',
@@ -11108,7 +11136,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     opi: { ko: '마약성 진통제 (옥시코돈·모르핀·펜타닐 등)', en: 'Opioid analgesics', al: ['옥시코돈', 'oxycodone', '모르핀', 'morphine', '펜타닐', 'fentanyl', '하이드로모르폰', 'hydromorphone', '타펜타돌', 'tapentadol'] },
     phe: { ko: '펜터민 (식욕억제제)', en: 'Phentermine', al: ['펜터민', '펜타민', 'phentermine', '디에타민', '아디펙스', '식욕억제제'] },
     mel: { ko: '멜라토닌', en: 'Melatonin', al: ['멜라토닌', 'melatonin', '서카딘', 'circadin'] },
-    cbd: { ko: 'CBD·THC (대마 유래 성분)', en: 'Cannabidiol (CBD) / THC / Hemp', al: ['cbd', '씨비디', '칸나비디올', 'cannabidiol', '대마', 'thc', '테트라히드로칸나비놀', 'tetrahydrocannabinol', 'hemp', '헴프', '마리화나', 'marijuana', 'cannabis', '칸나비스'] },
+    cbd: { ko: 'CBD·THC (대마 유래 성분)', en: 'Cannabidiol (CBD) / THC', al: ['cbd', '씨비디', '칸나비디올', 'cannabidiol', '대마', 'thc', '테트라히드로칸나비놀', 'tetrahydrocannabinol', '마리화나', 'marijuana', 'cannabis', '칸나비스'] },
+    /* v3.7.1 P0: CBN은 2026-06-01부터 일본 지정약물(🔴). 헴프씨드 오일은 CBD와 따로 — 종자·줄기 유래·THC 불검출 서류가 있으면 조건부 */
+    cbn: { ko: 'CBN (카나비놀)', en: 'Cannabinol (CBN)', al: ['cbn', '칸나비놀', '카나비놀', 'cannabinol'] },
+    hsd: { ko: '헴프씨드 오일 (대마 종자유)', en: 'Hemp seed oil', al: ['hemp seed oil', 'hempseed oil', 'hemp seed', 'hempseed', 'hemp oil', 'hempoil', 'hemp', '헴프씨드오일', '헴프 씨드', '헴프씨드', '헴프오일', '헴프 오일', '헴프', '대마종자유', '대마 종자유', '대마씨앗', '대마 씨앗'] },
     /* v3.6.6 P0: 에페드린·마황(에페드라)은 성분군이 없어 🟢로 빠지던 구멍. 나라별 규정은 새로 만들지 않고 MK_RISKY로 🟡 미확인 처리 */
     eph: { ko: '에페드린·마황 (에페드라)', en: 'Ephedrine / Ephedra (Ma Huang)', al: ['에페드린', 'ephedrine', '마황', 'ephedra', 'mahuang'] },
     ins: { ko: '인슐린·주사제', en: 'Insulin / injectables', al: ['인슐린', 'insulin', '주사', '펜형', 'glp-1', '위고비', 'wegovy', '오젬픽', 'ozempic', '삭센다', 'saxenda', '마운자로', 'mounjaro'] },
@@ -11276,6 +11307,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const q = sp.replace(/\s+/g, '');
     if (!q) return [];
     const keys = MK_KEYS.filter(k => MK_ING[k].al.some(a => mkAliasHit(q, sp, a)));
+    /* v3.7.1: 「대마종자유」처럼 헴프씨드 오일만 가리킬 때는 cbd(대마 유래 성분)를 함께 잡지 않는다 */
+    if (keys.indexOf('hsd') >= 0 && keys.indexOf('cbd') >= 0) {
+      const restQ = q.split('대마종자유').join('').split('대마씨앗').join('').split('대마').join('');
+      if (!MK_ING.cbd.al.filter(a => a !== '대마').some(a => mkAliasHit(restQ, sp, a))) keys.splice(keys.indexOf('cbd'), 1);
+    }
     /* v3.6.6: 슈도에페드린·메틸에페드린 안의 '에페드린'만으로 eph를 따로 잡지 않는다 */
     if (keys.indexOf('eph') >= 0) {
       const rest = MK_ING.pse.al.concat(MK_ING.meph.al).reduce((t, a) => t.split(a.toLowerCase()).join(''), q);
@@ -11316,7 +11352,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* MED_RULES: 나라별 개인 반입 기준 (공식 출처 정리, 확인일 2026-12) */
   const MK_UNCONF = '공식 출처로 이 성분의 기준을 확인하지 못했습니다(미확인). 출국 전 아래 공식 페이지에서 성분명으로 조회하세요.';
   const MED_RULES = {
-    JP: { n: '🇯🇵 일본', en: 'Japan', checked: '2026-12',
+    JP: { n: '🇯🇵 일본', en: 'Japan', checked: '2026-12-26',
       qty: '처방약 <b>1개월분</b>, 일반약 <b>2개월분</b>, 외용제(연고·안약) 품목당 <b>24개</b>까지 허가 없이 가능. 넘으면 출국 전 輸入確認証(Yunyu Kakunin-sho)',
       docs: ['처방전 사본·영문 소견서(약 이름·사용 목적)', '기준 초과 시 지방후생국에 輸入確認証 신청(여행 2주 전까지 권장)', '마약 성분은 도착지 관할 마약단속부에 별도 허가'],
       ing: {
@@ -11332,10 +11368,14 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         opi: ['permit', '마약 성분은 <b>마약단속부 사전 허가</b>가 필요합니다.'],
         tra: ['warn', MK_UNCONF],
         phe: ['permit', '향정신약입니다. 일본 마약단속부 공식 표에 성분별로 <b>서류 없이 휴대할 수 있는 양</b>이 정해져 있습니다. ① 아래 ‘마약단속부 휴대 안내(향정신약 표)’ 링크에서 성분명을 찾고 ② <b>1회 용량 × 하루 횟수 × 여행 일수</b>를 표의 양과 비교해 ③ 넘으면 <b>처방전 사본·영문 소견서를 함께 지니세요</b>(마약단속부 신청은 필요 없습니다). 다만 <b>1개월분을 넘거나 주사제</b>면 출국 전 <b>수입확인증(輸入確認証)</b>을 신청합니다. 이 앱은 표의 숫자를 아직 공식 원문으로 확인하지 못해 수치를 적지 않습니다.'],
-        cbd: ['bad', '대마·THC는 의료용을 포함해 모두 <b>금지</b>입니다. THC가 없는 CBD 제품의 기준은 미확인이니 가져가지 않는 편이 안전합니다.'],
+        /* v3.7.1 P0 (산호 님 위임·확정 2026-12-26): 일본 CBD·헴프씨드 오일 🟠 조건부 · CBN 🔴 지정약물 · 인슐린 펜 🟡 조건부 */
+        cbd: ['permit', '<b>조건부</b> — 대마(마리화나)는 금지이지만, <b>종자·성숙한 줄기에서 유래</b>한 제품이고 <b>THC 불검출을 확인할 수 있는 서류</b>(시험성적서 등)가 있으면 조건부로 가져갈 수 있습니다. <b>꽃·잎·추출물</b>에서 나온 CBD 제품은 반입할 수 없습니다. CBD 제품은 Δ9-THC 잔류 한도(기름·분말 10ppm, 물 0.1ppm, 그 외 1ppm) 이하만 통과합니다. CBN이 든 제품은 지정약물이라 반입할 수 없습니다. <a class="src-ref" href="https://www.ncd.mhlw.go.jp/dl_data/cbd/kubun_example_20260601.pdf" target="_blank" rel="noopener noreferrer">[마약단속부 CBD 안내]</a>', '조건부 · 서류 확인', 'THC 불검출 확인 서류(시험성적서)와 처방전·영문 소견서를 준비하고, 출국 전 지방후생국·세관에 이 제품을 가져가도 되는지 확인하세요.'],
+        hsd: ['permit', '<b>조건부</b> — 헴프씨드 오일은 <b>종자·줄기에서 유래</b>한 식품이고 <b>THC 불검출을 확인할 수 있는 서류</b>가 있으면 조건부로 가져갈 수 있습니다. <b>꽃·잎·추출물</b>에서 나온 제품이나 CBD·CBG를 넣은 보충제·화장품은 반입할 수 없습니다. 라벨에 CBD·CBG 표기가 있으면 가져가지 말고, 구입처의 시험성적서를 챙기세요. <a class="src-ref" href="https://www.customs.go.jp/tetsuzuki/c-answer/pdf/FAX2005.pdf" target="_blank" rel="noopener noreferrer">[일본 세관 대마 제품 안내]</a> <a class="src-ref" href="https://www.ncd.mhlw.go.jp/dl_data/cbd/kubun_example_20260601.pdf" target="_blank" rel="noopener noreferrer">[마약단속부 CBD 안내]</a>', '조건부 · 서류 확인', 'THC 불검출 시험성적서(확인 서류)를 준비하고, 출국 전 세관에 이 제품을 가져가도 되는지 확인하세요.'],
+        cbn: ['bad', 'CBN(카나비놀)은 2026-06-01부터 일본 <b>지정약물(指定薬物)</b>로 추가되어 <b>반입할 수 없습니다</b>. CBN이 함유된 CBD 제품도 가져가지 마세요. <a class="src-ref" href="https://www.ncd.mhlw.go.jp/dl_data/cbd/kubun_example_20260601.pdf" target="_blank" rel="noopener noreferrer">[마약단속부 CBD 안내]</a>', '지정약물 · 반입 불가', 'CBN이 들어 있지 않은 THC 불검출 제품으로 바꾸거나 가져가지 마세요.'],
+        ins: ['warn', '<b>조건부</b> — <b>인슐린 펜</b>은 <b>프리필드(일체형)·키트</b> 형태이고 <b>1개월분 이내</b> 등 조건을 충족하면 지참할 수 있습니다(처방약 1개월분 기준). 처방전·영문 소견서를 함께 챙기세요. 1개월분을 넘거나 카트리지·주사기·바늘을 따로 챙기면 출국 전 <b>수입확인증(輸入確認証)</b>이 필요할 수 있습니다. GLP-1 등 다른 주사제는 제품마다 달라 출국 전에 확인하세요.', '조건부 · 확인', '처방전·영문 소견서를 챙기고 1개월분 이내인지 확인한 뒤, 출국 전 지방후생국·세관에 조건을 확인하세요.'],
         mel: ['warn', MK_UNCONF]
       },
-      src: [['일본 후생노동성(영문)', 'https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html'], ['마약단속부 휴대 안내(향정신약 표)', 'https://www.ncd.mhlw.go.jp/en/application2.html'], ['일본 세관', 'https://www.customs.go.jp/english/c-answer_e/sonota/9005_e.htm']] },
+      src: [['일본 후생노동성(영문)', 'https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html'], ['마약단속부 휴대 안내(향정신약 표)', 'https://www.ncd.mhlw.go.jp/en/application2.html'], ['일본 세관', 'https://www.customs.go.jp/english/c-answer_e/sonota/9005_e.htm'], ['마약단속부 CBD 안내(지정약물·THC 잔류 한도, 2026-06-01)', 'https://www.ncd.mhlw.go.jp/dl_data/cbd/kubun_example_20260601.pdf'], ['일본 세관 대마 원료 제품 반입 규제', 'https://www.customs.go.jp/tetsuzuki/c-answer/pdf/FAX2005.pdf'], ['대마초 재배 규제법(종자·성숙 줄기는 대마 제외)', 'https://laws.e-gov.go.jp/law/323AC0000000124']] },
     US: { n: '🇺🇸 미국', en: 'the United States', checked: '2026-12',
       qty: '법정 상한은 없고 <b>90일분 이하</b>가 경험칙(FDA·CBP). 개인 사용량만',
       docs: ['처방 라벨이 붙은 원래 용기', '처방전 또는 영문 소견서', '<b>모든 약을 입국 시 CBP에 신고</b>(DEA 2026-05 안내)', '해외 처방이 있어도 미국 법이 우선'],
@@ -11467,7 +11507,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       src: [['정책브리핑(2026-11 시행)', 'https://www.korea.kr/news/policyNewsView.do?newsId=148975557']] }
   };
   const MK_LV = { bad: 3, permit: 2, warn: 1, ok: 0 };
-  const MK_RISKY = ['pse', 'meph', 'eph', 'cod', 'dxm', 'mph', 'amp', 'ldx', 'zol', 'bzd', 'tra', 'opi', 'phe', 'cbd', 'pgb'];
+  const MK_RISKY = ['pse', 'meph', 'eph', 'cod', 'dxm', 'mph', 'amp', 'ldx', 'zol', 'bzd', 'tra', 'opi', 'phe', 'cbd', 'cbn', 'hsd', 'pgb'];
   const MK_TAG = { bad: ['🔴', '반입 불가', 't-bad'], permit: ['🟠', '사전 허가·서류', 't-warn'], warn: ['🟡', '조건부 · 확인', 't-warn'], ok: ['🟢', '개인 사용량 가능', 't-good'] };
   /* v3.5.0 F-06: 유럽은 여전히 프랑스 세관 기준으로 판정하지만, 실제로 가는 나라를 고르게 하고 그 나라 기준은 '미확인'임을 밝힌다.
      나라별 기준을 확인하면 MED_RULES.FR.euAlt[코드]에 채운다(지금은 빈 자리) */
@@ -11516,6 +11556,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function mkEuUnconfirmed(ck) {
     return ck === 'FR' && !!EU_NAMES[v20.mk.euCountry] && v20.mk.euCountry !== 'FR';
   }
+  /* v3.7.1 P0 ②: '확인 필요' 상태(미확인·함량 확인·조건부 등)이면 무엇을 다음에 할지 한 줄 — 규정 문구에 따로 적은 다음 행동(r[3])이 우선 */
+  function mkNextDefault(ck) {
+    if (ck === 'JP') return '영문 처방전·영문 소견서(약 이름·용량·복용 목적)를 준비하고, 출국 전 일본 지방후생국·세관(공항 세관)에 이 약을 가져가도 되는지 확인하세요.';
+    const R = MED_RULES[ck] || MED_RULES.JP;
+    return '영문 처방전·영문 소견서를 준비하고, 출국 전 ' + v20Esc(R.n) + ' 세관·대사관 공식 안내(또는 공항 세관)에 이 약을 가져가도 되는지 확인하세요.';
+  }
   function mkJudge(med, ck) {
     const R = MED_RULES[ck];
     const auto = !(med.keys && med.keys.length);
@@ -11539,7 +11585,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     }
     const keys = (auto ? (spec ? mkMixKeys(spec) : mkDetect(med.name)) : med.keys).filter(k => MK_ING[k]);
     if (!keys.length) return { lv: 'warn', keys: [], un: 'full', lines: ['성분을 알아보지 못했습니다. 약 봉투·포장의 <b>성분명(영문)</b>을 넣거나 아래 성분 칩을 눌러 주세요. <b>성분을 모르면 판정할 수 없습니다</b> — 일반 의약품 기준(' + (R.qty || '개인 사용량') + ')은 금지·허가 대상 성분이 없을 때만 해당하니, 성분을 확인하기 전에는 가져가지 않는 편이 안전합니다.' + mkProvHtml(ck, 'full')] };
-    let lv = 'ok', tag = '', un = ''; const lines = [], why = [];
+    let lv = 'ok', tag = '', un = ''; const lines = [], why = []; let nextAct = '';
     const euUn = mkEuUnconfirmed(ck) ? 'part' : '';
     function markUn(u) { if (!u) return; if (u === 'full') un = 'full'; else if (!un) un = 'part'; }
     const pr = spec ? null : krProd(med.name);
@@ -11576,9 +11622,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const unFull = !!(r && r[1].indexOf(MK_UNCONF) >= 0);
       const rl = !r ? null : (unFull ? 'warn' : r[0]);
       const rtag = !r ? '' : (unFull ? '미확인' : (r[2] || ''));
-      if (r) { const was = lv; if (MK_LV[rl] > MK_LV[lv]) lv = rl; if (lv !== was) tag = rtag; else if (rl === lv && rtag) tag = rtag; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1] + mkProvHtml(ck, iu)); }
+      if (r) { const was = lv; if (MK_LV[rl] > MK_LV[lv]) lv = rl; if (lv !== was) tag = rtag; else if (rl === lv && rtag) tag = rtag; lines.push('<b>' + v20Esc(I.ko) + '</b> — ' + r[1] + mkProvHtml(ck, iu)); if (r[3]) nextAct = nextAct || r[3]; }
       else { const q = R.qtyGen || R.qty; const qu = (MK_UNCONF_RE.test(String(q || '')) ? 'part' : '') || euUn; lines.push('<b>' + v20Esc(I.ko) + '</b> — 별도 금지 성분으로 안내되지 않습니다. ' + (q ? '수량 기준: ' + q : '개인 사용량만 가져가세요.') + mkProvHtml(ck, qu)); if (qu) markUn(qu); }
       if (iu) markUn(iu);
+      /* v3.7.1: 확인 필요·조건부·미확인은 다음에 할 일 한 줄을 붙인다 */
+      if (!nextAct && (iu || rl === 'warn')) nextAct = mkNextDefault(ck);
       /* v3.5.1 P1: 이미지 카드용 성분별 1줄 근거(수량 문장은 카드 아래 한 번만) */
       why.push({ k: k, lv: r ? rl : 'ok', un: iu, t: I.ko.split(' (')[0] + ' · ' + (r ? v351FirstSentence(r[1]) : '이 나라 금지 성분으로 안내되지 않음') });
       if (I.child && I.child.contra) why.push({ k: k, lv: 'warn', t: '👶 ' + I.ko.split(' (')[0] + ' · 소아 금기: ' + I.child.contra });
@@ -11590,7 +11638,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       const qu1 = (MK_UNCONF_RE.test(String(q1 || '')) ? 'part' : '') || euUn;
       lines.push('<b>' + flatKeys.map(k => v20Esc(MK_ING[k].ko.split(' (')[0])).join(' · ') + '</b> — 이 나라에서 따로 금지하는 성분으로 안내되지 않습니다. ' + (q1 ? '수량 기준: ' + q1 : '개인 사용량만 가져가세요.') + mkProvHtml(ck, qu1));
     }
-    return { lv: lv, keys: keys, lines: lines, tag: tag, why: why, un: un };
+    return { lv: lv, keys: keys, lines: lines, tag: tag, why: why, un: un, next: nextAct };
   }
   function v351FirstSentence(html) {
     const t = String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -12106,7 +12154,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   /* v3.5.9: 확인서를 보는 자리에서 용량·수량을 바로 — 위아래로 되돌아가지 않게 */
   /* v3.6.6 P1: 일본 향정신약은 '사전 허가'가 아니라 서류 지참(마약단속부 신청 불필요, 1개월분 초과·주사제는 수입확인증) */
-  const V366_JP_DOC = ['mph', 'zol', 'bzd', 'phe'];
+  const V366_JP_DOC = ['mph', 'zol', 'bzd', 'phe', 'cbd', 'hsd'];
   function v359Permit(m, ck) {
     const j = mkJudge(m, ck);
     const keys = (j.why || []).filter(w => w.lv === 'permit').map(w => w.k);
@@ -12167,7 +12215,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#mkList').innerHTML = res.length ? res.map(r => {
       const T = MK_TAG[r.j.lv];
       return '<div class="mk-item lv-' + r.j.lv + '" data-mkid="' + v20Esc(r.m.id) + '"><div class="mk-top"><b>' + v20Esc(r.m.name) + '</b><span class="badge ' + T[2] + '">' + T[0] + ' ' + (r.j.tag || T[1]) + '</span>' + (r.j.un && r.j.tag !== '미확인' ? '<span class="badge ' + (r.j.un === 'full' ? 't-bad' : 't-warn') + '">' + (r.j.un === 'full' ? '미확인' : '일부 미확인') + '</span>' : '') + '</div>' +
-        mkDupHtml(r.m, ck) + '<div class="mk-body">' + r.j.lines.map(l => '<p>' + l + '</p>').join('') + '</div>' +
+        mkDupHtml(r.m, ck) + '<div class="mk-body">' + r.j.lines.map(l => '<p>' + l + '</p>').join('') +
+        (r.j.next ? '<p class="mk-next"><b>다음 행동</b> · ' + r.j.next + '</p>' : '') + '</div>' +
         (r.j.mixPick ? '<div class="mk-mix-pick" role="group" aria-label="제품 고르기">' + r.j.mixPick.map(n => '<button type="button" class="chip chip-sm chip-cand" data-mkmix="' + v20Esc(n) + '">' + v20Esc(n) + '</button>').join('') + '</div>' : '') +
         mkEscHtml(r.m, r.j, ck) + v350MyPhotoHtml(r.m.id) + v352DoseHtml(r.m) + v346MedImgHtml(r.m.name) +
         (function () { const chips = '<div class="mk-keys" role="group" aria-label="성분 직접 고르기">' + (r.j.cand || []).concat(MK_QUICK.filter(k => !(r.j.cand || []).includes(k)), r.j.keys.filter(k => MK_QUICK.indexOf(k) < 0 && !(r.j.cand || []).includes(k))).map(k => '<button type="button" class="chip chip-sm' + ((r.j.cand || []).includes(k) ? ' chip-cand' : '') + '" data-mkkey="' + k + '" aria-pressed="' + (r.j.keys.indexOf(k) >= 0) + '">' + ((r.j.cand || []).includes(k) ? '후보 · ' : '') + v20Esc(MK_ING[k].ko.split(' (')[0]) + '</button>').join('') + '</div>';
@@ -12385,7 +12434,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (document.body.classList.contains('rx-mode')) { const it = document.querySelector('#mkList .mk-item:last-child'); if (it && it.scrollIntoView) setTimeout(() => it.scrollIntoView({ block: 'center' }), 40); }
   }
 
-  /* v3.5.2 P0: 홈 '내 약 1분 판정' — 입력 1칸 + 목적지 → 약사 안전 #mkCard로 이동 */
+  /* v3.5.2 P0: 홈 '내 약 1분 판정' — 입력 1칸 + 목적지 → 약사 안전 #mkCard로 이동
+     v3.7.1 P0: 첫 화면의 주 입구 하나 — 제목에 지금 목적지를 붙여 「일본 약 판정 · 여행 약 체크」 */
   let v352QuickOpen = false;
   function v352RenderQuick() {
     const box = $('#v352Quick'); if (!box) return;
@@ -12396,7 +12446,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       box.innerHTML = '<div class="v352-q-line"><button type="button" class="v352-q-see" data-go="safe" data-anchor="mkCard"><span aria-hidden="true">💊</span><b id="v352QuickTitle">내 약 ' + n + '개 · 판정 보기</b><small>' + v20Esc(MED_RULES[ck].n) + ' 기준</small></button><button type="button" class="btn btn-ghost btn-sm" id="v352QuickMore">＋ 약 추가</button></div>';
       return;
     }
-    box.innerHTML = '<h2 id="v352QuickTitle">💊 내 약 1분 판정</h2><p class="v352-q-sub">약 이름만 넣으면 그 나라에 가져가도 되는지 바로 봅니다. 여행 날짜는 몰라도 됩니다.</p>' +
+    const cty = String(MED_RULES[ck].n || '').replace(/^\S+\s+/, '');
+    box.innerHTML = '<h2 id="v352QuickTitle"><span aria-hidden="true">💊</span> <span class="v352-cty">' + v20Esc(cty) + '</span> 약 판정 · 여행 약 체크</h2><p class="v352-q-sub">약 이름만 넣으면 이 나라에 가져가도 되는지 바로 봅니다. 여행 날짜는 몰라도 됩니다.</p>' +
       '<div class="v352-q-row"><label class="field"><span>약 이름</span><input id="v352QuickName" maxlength="40" autocomplete="off" placeholder="예: 타이레놀, 판콜, 지사제" enterkeyhint="go"></label>' +
       '<label class="field"><span>목적지</span><select id="v352QuickCountry" aria-label="반입 판정 나라">' + Object.keys(MED_RULES).map(k => '<option value="' + k + '"' + (k === ck ? ' selected' : '') + '>' + v20Esc(MED_RULES[k].n) + '</option>').join('') + '</select></label>' +
       '<button type="button" class="btn btn-primary" id="v352QuickGo">판정</button></div>' +
