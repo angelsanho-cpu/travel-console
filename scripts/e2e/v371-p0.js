@@ -72,15 +72,15 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
     const { ctx, p } = await fresh('#safe');
     let r = await J(p, 'CBD 오일', 'JP');
     ok(r.lv === 'permit' && r.keys.indexOf('cbd') >= 0 && /조건부/.test(r.tag) && /서류/.test(r.tag), '[2a] 일본 CBD → 🟠 조건부(서류 확인)', r);
-    ok(/종자·성숙한 줄기/.test(r.t) && /THC 불검출/.test(r.t) && /꽃·잎·추출물/.test(r.t) && /반입할 수 없습니다/.test(r.t), '[2a] CBD 문구: 종자·줄기 유래 + THC 불검출 서류, 꽃·잎·추출물 불가', r.t.slice(0, 200));
+    ok(/부위와 관계없이/.test(r.t) && /10ppm/.test(r.t) && /0\.1ppm/.test(r.t) && /로트별 성분분석서/.test(r.t) && !/THC 불검출/.test(r.t) && /반입할 수 없습니다/.test(r.t), '[2a] CBD 문구(v3.7.3 현행법): 부위 무관 · Δ9-THC 잔류 한도 · 로트별 성분분석서', r.t.slice(0, 200));
     ok(/확인 2026-12-26/.test(r.t) && /마약단속부 CBD 안내|후생노동성/.test(r.t) && /근거 · /.test(r.t), '[2d] CBD 판정 줄에 출처·확인일(2026-12-26) 표시', r.t.slice(-160));
-    ok(/THC 불검출 확인 서류/.test(r.next), '[2d] CBD 「다음 행동」 한 줄', r.next);
+    ok(/성분분석서/.test(r.next), '[2d] CBD 「다음 행동」 한 줄', r.next);
 
     for (const nm of ['헴프씨드 오일', 'hemp seed oil', '대마종자유']) {
       r = await J(p, nm, 'JP');
       ok(r.lv === 'permit' && r.keys.indexOf('hsd') >= 0 && r.keys.indexOf('cbd') < 0 && /조건부/.test(r.tag), '[2a] 일본 ' + nm + ' → 🟠 조건부(헴프씨드 오일)', r);
     }
-    ok(/종자·줄기/.test(r.t) && /THC 불검출/.test(r.t) && /꽃·잎·추출물/.test(r.t) && /CBD·CBG/.test(r.t), '[2a] 헴프씨드 오일 문구: 종자·줄기 유래 + THC 불검출, 꽃·잎·추출물·CBD/CBG 제품 불가', r.t.slice(0, 200));
+    ok(/10ppm/.test(r.t) && /CBD·CBG/.test(r.t) && /씨앗 자체/.test(r.t) && /발아불능/.test(r.t) && !/THC 불검출/.test(r.t), '[2a] 헴프씨드 오일 문구(v3.7.3): 잔류 한도 · CBD·CBG 표기 · 씨앗은 별도 서류', r.t.slice(0, 200));
 
     r = await J(p, 'CBN', 'JP');
     ok(r.lv === 'bad' && r.keys.indexOf('cbn') >= 0 && /지정약물/.test(r.tag), '[2b] 일본 CBN → 🔴 지정약물', r);
@@ -91,7 +91,7 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
       r = await J(p, nm, 'JP');
       ok(r.lv === 'warn' && r.keys.indexOf('ins') >= 0 && /조건부/.test(r.tag), '[2c] 일본 ' + nm + ' → 🟡 조건부', r);
     }
-    ok(/프리필드/.test(r.t) && /키트/.test(r.t) && /1개월분 이내/.test(r.t) && /수입확인증/.test(r.t), '[2c] 인슐린 펜 문구: 프리필드·키트 · 1개월분 이내 · 초과 시 수입확인증', r.t.slice(0, 200));
+    ok(/1개월분 이내/.test(r.t) && /수입확인증/.test(r.t) && /형태 조건은 공식 안내에 없음/.test(r.t) && /일본 세관 의약품 휴대 안내/.test(r.t), '[2c] 인슐린 문구(v3.7.3): 1개월분 이내 · 초과 시 수입확인증 · 형태 조건 없음 · 세관 1806', r.t.slice(0, 200));
     ok(/처방전·영문 소견서/.test(r.next), '[2c] 인슐린 펜 「다음 행동」 한 줄', r.next);
 
     /* 기존 판정 유지 + 다른 나라 CBN·헴프는 미확인(🟡) */
@@ -119,7 +119,7 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
       };
     });
     ok(card.n === 2 && /조건부/.test(card.tag) && /CBD/.test(card.body) && /근거 · /.test(card.body) && /확인 2026-12-26/.test(card.body), '[2d] 화면 카드: CBD 조건부 + 근거·확인일 표시', card.tag);
-    ok(/다음 행동/.test(card.next) && /THC 불검출 확인 서류/.test(card.next) && card.next2 === '', '[2d] 화면 카드: 확인 필요 카드에만 「다음 행동」 줄', card.next);
+    ok(/다음 행동/.test(card.next) && /성분분석서/.test(card.next) && card.next2 === '', '[2d] 화면 카드: 확인 필요 카드에만 「다음 행동」 줄', card.next);
     ok(/확인 2026-12-26/.test(card.rule) && card.srcHref.some(h => /kubun_example_20260601\.pdf$/.test(h)) && card.srcHref.some(h => /FAX2005\.pdf$/.test(h)), '[2d] 규정 상자: 확인 2026-12-26 + 마약단속부 CBD 안내·세관 링크', card.rule.slice(0, 80));
     await ctx.close();
   }
@@ -179,10 +179,10 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
   {
     const { ctx, p } = await fresh('#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.2' && v.ver === '3.7', '[5] APP_VER 3.7.2', v);
-    ok(v.brand === 'v3.7.2' && /파워J 여행 콘솔 v3\.7\.2/.test(v.foot), '[5] 헤더·푸터 v3.7.2', v);
+    ok(v.app === '3.7.3' && v.ver === '3.7', '[5] APP_VER 3.7.3', v);
+    ok(v.brand === 'v3.7.3' && /파워J 여행 콘솔 v3\.7\.3/.test(v.foot), '[5] 헤더·푸터 v3.7.3', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.2';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.2', '');
+    ok(/const VERSION = 'v3\.7\.3';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.3', '');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
     ok(/callback\.js\?v=372/.test(cb), '[5] 로그인 콜백 스크립트 ?v=372', '');
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');

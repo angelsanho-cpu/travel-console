@@ -168,10 +168,10 @@ const W = ms => new Promise(r => setTimeout(r, ms));
     }
     const { ctx, p } = await fresh('#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.2' && v.ver === '3.7', '[5] APP_VER 3.7.2', v);
-    ok(v.brand === 'v3.7.2' && /파워J 여행 콘솔 v3\.7\.2/.test(v.foot), '[5] 헤더·푸터 v3.7.2', v);
+    ok(v.app === '3.7.3' && v.ver === '3.7', '[5] APP_VER 3.7.3', v);
+    ok(v.brand === 'v3.7.3' && /파워J 여행 콘솔 v3\.7\.3/.test(v.foot), '[5] 헤더·푸터 v3.7.3', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.2';/.test(sw), '[5] sw.js 캐시 키 v3.7.2', '');
+    ok(/const VERSION = 'v3\.7\.3';/.test(sw), '[5] sw.js 캐시 키 v3.7.3', '');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = (await p.textContent('#sheetBody')).replace(/\s+/g, ' ');
     ok(/— v3\.7\.2 —/.test(sheet) && /로그인/.test(sheet) && /헤더/.test(sheet), '[5] 새 기능 안내에 v3.7.2 항목', sheet.slice(0, 140));

@@ -47,7 +47,8 @@ async function mockSupa(ctx, opts) {
 
 async function fresh(b, hash, theme, opts) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: theme || 'light' });
-  await ctx.addInitScript(t => { try { localStorage.setItem('pjtc.v01.state', JSON.stringify({ theme: t })); } catch (e) { } }, theme || 'light');
+  /* v3.7.3: 새로 고침 때도 init script가 돌아 상태(review.ask 포함)를 덮어쓰던 검사 쪽 문제 → 처음 한 번만 넣는다 */
+  await ctx.addInitScript(t => { try { if (!localStorage.getItem('pjtc.v01.state')) localStorage.setItem('pjtc.v01.state', JSON.stringify({ theme: t })); } catch (e) { } }, theme || 'light');
   await ctx.addInitScript(() => { globalThis.plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); });
   const got = await mockSupa(ctx, opts);
   const p = await ctx.newPage(); const errs = [], reqs = [];
@@ -347,10 +348,10 @@ async function clearMeds(p) {
       brand: plain(document.querySelector('.brand-ver').textContent),
       foot: plain(document.getElementById('footVer').textContent)
     }));
-    ok(v.app === '3.7.2' && v.ver === '3.7', '[4] APP_VER 3.7.2', v);
-    ok(v.brand === 'v3.7.2' && /파워J 여행 콘솔 v3\.7\.2/.test(v.foot), '[4] 헤더·푸터 표기', v);
+    ok(v.app === '3.7.3' && v.ver === '3.7', '[4] APP_VER 3.7.3', v);
+    ok(v.brand === 'v3.7.3' && /파워J 여행 콘솔 v3\.7\.3/.test(v.foot), '[4] 헤더·푸터 표기', v);
     const sw = require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.2';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[4] sw.js 캐시 키 v3.7.2');
+    ok(/const VERSION = 'v3\.7\.3';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[4] sw.js 캐시 키 v3.7.3');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.5\.8 —/.test(sheet) && /후기 벽/.test(sheet) && /판정 결과가 도움이 됐나요/.test(sheet), '[4] 새 기능 시트에 v3.5.8 후기 안내', sheet.slice(0, 300));

@@ -589,7 +589,7 @@ let srv = null;
     ok(!/<script[^>]+\bsrc=/.test(html), '[14] 외부 스크립트 0 (supabase-js 없이 Auth REST 직접 호출)', '');
     ok(/SYNC_TABLE = 'travel_user_state'/.test(html) && /\/auth\/v1\/authorize\?provider=kakao/.test(html) && /code_challenge_method=s256/.test(html), '[14] 앱: travel_user_state · 카카오 PKCE(S256)', '');
     ok(/const SYNC_SKIP = \{ preSample: 1, inAppHide: 1, fold: 1, bkAt: 1, 'review\.ask': 1, 'review\.done': 1, 'review\.mine': 1 \}/.test(html), '[14] 기기 전용 키(샘플·후기 1회 질문 등)는 동기화 제외', '');
-    ok(/\/auth\//.test(sw) && /const VERSION = 'v3\.7\.2';/.test(sw), '[14] sw.js: v3.7.2 · /auth/ 캐시 우회', '');
+    ok(/\/auth\//.test(sw) && /const VERSION = 'v3\.7\.3';/.test(sw), '[14] sw.js: v3.7.3 · /auth/ 캐시 우회', '');
     const cbInline = /<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(cb);
     ok(!cbInline && /script-src 'self'/.test(cb) && /connect-src[^;]*dvguhjohruxjlynysams\.supabase\.co/.test(cb), '[14] 콜백 페이지: 인라인 스크립트 0 · CSP self + Supabase', cbInline);
     ok(/grant_type=pkce/.test(cbj) && /auth_code/.test(cbj) && /code_verifier/.test(cbj) && /kakaotalk:\/\/web\/openExternal/.test(cbj), '[14] 콜백 JS: PKCE 교환 · 인앱이면 브라우저로 열기', '');
