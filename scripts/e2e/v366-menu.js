@@ -50,7 +50,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
   {
     const { ctx, p } = await fresh('#home');
     const hd = await p.evaluate(() => [...document.querySelectorAll('.head-chips button, .head-chips a')].filter(e => e.offsetParent).map(e => ({ id: e.id, t: e.innerText.trim(), h: e.getBoundingClientRect().height })));
-    ok(hd.length === 2 && hd[0].id === 'hdSearch' && hd[1].id === 'hdMenu' && hd.every(x => x.h >= 44), '[2] 상단 보이는 버튼은 검색·전체 2개(44px 이상)', hd);
+    ok(hd.length === 3 && hd[0].id === 'hdSearch' && hd[1].id === 'hdMenu' && hd[2].id === 'hdAuth' && hd[2].t === '로그인' && hd.every(x => x.h >= 44), '[2] 상단 보이는 버튼은 검색·전체·로그인 3개(44px 이상 · v3.7.2)', hd);
     ok(!/알림|상담/.test(hd.map(x => x.t).join(' ')), '[2] 알림·상담 아이콘 없음');
     await ctx.close();
   }

@@ -200,13 +200,13 @@ const storedOf = p => p.evaluate(k => { try { return JSON.parse(localStorage.get
   {
     const { ctx, p } = await fresh(b, {});
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.replace(/\s+/g, ' ').trim(), foot: document.getElementById('footVer').textContent.replace(/\s+/g, ' ').trim() }));
-    ok(v.app === '3.7.1' && v.ver === '3.7', '[6] APP_VER 3.7.1', v);
-    ok(v.brand === 'v3.7.1' && /파워J 여행 콘솔 v3\.7\.1/.test(v.foot), '[6] 헤더·푸터 표기 v3.7.1', v);
+    ok(v.app === '3.7.2' && v.ver === '3.7', '[6] APP_VER 3.7.2', v);
+    ok(v.brand === 'v3.7.2' && /파워J 여행 콘솔 v3\.7\.2/.test(v.foot), '[6] 헤더·푸터 표기 v3.7.2', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.1';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.7.1', '');
+    ok(/const VERSION = 'v3\.7\.2';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[6] sw.js 캐시 키 = v3.7.2', '');
     const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/manifest_v30.json'), 'utf8'));
     const item32 = (man.items || []).find(x => x.no === 32);
-    ok(item32 && item32.check && item32.check.value === "const VERSION = 'v3.7.1';", '[6] manifest v3.0 sw 버전 기대값 v3.7.1', item32 && item32.check);
+    ok(item32 && item32.check && item32.check.value === "const VERSION = 'v3.7.2';", '[6] manifest v3.0 sw 버전 기대값 v3.7.2', item32 && item32.check);
     await ctx.close();
   }
 
