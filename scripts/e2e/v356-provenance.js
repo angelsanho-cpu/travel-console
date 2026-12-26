@@ -149,7 +149,7 @@ const J = (p, n, c) => p.evaluate(a => {
   {
     const { ctx, p } = await fresh(b);
     const v = await p.evaluate(() => PJTC.appVersion);
-    ok(/^3\.6\.\d+$/.test(v), '[6] APP_VER 3.6.x', v);
+    ok(/^3\.7\.\d+$/.test(v), '[6] APP_VER 3.7.x', v);
     ok(new RegExp('v' + v.replace(/\./g, '\\.')).test(await p.textContent('.brand-ver')), '[6] 헤더 표기가 APP_VER와 같음', v);
     await ctx.close();
   }
