@@ -101,9 +101,9 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
     /* 확인 필요 상태엔 다음 행동, 확정 🟢엔 없음 */
     ok((await J(p, '콘택콜드', 'JP')).next.length > 0 && /확인하세요/.test((await J(p, '콘택콜드', 'JP')).next), '[2d] 「함량 확인 필요」 상태 → 다음 행동 한 줄', (await J(p, '콘택콜드', 'JP')).next);
     ok((await J(p, '타이레놀', 'JP')).next === '', '[2d] 🟢 확정 판정에는 다음 행동 안내 없음');
-    /* 일본 출처 6곳·확인일 2026-12-26 */
+    /* 일본 출처 7곳·확인일 2026-12-26 */
     const prov = await p.evaluate(() => PJTC.mkProv('JP'));
-    ok(prov.when === '확인 2026-12-26' && prov.src.length === 6 && prov.src.some(x => /kubun_example_20260601\.pdf/.test(x[1])) && prov.src.some(x => /FAX2005\.pdf/.test(x[1])), '[2d] 일본 출처 6곳(마약단속부 CBD 안내·세관) · 확인일 2026-12-26', prov);
+    ok(prov.when === '확인 2026-12-26' && prov.src.length === 7 && prov.src.some(x => /kubun_example_20260601\.pdf/.test(x[1])) && prov.src.some(x => /FAX2005\.pdf/.test(x[1])) && prov.src.some(x => /shinsei6\.html/.test(x[1])), '[2d] 일본 출처 7곳(마약단속부 CBD 안내·각성제 원료 신청 안내·세관) · 확인일 2026-12-26', prov);
 
     /* 화면: 카드 안에 다음 행동·출처·확인일 */
     await p.fill('#mkName', 'CBD 오일'); await p.click('#mkAdd'); await W(250);
@@ -179,12 +179,12 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
   {
     const { ctx, p } = await fresh('#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.4' && v.ver === '3.7', '[5] APP_VER 3.7.4', v);
-    ok(v.brand === 'v3.7.4' && /파워J 여행 콘솔 v3\.7\.4/.test(v.foot), '[5] 헤더·푸터 v3.7.4', v);
+    ok(v.app === '3.7.5' && v.ver === '3.7', '[5] APP_VER 3.7.5', v);
+    ok(v.brand === 'v3.7.5' && /파워J 여행 콘솔 v3\.7\.5/.test(v.foot), '[5] 헤더·푸터 v3.7.5', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.4';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.4', '');
+    ok(/const VERSION = 'v3\.7\.5';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.5', '');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(/callback\.js\?v=374/.test(cb), '[5] 로그인 콜백 스크립트 ?v=374', '');
+    ok(/callback\.js\?v=375/.test(cb), '[5] 로그인 콜백 스크립트 ?v=375', '');
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
     ok(!/2026-12-10|2026-12-15/.test(sm) && /2026-12-26/.test(sm), '[5] sitemap lastmod 2026-12-26', '');
     await p.click('#whatsNewBtn'); await W(300);

@@ -7,7 +7,7 @@
    "reason": "meta description을 v2.0 소구점(약사가 만든 여행 지갑)으로 재작성",
    "now": {
     "type": "regex",
-    "value": "<meta name=\"description\" content=\"[^\"]*무료 취소 마감[^\"]*15개국"
+    "value": "<meta name=\"description\" content=\"[^\"]*무료 취소 마감[^\"]*일본 상세 판정"
    }
   },
   {

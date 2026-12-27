@@ -27,7 +27,7 @@ add(c, "제목에 소구점 '약사가 만든 여행 지갑'", C("<title>파워J
 add(c, "제목에 4대 기능(예약 바우처·약 반입 판정·바로 번역·동행 정산)", C("예약 바우처·약 반입 판정·바로 번역·동행 정산</title>"))
 add(c, "meta description: 현직 약사가 만든 여행 지갑", C('content="현직 약사가 만든 여행 지갑.'))
 add(c, "meta description: 메일 붙여넣기 → 예약번호·QR·무료 취소 마감", C("예약번호·QR·무료 취소 마감이 한 화면에 모이고"))
-add(c, "meta description: 15개국 반입 규정 판정", C("15개국 반입 규정으로 판정합니다"))
+add(c, "meta description: 일본 상세 판정 + 주요 5개 지역 안내", C("일본 상세 판정 + 주요 5개 지역 안내로 확인합니다"))
 add(c, "meta description: 오늘 한 장·바로 번역·동행 정산", C("오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지"))
 for kw in ["여행 약 반입", "일본 감기약 반입", "슈도에페드린 일본", "해외여행 상비약", "영문 처방전 소견서", "여행 바우처 정리", "무료 취소 마감", "여행 번역기", "파파고 구글 번역", "여행 정산 앱", "더치페이 정산", "약사 여행 팁"]:
     add(c, f"검색 키워드 '{kw}'", R(r'<meta name="keywords" content="[^"]*' + re.escape(kw)))
@@ -70,7 +70,7 @@ add(c, "성분명 카드를 약사 안전으로 이동", B('id="panel-safe"', 'i
 add(c, "SOS 카드를 약사 안전으로 이동", B('id="panel-safe"', 'id="panel-tools"', 'aria-labelledby="sosTitle"'))
 add(c, "복약 시차 카드를 약사 안전으로 이동", B('id="panel-safe"', 'id="panel-tools"', 'id="medTzCard"'))
 add(c, "번역 탭에 약사 안전 안내 링크만 남김", B('id="panel-talk"', 'id="panel-safe"', 'data-go="safe"'))
-add(c, "도구 모음 약 카드 → 약사 안전 15개국 판정", C("약 반입 판정 (15개국)"))
+add(c, "도구 모음 약 카드 → 약사 안전 약 반입 판정", C("약 반입 판정 (일본 상세 + 주요 5개 지역)"))
 add(c, "홈 중복 카드 숨김: 오늘의 회화", C('id="homeTalk" aria-labelledby="homeTalkTitle" hidden'))
 add(c, "홈 중복 카드 숨김: 지출", C('id="homeSpend" aria-labelledby="homeSpendTitle" hidden'))
 add(c, "환율 탭 → '돈' 탭(환율·지출·정산·예산)", C('예약 지갑 <span class="sub">'))
@@ -97,7 +97,7 @@ for t, v in [
     ("출발 전: 예약번호·QR 없는 예약", "예약번호·QR 없는 예약 "), ("출발 전: 숙소 없는 밤", "숙소 없는 밤 "), ("출발 전: 환율 확인 경고", "const fs = fxStaleInfo();"),
     ("출발 전: 상비약 진행도", "'상비약 ' + kitD + '/' + kitN"), ("출발 전: 할 일 없으면 완료", "오늘 챙길 일은 끝났습니다"),
     ("여행 후: 총지출", "'총지출 ' + won(D.B.total)"), ("여행 후: 정산 남은 송금", "'정산 송금 ' + D.settle.tx.length + '번 남음'"), ("여행 후: 백업", "여행 기록 백업"),
-    ("여행 전 설정 없음: 시작 3줄", "현직 약사가 정리한 15개국 기준"), ("단톡방용 텍스트", "function v20TodayText()"), ("오늘 행 컴포넌트", ".td-row {"),
+    ("여행 전 설정 없음: 시작 3줄", "현직 약사가 정리한 일본 상세 기준"), ("단톡방용 텍스트", "function v20TodayText()"), ("오늘 행 컴포넌트", ".td-row {"),
     ("행 위험도 색(bad/warn/good)", ".td-row.bad {"), ("홈 렌더 연결", "RENDER.home = function () { homeR(); v20RenderToday();"),
 ]:
     add(c, t, C(v))

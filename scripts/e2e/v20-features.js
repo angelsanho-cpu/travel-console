@@ -56,7 +56,7 @@ async function newPage(b, opts) {
     ok(/약 반입 판정/.test(await p.title()) && /약사가 만든/.test(await p.title()), 'A2 제목 검색어(약 반입 판정) + 소구점(약사가 만든)'); /* v3.4.6: 검색용 제목으로 바꾸며 버전 표기는 화면 하단으로 */ /* v3.0·v3.1·v3.3: 버전 표기 갱신 */
     ok(/T/.test(await p.textContent('#headTrip')), 'A3 여행이 있으면 헤더 부제에 여행 이름');
     const desc = await p.getAttribute('meta[name="description"]', 'content');
-    ok(/15개국/.test(desc) && /약사/.test(desc), 'A4 meta description 새 포지셔닝', desc);
+    ok(/일본 상세 판정 \+ 주요 5개 지역 안내/.test(desc) && /약사/.test(desc), 'A4 meta description 새 포지셔닝(일본 상세 + 주요 5개 지역)', desc);
     const csp = await p.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content');
     ok(/connect-src[^;]*api\.mymemory\.translated\.net/.test(csp), 'A5 CSP connect-src에 번역 서버만 추가', csp);
     ok(!/connect-src[^;]*\*/.test(csp), 'A6 CSP connect-src 와일드카드 없음');
@@ -569,12 +569,12 @@ async function newPage(b, opts) {
       const acc = ['#panel-home', '#panel-wallet', '#panel-talk', '#panel-fx'].map(sel => getComputedStyle(document.querySelector(sel)).getPropertyValue('--accent').trim());
       const card = getComputedStyle(document.querySelector('#todayCard'));
       return { ff, acc, svg: document.querySelectorAll('.nav-btn .ni svg').length, emoji: [...document.querySelectorAll('.nav-btn .ni')].some(x => /\p{Extended_Pictographic}/u.test(x.textContent)),
-        hsvg: document.querySelectorAll('#hdSearch svg, #hdMenu svg').length, cardBorder: card.borderTopWidth, cardRadius: card.borderTopLeftRadius, h2w: getComputedStyle(document.querySelector('#todayTitle')).fontWeight, bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() };
+        hsvg: document.querySelectorAll('#hdSearch svg').length, cardBorder: card.borderTopWidth, cardRadius: card.borderTopLeftRadius, h2w: getComputedStyle(document.querySelector('#todayTitle')).fontWeight, bg: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() };
     });
     ok(/Apple SD Gothic Neo/.test(d.ff) && /Noto Sans KR/.test(d.ff) && /Malgun Gothic/.test(d.ff), 'M1 글꼴 우선순위: Pretendard → 기기 한글 글꼴', d.ff);
     ok(new Set(d.acc).size === 4, 'M2 탭별 색 유지(오늘 청록·예약 주황·번역 보라·돈 초록)', d.acc);
     ok(d.svg === 5 && !d.emoji, 'M3 하단 내비 선 아이콘(SVG 5개, 이모지 없음 · v3.6.5)', d);
-    ok(d.hsvg === 2, 'M4 헤더 검색·전체 선 아이콘(v3.6.5)', d.hsvg);
+    ok(d.hsvg === 1, 'M4 헤더 검색 선 아이콘(v3.7.5: 헤더 「전체」 중복 제거)', d.hsvg);
     ok(d.cardBorder === '1px' && d.cardRadius === '24px', 'M5 카드: 옅은 테두리 1px + 반경 24px(작심 스타일)', d);
     ok(Number(d.h2w) >= 800, 'M6 카드 제목 800(작심 스타일)', d.h2w);
     ok(/^#F4F1EA$/i.test(d.bg), 'M7 따뜻한 회색 바탕 #F4F1EA', d.bg);
@@ -582,7 +582,7 @@ async function newPage(b, opts) {
     ok(!fz.link && !fz.imp && fz.n === 92 && fz.foreign.length === 0 && fz.csp === "font-src 'self'", 'M8 Pretendard는 같은 사이트 파일만(외부 CSS·CDN 없음, CSP font-src self)', fz);
     const hb = await p.evaluate(() => document.querySelector('.brand-row').getBoundingClientRect().height);
     ok(hb <= 112, 'M9 390px 헤더 두 줄 이내(v3.4: 600px 이하에서 번역·환율 알약이 둘째 줄)', hb);
-    ok(/검색/.test(await p.textContent('#hdSearch')) && /전체/.test(await p.textContent('#hdMenu')), 'M10 좁은 화면에서도 상단 버튼 이름(검색·전체)이 보인다(v3.6.5)');
+    ok(/검색/.test(await p.textContent('#hdSearch')) && !(await p.$('#hdMenu')), 'M10 좁은 화면에서도 상단 「검색」 이름이 보이고 「전체」는 하단 탭 하나만(v3.7.5)', '');
     await p.click('.nav-btn[data-tab="wallet"]'); await p.waitForTimeout(250);
     const pot = await p.evaluate(() => ({ cards: document.querySelectorAll('#walletSum .ws').length, amt: document.querySelector('#walletSum .pot-amount').textContent, fs: parseFloat(getComputedStyle(document.querySelector('#walletSum .pot-amount')).fontSize), right: document.querySelector('#walletSum .pot-right').textContent, foot: document.querySelector('#walletSum .pot-foot').textContent }));
     ok(pot.cards === 0 && /689,000원/.test(pot.amt) && pot.fs >= 34, 'M11 예약 요약: 3칸 카드 → 큰 총액 하나', pot);
