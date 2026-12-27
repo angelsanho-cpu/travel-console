@@ -30,11 +30,11 @@ const J = (p, n, c) => p.evaluate(a => {
 
     /* [1] 근거·기준일 */
     const jpBasis = await p.evaluate(() => PJTC.mkProv('JP'));
-    ok(jpBasis.when === '확인 2026-12-26' && jpBasis.src.length === 6, '[1] 일본 기준일 = 데이터의 확인일(2026-12-26), 출처 6곳(마약단속부 CBD 안내 포함)', jpBasis);
+    ok(jpBasis.when === '확인 2026-12-26' && jpBasis.src.length === 7, '[1] 일본 기준일 = 데이터의 확인일(2026-12-26), 출처 7곳(마약단속부 CBD 안내·신청 안내 포함)', jpBasis);
     const krBasis = await p.evaluate(() => PJTC.mkProv('KR'));
     ok(krBasis.when === '식약처·관세청 (2026-11-12 시행)', '[1] 한국 기준일 = 데이터에 있는 시행일', krBasis.when);
     let r = await J(p, '콘택콜드', 'JP');
-    ok(/근거 · 일본 후생노동성\(영문\) 외 5곳 \(확인 2026-12-26\)/.test(r.t), '[1] 카드마다 근거 출처·기준일', r.t);
+    ok(/근거 · 일본 후생노동성\(영문\) 외 6곳 \(확인 2026-12-26\)/.test(r.t), '[1] 카드마다 근거 출처·기준일', r.t);
     r = await J(p, '코푸정', 'KR');
     ok(/근거 · 식약처·관세청 \(2026-11-12 시행\)/.test(r.t), '[1] 귀국 판정 근거 = 식약처·관세청 (2026-11-12 시행)', r.t);
     r = await J(p, '타이레놀', 'JP');

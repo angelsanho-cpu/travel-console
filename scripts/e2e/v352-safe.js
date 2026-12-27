@@ -42,7 +42,7 @@ const J = (p, n, c) => p.evaluate(a => { const j = PJTC.mkJudge(a[0], a[1]); ret
     r = await J(p, 'NyQuil', 'JP');
     ok(r.keys.join() === 'dq,acet,dxm,dox' && /라벨이 우선/.test(r.t), '[2] 나이퀼 → 아세트아미노펜·덱스트로메토르판·독실아민 후보 + 라벨 우선', r);
     ok((await J(p, 'DayQuil', 'JP')).keys.indexOf('pe') >= 0 && (await J(p, 'DayQuil', 'JP')).keys.indexOf('phe') < 0, '[2] 데이퀼 → 페닐레프린(pe), 펜터민(phe) 아님');
-    ok(/24개/.test((await J(p, '인공눈물', 'JP')).t), '[2] 인공눈물@JP → 외용제 품목당 24개 기준');
+    ok(/24개/.test(await p.evaluate(() => PJTC.mkQty('JP').replace(/<[^>]+>/g, ''))), '[2] 인공눈물@JP → 외용제 품목당 24개 기준(결과 아래 수량 기준 1회)');
     ok((await J(p, '콘택콜드', 'JP')).lv === 'warn' && (await J(p, '타이레놀', 'JP')).lv === 'ok' && (await J(p, '콘서타', 'JP')).lv === 'permit', '[2] 기존 판정 유지(콘택콜드 🟡·타이레놀 🟢·콘서타 🟠)');
     /* [3] 귀국 */
     r = await J(p, '콘택콜드', 'KR');

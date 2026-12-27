@@ -300,7 +300,7 @@
    "check": {
     "type": "file",
     "path": "sw.js",
-    "value": "const VERSION = 'v3.7.4';"
+    "value": "const VERSION = 'v3.7.5';"
    },
    "no": 32
   },
@@ -1546,10 +1546,10 @@
   },
   {
    "cat": "7. 안전 문구 접기 제외·회귀",
-   "title": "약 반입 15개국 유지",
+   "title": "약 반입 일본 상세 + 주요 5개 지역 표기 유지",
    "check": {
     "type": "contains",
-    "value": "15개국"
+    "value": "일본 상세 판정 + 주요 5개 지역 안내"
    },
    "no": 170
   },
