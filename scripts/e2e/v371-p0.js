@@ -179,12 +179,12 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
   {
     const { ctx, p } = await fresh('#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.6' && v.ver === '3.7', '[5] APP_VER 3.7.6', v);
-    ok(v.brand === 'v3.7.6' && /파워J 여행 콘솔 v3\.7\.6/.test(v.foot), '[5] 헤더·푸터 v3.7.6', v);
+    ok(v.app === '3.7.7' && v.ver === '3.7', '[5] APP_VER 3.7.7', v);
+    ok(v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[5] 헤더·푸터 v3.7.7', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.6';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.6', '');
+    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.7', '');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(/callback\.js\?v=376/.test(cb), '[5] 로그인 콜백 스크립트 ?v=376', '');
+    ok(/callback\.js\?v=377/.test(cb), '[5] 로그인 콜백 스크립트 ?v=377', '');
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
     ok(!/2026-12-10|2026-12-15/.test(sm) && /2026-12-26/.test(sm), '[5] sitemap lastmod 2026-12-26', '');
     await p.click('#whatsNewBtn'); await W(300);

@@ -32,7 +32,7 @@ async function newPage(b, opts) {
   {
     const { p, st } = await newPage(b);
     const t = await p.title();
-    ok(/해외여행 약 반입 확인/.test(t) && /파워J 여행 콘솔/.test(t), 'A1 제목 검색어 + 서비스 이름(v3.7.6)', t);
+    ok(/해외여행 약 반입 확인/.test(t) && /파워J 여행 콘솔/.test(t), 'A1 제목 검색어 + 서비스 이름(v3.7.7)', t);
     const head = await p.evaluate(() => ({
       og: document.querySelector('meta[property="og:image"]') && document.querySelector('meta[property="og:image"]').content,
       tw: document.querySelector('meta[name="twitter:card"]').content,

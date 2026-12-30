@@ -29,6 +29,9 @@ const letter = p => p.evaluate(() => document.getElementById('ltOut').textConten
   {
     const { ctx, p, errs } = await fresh(b);
     await addMeds(p, ['타이레놀']);
+    /* v3.7.7: 기본 범위는 「이번 약만」 — 긴급 번호·여행지까지 따라오게 하려면 「여행 목적지도 함께 변경」을 고른다 */
+    await goSafe(p); await W(200);
+    await p.click('#mkScope button[data-mkscope="trip"]'); await W(200);
     for (const [k, dest, sosN, sos, langN] of [['TH', 'to Thailand', '태국', '1669', '태국어'], ['US', 'to the United States', '미국', '911', '영어'], ['FR', 'to France / the Schengen Area', '유럽', '112', '영어']]) {
       await setMk(p, k);
       const r = await p.evaluate(() => ({ lt: document.getElementById('ltOut').textContent, sosC: document.getElementById('sosCountry').textContent, sos: document.getElementById('sosList').textContent, sym: document.getElementById('symOut').textContent, sync: document.getElementById('mkSync').hidden }));

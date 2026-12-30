@@ -4,7 +4,7 @@
    [3] 일본 밖 나라 대마 유래 제품(CBD·헴프씨드 오일) 🟡 미확인 — 다음 행동이 처방전이 아니라 제품 라벨·성분표·시험성적서 / ③ 단계 교체·영문 확인서 버튼 없음 / 일본·일반 약 판정은 그대로
    [4] 오프라인 복구 — 미리 받은 japan-medicine은 오프라인에서 열림 · 미방문·없는 주소는 앱 셸 대신 offline.html 안내 · 홈은 오프라인에서도 열림
    [5] 첫 화면 정리 — 날짜 없을 때 중복 날짜 행 숨김 · 오늘 한 장 첫 타일이 날짜 입구 · 웰컴 접힌 줄 부제 · 날짜를 넣으면 D-day 히어로
-   [6] 작은 정합 — 환율 예시값 안내 「환율 고치기」 · manifest 바로가기(기내 반입 판정 → #secCard) · 「은(는)」 없음 · 버전 v3.7.6 · 페이지 오류 0 */
+   [6] 작은 정합 — 환율 예시값 안내 「환율 고치기」 · manifest 바로가기(기내 반입 판정 → #secCard) · 「은(는)」 없음 · 버전 v3.7.7 · 페이지 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -182,15 +182,15 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     await p.goto(base + '#home'); await W(800);
     await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
     if (!(await p.evaluate(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller)))) { await p.reload(); await W(1500); }
-    await p.waitForFunction(() => caches.has('pjtc-v3.7.6'), null, { timeout: 15000 }).catch(() => {});
+    await p.waitForFunction(() => caches.has('pjtc-v3.7.7'), null, { timeout: 15000 }).catch(() => {});
     await W(1200);
     const c = await p.evaluate(async () => {
       const keys = await caches.keys();
-      const cache = await caches.open('pjtc-v3.7.6').catch(() => null);
+      const cache = await caches.open('pjtc-v3.7.7').catch(() => null);
       const has = async u => !!(cache && await cache.match(u));
       return { keys, jp: await has('./japan-medicine/'), off: await has('./offline.html'), idx: await has('./index.html') };
     });
-    ok(c.keys.indexOf('pjtc-v3.7.6') >= 0 && c.idx, '[4] v3.7.6 서비스워커 캐시 활성', c.keys);
+    ok(c.keys.indexOf('pjtc-v3.7.7') >= 0 && c.idx, '[4] v3.7.7 서비스워커 캐시 활성', c.keys);
     ok(c.jp && c.off, '[4] japan-medicine/ · offline.html을 미리 캐시', c);
     /* 오프라인 — 미리 받은 /japan-medicine/ 은 진짜 페이지 */
     await ctx.setOffline(true);
@@ -205,7 +205,7 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     /* 그 홈은 오프라인에서도 열린다 */
     let hm = null;
     try { await p.goto(base, { waitUntil: 'load', timeout: 10000 }); await W(500); hm = await p.evaluate(() => ({ app: !!document.getElementById('mkName'), ver: window.PJTC ? PJTC.appVersion : null })); } catch (e) { hm = { err: e.message.slice(0, 80) }; }
-    ok(hm && hm.app && hm.ver === '3.7.6', '[4] 오프라인 홈(./)은 그대로 열린다', hm);
+    ok(hm && hm.app && hm.ver === '3.7.7', '[4] 오프라인 홈(./)은 그대로 열린다', hm);
     await ctx.setOffline(false);
     await ctx.close();
   }
@@ -240,7 +240,7 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     await ctx.close();
   }
 
-  /* [6] 작은 정합 · 버전 v3.7.6 */
+  /* [6] 작은 정합 · 버전 v3.7.7 */
   {
     const { ctx, p } = await fresh('#fx');
     await W(400);
@@ -256,8 +256,8 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.6' && v.brand === 'v3.7.6' && /파워J 여행 콘솔 v3\.7\.6/.test(v.foot), '[6] APP_VER·헤더·푸터 v3.7.6', v);
-    ok(/const VERSION = 'v3\.7\.6';/.test(sw) && /callback\.js\?v=376/.test(cb), '[6] sw.js v3.7.6 · callback ?v=376', '');
+    ok(v.app === '3.7.7' && v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[6] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /callback\.js\?v=377/.test(cb), '[6] sw.js v3.7.7 · callback ?v=377', '');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.7\.5 —/.test(sheet) && /포커스/.test(sheet) && /오프라인/.test(sheet), '[6] 새 기능 안내에 v3.7.5 항목', sheet.slice(0, 120));

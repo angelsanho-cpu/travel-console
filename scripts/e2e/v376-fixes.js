@@ -1,11 +1,11 @@
-/* v3.7.6 닷뚜기 교정 카피안 패치 회귀 테스트 (2026-12-30)
+/* v3.7.7 닷뚜기 교정 카피안 패치 회귀 테스트 (2026-12-30)
    [1] 메타·OG·JSON-LD·rx 메타 — 「주요 5개 지역 안내」 제거, 새 title·description·og:title
-   [2] 나라 선택 전 경고 + 「이번 약만 다른 나라 기준으로 확인」 / 「여행 목적지도 함께 변경」 분리
+   [2] 범위 선택이 나라 선택 위 · 기본값 「이번 약만」 · 「여행 목적지도 함께 변경」 분리 (v3.7.7에서 기본 변경)
    [3] 일부 미확인(일부 미확인 + 수량 기준 미확인) 약은 초록 대신 노란 「확인 필요」 + 공식 확인 안내 첫 줄
    [4] 환율 잘못된 입력(abc) → 「계산할 수 없어요」+ 입력 안내, 0원/0 외화 없음, 지출 연계 잠금 (메인·홈 빠른 환율·빠른 시트)
    [5] 외부 번역 경고에 약 이름·진단명·처방 등 건강정보 추가 (입력창 앞·설정 체크·동의 안내)
    [6] 항공 총액 결과 상단 예시 계산 안내 (+ 공유 문구) · 390 가로 넘침 0 · 약 판정 카드 44px
-   [7] 버전 v3.7.6 · 서비스워커 캐시 pjtc-v3.7.6 · 새 기능 안내 · 콘솔 오류 0 */
+   [7] 버전 v3.7.7 · 서비스워커 캐시 pjtc-v3.7.7 · 새 기능 안내 · 콘솔 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -64,7 +64,7 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
   /* ── [1] 메타·OG·JSON-LD ─────────────────────────────── */
   {
     const title = (head.match(/<title>([^<]+)<\/title>/) || [])[1] || '';
-    ok(title === '해외여행 약 반입 확인과 여행 일정·비용 관리 | 파워J 여행 콘솔', '[1] <title> — 해외여행 약 반입 확인과 여행 일정·비용 관리(v3.7.6)', title);
+    ok(title === '해외여행 약 반입 확인과 여행 일정·비용 관리 | 파워J 여행 콘솔', '[1] <title> — 해외여행 약 반입 확인과 여행 일정·비용 관리(v3.7.7)', title);
     ok(title.length <= 45, '[1] <title> 길이 ≤ 45자', title.length);
     const desc = meta('description');
     ok(desc === '여행 국가별 약 반입 기준을 확인하고, 영문 복약 확인서와 예약 메일·환율·지출을 한곳에서 정리하세요. 판정에는 공식 근거와 확인일을 제공합니다.', '[1] meta description — 닷뚜기 카피안 그대로', desc);
@@ -82,47 +82,68 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
     ok(!/주요 5개 지역/.test(fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8')), '[1] privacy.html에 옛 표기 없음');
   }
 
-  /* ── [2] 나라 바꾸기 범위 선택 ───────────────────────── */
+  /* ── [2] 나라 바꾸기 범위 선택 (v3.7.7: 기본 = 이번 약만, 선택 위에 배치) ── */
   {
     const { ctx, p } = await fresh('#safe');
     const init = await p.evaluate(() => {
       const w = document.getElementById('mkCountryWarn');
       const b = document.getElementById('mkScope');
+      const sel = document.getElementById('mkCountry');
       return {
         w: w ? w.textContent.replace(/\s+/g, ' ').trim() : '', wVis: !!(w && w.offsetParent),
         btns: b ? [...b.querySelectorAll('button[data-mkscope]')].map(x => ({ k: x.dataset.mkscope, t: x.textContent.trim(), p: x.getAttribute('aria-pressed'), h: Math.round(x.getBoundingClientRect().height) })) : [],
-        desc: document.getElementById('mkCountry').getAttribute('aria-describedby')
+        desc: sel.getAttribute('aria-describedby'),
+        lbl: (document.getElementById('mkCountryLbl') || {}).textContent || '',
+        selAria: sel.getAttribute('aria-label'),
+        above: !!(b && sel && (b.compareDocumentPosition(sel) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        groupLbl: b ? b.getAttribute('aria-labelledby') : ''
       };
     });
-    ok(init.wVis && /이 나라를 바꾸면 여행지·긴급번호·번역 언어도 함께 바뀝니다/.test(init.w), '[2] 나라 선택 전에 경고가 보인다', init.w);
-    ok(init.desc === 'mkCountryWarn', '[2] 목적지 select가 경고를 aria-describedby로 가리킨다', init.desc);
-    ok(init.btns.length === 2 && init.btns[0].t === '여행 목적지도 함께 변경' && init.btns[1].t === '이번 약만 다른 나라 기준으로 확인', '[2] 선택지 두 개 — 여행 목적지도 함께 변경 / 이번 약만 다른 나라 기준으로 확인', init.btns.map(x => x.t));
-    ok(init.btns[0].p === 'true' && init.btns[1].p === 'false' && init.btns.every(x => x.h >= 44), '[2] 기본값 = 여행 목적지도 함께 변경 · 두 버튼 44px 이상', init.btns);
+    ok(init.above && init.groupLbl === 'mkScopeLbl', '[2] 범위 선택이 나라 선택 바로 위에 있고 라벨과 연결된다', init);
+    ok(init.btns.length === 2 && init.btns[0].t === '이번 약만 다른 나라 기준으로 확인' && init.btns[1].t === '여행 목적지도 함께 변경', '[2] 선택지 두 개 — 이번 약만 / 여행 목적지도 함께 변경', init.btns.map(x => x.t));
+    ok(init.btns[0].p === 'true' && init.btns[1].p === 'false' && init.btns.every(x => x.h >= 44), '[2] 기본값 = 이번 약만(aria-pressed) · 두 버튼 44px 이상', init.btns);
+    ok(init.wVis && /이번 약만 다른 나라 기준으로 확인합니다/.test(init.w) && /여행지·긴급번호·번역 언어는 그대로/.test(init.w), '[2] 기본 경고 = 이번 약만 · 여행지·긴급번호는 그대로', init.w);
+    ok(init.desc === 'mkCountryWarn', '[2] 나라 select가 경고를 aria-describedby로 가리킨다', init.desc);
+    ok(/어느 나라 기준으로 확인할까요/.test(init.lbl) && /어느 나라 기준으로 확인할까요/.test(init.selAria), '[2] 기본 라벨 = 어느 나라 기준으로 확인할까요?', { lbl: init.lbl, aria: init.selAria });
     await p.fill('#mkName', '타이레놀'); await p.click('#mkAdd'); await W(250);
 
-    /* 기본: 나라를 바꾸면 여행지·긴급번호·번역 언어도 따라간다(기존 동작 유지) */
+    /* 기본(이번 약만): 나라를 바꿔도 여행지·긴급번호·번역 언어는 그대로 */
     await p.selectOption('#mkCountry', 'TH'); await W(350);
-    const sync = await p.evaluate(() => ({ mk: JSON.parse(localStorage.getItem('pjtc.v01.v20')).mk.country, trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')).country, sos: document.getElementById('sosCountry').textContent, syncH: document.getElementById('mkSync').hidden, lang: JSON.parse(localStorage.getItem('pjtc.v01.talk')).lang }));
-    ok(sync.mk === 'TH' && sync.trip === 'TH' && sync.sos.indexOf('태국') >= 0 && sync.syncH && sync.lang === 'th', '[2] 기본(함께 변경): 태국 선택 → 여행지·긴급번호·번역 언어 모두 태국', sync);
-    await p.selectOption('#mkCountry', 'JP'); await W(350);
-
-    /* 이번 약만 다른 나라 기준으로 확인 */
-    await p.click('#mkScope button[data-mkscope="only"]'); await W(200);
-    const onlyUi = await p.evaluate(() => ({ p: [...document.querySelectorAll('#mkScope button[data-mkscope]')].map(x => x.getAttribute('aria-pressed')), w: document.getElementById('mkCountryWarn').textContent.replace(/\s+/g, ' ').trim(), scope: JSON.parse(localStorage.getItem('pjtc.v01.v20')).mk.scope }));
-    ok(onlyUi.p[0] === 'false' && onlyUi.p[1] === 'true' && onlyUi.scope === 'only' && /이번 약만 다른 나라 기준으로 확인합니다/.test(onlyUi.w), '[2] 「이번 약만」 선택 → 저장·문구 전환', onlyUi);
-    await p.selectOption('#mkCountry', 'VN'); await W(400);
     const sep = await p.evaluate(() => {
-      const v20 = JSON.parse(localStorage.getItem('pjtc.v01.v20')), trip = JSON.parse(localStorage.getItem('pjtc.v01.trip'));
+      const v20 = JSON.parse(localStorage.getItem('pjtc.v01.v20') || '{}'), trip = Object.assign({ country: 'JP' }, JSON.parse(localStorage.getItem('pjtc.v01.trip') || '{}'));
       const b = document.getElementById('mkSync');
-      return { mk: v20.mk.country, trip: trip.country, tc: document.getElementById('tripCountry').value, sos: document.getElementById('sosCountry').textContent, syncH: b.hidden, syncT: b.textContent.replace(/\s+/g, ' ').trim(), lt: document.getElementById('ltOut').textContent, lang: JSON.parse(localStorage.getItem('pjtc.v01.talk')).lang, item: (document.querySelector('#mkList .mk-item .mk-top') || {}).textContent || '' };
+      return { mk: v20.mk.country, scope: v20.mk.scope, trip: trip.country, tc: document.getElementById('tripCountry').value, sos: document.getElementById('sosCountry').textContent, syncH: b.hidden, syncT: b.textContent.replace(/\s+/g, ' ').trim(), lt: document.getElementById('ltOut').textContent, lang: (JSON.parse(localStorage.getItem('pjtc.v01.talk') || '{}').lang || 'ja') };
     });
-    ok(sep.mk === 'VN' && sep.trip === 'JP' && sep.tc === 'JP' && sep.sos.indexOf('일본') >= 0 && sep.lang === 'ja', '[2] 「이번 약만」 + 베트남 → 판정만 베트남, 여행지·긴급번호·번역 언어는 일본 그대로', sep);
-    ok(/베트남/.test(sep.item) === false && /to Vietnam/.test(sep.lt) && !sep.syncH && /여행지 설정은/.test(sep.syncT) && /베트남/.test(sep.syncT) && /일본/.test(sep.syncT), '[2] 확인서는 베트남 기준 · 불일치 배너에 여행지 맞추기 버튼', { lt: sep.lt.slice(0, 80), syncT: sep.syncT });
+    ok(sep.mk === 'TH' && sep.scope === 'only' && sep.trip === 'JP' && sep.tc === 'JP' && sep.sos.indexOf('일본') >= 0 && sep.lang === 'ja', '[2] 기본 「이번 약만」 + 태국 → 판정만 태국, 여행지·긴급번호·번역 언어는 일본 그대로(덮어쓰기 0)', sep);
+    ok(/to Thailand/.test(sep.lt), '[2] 확인서는 판정 나라(태국) 기준', sep.lt.slice(0, 80));
+    ok(!sep.syncH && /여행지·긴급번호·번역 언어는/.test(sep.syncT) && /일본/.test(sep.syncT) && /태국/.test(sep.syncT) && /그대로/.test(sep.syncT) && !/다른 나라 기준으로 나옵니다/.test(sep.syncT), '[2] 안내 배너 = 여행지·긴급번호는 일본 그대로, 이 약만 태국 기준', sep.syncT);
+    await p.selectOption('#mkCountry', 'JP'); await W(300);
+    ok(await p.evaluate(() => document.getElementById('mkSync').hidden), '[2] 판정 나라 = 여행지(일본)면 안내 배너 숨김');
+
+    /* 여행 목적지도 함께 변경을 고르면 예전처럼 여행지·긴급번호·번역 언어가 따라온다 */
+    await p.click('#mkScope button[data-mkscope="trip"]'); await W(200);
+    const tripUi = await p.evaluate(() => ({ p: [...document.querySelectorAll('#mkScope button[data-mkscope]')].map(x => x.getAttribute('aria-pressed')), w: document.getElementById('mkCountryWarn').textContent.replace(/\s+/g, ' ').trim(), lbl: document.getElementById('mkCountryLbl').textContent, scope: JSON.parse(localStorage.getItem('pjtc.v01.v20')).mk.scope }));
+    ok(tripUi.scope === 'trip' && tripUi.p[0] === 'false' && tripUi.p[1] === 'true' && /이 나라를 바꾸면 여행지·긴급번호·번역 언어도 함께 바뀝니다/.test(tripUi.w) && /목적지/.test(tripUi.lbl), '[2] 「여행 목적지도 함께 변경」 선택 → 저장·경고·라벨 전환', tripUi);
+    await p.selectOption('#mkCountry', 'TH'); await W(350);
+    const sync = await p.evaluate(() => ({ mk: JSON.parse(localStorage.getItem('pjtc.v01.v20')).mk.country, trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')).country, sos: document.getElementById('sosCountry').textContent, syncH: document.getElementById('mkSync').hidden, lang: (JSON.parse(localStorage.getItem('pjtc.v01.talk') || '{}').lang || 'ja') }));
+    ok(sync.mk === 'TH' && sync.trip === 'TH' && sync.sos.indexOf('태국') >= 0 && sync.syncH && sync.lang === 'th', '[2] 함께 변경: 태국 선택 → 여행지·긴급번호·번역 언어 모두 태국', sync);
+    await p.selectOption('#mkCountry', 'JP'); await W(300);
+
+    /* 다시 이번 약만 → 베트남 확인 → 새로고침에도 유지 → 배너의 맞추기 버튼 */
+    await p.click('#mkScope button[data-mkscope="only"]'); await W(200);
+    await p.selectOption('#mkCountry', 'VN'); await W(400);
+    const sep2 = await p.evaluate(() => {
+      const v20 = JSON.parse(localStorage.getItem('pjtc.v01.v20') || '{}'), trip = Object.assign({ country: 'JP' }, JSON.parse(localStorage.getItem('pjtc.v01.trip') || '{}'));
+      const b = document.getElementById('mkSync');
+      return { mk: v20.mk.country, trip: trip.country, tc: document.getElementById('tripCountry').value, sos: document.getElementById('sosCountry').textContent, syncH: b.hidden, syncT: b.textContent.replace(/\s+/g, ' ').trim(), lt: document.getElementById('ltOut').textContent, lang: (JSON.parse(localStorage.getItem('pjtc.v01.talk') || '{}').lang || 'ja'), item: (document.querySelector('#mkList .mk-item .mk-top') || {}).textContent || '' };
+    });
+    ok(sep2.mk === 'VN' && sep2.trip === 'JP' && sep2.tc === 'JP' && sep2.sos.indexOf('일본') >= 0 && sep2.lang === 'ja', '[2] 함께 변경 → 이번 약만 전환 후 베트남 → 판정만 베트남, 여행지·긴급번호·번역 언어는 일본 그대로', sep2);
+    ok(/베트남/.test(sep2.item) === false && /to Vietnam/.test(sep2.lt) && !sep2.syncH && /그대로/.test(sep2.syncT) && /베트남/.test(sep2.syncT) && /일본/.test(sep2.syncT), '[2] 확인서는 베트남 기준 · 안내 배너에 여행지 맞추기 버튼', { lt: sep2.lt.slice(0, 80), syncT: sep2.syncT });
     await p.reload({ waitUntil: 'load' }); await W(600);
-    const afterReload = await p.evaluate(() => ({ mk: document.getElementById('mkCountry').value, p: [...document.querySelectorAll('#mkScope button[data-mkscope]')].map(x => x.getAttribute('aria-pressed')), trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')).country, syncH: document.getElementById('mkSync').hidden }));
-    ok(afterReload.mk === 'VN' && afterReload.p[1] === 'true' && afterReload.trip === 'JP' && !afterReload.syncH, '[2] 새로고침 후에도 「이번 약만」 선택과 분리 상태 유지', afterReload);
+    const afterReload = await p.evaluate(() => ({ mk: document.getElementById('mkCountry').value, p: [...document.querySelectorAll('#mkScope button[data-mkscope]')].map(x => x.getAttribute('aria-pressed')), trip: (JSON.parse(localStorage.getItem('pjtc.v01.trip') || '{}').country || 'JP'), syncH: document.getElementById('mkSync').hidden, lbl: document.getElementById('mkCountryLbl').textContent }));
+    ok(afterReload.mk === 'VN' && afterReload.p[0] === 'true' && afterReload.p[1] === 'false' && afterReload.trip === 'JP' && !afterReload.syncH && /어느 나라 기준/.test(afterReload.lbl), '[2] 새로고침 후에도 「이번 약만」 선택·라벨·분리 상태 유지', afterReload);
     await p.click('[data-mksync]'); await W(350);
-    const synced = await p.evaluate(() => ({ trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')).country, sos: document.getElementById('sosCountry').textContent, syncH: document.getElementById('mkSync').hidden }));
+    const synced = await p.evaluate(() => ({ trip: JSON.parse(localStorage.getItem('pjtc.v01.trip') || '{}').country, sos: document.getElementById('sosCountry').textContent, syncH: document.getElementById('mkSync').hidden }));
     ok(synced.trip === 'VN' && synced.sos.indexOf('베트남') >= 0 && synced.syncH, '[2] 배너의 「여행지도 맞추기」 → 여행지·긴급번호 베트남으로 맞춤', synced);
     await ctx.close();
   }
@@ -271,17 +292,19 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
     await ctx.close();
   }
 
-  /* ── [7] 버전 v3.7.6 ──────────────────────────────────── */
+  /* ── [7] 버전 v3.7.7 ──────────────────────────────────── */
   {
     const { ctx, p } = await fresh('#fx');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.6' && v.brand === 'v3.7.6' && /파워J 여행 콘솔 v3\.7\.6/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.6', v);
-    ok(/const VERSION = 'v3\.7\.6';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=376/.test(cb), '[7] sw.js VERSION v3.7.6(캐시 pjtc-v3.7.6) · callback ?v=376');
+    ok(v.app === '3.7.7' && v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=377/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.7) · callback ?v=377');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = (await p.textContent('#sheetBody')).replace(/\s+/g, ' ');
-    ok(/— v3\.7\.6 —/.test(sheet) && /이번 약만 다른 나라 기준으로 확인/.test(sheet) && /확인 필요/.test(sheet) && /계산할 수 없어요/.test(sheet) && /진단명·처방/.test(sheet), '[7] 새 기능 안내에 v3.7.6 항목', sheet.slice(0, 200));
+    const b377 = sheet.slice(sheet.indexOf('— v3.7.7 —'), sheet.indexOf('— v3.7.6 —'));
+    ok(b377.length > 0 && /이번 약만 다른 나라 기준으로 확인/.test(b377) && /og-image/.test(b377) && /no-referrer/.test(b377) && /44px/.test(b377), '[7] 새 기능 안내에 v3.7.7 항목', b377.slice(0, 200));
+    ok(/— v3\.7\.6 —/.test(sheet) && /확인 필요/.test(sheet) && /계산할 수 없어요/.test(sheet) && /진단명·처방/.test(sheet), '[7] 새 기능 안내에 v3.7.6 항목 유지', sheet.slice(0, 120));
     await p.keyboard.press('Escape'); await W(200);
     await ctx.close();
   }
