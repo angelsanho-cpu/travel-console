@@ -87,9 +87,9 @@ const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
     const shown = (html.match(/id="faqBox"[\s\S]*?<\/section>/) || [''])[0];
     ok(faq && faq.mainEntity.every(q => shown.indexOf(q.name) >= 0), 'SEO-1 JSON-LD 질문 = 화면 FAQ 문구');
     const ruleN = await (async () => { const ctx = await b.newContext(); const p = await ctx.newPage(); await p.goto(URL); await W(300); const n = await p.evaluate(() => PJTC.medRuleKeys().filter(k => k !== 'KR').length); await ctx.close(); return n; })();
-    ok(ruleN === 15 && /일본 상세 판정 \+ 주요 5개 지역 안내/.test(html.match(/<meta name="description" content="([^"]+)"/)[1]), 'SEO-2 description = 일본 상세 판정 + 주요 5개 지역 안내(규정 목적지 15곳 · 솅겐 1개로)', ruleN);
+    ok(ruleN === 15 && /여행 국가별 약 반입 기준을 확인하고/.test(html.match(/<meta name="description" content="([^"]+)"/)[1]) && /공식 근거와 확인일을 제공합니다/.test(html.match(/<meta name="description" content="([^"]+)"/)[1]), 'SEO-2 description = 여행 국가별 약 반입 기준 + 공식 근거·확인일(v3.7.6, 규정 목적지 15곳 · 솅겐 1개로)', ruleN);
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
-    ok(/약 반입/.test(title) && /약사/.test(title) && title.length <= 45, 'SEO-2 title 검색어 앞쪽·45자 이내', title);
+    ok(/해외여행 약 반입 확인/.test(title) && /파워J 여행 콘솔/.test(title) && title.length <= 45, 'SEO-2 title 검색어 앞쪽·45자 이내(v3.7.6)', title);
   }
 
   /* 의약품안전나라 사진 배관 */

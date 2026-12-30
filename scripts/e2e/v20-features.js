@@ -53,10 +53,10 @@ async function newPage(b, opts) {
     const { p, st } = await newPage(b, { trip: { name: 'T', start: iso(3), end: iso(7), country: 'JP' } });
     const navs = await p.$$eval('.nav-btn', a => a.map(x => x.dataset.tab));
     ok(JSON.stringify(navs) === JSON.stringify(['home', 'safe', 'wallet', 'fx', 'more']), 'A1 하단 내비 5개(v3.6.5 메뉴 개편): 오늘·약 확인·예약·환율·전체', navs);
-    ok(/약 반입 판정/.test(await p.title()) && /약사가 만든/.test(await p.title()), 'A2 제목 검색어(약 반입 판정) + 소구점(약사가 만든)'); /* v3.4.6: 검색용 제목으로 바꾸며 버전 표기는 화면 하단으로 */ /* v3.0·v3.1·v3.3: 버전 표기 갱신 */
+    ok(/해외여행 약 반입 확인/.test(await p.title()) && /파워J 여행 콘솔/.test(await p.title()), 'A2 제목 검색어(해외여행 약 반입 확인) + 서비스 이름(파워J 여행 콘솔) — v3.7.6 닷뚜기 카피안'); /* v3.4.6: 검색용 제목으로 바꾸며 버전 표기는 화면 하단으로 */ /* v3.0·v3.1·v3.3: 버전 표기 갱신 */
     ok(/T/.test(await p.textContent('#headTrip')), 'A3 여행이 있으면 헤더 부제에 여행 이름');
     const desc = await p.getAttribute('meta[name="description"]', 'content');
-    ok(/일본 상세 판정 \+ 주요 5개 지역 안내/.test(desc) && /약사/.test(desc), 'A4 meta description 새 포지셔닝(일본 상세 + 주요 5개 지역)', desc);
+    ok(/여행 국가별 약 반입 기준을 확인하고/.test(desc) && /공식 근거와 확인일을 제공합니다/.test(desc) && !/주요 5개 지역/.test(desc), 'A4 meta description — 여행 국가별 약 반입 기준 + 공식 근거·확인일(v3.7.6)', desc);
     const csp = await p.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content');
     ok(/connect-src[^;]*api\.mymemory\.translated\.net/.test(csp), 'A5 CSP connect-src에 번역 서버만 추가', csp);
     ok(!/connect-src[^;]*\*/.test(csp), 'A6 CSP connect-src 와일드카드 없음');

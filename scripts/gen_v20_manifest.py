@@ -27,7 +27,7 @@ add(c, "제목에 소구점 '약사가 만든 여행 지갑'", C("<title>파워J
 add(c, "제목에 4대 기능(예약 바우처·약 반입 판정·바로 번역·동행 정산)", C("예약 바우처·약 반입 판정·바로 번역·동행 정산</title>"))
 add(c, "meta description: 현직 약사가 만든 여행 지갑", C('content="현직 약사가 만든 여행 지갑.'))
 add(c, "meta description: 메일 붙여넣기 → 예약번호·QR·무료 취소 마감", C("예약번호·QR·무료 취소 마감이 한 화면에 모이고"))
-add(c, "meta description: 일본 상세 판정 + 주요 5개 지역 안내", C("일본 상세 판정 + 주요 5개 지역 안내로 확인합니다"))
+add(c, "meta description: 여행 국가별 약 반입 기준 + 공식 근거·확인일", C("판정에는 공식 근거와 확인일을 제공합니다"))
 add(c, "meta description: 오늘 한 장·바로 번역·동행 정산", C("오늘 한 장 브리핑, 앱 안 바로 번역, 동행 정산까지"))
 for kw in ["여행 약 반입", "일본 감기약 반입", "슈도에페드린 일본", "해외여행 상비약", "영문 처방전 소견서", "여행 바우처 정리", "무료 취소 마감", "여행 번역기", "파파고 구글 번역", "여행 정산 앱", "더치페이 정산", "약사 여행 팁"]:
     add(c, f"검색 키워드 '{kw}'", R(r'<meta name="keywords" content="[^"]*' + re.escape(kw)))
@@ -176,7 +176,7 @@ c = "9. 바로 번역(파파고·구글 연동 포함)"
 for t, v in [
     ("번역 카드를 번역 탭 맨 위로", 'id="trCard"'), ("엔진 상태 배지", 'id="trEngine"'), ("방향 선택(한국어→현지어 / 현지어→한국어)", 'id="trDir"'), ("대상 언어 12개", 'id="trTarget"'),
     ("입력 500자", 'id="trText"'), ("글자 수", 'id="trCount"'), ("🎤 음성 입력(지원 기기만)", 'id="trMic"'), ("지우기", 'id="trClear"'), ("번역하기", 'id="trGo"'), ("⇄ 방향 바꾸기", 'id="trSwap"'),
-    ("결과 영역(aria-live)", 'id="trOut" aria-live="polite"'), ("번역 서버 동의 체크", 'id="trConsent"'), ("동의 문구: 개인정보 넣지 말 것", "이름·여권번호·카드번호는 넣지 마세요."),
+    ("결과 영역(aria-live)", 'id="trOut" aria-live="polite"'), ("번역 서버 동의 체크", 'id="trConsent"'), ("동의 문구: 개인정보·건강정보 넣지 말 것", "이름·여권번호·카드번호, 약 이름·진단명·처방 등 개인정보와 건강정보는 넣지 마세요."),
     ("파파고 딥링크(sk/tk/st)", "'https://papago.naver.com/?sk=' + TRL[p[0]].pp + '&tk=' + TRL[p[1]].pp"), ("구글 번역 딥링크(sl/tl/text)", "'https://translate.google.com/?sl=' + TRL[p[0]].gg + '&tl=' + TRL[p[1]].gg"),
     ("구글 렌즈(메뉴판·간판)", 'id="trLens"'), ("📤 번역 앱으로 보내기(공유 시트)", "if (navigator.share) { try { await navigator.share({ text: t }); return; }"),
     ("1순위: 기기 내장 번역(Translator API)", "const T = window.Translator;"), ("기기 내장 가능 여부 확인", "await T.availability({ sourceLanguage: TRL[from].ct, targetLanguage: TRL[to].ct })"),
