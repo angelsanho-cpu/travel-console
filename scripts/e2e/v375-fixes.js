@@ -5,7 +5,7 @@
    [4] 헤더 2중 표시 정리 — 상단 「전체」 제거(하단 탭 하나만) · 390/360/320 한 줄 헤더 · 가로 넘침 0
    [5] 판정 결과 UX — 판정 뒤 결과 카드로 자동 스크롤(첫 화면 판정·카드에서 추가) · 수량 기준은 결과 아래 1번만 · 공유 줄은 결과 카드 바로 아래 유지
    [6] 밍기적약사 블로그 1줄 동선 · 핵심 약 판정 화면 44px 미만 터치 요소 0 · 실명·약국명 없음
-   [7] 버전 v3.7.5 · 서비스워커 캐시 pjtc-v3.7.8 · 새 기능 안내 · 콘솔 오류 0 */
+   [7] 버전 v3.7.5 · 서비스워커 캐시 pjtc-v3.7.9 · 새 기능 안내 · 콘솔 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -92,9 +92,9 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     ok(!/국내에서도 성분 함량 제한/.test(index) && !/국내에서도 성분 함량 제한/.test(med.ppa.txt), '[2] PPA 옛 오류 문구 사라짐');
     ok(med.eph && !/에페드린·슈도에페드린·페닐레프린/.test(med.eph.txt) && /페닐레프린\(코막힘 성분\)은 각성제 원료 목록에 해당하지 않습니다/.test(med.eph.txt) && /메틸에페드린/.test(med.eph.txt), '[3] 에페드린 항목 — 페닐레프린 분리 안내(각성제 원료 목록 아님)', med.eph && med.eph.txt.slice(0, 160));
     ok(med.otc && /2개월분 이내/.test(med.otc.txt) && /trust confirmed/.test(med.otc.trust) && !/범주 차이/.test(med.otc.txt) && /24개/.test(med.otc.txt), '[3] 일반의약품 2개월분 — 공식 확인(확정) · 범주 차이 문구 삭제', med.otc && { trust: med.otc.trust, t: med.otc.txt.slice(0, 120) });
-    ok(med.adhd && /trust check/.test(med.adhd.trust) && /2\.16g/.test(med.adhd.txt), '[3] 메틸페니데이트 2.16g — 미확인 유지', med.adhd && med.adhd.trust);
-    ok(med.codeine && /trust check/.test(med.codeine.trust), '[3] 코데인 — 미확인 유지', med.codeine && med.codeine.trust);
-    ok(/대만[\s\S]{0,400}처방전 없으면 <b>2개월분<\/b>/.test(index) && /구 법령 Decree 54\/2017 기준 · 개정 여부 미확인/.test(index), '[3] 대만·베트남 등 미확인 항목 그대로 유지');
+    ok(med.adhd && /trust confirmed/.test(med.adhd.trust) && /2\.16g/.test(med.adhd.txt), '[3] 메틸페니데이트 2.16g — v3.7.9 공식 확인(마약단속부 향정 표)', med.adhd && med.adhd.trust);
+    ok(med.codeine && /trust confirmed/.test(med.codeine.trust) && /1%/.test(med.codeine.txt), '[3] 코데인 — v3.7.9 1% 기준 공식 확인', med.codeine && med.codeine.trust);
+    ok(/대만[\s\S]{0,400}처방전 없으면 <b>2개월분<\/b>/.test(index) && /주호주 베트남대사관 안내, 2025-11/.test(index) && !/Decree 54\/2017/.test(index), '[3] 대만 기준 유지 · 베트남 출처 표기 정정(v3.7.9: 대사관 안내 2025-11)');
     const j = await p.evaluate(() => {
       const strip = x => (x.lines || []).join(' ').replace(/<[^>]+>/g, ' ');
       const a = PJTC.mkJudge('애더럴', 'JP'), l = PJTC.mkJudge('바이반스', 'JP');
@@ -164,7 +164,7 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     ok(r.link && /밍기적약사 블로그 보기/.test(r.link.t) && r.link.h >= 44 && r.link.target === '_blank' && /noopener/.test(r.link.rel) && /noreferrer/.test(r.link.rel), '[6] 약 판정 카드에 「밍기적약사 블로그 보기」 44px 링크(_blank · noopener noreferrer)', r.link);
     ok(!/감성약국|최산호/.test(index), '[6] 앱 원문에 실명·「감성약국」 0건(밍기적약사만)');
     ok(r.small.length === 0, '[6] 핵심 약 판정 화면(#mkCard) 44px 미만 터치 요소 0', r.small.slice(0, 6));
-    ok(!r.ext.some(u => /affiliate|coupon|partner|utm_|click|buy|shop/i.test(u)), '[6] 제휴·수익화 링크 없음(공식 출처·블로그만)', r.ext.filter(u => !/mhlw|customs|e-gov|naver|mfds|korea\.kr|fda|dea|hsa|fda\.gov\.tw|moph|douane|ansm|gov\.uk|tga|smartraveller|abf|mohap|beacukai|dfa|info\.gov\.hk|cq\.gov|shanghai|vietnamembassy|korea\.kr|health\.kr|mymemory/.test(u)));
+    ok(!r.ext.some(u => /affiliate|coupon|partner|utm_|click|buy|shop/i.test(u)), '[6] 제휴·수익화 링크 없음(공식 출처·블로그만)', r.ext.filter(u => !/mhlw|customs|e-gov|naver|mfds|korea\.kr|fda|dea|hsa|fda\.gov\.tw|moph|douane|ansm|gov\.uk|tga|smartraveller|abf|mohap|beacukai|dfa|info\.gov\.hk|shanghai|vietnamembassy|mohw|incb|ede\.gov|korea\.kr|health\.kr|mymemory/.test(u)));
     ok(r.ov <= 0, '[6] 결과 화면 390px 가로 넘침 0', r.ov);
     await ctx.close();
   }
@@ -175,8 +175,8 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.8' && v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
-    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=378/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.8) · callback ?v=377');
+    ok(v.app === '3.7.9' && v.brand === 'v3.7.9' && /파워J 여행 콘솔 v3\.7\.9/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.9';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=379/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.9) · callback ?v=377');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.7\.5 —/.test(sheet) && /일본 상세 판정 \+ 주요 5개 지역 안내/.test(sheet) && /PPA/.test(sheet) && /밍기적약사 블로그/.test(sheet), '[7] 새 기능 안내에 v3.7.5 항목', sheet.slice(0, 160));

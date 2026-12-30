@@ -1,6 +1,6 @@
-/* v3.7.1 P0 패치 회귀 테스트 (2026-12-26)
+/* v3.7.1 P0 패치 회귀 테스트 (2026-12-31)
    [1] 첫 화면 입구를 약 판정 하나로 — 맨 위 주 입구 카드 · 빠른 메뉴는 보조(오늘 한 장 아래) · 4칸 동작 유지 · 첫 화면 입력칸 보임
-   [2] 확정 약 판정 4건 — 일본 CBD·헴프씨드 오일 🟠 조건부 · CBN 🔴 지정약물(2026-06-01) · 인슐린 펜 🟡 조건부 · 출처·확인일(2026-12-26)·「다음 행동」 한 줄
+   [2] 확정 약 판정 4건 — 일본 CBD·헴프씨드 오일 🟠 조건부 · CBN 🔴 지정약물(2026-06-01) · 인슐린 펜 🟡 조건부 · 출처·확인일(2026-12-31)·「다음 행동」 한 줄
    [3] P 카드 공유 링크 개인정보 경고 — 공유 버튼 자리 + 누를 때 한 번 더 확인 · 판정 공유 줄 경고
    [4] privacy.html · terms.html 법정 기재 항목·공유 링크 범위·번역 경고·국외 이전 단정 금지
    [5] 버전·캐시 v3.7.1 · japan-medicine 42종 · 새 기능 안내 · 페이지 오류 0 */
@@ -73,7 +73,7 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
     let r = await J(p, 'CBD 오일', 'JP');
     ok(r.lv === 'permit' && r.keys.indexOf('cbd') >= 0 && /조건부/.test(r.tag) && /서류/.test(r.tag), '[2a] 일본 CBD → 🟠 조건부(서류 확인)', r);
     ok(/부위와 관계없이/.test(r.t) && /10ppm/.test(r.t) && /0\.1ppm/.test(r.t) && /로트별 성분분석서/.test(r.t) && !/THC 불검출/.test(r.t) && /반입할 수 없습니다/.test(r.t), '[2a] CBD 문구(v3.7.3 현행법): 부위 무관 · Δ9-THC 잔류 한도 · 로트별 성분분석서', r.t.slice(0, 200));
-    ok(/확인 2026-12-26/.test(r.t) && /마약단속부 CBD 안내|후생노동성/.test(r.t) && /근거 · /.test(r.t), '[2d] CBD 판정 줄에 출처·확인일(2026-12-26) 표시', r.t.slice(-160));
+    ok(/확인 2026-12-31/.test(r.t) && /마약단속부 CBD 안내|후생노동성/.test(r.t) && /근거 · /.test(r.t), '[2d] CBD 판정 줄에 출처·확인일(2026-12-31) 표시', r.t.slice(-160));
     ok(/성분분석서/.test(r.next), '[2d] CBD 「다음 행동」 한 줄', r.next);
 
     for (const nm of ['헴프씨드 오일', 'hemp seed oil', '대마종자유']) {
@@ -91,7 +91,7 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
       r = await J(p, nm, 'JP');
       ok(r.lv === 'warn' && r.keys.indexOf('ins') >= 0 && /조건부/.test(r.tag), '[2c] 일본 ' + nm + ' → 🟡 조건부', r);
     }
-    ok(/1개월분 이내/.test(r.t) && /수입확인증/.test(r.t) && /형태 조건은 공식 안내에 없음/.test(r.t) && /일본 세관 의약품 휴대 안내/.test(r.t), '[2c] 인슐린 문구(v3.7.3): 1개월분 이내 · 초과 시 수입확인증 · 형태 조건 없음 · 세관 1806', r.t.slice(0, 200));
+    ok(/1개월분 이내/.test(r.t) && /수입확인증/.test(r.t) && /Pre-filled Syringe/.test(r.t) && /Self-injection Kit/.test(r.t) && /일본 세관 의약품 휴대 안내/.test(r.t), '[2c] 인슐린 문구(v3.7.9): 1개월분 이내 · 초과 시 수입확인증 · Pre-filled Syringe/Self-injection Kit만 · 세관 1806', r.t.slice(0, 200));
     ok(/처방전·영문 소견서/.test(r.next), '[2c] 인슐린 펜 「다음 행동」 한 줄', r.next);
 
     /* 기존 판정 유지 + 다른 나라 CBN·헴프는 미확인(🟡) */
@@ -101,9 +101,9 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
     /* 확인 필요 상태엔 다음 행동, 확정 🟢엔 없음 */
     ok((await J(p, '콘택콜드', 'JP')).next.length > 0 && /확인하세요/.test((await J(p, '콘택콜드', 'JP')).next), '[2d] 「함량 확인 필요」 상태 → 다음 행동 한 줄', (await J(p, '콘택콜드', 'JP')).next);
     ok((await J(p, '타이레놀', 'JP')).next === '', '[2d] 🟢 확정 판정에는 다음 행동 안내 없음');
-    /* 일본 출처 7곳·확인일 2026-12-26 */
+    /* 일본 출처 7곳·확인일 2026-12-31 */
     const prov = await p.evaluate(() => PJTC.mkProv('JP'));
-    ok(prov.when === '확인 2026-12-26' && prov.src.length === 7 && prov.src.some(x => /kubun_example_20260601\.pdf/.test(x[1])) && prov.src.some(x => /FAX2005\.pdf/.test(x[1])) && prov.src.some(x => /shinsei6\.html/.test(x[1])), '[2d] 일본 출처 7곳(마약단속부 CBD 안내·각성제 원료 신청 안내·세관) · 확인일 2026-12-26', prov);
+    ok(prov.when === '확인 2026-12-31' && prov.src.length === 7 && prov.src.some(x => /kubun_example_20260601\.pdf/.test(x[1])) && prov.src.some(x => /FAX2005\.pdf/.test(x[1])) && prov.src.some(x => /shinsei6\.html/.test(x[1])), '[2d] 일본 출처 7곳(마약단속부 CBD 안내·각성제 원료 신청 안내·세관) · 확인일 2026-12-31', prov);
 
     /* 화면: 카드 안에 다음 행동·출처·확인일 */
     await p.fill('#mkName', 'CBD 오일'); await p.click('#mkAdd'); await W(250);
@@ -118,9 +118,9 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
         rule: document.getElementById('mkRule').textContent.replace(/\s+/g, ' ').trim(), srcHref: [...document.querySelectorAll('#mkRule .mk-src a')].map(a => a.getAttribute('href'))
       };
     });
-    ok(card.n === 2 && /조건부/.test(card.tag) && /CBD/.test(card.body) && /근거 · /.test(card.body) && /확인 2026-12-26/.test(card.body), '[2d] 화면 카드: CBD 조건부 + 근거·확인일 표시', card.tag);
+    ok(card.n === 2 && /조건부/.test(card.tag) && /CBD/.test(card.body) && /근거 · /.test(card.body) && /확인 2026-12-31/.test(card.body), '[2d] 화면 카드: CBD 조건부 + 근거·확인일 표시', card.tag);
     ok(/다음 행동/.test(card.next) && /성분분석서/.test(card.next) && card.next2 === '', '[2d] 화면 카드: 확인 필요 카드에만 「다음 행동」 줄', card.next);
-    ok(/확인 2026-12-26/.test(card.rule) && card.srcHref.some(h => /kubun_example_20260601\.pdf$/.test(h)) && card.srcHref.some(h => /FAX2005\.pdf$/.test(h)), '[2d] 규정 상자: 확인 2026-12-26 + 마약단속부 CBD 안내·세관 링크', card.rule.slice(0, 80));
+    ok(/확인 2026-12-31/.test(card.rule) && card.srcHref.some(h => /kubun_example_20260601\.pdf$/.test(h)) && card.srcHref.some(h => /FAX2005\.pdf$/.test(h)), '[2d] 규정 상자: 확인 2026-12-31 + 마약단속부 CBD 안내·세관 링크', card.rule.slice(0, 80));
     await ctx.close();
   }
 
@@ -170,7 +170,7 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
     ok(/약 목록은 이 링크에 담기지 않습니다/.test(pv) && /#p=/.test(pv) && /#f=/.test(pv) && /예약번호·금액/.test(pv) && /여행 이름/.test(pv), '[4] privacy: 공유 링크에 담기는 정보 범위 명시', '');
     ok(/약 이름·진단명처럼 민감한 문장은 번역기에 넣지 마세요/.test(pv) && /약 이름·진단명처럼 민감한 문장을 넣지 마세요/.test(tm), '[4] privacy·terms: 번역 시 약 이름·진단 문장 주의', '');
     ok(!/국외 이전(이)?\s*아닙/.test(pv) && !/국외 이전(이)?\s*아닙/.test(tm) && /Supabase, Inc\.\(미국\)/.test(pv) && /서울 리전\(ap-northeast-2\)/.test(pv), '[4] 국외 이전 단정 문구 0 · Supabase 미국 법인·서울 리전 병기 유지', '');
-    ok(/시행일 2026년 12월 26일/.test(pv) && /시행일 2026년 12월 26일/.test(tm) && /v3\.7\.1/.test(pv) && /v3\.7\.1/.test(tm), '[4] 시행일 2026-12-26 · v3.7.1 개정 표시', '');
+    ok(/시행일 2026년 12월 26일/.test(pv) && /시행일 2026년 12월 26일/.test(tm) && /v3\.7\.1/.test(pv) && /v3\.7\.1/.test(tm), '[4] 시행일 2026-12-31 · v3.7.1 개정 표시', '');
     ok(/#p=·#f=·#a=/.test(tm) && /번역 기능에 약 이름·진단명/.test(tm), '[4] terms: 공유 링크 주의·번역 경고', '');
     ok(/밍기적약사/.test(pv) && !/최산호|감성약국/.test(pv) && !/최산호|감성약국/.test(tm), '[4] 실명·약국명 없이 밍기적약사', '');
   }
@@ -179,20 +179,20 @@ const plain = s => String(s || '').replace(/\s+/g, ' ').trim();
   {
     const { ctx, p } = await fresh('#home');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.8' && v.ver === '3.7', '[5] APP_VER 3.7.7', v);
-    ok(v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[5] 헤더·푸터 v3.7.7', v);
+    ok(v.app === '3.7.9' && v.ver === '3.7', '[5] APP_VER 3.7.7', v);
+    ok(v.brand === 'v3.7.9' && /파워J 여행 콘솔 v3\.7\.9/.test(v.foot), '[5] 헤더·푸터 v3.7.7', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.7', '');
+    ok(/const VERSION = 'v3\.7\.9';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[5] sw.js 캐시 키 v3.7.7', '');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(/callback\.js\?v=378/.test(cb), '[5] 로그인 콜백 스크립트 ?v=377', '');
+    ok(/callback\.js\?v=379/.test(cb), '[5] 로그인 콜백 스크립트 ?v=377', '');
     const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    ok(!/2026-12-10|2026-12-15/.test(sm) && /2026-12-26/.test(sm), '[5] sitemap lastmod 2026-12-26', '');
+    ok(!/2026-12-10|2026-12-15/.test(sm) && /2026-12-31/.test(sm), '[5] sitemap lastmod 2026-12-31', '');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.7\.1 —/.test(sheet) && /CBN/.test(sheet) && /헴프씨드/.test(sheet) && /공유 버튼 자리/.test(sheet) && /— v3\.7\.0 —/.test(sheet), '[5] 새 기능 안내에 v3.7.1 항목', sheet.slice(0, 200));
     await p.keyboard.press('Escape'); await W(200);
     const jm = fs.readFileSync(path.join(ROOT, 'japan-medicine/index.html'), 'utf8');
-    ok(/성분 42종/.test(jm) && /2026-12-26 기준/.test(jm) && /CBN/.test(jm) && /헴프씨드 오일/.test(jm) && /조건부/.test(jm), '[5] /japan-medicine/ = 성분 42종 · 2026-12-26 기준 · CBN·헴프씨드 반영', '');
+    ok(/성분 44종/.test(jm) && /2026-12-31 기준/.test(jm) && /CBN/.test(jm) && /헴프씨드 오일/.test(jm) && /조건부/.test(jm), '[5] /japan-medicine/ = 성분 44종 · 2026-12-31 기준 · CBN·헴프씨드 반영', '');
     ok(errs.length === 0, '[1~5] 페이지 오류 0', errs);
     await ctx.close();
   }
