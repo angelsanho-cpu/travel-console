@@ -149,3 +149,8 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 - `v375-fixes.js` 49/49 — 「15개국」 0건·「일본 상세 판정 + 주요 5개 지역 안내」 정정 · PPA(국내 시판 약엔 없지만 해외·직구 제품에는 있을 수 있어요) · 에페드린에서 페닐레프린 분리 · 일반의약품 2개월분 공식 확인 · 암페타민(각성제·금지) vs 리스덱삼페타민(각성제 원료·사전 허가) · 헤더 「전체」 중복 제거(390/360/320/1280 한 줄 헤더) · 결과 카드 자동 스크롤 · 수량 기준 결과 아래 1회 · 밍기적약사 블로그 1줄 동선 · 약 판정 카드 44px 터치 · 버전 v3.7.5.
 - 정적 8종 PASS · 전체 E2E 38종 통과(로컬 jobs=1 분할 실행 · v354-chaos는 SEEDS=1 · 웹킷은 환경 미지원 SKIP). `v358`·`v359`는 알려진 로컬 file:// localStorage 플레이크 — 재실행 시 통과.
 - 기대값 갱신: 버전(v357~v373·v370-sync·manifest_v30) · 일본 출처 6→7곳(v356·v371) · `v20-features` 헤더 검색·전체 → 검색만 · `v366-menu` 상단 버튼 2개 · `v373-usability` 메뉴 열기는 `.nav-more` · `v352-safe` 수량 기준은 `PJTC.mkQty('JP')` · manifest_v20/v30·superseded_v20·gen_v20_manifest.
+## 2026-12-30 v3.7.6 닷뚜기 교정 카피안 패치
+- `v376-fixes.js` 54/54 — 메타·OG·JSON-LD·rx 메타(`주요 5개 지역 안내` 제거, 새 title·description) · 나라 선택 전 경고 + 「이번 약만 다른 나라 기준으로 확인」/「여행 목적지도 함께 변경」 분리 · 일부 미확인 약 노란 「확인 필요」+ 공식 확인 안내 첫 줄 · 환율 잘못된 입력(`abc`) → 「계산할 수 없어요」+ 입력 안내·지출 연계 잠금(메인·홈 빠른 환율·빠른 시트) · 외부 번역 경고에 약 이름·진단명·처방 추가 · 항공 총액 결과 상단 예시 계산 안내 · 버전 v3.7.6.
+- 정적 8종 PASS · E2E 분할 실행 모두 통과(v354-chaos는 SEEDS=1,2로 확인 · `v358`은 병렬 실행 시 알려진 로컬 file:// localStorage 플레이크 — 단독 재실행 통과 · `v362-pretrip`의 gen_country_page 검사는 병렬 실행 중 1회 실패 후 단독 통과).
+- 기대값 갱신: 버전(v357~v375·v370-sync·v371-p0·v372-header-login·v364·manifest_v30) · 메타 문구(v20-features A2·A4, v30-features A1, v346-fixes SEO-2, v375-fixes [1]) · manifest_v20/v30·superseded_v20·gen_v20_manifest.
+- 화면 확인: `/workspace/reports/2026-12-30-dot-patch-travel/` 390×844·1280×800 12장.

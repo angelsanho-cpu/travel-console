@@ -5,7 +5,7 @@
    [4] 헤더 2중 표시 정리 — 상단 「전체」 제거(하단 탭 하나만) · 390/360/320 한 줄 헤더 · 가로 넘침 0
    [5] 판정 결과 UX — 판정 뒤 결과 카드로 자동 스크롤(첫 화면 판정·카드에서 추가) · 수량 기준은 결과 아래 1번만 · 공유 줄은 결과 카드 바로 아래 유지
    [6] 밍기적약사 블로그 1줄 동선 · 핵심 약 판정 화면 44px 미만 터치 요소 0 · 실명·약국명 없음
-   [7] 버전 v3.7.5 · 서비스워커 캐시 pjtc-v3.7.5 · 새 기능 안내 · 콘솔 오류 0 */
+   [7] 버전 v3.7.5 · 서비스워커 캐시 pjtc-v3.7.6 · 새 기능 안내 · 콘솔 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -64,13 +64,14 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
       { index: (index.match(/15개국/g) || []).length, rx: (rxHtml.match(/15개국/g) || []).length, readme: (readme.match(/15개국/g) || []).length });
     const md = (index.match(/<meta name="description" content="([^"]+)"/) || [])[1] || '';
     const ogd = (index.match(/<meta property="og:description" content="([^"]+)"/) || [])[1] || '';
-    ok(/일본 상세 판정 \+ 주요 5개 지역 안내/.test(md), '[1] meta description — 일본 상세 판정 + 주요 5개 지역 안내', md.slice(0, 140));
-    ok(/일본 상세 .*약 반입 판정 \+ 주요 5개 지역 안내/.test(ogd), '[1] og:description — 일본 상세 약 반입 판정 + 주요 5개 지역 안내', ogd.slice(0, 140));
+    /* v3.7.6: 닷뚜기 교정 카피안 — description·OG·JSON-LD에서 「주요 5개 지역 안내」 제거 */
+    ok(/여행 국가별 약 반입 기준을 확인하고/.test(md) && /공식 근거와 확인일을 제공합니다/.test(md) && !/주요 5개 지역/.test(md), '[1] meta description — 여행 국가별 약 반입 기준 + 공식 근거·확인일(v3.7.6)', md.slice(0, 140));
+    ok(/여행 국가별 약 반입 기준을 확인하고/.test(ogd) && !/주요 5개 지역/.test(ogd), '[1] og:description — 여행 국가별 약 반입 기준(v3.7.6)', ogd.slice(0, 140));
     let ld = null; try { ld = JSON.parse((index.match(/<script type="application\/ld\+json">\s*(\{[\s\S]*?"WebApplication"[\s\S]*?\})\s*<\/script>/) || [])[1]); } catch (e) { /* noop */ }
-    ok(ld && /일본 상세 약 반입 판정 \+ 주요 5개 지역 안내/.test(ld.description), '[1] JSON-LD WebApplication description 정정', ld && ld.description);
+    ok(ld && /여행 국가별 약 반입 기준을 확인하고/.test(ld.description) && !/주요 5개 지역/.test(ld.description), '[1] JSON-LD WebApplication description — 여행 국가별 약 반입 기준(v3.7.6)', ld && ld.description);
     ok(/약 반입 판정 \(일본 상세 \+ 주요 5개 지역\)/.test(index), '[1] 도구 카드 제목 — 약 반입 판정 (일본 상세 + 주요 5개 지역)');
     ok(/무료 · 가입 없음 · 일본 상세 약 반입 판정/.test(index) && /일본은 상세 판정, 주요 5개 지역은 기본 안내로 확인합니다/.test(index), '[1] 웰컴 접힌 줄·안내 문단 정정');
-    ok(/약 이름만 넣으면 일본 상세 약 반입 판정 \+ 주요 5개 지역 안내/.test(rxHtml), '[1] rx/index.html 메타 정정');
+    ok(/약 이름만 넣으면 나라별 약 반입 기준을 확인합니다/.test(rxHtml) && !/주요 5개 지역/.test(rxHtml), '[1] rx/index.html 메타 — 나라별 약 반입 기준(v3.7.6)');
     const { ctx, p } = await fresh('#home');
     const bodyHome = await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
     ok(!/15개국/.test(bodyHome), '[1] 첫 화면 본문에 「15개국」 0건', bodyHome.slice(0, 120));
@@ -174,8 +175,8 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.5' && v.brand === 'v3.7.5' && /파워J 여행 콘솔 v3\.7\.5/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.5', v);
-    ok(/const VERSION = 'v3\.7\.5';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=375/.test(cb), '[7] sw.js VERSION v3.7.5(캐시 pjtc-v3.7.5) · callback ?v=375');
+    ok(v.app === '3.7.6' && v.brand === 'v3.7.6' && /파워J 여행 콘솔 v3\.7\.6/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.6', v);
+    ok(/const VERSION = 'v3\.7\.6';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=376/.test(cb), '[7] sw.js VERSION v3.7.6(캐시 pjtc-v3.7.6) · callback ?v=376');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.7\.5 —/.test(sheet) && /일본 상세 판정 \+ 주요 5개 지역 안내/.test(sheet) && /PPA/.test(sheet) && /밍기적약사 블로그/.test(sheet), '[7] 새 기능 안내에 v3.7.5 항목', sheet.slice(0, 160));
