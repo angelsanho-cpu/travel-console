@@ -29,6 +29,8 @@ async function mockSupa(ctx) {
 async function fresh(b, hash, theme, view) {
   const vp = view || { width: 390, height: 844 };
   const ctx = await b.newContext({ viewport: vp, colorScheme: theme || 'light' });
+  /* v3.7.7: 새 문서의 첫 스크립트(앱 코드 실행 전)에서 pjtc 저장소가 이어졌는지 기록 — file:// localStorage 전달 flake 판별용 */
+  await ctx.addInitScript(() => { try { window.__tcBootKeys = Object.keys(localStorage).filter(k => k.indexOf('pjtc.v01.') === 0).length; } catch (e) { window.__tcBootKeys = -1; } });
   await ctx.addInitScript(t => {
     try {
       /* 테마만 미리 심고, 새로 고침 뒤에는 이미 저장된 상태를 덮어쓰지 않는다(용량·수량 유지 검사) */
@@ -184,7 +186,7 @@ async function addMed(p, name, ck) {
     ok(/타이레놀 용량/.test(box.labels[0]) && /타이레놀 수량/.test(box.labels[1]), '[2] 화면 낭독기용 이름', box.labels);
 
     /* 확인서 자리에서 입력 → 확인서에 바로, 내 약 카드에도 같이 */
-    const ids = await p.evaluate(() => [...document.querySelectorAll('#ltDoseRows [data-ltrow]')].map(r => r.dataset.ltrow));
+    let ids = await p.evaluate(() => [...document.querySelectorAll('#ltDoseRows [data-ltrow]')].map(r => r.dataset.ltrow));
     await p.fill('[data-ltdose="' + ids[0] + '"]', '1정');
     await p.fill('[data-ltqty="' + ids[0] + '"]', '14정');
     await W(250);
@@ -216,11 +218,26 @@ async function addMed(p, name, ck) {
     /* 고정 대기(0.9초)는 부하가 크면 복원 전에 읽어 거짓 실패 → 칸이 다시 그려질 때까지 기다린다(최대 10초) */
     /* 마지막 입력 직후(0.2초) 바로 새로 고치면, 부하가 클 때 Chromium이 그 저장을 디스크 쪽에 넘기기 전에 페이지를 바꿔 값이 빠진다(앱 코드 아님).
        사람은 입력하고 0.2초 만에 새로 고치지 않으니 1.5초 쉬고 새로 고친다 */
-    await W(1500);
-    await p.reload();
-    await p.waitForFunction(() => document.querySelectorAll('#ltDoseRows [data-ltrow]').length >= 2 && window.PJTC && /28 tablet/.test(PJTC.letterText()), null, { timeout: 10000 }).catch(() => {});
-    const after = await p.evaluate(() => ({ rows: document.querySelectorAll('#ltDoseRows [data-ltrow]').length, letter: PJTC.letterText() }));
+    /* v3.7.7: file:// 저장소 전달 flake 판별(__tcBootKeys) — 새 문서 첫 스크립트에서 pjtc 저장소가 통째로 0개면
+       브라우저가 직전 문서의 쓰기를 넘기지 못한 환경 문제다(앱의 삭제 호출 0건; v358 [2]와 같은 원인, 프로브로 확인).
+       이 경우에만 값을 다시 넣고 최대 3번 더 확인한다. 저장소는 넘어왔는데 값만 없으면 앱 문제이므로 그대로 실패. */
+    let after = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      await W(attempt === 0 ? 1500 : 600);
+      await p.reload();
+      await p.waitForFunction(() => document.querySelectorAll('#ltDoseRows [data-ltrow]').length >= 2 && window.PJTC && /28 tablet/.test(PJTC.letterText()), null, { timeout: 10000 }).catch(() => {});
+      after = await p.evaluate(() => ({ rows: document.querySelectorAll('#ltDoseRows [data-ltrow]').length, letter: PJTC.letterText(), boot: window.__tcBootKeys }));
+      if (after.rows === 2 && /28 tablet/.test(after.letter)) break;
+      if (after.boot !== 0) break;
+      if (attempt < 3) {
+        console.log('ENV-RETRY [2] 새 문서 첫 스크립트에서 pjtc 저장소 0개(file:// 전달 flake) — 값을 다시 넣고 새로고침 ' + (attempt + 1));
+        await addMed(p, '타이레놀', 'JP'); await addMed(p, '로프민');
+        const ids2 = await p.evaluate(() => [...document.querySelectorAll('#ltDoseRows [data-ltrow]')].map(r => r.dataset.ltrow));
+        await p.fill('[data-ltdose="' + ids2[0] + '"]', '1정'); await p.fill('[data-ltqty="' + ids2[0] + '"]', '28정0'); await W(300);
+      }
+    }
     ok(after.rows === 2 && /28 tablet/.test(after.letter), '[2] 새로 고침 뒤에도 값·칸 유지', after);
+    ids = await p.evaluate(() => [...document.querySelectorAll('#ltDoseRows [data-ltrow]')].map(r => r.dataset.ltrow));   /* v3.7.7: 환경 재시도로 약을 다시 넣었으면 id가 새로 생긴다 */
 
     /* 빈 칸이 있으면 인쇄 앞에서 알린다 */
     await p.fill('[data-ltdose="' + ids[0] + '"]', ''); await W(200);

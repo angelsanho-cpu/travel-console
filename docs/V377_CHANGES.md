@@ -24,7 +24,7 @@
   - 같은 문제가 남아 있던 `/rx/`용 `rx-og.png`도 같은 레이아웃으로 교체했습니다(1200×630, 63KB).
 - 서비스워커 캐시 `pjtc-v3.7.7`로 갱신, `auth/callback.html` `callback.js?v=377`.
 - 자산 점검: 앱이 화면에 쓰는 이미지는 `img/`(README만, 12KB) · `icons/`(204KB) · Pretendard 글꼴 조각(3.1MB, unicode-range로 필요한 조각만 받음)이고, og-image(63KB)는 서비스워커가 미리 받지 않습니다. 사진은 `loading="lazy" decoding="async"`로 받습니다.
-- **v358-reviews flake 원인 확인**: 반복 실행에서 3/12 재현. 프로브로 보면 새 문서의 첫 스크립트(앱 코드 실행 전)에서 이미 `pjtc` 저장소가 0개 — 브라우저가 직전 문서의 localStorage를 넘기지 못한 `file://` 환경 문제이고 앱의 삭제·덮어쓰기 호출은 없습니다. 테스트에 `__tcBootKeys` 판별 + 이 경우에만 최대 2회 재시도(`ENV-RETRY`)를 넣었습니다(저장소는 넘어왔는데 `review.ask`만 없으면 그대로 실패).
+- **v358-reviews · v359 flake 원인 확인**: v358 [2]를 반복 실행에서 3/12 재현. 프로브로 보면 새 문서의 첫 스크립트(앱 코드 실행 전)에서 이미 `pjtc` 저장소가 0개 — 브라우저가 직전 문서의 localStorage를 넘기지 못한 `file://` 환경 문제이고 앱의 삭제·덮어쓰기 호출은 없습니다. v359 [2](`rows 0`, CI 1회 실패)도 같은 방식으로 확인. 두 테스트에 `__tcBootKeys` 판별 + 이 경우에만 재시도(`ENV-RETRY`, v358 최대 2회 · v359 최대 3회)를 넣었습니다(저장소는 넘어왔는데 값만 없으면 앱 문제로 그대로 실패).
 
 ## 3. 데이터·개인정보·안전
 - **`<meta name="referrer" content="no-referrer">`**: index·privacy·terms·rx·offline·japan-medicine·auth/callback 전 페이지에 적용(생성기 `scripts/gen_country_page.js` 포함). 외부로 이전 페이지 주소를 보내지 않습니다.
@@ -36,5 +36,5 @@
 - `APP_VER '3.7.7'`, 헤더 `brand-ver`·푸터 `footVer`, `sw.js VERSION 'v3.7.7'`, 새 기능 안내 `— v3.7.7 —`(v3.7.6 항목 유지).
 - 새 검사 `scripts/e2e/v377-fixes.js` 41개.
 - 기대값 갱신: 버전(v357~v376·v370-sync·v371-p0·v372~v375·manifest_v30·callback) · 범위 기본값(v346-fixes P0-2·v351-killer ①·v376-fixes [2]) · privacy/terms(v371-p0 유지 확인).
-- v359 첫 화면 판정 검사 유지(간격 보정), v358에 환경 flake 판별 추가.
+- v359 첫 화면 판정 검사 유지(간격 보정), v358·v359에 환경 flake 판별 추가.
 - DB 마이그레이션·Edge Function 변경 없음.
