@@ -1,5 +1,5 @@
 /* v3.7.7 품질 보강 패치 회귀 테스트 (2026-12-31)
-   [1] 버전·캐시 v3.7.7 · 새 기능 안내 · callback ?v=377
+   [1] 버전·캐시 v3.7.7(현재 v3.7.8) · 새 기능 안내 · callback ?v=377(현재 378)
    [2] OG 이미지(og-image.png·rx-og.png) 1200×630 · 150KB 이하 · 메타 연결
    [3] Referrer no-referrer — 모든 HTML(방침·약관·rx·offline·약국 랜딩·콜백)
    [4] privacy/terms 개정 v3.7.7 · 2026-12-31 바뀐 내용 · 예전 v3.7.1 이력 유지
@@ -74,9 +74,9 @@ try { AXE = fs.readFileSync(process.env.AXE_PATH || require.resolve('axe-core/ax
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.7' && v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[1] APP_VER·헤더·푸터 v3.7.7', v);
-    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[1] sw.js VERSION v3.7.7 → 캐시 pjtc-v3.7.7', '');
-    ok(/callback\.js\?v=377/.test(cb), '[1] 로그인 콜백 스크립트 ?v=377', '');
+    ok(v.app === '3.7.8' && v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[1] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[1] sw.js VERSION v3.7.7 → 캐시 pjtc-v3.7.8', '');
+    ok(/callback\.js\?v=378/.test(cb), '[1] 로그인 콜백 스크립트 ?v=377', '');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     const b377 = sheet.slice(sheet.indexOf('— v3.7.7 —'), sheet.indexOf('— v3.7.6 —'));
@@ -115,12 +115,12 @@ try { AXE = fs.readFileSync(process.env.AXE_PATH || require.resolve('axe-core/ax
     ok(/connect-src https:\/\/api\.mymemory\.translated\.net https:\/\/dvguhjohruxjlynysams\.supabase\.co/.test(head) && !/referrer/i.test(index.slice(0, 4000).replace(/<meta name="referrer"[^>]+>/, '')), '[3] CSP connect-src는 번역·계정 서버 두 곳 그대로');
   }
 
-  /* ── [4] privacy / terms v3.7.7 ───────────────────────── */
+  /* ── [4] privacy / terms v3.7.7(현재 개정 v3.7.8) ───── */
   {
     const pv = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
     const tm = fs.readFileSync(path.join(ROOT, 'terms.html'), 'utf8');
-    ok(/시행일 2026년 12월 26일/.test(pv) && /개정 v3\.7\.7 \(2026-12-31\)/.test(pv), '[4] privacy.html — 시행일 2026-12-26 유지 · 개정 v3.7.7 (2026-12-31)');
-    ok(/시행일 2026년 12월 26일/.test(tm) && /개정 v3\.7\.7 \(2026-12-31\)/.test(tm), '[4] terms.html — 시행일 2026-12-26 유지 · 개정 v3.7.7 (2026-12-31)');
+    ok(/시행일 2026년 12월 26일/.test(pv) && /개정 v3\.7\.8 \(2026-12-31\)/.test(pv), '[4] privacy.html — 시행일 2026-12-26 유지 · 개정 v3.7.8 (2026-12-31)');
+    ok(/시행일 2026년 12월 26일/.test(tm) && /개정 v3\.7\.8 \(2026-12-31\)/.test(tm), '[4] terms.html — 시행일 2026-12-26 유지 · 개정 v3.7.8 (2026-12-31)');
     ok(/2026-12-31 \(v3\.7\.7\)/.test(pv) && /no-referrer/.test(pv) && /새로 수집·저장하는 정보는 없습니다/.test(pv), '[4] privacy.html 바뀐 내용 — 2026-12-31 (v3.7.7) no-referrer · 새 수집 없음');
     ok(/2026-12-26 \(v3\.7\.1\)/.test(pv) && /v3\.7\.1/.test(tm), '[4] 이전 개정 이력(v3.7.1) 유지');
     ok(/v3\.7\.7/.test(plain(pv.match(/<li><b>바뀐 내용<\/b> — 2026-12-31[^<]*(?:<(?!\/li>)[^<]*)*/)?.[0] || '')) || /v3\.7\.7/.test(pv), '[4] v3.7.7 개정 줄 존재');

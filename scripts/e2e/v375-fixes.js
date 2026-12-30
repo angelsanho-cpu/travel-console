@@ -5,7 +5,7 @@
    [4] 헤더 2중 표시 정리 — 상단 「전체」 제거(하단 탭 하나만) · 390/360/320 한 줄 헤더 · 가로 넘침 0
    [5] 판정 결과 UX — 판정 뒤 결과 카드로 자동 스크롤(첫 화면 판정·카드에서 추가) · 수량 기준은 결과 아래 1번만 · 공유 줄은 결과 카드 바로 아래 유지
    [6] 밍기적약사 블로그 1줄 동선 · 핵심 약 판정 화면 44px 미만 터치 요소 0 · 실명·약국명 없음
-   [7] 버전 v3.7.5 · 서비스워커 캐시 pjtc-v3.7.7 · 새 기능 안내 · 콘솔 오류 0 */
+   [7] 버전 v3.7.5 · 서비스워커 캐시 pjtc-v3.7.8 · 새 기능 안내 · 콘솔 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -175,8 +175,8 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.7' && v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
-    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=377/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.7) · callback ?v=377');
+    ok(v.app === '3.7.8' && v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=378/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.8) · callback ?v=377');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.7\.5 —/.test(sheet) && /일본 상세 판정 \+ 주요 5개 지역 안내/.test(sheet) && /PPA/.test(sheet) && /밍기적약사 블로그/.test(sheet), '[7] 새 기능 안내에 v3.7.5 항목', sheet.slice(0, 160));
