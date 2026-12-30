@@ -9,6 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
+- **v3.7.9 의약품 반입 법령 오판 교정**(EVE 알릴이소프로필아세틸우레아·브롬바레릴우레아 성분 추가 · KR 덱스트로메토르판=향정 · US 50 dosage units · TH 마약 2·3류 90일분+FDA 허가 · AE 3개월분 EDE · JP 인슐린 형태·향정 수치 · 공식 링크 교체 · 확인일 2026-12-31 · 점검 카드=판정 통일): [docs/V379_CHANGES.md](docs/V379_CHANGES.md) — `node scripts/e2e/v379-lawfixes.js`
 - **v3.7.8 폴드7 감사 P2 UX 보강**(약사 안전 바로가기 가로 칩 줄 오른쪽 페이드+› 힌트 · 약 확인 범위 안내 한 줄 카피 · 방침/약관 v3.7.8): [docs/V378_CHANGES.md](docs/V378_CHANGES.md) — `node scripts/e2e/v378-fixes.js`
 - **v3.7.7 3축 품질 보강**(약 확인 범위 선택을 나라 선택 위로 + 기본 「이번 약만」 · 44px 터치·대비·heading-order · og-image·rx-og 교체 63KB · no-referrer · 방침/약관 v3.7.7): [docs/V377_CHANGES.md](docs/V377_CHANGES.md) — `node scripts/e2e/v377-fixes.js`
 - **v3.7.6 닷뚜기 교정 카피안 패치**(메타·OG 정정 · 나라 바꾸기 범위 선택 · 일부 미확인 「확인 필요」 · 환율 오류 안내 · 번역 건강정보 경고 · 항공 예시 안내): [docs/V376_CHANGES.md](docs/V376_CHANGES.md) — `node scripts/e2e/v376-fixes.js`

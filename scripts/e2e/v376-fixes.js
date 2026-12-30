@@ -5,7 +5,7 @@
    [4] 환율 잘못된 입력(abc) → 「계산할 수 없어요」+ 입력 안내, 0원/0 외화 없음, 지출 연계 잠금 (메인·홈 빠른 환율·빠른 시트)
    [5] 외부 번역 경고에 약 이름·진단명·처방 등 건강정보 추가 (입력창 앞·설정 체크·동의 안내)
    [6] 항공 총액 결과 상단 예시 계산 안내 (+ 공유 문구) · 390 가로 넘침 0 · 약 판정 카드 44px
-   [7] 버전 v3.7.7 · 서비스워커 캐시 pjtc-v3.7.8 · 새 기능 안내 · 콘솔 오류 0 */
+   [7] 버전 v3.7.7 · 서비스워커 캐시 pjtc-v3.7.9 · 새 기능 안내 · 콘솔 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -298,8 +298,8 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.8' && v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
-    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=378/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.8) · callback ?v=377');
+    ok(v.app === '3.7.9' && v.brand === 'v3.7.9' && /파워J 여행 콘솔 v3\.7\.9/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.9';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=379/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.9) · callback ?v=377');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = (await p.textContent('#sheetBody')).replace(/\s+/g, ' ');
     const b377 = sheet.slice(sheet.indexOf('— v3.7.7 —'), sheet.indexOf('— v3.7.6 —'));

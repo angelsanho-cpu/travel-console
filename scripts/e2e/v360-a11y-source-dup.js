@@ -267,9 +267,9 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
   /* ── [6] 배지 ↔ 본문 상태 일관성 ──────────────────────────── */
   {
     const { ctx, p, errs } = await fresh(b, '#safe');
-    await addMed(p, '졸피뎀', 'SG');
+    await addMed(p, '트라마돌', 'SG');
     const sg = await p.evaluate(() => {
-      const j = PJTC.mkJudge('졸피뎀', 'SG');
+      const j = PJTC.mkJudge('트라마돌', 'SG');
       const it = document.querySelector('#mkList .mk-item');
       return {
         lv: j.lv, tag: j.tag, un: j.un,
@@ -277,15 +277,18 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
         badges: it ? [...it.querySelectorAll('.badge')].map(x => x.textContent.trim()) : [],
         body: it ? it.querySelector('.mk-body').textContent.replace(/\s+/g, ' ').trim() : '',
         nav: (() => { const n = document.getElementById('navSafeBadge'); return { hidden: n.hidden, text: n.textContent }; })(),
-        letter: PJTC.permitOf('졸피뎀', 'SG')
+        letter: PJTC.permitOf('트라마돌', 'SG')
       };
     });
-    ok(sg.lv === 'warn' && sg.tag === '미확인' && sg.un === 'full', '[6] 싱가포르 졸피뎀 — 사전 허가(🟠)가 아니라 🟡 미확인', { lv: sg.lv, tag: sg.tag, un: sg.un });
+    ok(sg.lv === 'warn' && sg.tag === '미확인' && sg.un === 'full', '[6] 싱가포르 트라마돌(Appendix A 미등재) — 사전 허가(🟠)가 아니라 🟡 미확인', { lv: sg.lv, tag: sg.tag, un: sg.un });
     ok(/미확인/.test(sg.top) && !/사전 허가/.test(sg.top), '[6] 카드 배지도 미확인(사전 허가 아님)', sg.top);
     ok(sg.badges.length === 1, '[6] 미확인 배지가 두 번 찍히지 않는다', sg.badges);
     ok(/확인하지 못했습니다|미확인/.test(sg.body), '[6] 본문도 미확인 — 배지와 같은 상태', sg.body.slice(0, 120));
     ok(sg.nav.hidden === true, '[6] 내비 배지(사전 허가 건수)에 잡히지 않는다', sg.nav);
     ok(sg.letter.on === false, '[6] 영문 확인서 “Requires prior permit” 대상에서도 빠진다', sg.letter);
+    /* v3.7.9: 싱가포르 졸피뎀은 HSA Appendix A 승인 대상으로 확정(🟠) */
+    const sgz = await p.evaluate(() => { const j = PJTC.mkJudge('졸피뎀', 'SG'); return { lv: j.lv, un: j.un, permit: PJTC.permitOf('졸피뎀', 'SG'), t: j.lines.join(' ') }; });
+    ok(sgz.lv === 'permit' && sgz.un === '' && /Appendix A/.test(sgz.t), '[6] (v3.7.9) 싱가포르 졸피뎀 — HSA Appendix A 승인 대상(🟠)으로 확정', sgz);
     /* 확인된 사전 허가(태국 졸피뎀)는 그대로 🟠 */
     const th = await p.evaluate(() => { const j = PJTC.mkJudge('졸피뎀', 'TH'); return { lv: j.lv, un: j.un, permit: PJTC.permitOf('졸피뎀', 'TH') }; });
     ok(th.lv === 'permit' && th.un === '' && th.permit.on === true, '[6] 확인된 사전 허가(태국)는 그대로 🟠', th);
@@ -310,10 +313,10 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
   {
     const { ctx, p } = await fresh(b, '#safe');
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, ver: PJTC.version, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
-    ok(v.app === '3.7.8' && v.ver === '3.7', '[7] APP_VER 3.7.7', v);
-    ok(v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[7] 헤더·푸터 표기', v);
+    ok(v.app === '3.7.9' && v.ver === '3.7', '[7] APP_VER 3.7.7', v);
+    ok(v.brand === 'v3.7.9' && /파워J 여행 콘솔 v3\.7\.9/.test(v.foot), '[7] 헤더·푸터 표기', v);
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.7.7');
+    ok(/const VERSION = 'v3\.7\.9';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[7] sw.js 캐시 키 v3.7.7');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.6\.0 —/.test(sheet) && /미확인/.test(sheet) && /예시값/.test(sheet), '[7] 새 기능 시트에 v3.6.0 안내', sheet.slice(0, 300));

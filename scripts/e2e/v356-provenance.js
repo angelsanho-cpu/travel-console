@@ -30,11 +30,11 @@ const J = (p, n, c) => p.evaluate(a => {
 
     /* [1] 근거·기준일 */
     const jpBasis = await p.evaluate(() => PJTC.mkProv('JP'));
-    ok(jpBasis.when === '확인 2026-12-26' && jpBasis.src.length === 7, '[1] 일본 기준일 = 데이터의 확인일(2026-12-26), 출처 7곳(마약단속부 CBD 안내·신청 안내 포함)', jpBasis);
+    ok(jpBasis.when === '확인 2026-12-31' && jpBasis.src.length === 7, '[1] 일본 기준일 = 데이터의 확인일(2026-12-26), 출처 7곳(마약단속부 CBD 안내·신청 안내 포함)', jpBasis);
     const krBasis = await p.evaluate(() => PJTC.mkProv('KR'));
     ok(krBasis.when === '식약처·관세청 (2026-11-12 시행)', '[1] 한국 기준일 = 데이터에 있는 시행일', krBasis.when);
     let r = await J(p, '콘택콜드', 'JP');
-    ok(/근거 · 일본 후생노동성\(영문\) 외 6곳 \(확인 2026-12-26\)/.test(r.t), '[1] 카드마다 근거 출처·기준일', r.t);
+    ok(/근거 · 일본 후생노동성\(영문\) 외 6곳 \(확인 2026-12-31\)/.test(r.t), '[1] 카드마다 근거 출처·기준일', r.t);
     r = await J(p, '코푸정', 'KR');
     ok(/근거 · 식약처·관세청 \(2026-11-12 시행\)/.test(r.t), '[1] 귀국 판정 근거 = 식약처·관세청 (2026-11-12 시행)', r.t);
     r = await J(p, '타이레놀', 'JP');
@@ -53,11 +53,11 @@ const J = (p, n, c) => p.evaluate(a => {
       }
       return { dates: [...dates].sort(), nProv: provs.size, noProv, n: cks.length * names.length, names: names.length, cks: cks.length };
     });
-    ok(scan.dates.every(d => d === '2026-12' || d === '2026-12-26' || d === '2026-11-12'), '[1] 근거 줄에 새 날짜 위조 0 (나오는 날짜는 2026-12·2026-12-26·2026-11-12뿐)', scan.dates);
+    ok(scan.dates.every(d => ['2026-12-31', '2026-11-12', '2026-10-23', '2026-10-14', '2025-12-29', '2025-01-13'].indexOf(d) >= 0), '[1] 근거 줄에 새 날짜 위조 0 (기준일 2026-12-31·시행일 2026-11-12·공식 출처 문서 날짜만)', scan.dates);
     ok(scan.noProv === 0, '[1] 모든 판정 카드에 근거 줄이 붙음', scan);
 
     /* [2] 미확인 */
-    r = await J(p, '트라마돌', 'JP');
+    r = await J(p, '멜라토닌', 'JP');
     ok(r.un === 'full' && /미확인 · 출국 전 공식 확인 필요/.test(r.t), '[2] 기준 없는 성분 → 미확인 · 출국 전 공식 확인 필요', r);
     r = await J(p, '지사제', 'TH');
     ok(r.un === 'full' && /미확인 · 출국 전 공식 확인 필요/.test(r.t), '[2] 성분 미확정(카테고리어) → 미확인', r);
@@ -69,7 +69,7 @@ const J = (p, n, c) => p.evaluate(a => {
     ok(r.un === '' && !/미확인/.test(r.t), '[2] 확인된 판정에는 미확인을 붙이지 않음', r);
 
     /* 화면: 미확인 배지 */
-    await p.fill('#mkName', '트라마돌'); await p.click('#mkAdd'); await W(250);
+    await p.fill('#mkName', '멜라토닌'); await p.click('#mkAdd'); await W(250);
     const badge = await p.evaluate(() => { const it = document.querySelector('#mkList .mk-item'); return it ? { top: it.querySelector('.mk-top').textContent.replace(/\s+/g, ' ').trim(), un: it.querySelectorAll('.mk-un').length, prov: it.querySelectorAll('.mk-prov').length } : null; });
     ok(badge && /미확인/.test(badge.top) && badge.un === 1 && badge.prov === 1, '[2] 카드 상단·항목에 미확인 배지 + 근거 줄', badge);
 
@@ -102,7 +102,7 @@ const J = (p, n, c) => p.evaluate(a => {
     ok(await p.evaluate(() => document.querySelectorAll('#mkList .mk-item').length) === 2, '[4] 타이핑만으로는 약이 추가되지 않음');
     await p.fill('#mkName', ''); await p.selectOption('#mkCountry', 'TH'); await p.waitForTimeout(300);
     live = await p.evaluate(() => document.querySelector('#mkLive').textContent.replace(/\s+/g, ' '));
-    ok(/태국/.test(live) && /확인 2026-12/.test(live), '[4] 목적지를 바꾸면 미리보기도 그 나라 기준으로', live);
+    ok(/태국/.test(live) && /확인 2026-12-31/.test(live), '[4] 목적지를 바꾸면 미리보기도 그 나라 기준으로', live);
 
     /* 홈 '내 약 1분 판정'에도 같은 미리보기 */
     await p.evaluate(() => { location.hash = '#home'; }); await W(400);
@@ -119,7 +119,7 @@ const J = (p, n, c) => p.evaluate(a => {
     const { ctx, p } = await fresh(b, theme);
     await p.evaluate(() => { location.hash = '#safe'; }); await W(300);
     await p.fill('#mkName', '부스코판'); await p.click('#mkAdd'); await W(150);
-    await p.fill('#mkName', '트라마돌'); await p.click('#mkAdd'); await W(200);
+    await p.fill('#mkName', '멜라토닌'); await p.click('#mkAdd'); await W(200);
     await p.fill('#mkName', '지사제'); await p.waitForTimeout(250);
     const ratios = await p.evaluate(() => {
       const parse = c => { const m = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };

@@ -88,9 +88,9 @@ const CONTRAST_FN = `(() => {
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.8' && v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[1] APP_VER·헤더·푸터 v3.7.8', v);
-    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw.replace(/\s+/g, ' ')), '[1] sw.js VERSION v3.7.8 → 캐시 pjtc-v3.7.8', '');
-    ok(/callback\.js\?v=378/.test(cb), '[1] 로그인 콜백 스크립트 ?v=378', '');
+    ok(v.app === '3.7.9' && v.brand === 'v3.7.9' && /파워J 여행 콘솔 v3\.7\.9/.test(v.foot), '[1] APP_VER·헤더·푸터 v3.7.9', v);
+    ok(/const VERSION = 'v3\.7\.9';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw.replace(/\s+/g, ' ')), '[1] sw.js VERSION v3.7.9 → 캐시 pjtc-v3.7.9', '');
+    ok(/callback\.js\?v=379/.test(cb), '[1] 로그인 콜백 스크립트 ?v=379', '');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     const b378 = sheet.slice(sheet.indexOf('— v3.7.8 —'), sheet.indexOf('— v3.7.7 —'));

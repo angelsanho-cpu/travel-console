@@ -1404,10 +1404,10 @@
   {
    "no": 151,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇯🇵 일본: 출처 — 일본 후생노동성(영문)",
+   "title": "🇯🇵 일본: 출처 — 일본 후생노동성(영문, 현행 URL)",
    "check": {
     "type": "contains",
-    "value": "https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html"
+    "value": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html"
    }
   },
   {
@@ -1527,12 +1527,12 @@
   {
    "no": 162,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇯🇵 일본 × 트라마돌 → 조건부",
+   "title": "🇯🇵 일본 × 트라마돌 → 마약 아님(처방약 1개월분 기준, v3.7.9)",
    "check": {
     "type": "blockcount",
     "start": "    JP: { n: '🇯🇵 일본'",
     "end": "    US: { n: ",
-    "value": "tra: ['warn'",
+    "value": "tra: ['ok'",
     "min": 1
    }
   },
@@ -2235,19 +2235,19 @@
   {
    "no": 224,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇸🇬 싱가포르: 출처 — HSA 개인 의약품",
+   "title": "🇸🇬 싱가포르: 출처 — HSA 개인 의약품(2026-10-23)",
    "check": {
     "type": "contains",
-    "value": "https://www.hsa.gov.sg/personal-medication/overview"
+    "value": "https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/"
    }
   },
   {
    "no": 225,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇸🇬 싱가포르: 출처 — HSA 성분 조회",
+   "title": "🇸🇬 싱가포르: 승인 대상 성분 목록(Appendix A)",
    "check": {
     "type": "contains",
-    "value": "https://hsa.gov.sg/personal-medication/check-requirements"
+    "value": "HSA Appendix A 성분 목록"
    }
   },
   {
@@ -2394,10 +2394,10 @@
   {
    "no": 238,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇹🇼 대만: 출처 — 대만 식약서(TFDA)",
+   "title": "🇹🇼 대만: 출처 — 위생복리부(MOHW)",
    "check": {
     "type": "contains",
-    "value": "https://www.fda.gov.tw/ENG/newsContent.aspx?id=31314"
+    "value": "https://www.mohw.gov.tw/cp-2704-82861-1.html"
    }
   },
   {
@@ -2532,10 +2532,10 @@
   {
    "no": 250,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇨🇳 중국 본토: 출처 — 충칭시 출입국 FAQ",
+   "title": "🇨🇳 중국 본토: 출처 — 상하이시 출입국·세관 안내(2026-10-14 갱신)",
    "check": {
     "type": "contains",
-    "value": "https://english.cq.gov.cn/services/entryandexit/FAQs/202606/t20260629_15782389.html"
+    "value": "상하이시 출입국·세관 안내(2026-10-14 갱신)"
    }
   },
   {
@@ -2826,10 +2826,10 @@
   {
    "no": 276,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇵🇭 필리핀: 출처 — 주영 필리핀대사관",
+   "title": "🇵🇭 필리핀: 출처 — INCB·PDEA 여행자 가이드(2025-01-13 개정)",
    "check": {
     "type": "contains",
-    "value": "https://londonpe.dfa.gov.ph/consular-matters/others/medicine"
+    "value": "https://www.incb.org/incb/uploads/documents/Travellers/files/Revised-Guidelines-for-International-Travelers-Carrying-Dangerous-Drugs_13Jan2025.pdf"
    }
   },
   {
@@ -2964,10 +2964,10 @@
   {
    "no": 288,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇮🇩 인도네시아(발리): 출처 — 인도네시아 전자세관신고",
+   "title": "🇮🇩 인도네시아(발리): 출처 — BPOM SAS(PerBPOM 27/2022·28/2023)",
    "check": {
     "type": "contains",
-    "value": "https://ecd.beacukai.go.id/"
+    "value": "https://sertifikasicdob.pom.go.id/wasdisobat/sas/"
    }
   },
   {
@@ -3114,10 +3114,10 @@
   {
    "no": 301,
    "cat": "6. 나라별 반입 규정 데이터(공식 출처)",
-   "title": "🇦🇪 아랍에미리트(두바이): 출처 — MOHAP 개인 의약품 반입 허가",
+   "title": "🇦🇪 아랍에미리트(두바이): 출처 — EDE 개인 의약품 반입 허가(2025-12-29 이관)",
    "check": {
     "type": "contains",
-    "value": "https://mohap.gov.ae/en/services/issue-of-permit-to-import-medicines-for-personal-use"
+    "value": "https://ede.gov.ae/en/w/issue-of-permit-to-import-medicines-for-personal-use"
    }
   },
   {
