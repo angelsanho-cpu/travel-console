@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.mymemory.translated.net https://dvguhjohruxjlynysams.supabase.co; font-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f5f7">
 <meta name="apple-mobile-web-app-title" content="여행 콘솔">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1324,7 +1324,7 @@
   @media (min-width: 760px) { .replan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .replan { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 11px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .replan.is-pick { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 0 0 2px var(--accent-soft); }
-  .replan h4 { font-size: 14px; font-weight: 700; display: flex; gap: 5px; align-items: center; }
+  .replan .rp-h { font-size: 14px; font-weight: 700; display: flex; gap: 5px; align-items: center; }
   .replan .big { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: -.03em; }
   .replan ul { margin: 2px 0 0; padding-left: 15px; font-size: 14px; color: var(--text-2); line-height: 1.55; }
   .replan li.dropped { color: var(--muted); text-decoration: line-through; }
@@ -2073,11 +2073,26 @@
   .mk-myph-more[open] > summary { color: var(--text); }
   .mk-sync { font-size: 14px; line-height: 1.55; background: color-mix(in srgb, #facc15 18%, var(--surface)); border: 1px solid color-mix(in srgb, #ca8a04 45%, var(--line)); border-radius: 12px; padding: 10px 12px; }
   /* v3.7.6: 나라를 바꿀 때 함께 바뀌는 범위를 고르기 전에 알린다 */
-  .mk-country-warn { margin: 4px 0 0; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--warn); border-left: 3px solid var(--warn); padding-left: 7px; }
+  .mk-country-warn { margin: 3px 0 0; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--warn); border-left: 3px solid var(--warn); padding-left: 7px; }
   .mk-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; padding: 0; border: 0; background: transparent; }
   .mk-scope button { min-height: 44px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); color: var(--muted); font-size: 14px; font-weight: 600; white-space: normal; line-height: 1.25; }
   .seg.mk-scope button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); box-shadow: none; }
   .mk-sync .btn { margin-top: 6px; }
+  /* v3.7.7: 범위 선택 라벨·체크 표시 · 작은 터치 보정 · 좁은 화면 스테퍼 */
+  .mk-scope-field { gap: 4px; margin-top: 4px !important; }
+  .mk-scope-field .field-label { font-weight: 700; color: var(--text-2); }
+  .mk-scope button { padding: 3px 5px; }
+  .mk-country-field { gap: 3px; margin-top: 4px !important; }
+  .mk-list { margin-top: 2px !important; }
+  #mkQuick.mk-quick { margin-top: 4px !important; }
+  .mk-country-field > span:first-child { font-weight: 700; color: var(--text-2); }
+  .mk-scope button { min-width: 0; }
+  .mk-scope button[aria-pressed="true"]::before { content: "✓ "; }
+  .link-btn { min-width: 44px; min-height: 44px; }
+  a.src-ref { display: inline-block; min-width: 44px; padding: 14px 4px; margin: -14px 0; text-align: center; line-height: 1.15; }
+  #panel-layover .hint a[href*="google.com/maps"] { display: inline-block; min-width: 44px; padding: 14px 6px; margin: -14px 0; text-align: center; line-height: 1.15; }
+  .stepper input { flex: 1 1 44px; width: auto; min-width: 44px; }
+  @media (max-width: 559px) { .shared-grid { grid-template-columns: minmax(0, 1fr); } }
   /* v3.7.6: 번역 입력 전 개인정보·건강정보 경고 */
   .tr-priv-warn { margin: 0 0 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); }
   .flight-demo { margin: 12px 0 0; font-weight: 600; }
@@ -2448,6 +2463,8 @@
   :root[data-theme="dark"] .btn-primary, :root[data-theme="dark"] .btn-primary:hover { color: #0b1020; box-shadow: none; }
   .btn-primary:not(.btn-sm) { min-height: 52px; border-radius: 16px; font-size: 16px; padding: 10px 18px; }
   .btn-soft, .btn-soft:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent); }
+  /* v3.7.7: 밝은 테마에서 btn-soft 글자 대비 4.5:1 이상(예: 돌발 패널 주황 #c2410c) — 어둡게 섞는다 */
+  :root:not([data-theme="dark"]) .btn-soft, :root:not([data-theme="dark"]) .btn-soft:hover { color: color-mix(in srgb, var(--accent) 82%, #000); }
   .btn-ghost, .btn-ghost:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--text-2); font-weight: 600; }
   .btn-danger, .btn-ghost.btn-danger { color: var(--bad); }
   .btn:active { transform: scale(.985); }
@@ -2984,7 +3001,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.6</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.7</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3533,25 +3550,29 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <section class="card mt-16 card-hero" id="mkCard" aria-labelledby="mkTitle">
         <div class="card-row"><h2 id="mkTitle">💊 내 약, 이 나라에 가져가도 될까?</h2><span class="badge t-info" id="mkBadge">0개 점검</span></div>
         <p class="card-sub">약 이름이나 성분을 넣으면 <b>목적지 규정</b>과 대조해 반입 판정·필요 서류·허용 수량을 보여 줍니다.</p>
-        <label class="field mt-10"><span>목적지</span><select id="mkCountry" aria-label="반입 판정 나라" aria-describedby="mkCountryWarn"></select></label>
-        <p class="mk-country-warn" id="mkCountryWarn" role="note">이 나라를 바꾸면 여행지·긴급번호·번역 언어도 함께 바뀝니다.</p>
-        <div class="seg mk-scope mt-6" id="mkScope" role="group" aria-label="나라를 바꿀 때 함께 바꿀 범위">
-          <button type="button" data-mkscope="trip" aria-pressed="true">여행 목적지도 함께 변경</button>
-          <button type="button" data-mkscope="only" aria-pressed="false">이번 약만 다른 나라 기준으로 확인</button>
+        <!-- v3.7.7: 범위 선택을 나라 선택 위에 두고 기본값을 「이번 약만」으로 — 긴급 번호·여행지를 실수로 덮어쓰지 않게 -->
+        <div class="field mk-scope-field">
+          <span class="field-label" id="mkScopeLbl">나라를 바꿀 때 어디까지 바꿀까요?</span>
+          <div class="seg mk-scope" id="mkScope" role="group" aria-labelledby="mkScopeLbl">
+            <button type="button" data-mkscope="only" aria-pressed="true">이번 약만 다른 나라 기준으로 확인</button>
+            <button type="button" data-mkscope="trip" aria-pressed="false">여행 목적지도 함께 변경</button>
+          </div>
         </div>
+        <label class="field mk-country-field mt-6"><span id="mkCountryLbl">어느 나라 기준으로 확인할까요?</span><select id="mkCountry" aria-label="어느 나라 기준으로 확인할까요?" aria-describedby="mkCountryWarn"></select></label>
+        <p class="mk-country-warn" id="mkCountryWarn" role="note">이번 약만 다른 나라 기준으로 확인합니다 — 여행지·긴급번호·번역 언어는 그대로 둡니다.</p>
         <div class="mk-sync mt-6" id="mkSync" role="status" hidden></div>
         <label class="field mt-6" id="mkEuWrap" hidden><span>유럽 안에서 실제로 가는 나라</span><select id="mkEu" aria-label="유럽 방문 나라">
           <option value="FR">프랑스</option><option value="DE">독일</option><option value="IT">이탈리아</option><option value="ES">스페인</option><option value="NL">네덜란드</option><option value="AT">오스트리아</option><option value="GR">그리스</option><option value="PT">포르투갈</option><option value="ETC">기타 유럽</option>
         </select></label>
         <p class="mk-eu-note mt-6" id="mkEuNote" role="note" hidden></p>
-        <div class="mk-add mt-10">
+        <div class="mk-add mt-6">
           <label class="field"><span>약 이름 또는 성분</span><input id="mkName" maxlength="40" autocomplete="off" placeholder="예: 타이레놀, 판콜, 지사제" list="mkSuggest"></label>
           <button class="btn btn-primary" type="button" id="mkAdd">＋ 추가</button>
         </div>
         <p class="mk-live" id="mkLive" role="status"></p>
         <datalist id="mkSuggest"></datalist>
         <div class="mk-quick mt-6" id="mkQuick" aria-label="자주 묻는 약"></div>
-        <div class="mk-list mt-10" id="mkList" aria-live="polite"></div>
+        <div class="mk-list mt-6" id="mkList" aria-live="polite"></div>
         <div class="mk-share-now" id="mkShareNow" hidden>
           <div class="tool-row">
             <button class="btn btn-primary btn-sm" type="button" id="mkShareSend">📤 동행자에게 보내기</button>
@@ -5039,7 +5060,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.6</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.7</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5306,7 +5327,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.7.6';
+  const APP_VER = '3.7.7';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -7440,7 +7461,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     $('#b9Plans').innerHTML = ordered.map((p, idx) => {
       const isPick = p === pick;
       return '<article class="replan' + (isPick ? ' is-pick' : '') + '">' +
-        '<h4>' + (isPick ? '<span aria-hidden="true">★ </span>' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">' + (chosen ? '확정' : '추천') + '</span>' : '') + '</h4>' +
+        '<h3 class="rp-h">' + (isPick ? '<span aria-hidden="true">★ </span>' : '') + labelOf[p.mode] + (isPick ? '<span class="badge t-good">' + (chosen ? '확정' : '추천') + '</span>' : '') + '</h3>' +
         '<div class="big">' + p.kept.length + '개 <span style="font-size:14px;font-weight:700;color:var(--muted)">· 끝 ' + clockAt(p.end) + '</span></div>' +
         '<div class="mini-bar" aria-hidden="true"><span style="width:' + (remain ? (p.kept.length / remain * 100) : 0) + '%"></span></div>' +
         '<ul>' + p.kept.map(k => '<li class="kept">' + clockAt(k.start) + ' ' + escapeHtml(k.title) + '</li>').join('') +
@@ -10973,6 +10994,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.7.7 —',
+      '· 💊 약 확인에서 나라를 바꾸는 범위 선택을 「어느 나라 기준으로 확인할까요?」 바로 위로 옮기고, 기본값을 「이번 약만 다른 나라 기준으로 확인」으로 바꿨습니다 — 이제 나라를 바꿔도 여행지·긴급 번호·번역 언어는 실수로 덮어쓰지 않습니다 (함께 바꾸려면 「여행 목적지도 함께 변경」)',
+      '· 📱 좁은 화면에서 항공 입력 칸(인원·위탁 짐·이후 일수)이 찌그러지지 않게 한 줄로 정리하고, 작은 근거 링크·버튼의 터치 영역을 44px로 넓혔습니다',
+      '· 🖼️ 공유 미리보기(og-image)를 지금 문구에 맞게 새로 그렸습니다 — 「여행 전 국가별 기준 확인」, 오래된 날짜·초록 타이레놀 예시 제거',
+      '· 🔒 외부로 보내는 Referer 정보를 보내지 않도록(no-referrer) 강화하고, 개인정보 처리방침·이용약관 개정 버전을 v3.7.7로 맞췄습니다',
       '— v3.7.6 —',
       '· 💊 약을 확인할 때 나라를 바꾸면 여행지·긴급 번호·번역 언어도 함께 바뀐다는 경고를 먼저 보여 주고, 「이번 약만 다른 나라 기준으로 확인」과 「여행 목적지도 함께 변경」을 고를 수 있게 했습니다',
       '· 🟡 일부 기준(수량 등)이 미확인인 약은 초록 「개인 사용량 가능」 대신 노란 「확인 필요」로 표시하고, 공식 안내에서 성분·수량을 확인하라는 안내를 첫 줄에 띄웁니다',
@@ -11223,7 +11249,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       },
       mk: {
         country: typeof mk.country === 'string' ? mk.country : '',
-        scope: mk.scope === 'only' ? 'only' : 'trip', /* v3.7.6: 이번 약만 다른 나라 기준으로 확인('only') vs 여행 목적지도 함께 변경('trip') */
+        scope: mk.scope === 'trip' ? 'trip' : 'only', /* v3.7.7: 기본 = 이번 약만 다른 나라 기준으로 확인('only'). 여행 목적지도 함께 변경은 'trip'을 고른 경우만 */
         euCountry: ['FR', 'DE', 'IT', 'ES', 'NL', 'AT', 'GR', 'PT', 'ETC'].indexOf(mk.euCountry) >= 0 ? mk.euCountry : 'FR',
         meds: (Array.isArray(mk.meds) ? mk.meds : []).filter(m => m && typeof m === 'object').slice(0, 20).map(m => ({ id: typeof m.id === 'string' && V20_IDRE.test(m.id) ? m.id : uid(), name: str(m.name, 40), keys: Array.isArray(m.keys) ? m.keys.filter(k => typeof k === 'string').slice(0, 6) : [], pick: m.pick ? 1 : 0, dose: str(m.dose, 20), qty: str(m.qty, 20) }))
       },
@@ -11663,14 +11689,19 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const T = MK_TAG[(j && j.lv) || 'warn'];
     return { emo: T[0], tag: (j && j.tag) || T[1], cls: T[2], lv: (j && j.lv) || 'warn' };
   }
-  /* v3.7.6: 약 확인 나라를 바꿀 때 여행 목적지까지 따라 바꿀지(기본) 아니면 이번 약만 다른 나라 기준으로 볼지 고른다 */
-  function mkScopeOnly() { return v20.mk.scope === 'only'; }
+  /* v3.7.6: 약 확인 나라를 바꿀 때 여행 목적지까지 따라 바꿀지 아니면 이번 약만 다른 나라 기준으로 볼지 고른다
+     v3.7.7: 기본은 「이번 약만」 — 긴급 번호·여행지·번역 언어를 실수로 덮어쓰지 않는다. 「여행 목적지도 함께 변경」은 고른 경우만 */
+  function mkScopeOnly() { return v20.mk.scope !== 'trip'; }
   function mkRenderScope() {
     const box = $('#mkScope'), w = $('#mkCountryWarn');
-    if (box) $$('button[data-mkscope]', box).forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mkscope === 'only') === mkScopeOnly())));
-    if (w) w.textContent = mkScopeOnly()
+    const only = mkScopeOnly();
+    if (box) $$('button[data-mkscope]', box).forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mkscope === 'only') === only)));
+    if (w) w.textContent = only
       ? '이번 약만 다른 나라 기준으로 확인합니다 — 여행지·긴급번호·번역 언어는 그대로 둡니다.'
       : '이 나라를 바꾸면 여행지·긴급번호·번역 언어도 함께 바뀝니다.';
+    const lbl = $('#mkCountryLbl'), sel = $('#mkCountry');
+    if (lbl) lbl.textContent = only ? '어느 나라 기준으로 확인할까요?' : '목적지 (여행지도 이 나라로 바뀝니다)';
+    if (sel) sel.setAttribute('aria-label', only ? '어느 나라 기준으로 확인할까요?' : '목적지 나라');
   }
   /* v3.5.0 F-06: 유럽은 여전히 프랑스 세관 기준으로 판정하지만, 실제로 가는 나라를 고르게 하고 그 나라 기준은 '미확인'임을 밝힌다.
      나라별 기준을 확인하면 MED_RULES.FR.euAlt[코드]에 채운다(지금은 빈 자리) */
@@ -12638,7 +12669,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const cty = String(MED_RULES[ck].n || '').replace(/^\S+\s+/, '');
     box.innerHTML = '<h2 id="v352QuickTitle"><span aria-hidden="true">💊</span> <span class="v352-cty">' + v20Esc(cty) + '</span> 약 판정 · 여행 약 체크</h2><p class="v352-q-sub">약 이름만 넣으면 이 나라에 가져가도 되는지 바로 봅니다. 여행 날짜는 몰라도 됩니다.</p>' +
       '<div class="v352-q-row"><label class="field"><span>약 이름</span><input id="v352QuickName" maxlength="40" autocomplete="off" placeholder="예: 타이레놀, 판콜, 지사제" enterkeyhint="go"></label>' +
-      '<label class="field"><span>목적지</span><select id="v352QuickCountry" aria-label="반입 판정 나라">' + Object.keys(MED_RULES).map(k => '<option value="' + k + '"' + (k === ck ? ' selected' : '') + '>' + v20Esc(MED_RULES[k].n) + '</option>').join('') + '</select></label>' +
+      '<label class="field"><span>확인할 나라</span><select id="v352QuickCountry" aria-label="확인할 나라">' + Object.keys(MED_RULES).map(k => '<option value="' + k + '"' + (k === ck ? ' selected' : '') + '>' + v20Esc(MED_RULES[k].n) + '</option>').join('') + '</select></label>' +
       '<button type="button" class="btn btn-primary" id="v352QuickGo">판정</button></div>' +
       '<p class="mk-live" id="v352QuickLive" role="status"></p>';
     mkLiveNow();
@@ -12762,9 +12793,16 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const tk = mkTripKey(ck);
     if (ck === 'KR' || tk === trip.country) { b.hidden = true; b.innerHTML = ''; return; }
     b.hidden = false;
+    const only = mkScopeOnly();
+    const syncBtn = (tk
+      ? '<button type="button" class="btn btn-ghost btn-sm" data-mksync="1">여행지도 ' + v20Esc(COUNTRIES[tk].n) + v373JosaRo(COUNTRIES[tk].n) + ' 맞추기</button>'
+      : ' 현지 긴급 번호는 외교부 해외안전여행에서 확인하세요.');
+    /* v3.7.7: 「이번 약만」이면 여행지·긴급번호는 그대로라는 사실을 먼저 알린다(덮어쓴 것처럼 읽히지 않게) */
     b.innerHTML = tk
-      ? '⚠️ 여행지 설정은 <b>' + v20Esc(tripCountry().n) + '</b>인데 판정 나라는 <b>' + v20Esc(MED_RULES[ck].n) + '</b>입니다. 긴급 번호·약국 카드 언어가 다른 나라 기준으로 나옵니다. <button type="button" class="btn btn-ghost btn-sm" data-mksync="1">여행지도 ' + v20Esc(COUNTRIES[tk].n) + v373JosaRo(COUNTRIES[tk].n) + ' 맞추기</button>'
-      : '⚠️ <b>' + v20Esc(MED_RULES[ck].n) + '</b>' + v373JosaEun(MED_RULES[ck].n) + ' 여행지 목록에 없어 긴급 번호·번역 언어는 <b>' + v20Esc(tripCountry().n) + '</b> 기준 그대로입니다. 현지 긴급 번호는 외교부 해외안전여행에서 확인하세요.';
+      ? (only
+        ? 'ℹ️ 이 약만 <b>' + v20Esc(MED_RULES[ck].n) + '</b> 기준으로 확인합니다. 여행지·긴급번호·번역 언어는 <b>' + v20Esc(tripCountry().n) + '</b> 기준 그대로입니다. ' + syncBtn
+        : '⚠️ 여행지 설정은 <b>' + v20Esc(tripCountry().n) + '</b>인데 판정 나라는 <b>' + v20Esc(MED_RULES[ck].n) + '</b>입니다. 긴급 번호·약국 카드 언어가 다른 나라 기준으로 나옵니다. ' + syncBtn)
+      : (only ? 'ℹ️ ' : '⚠️ ') + '<b>' + v20Esc(MED_RULES[ck].n) + '</b>' + v373JosaEun(MED_RULES[ck].n) + ' 여행지 목록에 없어 긴급 번호·번역 언어는 <b>' + v20Esc(tripCountry().n) + '</b> 기준 그대로입니다.' + syncBtn;
   }
   /* v3.5.2: 확인서는 영문 — '1정'·'14캡슐'처럼 쓴 단위를 영어로 옮긴다(모르는 말은 그대로) */
   function v352EnUnit(t) {

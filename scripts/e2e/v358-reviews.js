@@ -48,6 +48,8 @@ async function mockSupa(ctx, opts) {
 async function fresh(b, hash, theme, opts) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: theme || 'light' });
   /* v3.7.3: 새로 고침 때도 init script가 돌아 상태(review.ask 포함)를 덮어쓰던 검사 쪽 문제 → 처음 한 번만 넣는다 */
+  /* v3.7.7: 새 문서의 첫 스크립트(앱 코드 실행 전)에서 pjtc 저장소가 이어졌는지 기록 — file:// localStorage 전달 flake 판별용 */
+  await ctx.addInitScript(() => { try { window.__tcBootKeys = Object.keys(localStorage).filter(k => k.indexOf('pjtc.v01.') === 0).length; } catch (e) { window.__tcBootKeys = -1; } });
   await ctx.addInitScript(t => { try { if (!localStorage.getItem('pjtc.v01.state')) localStorage.setItem('pjtc.v01.state', JSON.stringify({ theme: t })); } catch (e) { } }, theme || 'light');
   await ctx.addInitScript(() => { globalThis.plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); });
   const got = await mockSupa(ctx, opts);
@@ -226,9 +228,20 @@ async function clearMeds(p) {
     await addMed(p, '아스피린');
     ok(await p.evaluate(() => !PJTC.rvAskShown()), '[2] 약을 더 넣어도 다시 묻지 않는다');
     await p.reload(); await W(1200);
+    /* v3.7.7: file:// 저장소 전달 flake 진단(재현 3/12, 프로브로 확인) — 새 문서 첫 스크립트(__tcBootKeys, 앱 코드 실행 전)에서
+       pjtc 저장소가 통째로 비어 있으면 브라우저가 직전 문서의 쓰기를 넘기지 못한 환경 문제다(앱의 삭제 호출 0건).
+       이 경우에만 최대 2번 다시 닫고 새로 고침해 이어서 확인한다. 저장소는 넘어왔는데 review.ask만 없으면 앱 문제이므로 그대로 실패. */
+    let envRetry = 0;
+    while (envRetry < 2 && await p.evaluate(() => PJTC.rvKeys().ask !== '1' && window.__tcBootKeys === 0)) {
+      envRetry++;
+      console.log('ENV-RETRY [2] 새 문서 첫 스크립트에서 pjtc 저장소 0개(file:// 전달 flake) — 다시 닫고 새로고침 ' + envRetry);
+      await addMed(p, '타이레놀'); await W(250);
+      if (await p.evaluate(() => { const b = document.getElementById('rvAskNo'); return !!(b && b.offsetParent); })) { await p.click('#rvAskNo'); await W(250); }
+      await p.reload(); await W(1200);
+    }
     await addMed(p, '타이레놀');
     await W(300);
-    const afterReload = await p.evaluate(() => ({ shown: PJTC.rvAskShown(), keys: PJTC.rvKeys(), n: document.querySelectorAll('#mkList .mk-item').length, elig: PJTC.rvEligible() }));
+    const afterReload = await p.evaluate(() => ({ shown: PJTC.rvAskShown(), keys: PJTC.rvKeys(), n: document.querySelectorAll('#mkList .mk-item').length, elig: PJTC.rvEligible(), boot: window.__tcBootKeys }));
     ok(afterReload.shown === false && afterReload.keys.ask === '1', '[2] 새로 고친 뒤에도 다시 묻지 않는다', afterReload);
     await ctx.close();
   }
@@ -348,10 +361,10 @@ async function clearMeds(p) {
       brand: plain(document.querySelector('.brand-ver').textContent),
       foot: plain(document.getElementById('footVer').textContent)
     }));
-    ok(v.app === '3.7.6' && v.ver === '3.7', '[4] APP_VER 3.7.6', v);
-    ok(v.brand === 'v3.7.6' && /파워J 여행 콘솔 v3\.7\.6/.test(v.foot), '[4] 헤더·푸터 표기', v);
+    ok(v.app === '3.7.7' && v.ver === '3.7', '[4] APP_VER 3.7.7', v);
+    ok(v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[4] 헤더·푸터 표기', v);
     const sw = require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    ok(/const VERSION = 'v3\.7\.6';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[4] sw.js 캐시 키 v3.7.6');
+    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw), '[4] sw.js 캐시 키 v3.7.7');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = plain(await p.textContent('#sheetBody'));
     ok(/— v3\.5\.8 —/.test(sheet) && /후기 벽/.test(sheet) && /판정 결과가 도움이 됐나요/.test(sheet), '[4] 새 기능 시트에 v3.5.8 후기 안내', sheet.slice(0, 300));

@@ -66,7 +66,7 @@ function build(P, d, appVer) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="no-referrer">
 <!-- 자동 생성 파일: scripts/gen_country_page.js 가 앱 판정(PJTC.mkPageData('${P.ck}'))으로 만든다. 직접 고치지 말 것 -->
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
