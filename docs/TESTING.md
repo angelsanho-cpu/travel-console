@@ -52,6 +52,7 @@ NODE_PATH=$(npm root -g) node scripts/test_all.js
 | 날짜 +30일 · +100일 · +400일 | 고정 날짜 표본이 지난 날이 되어 깨짐. 기본 시각 고정으로 해결 |
 
 - **v358 [2]·v359 [2] 환경 flake 판별(v3.7.7)**: 새 문서의 첫 스크립트에서 `pjtc` 저장소가 통째로 비었으면(`__tcBootKeys === 0`, 앱 코드 실행 전) `file://` 전달 flake로 보고 v358은 다시 닫고(최대 2번) · v359는 값을 다시 넣고(최대 3번) 새로고침해 확인합니다(`ENV-RETRY`). 저장소는 넘어왔는데 값만 없으면 앱 문제로 그대로 실패합니다.
+- **v378-fixes(가로 스크롤 힌트·한 줄 카피)**: 390·360px에서 `#safeJumpWrap.is-more`·`.hscroll-cue` 표시 → `scrollLeft = scrollWidth` 뒤 숨김 → 0으로 되돌리면 재표시, 1280px에서는 처음부터 숨김을 확인합니다. 안내 한 줄 카피는 360px에서도 높이 1줄(≤24px)인지 봅니다.
 
 ## 3. 자동 검사(CI) — `.github/workflows/tests.yml`
 - **언제 도나**

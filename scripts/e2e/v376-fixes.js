@@ -5,7 +5,7 @@
    [4] 환율 잘못된 입력(abc) → 「계산할 수 없어요」+ 입력 안내, 0원/0 외화 없음, 지출 연계 잠금 (메인·홈 빠른 환율·빠른 시트)
    [5] 외부 번역 경고에 약 이름·진단명·처방 등 건강정보 추가 (입력창 앞·설정 체크·동의 안내)
    [6] 항공 총액 결과 상단 예시 계산 안내 (+ 공유 문구) · 390 가로 넘침 0 · 약 판정 카드 44px
-   [7] 버전 v3.7.7 · 서비스워커 캐시 pjtc-v3.7.7 · 새 기능 안내 · 콘솔 오류 0 */
+   [7] 버전 v3.7.7 · 서비스워커 캐시 pjtc-v3.7.8 · 새 기능 안내 · 콘솔 오류 0 */
 const { chromium } = require('playwright');
 const http = require('http');
 const path = require('path');
@@ -102,7 +102,7 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
     ok(init.above && init.groupLbl === 'mkScopeLbl', '[2] 범위 선택이 나라 선택 바로 위에 있고 라벨과 연결된다', init);
     ok(init.btns.length === 2 && init.btns[0].t === '이번 약만 다른 나라 기준으로 확인' && init.btns[1].t === '여행 목적지도 함께 변경', '[2] 선택지 두 개 — 이번 약만 / 여행 목적지도 함께 변경', init.btns.map(x => x.t));
     ok(init.btns[0].p === 'true' && init.btns[1].p === 'false' && init.btns.every(x => x.h >= 44), '[2] 기본값 = 이번 약만(aria-pressed) · 두 버튼 44px 이상', init.btns);
-    ok(init.wVis && /이번 약만 다른 나라 기준으로 확인합니다/.test(init.w) && /여행지·긴급번호·번역 언어는 그대로/.test(init.w), '[2] 기본 경고 = 이번 약만 · 여행지·긴급번호는 그대로', init.w);
+    ok(init.wVis && /이번 약만 확인/.test(init.w) && /여행지·긴급번호는 그대로/.test(init.w), '[2] 기본 안내(한 줄) = 이번 약만 확인 · 여행지·긴급번호는 그대로', init.w);
     ok(init.desc === 'mkCountryWarn', '[2] 나라 select가 경고를 aria-describedby로 가리킨다', init.desc);
     ok(/어느 나라 기준으로 확인할까요/.test(init.lbl) && /어느 나라 기준으로 확인할까요/.test(init.selAria), '[2] 기본 라벨 = 어느 나라 기준으로 확인할까요?', { lbl: init.lbl, aria: init.selAria });
     await p.fill('#mkName', '타이레놀'); await p.click('#mkAdd'); await W(250);
@@ -123,7 +123,7 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
     /* 여행 목적지도 함께 변경을 고르면 예전처럼 여행지·긴급번호·번역 언어가 따라온다 */
     await p.click('#mkScope button[data-mkscope="trip"]'); await W(200);
     const tripUi = await p.evaluate(() => ({ p: [...document.querySelectorAll('#mkScope button[data-mkscope]')].map(x => x.getAttribute('aria-pressed')), w: document.getElementById('mkCountryWarn').textContent.replace(/\s+/g, ' ').trim(), lbl: document.getElementById('mkCountryLbl').textContent, scope: JSON.parse(localStorage.getItem('pjtc.v01.v20')).mk.scope }));
-    ok(tripUi.scope === 'trip' && tripUi.p[0] === 'false' && tripUi.p[1] === 'true' && /이 나라를 바꾸면 여행지·긴급번호·번역 언어도 함께 바뀝니다/.test(tripUi.w) && /목적지/.test(tripUi.lbl), '[2] 「여행 목적지도 함께 변경」 선택 → 저장·경고·라벨 전환', tripUi);
+    ok(tripUi.scope === 'trip' && tripUi.p[0] === 'false' && tripUi.p[1] === 'true' && /여행지·긴급번호·번역 언어가 함께 바뀝니다/.test(tripUi.w) && /목적지/.test(tripUi.lbl), '[2] 「여행 목적지도 함께 변경」 선택 → 저장·안내·라벨 전환', tripUi);
     await p.selectOption('#mkCountry', 'TH'); await W(350);
     const sync = await p.evaluate(() => ({ mk: JSON.parse(localStorage.getItem('pjtc.v01.v20')).mk.country, trip: JSON.parse(localStorage.getItem('pjtc.v01.trip')).country, sos: document.getElementById('sosCountry').textContent, syncH: document.getElementById('mkSync').hidden, lang: (JSON.parse(localStorage.getItem('pjtc.v01.talk') || '{}').lang || 'ja') }));
     ok(sync.mk === 'TH' && sync.trip === 'TH' && sync.sos.indexOf('태국') >= 0 && sync.syncH && sync.lang === 'th', '[2] 함께 변경: 태국 선택 → 여행지·긴급번호·번역 언어 모두 태국', sync);
@@ -298,8 +298,8 @@ const FX_ERR_MSG = '숫자 또는 올바른 계산식을 입력해 주세요. �
     const v = await p.evaluate(() => ({ app: PJTC.appVersion, brand: document.querySelector('.brand-ver').textContent.trim(), foot: document.getElementById('footVer').textContent.trim() }));
     const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
     const cb = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
-    ok(v.app === '3.7.7' && v.brand === 'v3.7.7' && /파워J 여행 콘솔 v3\.7\.7/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
-    ok(/const VERSION = 'v3\.7\.7';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=377/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.7) · callback ?v=377');
+    ok(v.app === '3.7.8' && v.brand === 'v3.7.8' && /파워J 여행 콘솔 v3\.7\.8/.test(v.foot), '[7] APP_VER·헤더·푸터 v3.7.7', v);
+    ok(/const VERSION = 'v3\.7\.8';/.test(sw) && /'pjtc-' \+ VERSION/.test(sw) && /callback\.js\?v=378/.test(cb), '[7] sw.js VERSION v3.7.7(캐시 pjtc-v3.7.8) · callback ?v=377');
     await p.click('#whatsNewBtn'); await W(300);
     const sheet = (await p.textContent('#sheetBody')).replace(/\s+/g, ' ');
     const b377 = sheet.slice(sheet.indexOf('— v3.7.7 —'), sheet.indexOf('— v3.7.6 —'));

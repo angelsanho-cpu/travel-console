@@ -2059,6 +2059,13 @@
   /* 약사 안전 */
   .safe-jump { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
   .safe-jump .chip { flex: 0 0 auto; min-height: 44px; }
+  /* v3.7.8: 접은 화면에서 약사 안전 바로가기 칩 줄이 가로로 넘칠 때 — 오른쪽 끝 페이드 + › 표시로 "더 있음"을 알리고, 끝까지 넘기면 사라진다 */
+  .hscroll { position: relative; }
+  .hscroll.is-more > .safe-jump { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 46px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 46px), transparent 100%); }
+  .hscroll-cue { position: absolute; right: 6px; top: 11px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--text-2); box-shadow: 0 2px 8px rgba(15,23,42,.14); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .16s ease; }
+  .hscroll-cue::before { content: ""; width: 7px; height: 7px; margin-left: -2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+  .hscroll.is-more > .hscroll-cue { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) { .hscroll-cue { transition: none; } }
   .mk-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
   .mk-add .btn { min-height: 48px; }
   .mk-quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -2228,6 +2235,7 @@
   .sp-who-row .seg { margin-top: 4px; flex-wrap: wrap; }
   @media (max-width: 380px) { .sym-chips, .st-grid { grid-template-columns: minmax(0, 1fr); } .tr-alt .btn { flex-basis: 100%; } }
   @media print { #panel-safe .safe-jump, .today-acts, .tr-alt { display: none !important; } }
+  @media print { .hscroll-cue { display: none !important; } }
 
   .inapp-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; background: var(--warn-soft); font-size: 15px; line-height: 1.45; }
   .inapp-bar span { flex: 1 1 200px; }
@@ -2877,7 +2885,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   .p-priv-warn b, .mk-priv-warn b { font-weight: 800; color: var(--text); }
   /* QR 집중 모드: 목적이 첫 화면에 바로 보이게 앱 머리·탭·꼬리를 숨기고 판정 화면만 남긴다 */
   body.rx-mode .app-head, body.rx-mode #bnav, body.rx-mode .tabbar-wrap, body.rx-mode #subnav,
-  body.rx-mode .app-foot, body.rx-mode .safe-jump { display: none !important; }
+  body.rx-mode .app-foot, body.rx-mode .safe-jump, body.rx-mode .hscroll-cue { display: none !important; }
   body.rx-mode .wrap { padding-top: 10px; }
   body.rx-mode .rx-bar:not([hidden]) { display: block; margin-top: 0; border: 2px solid color-mix(in srgb, var(--info) 45%, var(--line)); }
   body.rx-mode .rx-t { display: block; font-size: 22px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; }
@@ -3002,7 +3010,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="brand" type="button" data-go="home" aria-label="홈으로">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span class="brand-text">
-          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.7</span></span>
+          <span class="brand-name">파워J 여행 콘솔 <span class="brand-ver">v3.7.8</span></span>
           <span class="brand-sub" id="headTrip">약사가 만든 여행 지갑</span>
         </span>
       </button>
@@ -3537,15 +3545,18 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <b class="rx-t">💊 해외여행 내 약 반입 판정</b><span class="rx-sub">약 이름만 넣으면 목적지 기준 반입 여부·서류·수량을 바로 봅니다.</span>
         <button type="button" class="btn btn-ghost btn-sm" id="rxExit">전체 콘솔 열기</button>
       </div>
-      <div class="safe-jump" role="navigation" aria-label="약사 안전 바로가기">
-        <button type="button" class="chip" data-go="safe" data-anchor="mkCard">💊 반입 판정</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="symCard">🤒 증상→약국</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="letterCard">📄 영문 확인서</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="kitCard">🧳 상비약</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="medTzCard">⏰ 복약 시차</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="medTlCard">🕐 복용 타임라인</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="secCard">🛃 보안검색</button>
-        <button type="button" class="chip" data-go="safe" data-anchor="sosCard">🆘 긴급</button>
+      <div class="hscroll" id="safeJumpWrap" data-hscroll>
+        <div class="safe-jump" role="navigation" aria-label="약사 안전 바로가기">
+          <button type="button" class="chip" data-go="safe" data-anchor="mkCard">💊 반입 판정</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="symCard">🤒 증상→약국</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="letterCard">📄 영문 확인서</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="kitCard">🧳 상비약</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="medTzCard">⏰ 복약 시차</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="medTlCard">🕐 복용 타임라인</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="secCard">🛃 보안검색</button>
+          <button type="button" class="chip" data-go="safe" data-anchor="sosCard">🆘 긴급</button>
+        </div>
+        <span class="hscroll-cue" aria-hidden="true"></span>
       </div>
 
       <section class="card mt-16 card-hero" id="mkCard" aria-labelledby="mkTitle">
@@ -3560,7 +3571,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           </div>
         </div>
         <label class="field mk-country-field mt-6"><span id="mkCountryLbl">어느 나라 기준으로 확인할까요?</span><select id="mkCountry" aria-label="어느 나라 기준으로 확인할까요?" aria-describedby="mkCountryWarn"></select></label>
-        <p class="mk-country-warn" id="mkCountryWarn" role="note">이번 약만 다른 나라 기준으로 확인합니다 — 여행지·긴급번호·번역 언어는 그대로 둡니다.</p>
+        <p class="mk-country-warn" id="mkCountryWarn" role="note">이번 약만 확인 · 여행지·긴급번호는 그대로</p>
         <div class="mk-sync mt-6" id="mkSync" role="status" hidden></div>
         <label class="field mt-6" id="mkEuWrap" hidden><span>유럽 안에서 실제로 가는 나라</span><select id="mkEu" aria-label="유럽 방문 나라">
           <option value="FR">프랑스</option><option value="DE">독일</option><option value="IT">이탈리아</option><option value="ES">스페인</option><option value="NL">네덜란드</option><option value="AT">오스트리아</option><option value="GR">그리스</option><option value="PT">포르투갈</option><option value="ETC">기타 유럽</option>
@@ -5061,7 +5072,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
   <footer class="app-foot">
     <div class="foot-card">
-      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.7</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
+      <div class="foot-row"><b id="footVer">파워J 여행 콘솔 v3.7.8</b> <span>약사가 만든 여행 지갑 · 기록은 기본 이 기기 안에(로그인하면 계정에)</span> <span>외부 전송은 후기·번역과 로그인한 계정 동기화뿐</span> <span>근거 확인일 2026-12</span> <span class="off-chip" id="offChip" hidden><span aria-hidden="true">●</span> 오프라인 준비됨</span></div>
       <div class="tool-row"><button class="btn btn-sm btn-ghost" type="button" id="dataExportBtn">전체 백업 저장</button><label class="btn btn-sm btn-ghost file-btn">백업에서 복원<input type="file" id="restoreFileFoot" accept="application/json,.json" hidden></label><button class="btn btn-sm btn-ghost" type="button" id="keysBtn">키보드 단축키</button><button class="btn btn-sm btn-ghost" type="button" id="whatsNewBtn">v3.5 새 기능</button></div>
       <div>공항·시설 요금과 운영시간은 화면 검증용 <b>예시값</b>입니다. 실제 사용 전 공식 페이지·현장에서 확인하세요. 입국심사·수하물·택시비·시간가치는 <b>추정 기본값</b>이며 화면에서 조절할 수 있습니다.</div>
       <div>의약 정보는 일반 정보 제공이며 진단·처방이 아닙니다. 복용 중인 약의 시간 조정은 약사·의사와 상의하세요.</div>
@@ -5328,7 +5339,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* ---------- 저장소 (접두사 규칙 유지) ---------- */
   /* v3.5.0 F-07: 버전 단일 소스. 헤더·푸터·탭 제목·인쇄·ICS·PJTC.version 모두 여기서. sw.js VERSION과 HTML 정적 표기는
      scripts/check_version.py가 이 값과 같은지 검사한다 */
-  const APP_VER = '3.7.7';
+  const APP_VER = '3.7.8';
   const APP_VER_MM = APP_VER.split('.').slice(0, 2).join('.');
   const APP_LABEL = '파워J 여행 콘솔 v' + APP_VER;
   const PREFIX = 'pjtc.v01.';
@@ -10397,6 +10408,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (typeof v20Init === 'function') v20Init();
     rvInit();   /* v3.5.8 한 줄 후기: 후기 벽 불러오기·모달 연결 */
     if (typeof syInit === 'function') syInit();   /* v3.7.0 계정·기기 동기화: 로그인한 적 있으면 맞춘다 */
+    v378InitScrollHints();   /* v3.7.8: 가로로 넘치는 칩 줄의 오른쪽 페이드·› 힌트 */
   }
 
   /* =====================================================================
@@ -10993,8 +11005,33 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     if (wallet.some(v => v.cd) && !(state.counts || []).some(c => c.wid)) syncCountsFromWallet(true);
     v10RenderArrival();
   }
+  /* v3.7.8: 가로로 넘치는 칩 줄(약사 안전 바로가기)에 ‘오른쪽에 더 있음’ 힌트 — 끝까지 스크롤하면 is-more를 떼어 페이드·›를 지운다.
+     좁은 화면(접은 폴드 360px 포함)에서만 나타나고, 다 칩이 들어가는 넓은 화면에서는 scrollWidth ≤ clientWidth라 숨김. */
+  function v378HintUpdate(w) {
+    const sc = w.querySelector('.safe-jump, .hscroll-scroll'); if (!sc) return;
+    const max = sc.scrollWidth - sc.clientWidth;
+    w.classList.toggle('is-scrollable', max > 2);
+    w.classList.toggle('is-more', max > 2 && sc.scrollLeft < max - 2);
+  }
+  function v378InitScrollHints() {
+    $$('[data-hscroll]').forEach(function (w) {
+      if (w.dataset.hscrollOn) { v378HintUpdate(w); return; }
+      const sc = w.querySelector('.safe-jump, .hscroll-scroll'); if (!sc) return;
+      w.dataset.hscrollOn = '1';
+      let raf = 0;
+      const ask = function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; v378HintUpdate(w); }); };
+      sc.addEventListener('scroll', ask, { passive: true });
+      window.addEventListener('resize', ask);
+      if (window.ResizeObserver) new ResizeObserver(ask).observe(sc);
+      v378HintUpdate(w);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { $$('[data-hscroll]').forEach(v378HintUpdate); });
+  }
   function v10WhatsNew() {
     openSheet({ title: 'v' + APP_VER + ' 새 기능', body: [
+      '— v3.7.8 —',
+      '· 💊 약 확인의 범위 안내를 한 줄로 줄였습니다 — 「이번 약만 확인 · 여행지·긴급번호는 그대로」 / 「여행지·긴급번호·번역 언어가 함께 바뀝니다」',
+      '· 👉 접은 화면에서 약사 안전 바로가기 칩이 가로로 더 있을 때 오른쪽 끝이 흐려지고 › 표시가 보이며, 끝까지 넘기면 사라집니다',
       '— v3.7.7 —',
       '· 💊 약 확인에서 나라를 바꾸는 범위 선택을 「어느 나라 기준으로 확인할까요?」 바로 위로 옮기고, 기본값을 「이번 약만 다른 나라 기준으로 확인」으로 바꿨습니다 — 이제 나라를 바꿔도 여행지·긴급 번호·번역 언어는 실수로 덮어쓰지 않습니다 (함께 바꾸려면 「여행 목적지도 함께 변경」)',
       '· 📱 좁은 화면에서 항공 입력 칸(인원·위탁 짐·이후 일수)이 찌그러지지 않게 한 줄로 정리하고, 작은 근거 링크·버튼의 터치 영역을 44px로 넓혔습니다',
@@ -11698,8 +11735,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const only = mkScopeOnly();
     if (box) $$('button[data-mkscope]', box).forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mkscope === 'only') === only)));
     if (w) w.textContent = only
-      ? '이번 약만 다른 나라 기준으로 확인합니다 — 여행지·긴급번호·번역 언어는 그대로 둡니다.'
-      : '이 나라를 바꾸면 여행지·긴급번호·번역 언어도 함께 바뀝니다.';
+      ? '이번 약만 확인 · 여행지·긴급번호는 그대로'
+      : '여행지·긴급번호·번역 언어가 함께 바뀝니다';
     const lbl = $('#mkCountryLbl'), sel = $('#mkCountry');
     if (lbl) lbl.textContent = only ? '어느 나라 기준으로 확인할까요?' : '목적지 (여행지도 이 나라로 바뀝니다)';
     if (sel) sel.setAttribute('aria-label', only ? '어느 나라 기준으로 확인할까요?' : '목적지 나라');
