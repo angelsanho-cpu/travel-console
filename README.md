@@ -9,6 +9,7 @@
 
 **링크**
 - 라이브: https://angelsanho-cpu.github.io/travel-console/
+- **v3.7.9 UX 1순위 — 큰 글씨 3탭 바·입구 두 갈래·지원 16지역 상세/부분/미확인 뱃지**(오늘 한 장·약 확인·SOS 1탭 · 약 먼저 확인/일정 정리 · SOS 긴급 번호+현지어 약국 카드 허브 · 기준 수준 뱃지): [docs/V379_UX_CHANGES.md](docs/V379_UX_CHANGES.md) — `node scripts/e2e/v379-ux3.js`
 - **v3.7.9 의약품 반입 법령 오판 교정**(EVE 알릴이소프로필아세틸우레아·브롬바레릴우레아 성분 추가 · KR 덱스트로메토르판=향정 · US 50 dosage units · TH 마약 2·3류 90일분+FDA 허가 · AE 3개월분 EDE · JP 인슐린 형태·향정 수치 · 공식 링크 교체 · 확인일 2026-12-31 · 점검 카드=판정 통일): [docs/V379_CHANGES.md](docs/V379_CHANGES.md) — `node scripts/e2e/v379-lawfixes.js`
 - **v3.7.8 폴드7 감사 P2 UX 보강**(약사 안전 바로가기 가로 칩 줄 오른쪽 페이드+› 힌트 · 약 확인 범위 안내 한 줄 카피 · 방침/약관 v3.7.8): [docs/V378_CHANGES.md](docs/V378_CHANGES.md) — `node scripts/e2e/v378-fixes.js`
 - **v3.7.7 3축 품질 보강**(약 확인 범위 선택을 나라 선택 위로 + 기본 「이번 약만」 · 44px 터치·대비·heading-order · og-image·rx-og 교체 63KB · no-referrer · 방침/약관 v3.7.7): [docs/V377_CHANGES.md](docs/V377_CHANGES.md) — `node scripts/e2e/v377-fixes.js`

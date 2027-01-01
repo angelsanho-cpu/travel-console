@@ -2998,6 +2998,64 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   .acct-email input { width: 100%; }
   .acct-undo { margin-top: 10px; font-size: 14px; }
   .acct-undo summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+
+  /* v3.7.9 UX1: 큰 글씨 3탭 초심자 바 — 오늘 한 장 · 약 확인 · SOS(현지어 약국 카드) 1탭 접근 */
+  .big3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 4px; }
+  @media (min-width: 640px) { .big3 { gap: 10px; } }
+  .b3-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; min-width: 0; padding: 3px 2px; border: 2px solid var(--brand); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+  .b3-btn b { display: block; font-size: clamp(14px, 4.3vw, 17px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+  .b3-btn small { display: block; max-width: 100%; font-size: 14px; line-height: 1.15; color: var(--text-2); text-align: center; overflow-wrap: anywhere; }
+  .b3-btn .b3-em { font-style: normal; }
+  .b3-btn.b3-med { background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+  .b3-btn.b3-med b { color: var(--brand); }
+  .b3-btn.b3-sos { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 6%, var(--surface)); }
+  .b3-btn.b3-sos b { color: var(--bad); }
+  .b3-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  body.rx-mode .big3, body.p-only .big3 { display: none !important; }
+  @media print { .big3 { display: none !important; } }
+  /* 웰컴 접힌 줄은 44px 터치를 지키고 아래 여백만 줄여 첫 화면에 3탭이 들어가게 */
+  .v352-fold > summary { padding: 4px 14px; margin-bottom: 0; }
+  /* 약사 안전: 큰 글씨 3탭 바가 생겨도 첫 판정 결과가 첫 화면에 들어오도록 제목 여백·칩 간격을 조금 조인다 */
+  #panel-safe > .page-head { padding: 4px 2px 8px; }
+  #mkQuick.mk-quick { gap: 4px; }
+
+  /* v3.7.9 UX3: 지원 지역 기준 수준 뱃지(상세·부분·미확인) */
+  .mk-cov { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--surface-2); }
+  .mk-cov-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+  .mk-cov-head > b { font-size: 15px; color: var(--text); }
+  .cov-count { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .cov { display: inline-block; padding: 1px 7px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: middle; }
+  .cov-detail { color: var(--good); background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 24%, transparent); }
+  .cov-part { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 24%, transparent); }
+  .cov-unk { color: var(--bad); background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 24%, transparent); }
+  .mk-cov-now { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
+  .mk-cov-now b { color: var(--text); }
+  .cov-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cov-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .cov-chip[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+  .cov-chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .mk-cov-legend { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+
+  /* v3.7.9 UX1: SOS 허브 시트(긴급 번호 크게 + 현지어 약국 카드로 1탭) */
+  body.b3-open { overflow: hidden; }
+  .b3-backdrop { position: fixed; inset: 0; z-index: 96; display: flex; align-items: flex-end; justify-content: center; background: rgba(6, 14, 26, .62); }
+  .b3-backdrop[hidden] { display: none; }
+  @media (min-width: 640px) { .b3-backdrop { align-items: center; padding: 20px; } }
+  .b3-dlg { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); border: 1px solid var(--line); border-radius: 20px 20px 0 0; background: var(--surface); color: var(--text); }
+  @media (min-width: 640px) { .b3-dlg { border-radius: 20px; padding: 20px; } }
+  .b3-dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .b3-dlg-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .b3-dlg-sub { margin: 4px 0 10px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .b3-dlg-sub b { color: var(--text); }
+  .b3-tels { display: grid; gap: 8px; }
+  .b3-tel { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 16px; text-decoration: none; }
+  .b3-tel b { font-size: 20px; font-weight: 800; color: var(--bad); white-space: nowrap; }
+  .b3-tel.kr b { font-size: 17px; color: var(--text); }
+  .b3-tel:focus-visible, .b3-dlg-big:focus-visible, .b3-dlg-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .b3-dlg-big { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 60px; margin-top: 12px; padding: 10px 14px; border: 2px solid var(--brand); border-radius: 14px; background: color-mix(in srgb, var(--brand) 8%, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .b3-dlg-big b { font-size: 18px; font-weight: 800; }
+  .b3-dlg-big small { font-size: 14px; line-height: 1.4; color: var(--text-2); }
+  .b3-dlg-link { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin-top: 8px; border: 0; background: transparent; color: var(--brand); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -3026,6 +3084,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       </div>
     </div>
   </header>
+  <!-- v3.7.9 UX1·UX2: 큰 글씨 3탭 초심자 바 — 입구 두 갈래(약 먼저 확인 / 일정 정리)를 한눈에, SOS는 현지어 약국 카드까지 1탭 -->
+  <nav class="big3" id="big3" aria-label="큰 글씨 3탭 초심자 모드 — 오늘·약·SOS">
+    <button type="button" class="b3-btn b3-today" data-b3="today" aria-label="오늘 한 장 — 일정 정리, 오늘 한 장으로 이동"><b><span class="b3-em" aria-hidden="true">☀️</span> 오늘 한 장</b><small>일정 정리</small></button>
+    <button type="button" class="b3-btn b3-med" data-b3="med" aria-label="약 확인 — 약 먼저 확인, 약 반입 판정으로 이동"><b><span class="b3-em" aria-hidden="true">💊</span> 약 확인</b><small>약 먼저 확인</small></button>
+    <button type="button" class="b3-btn b3-sos" data-b3="sos" aria-haspopup="dialog" aria-controls="b3SosDlg" aria-label="SOS — 긴급 번호와 현지어 약국 카드 열기"><b><span class="b3-em" aria-hidden="true">🆘</span> SOS</b><small>현지어 약국 카드</small></button>
+  </nav>
   <div class="inapp-bar" id="inAppBar" role="note" hidden><span>앱 안 브라우저에서는 기록 저장·파일 받기가 끊길 수 있어요.</span><button type="button" class="btn btn-primary btn-sm" id="inAppOpen">크롬·사파리로 열기</button><button type="button" class="btn btn-ghost btn-sm" id="inAppClose" aria-label="안내 닫기">닫기</button></div>
 
   <nav class="bnav" id="bnav" aria-label="주 메뉴">
@@ -3561,7 +3625,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
 
       <section class="card mt-16 card-hero" id="mkCard" aria-labelledby="mkTitle">
         <div class="card-row"><h2 id="mkTitle">💊 내 약, 이 나라에 가져가도 될까?</h2><span class="badge t-info" id="mkBadge">0개 점검</span></div>
-        <p class="card-sub">약 이름이나 성분을 넣으면 <b>목적지 규정</b>과 대조해 반입 판정·필요 서류·허용 수량을 보여 줍니다.</p>
+        <p class="card-sub">약 이름만 넣으면 반입 판정을 바로 봅니다.</p>
         <!-- v3.7.7: 범위 선택을 나라 선택 위에 두고 기본값을 「이번 약만」으로 — 긴급 번호·여행지를 실수로 덮어쓰지 않게 -->
         <div class="field mk-scope-field">
           <span class="field-label" id="mkScopeLbl">나라를 바꿀 때 어디까지 바꿀까요?</span>
@@ -3596,6 +3660,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         </div>
         <!-- v3.7.5: 카드마다 반복되던 수량 기준 문장을 결과 아래 한 번만 -->
         <p class="mk-qty mt-10" id="mkQty" hidden></p>
+        <!-- v3.7.9 UX3: 지원 지역의 기준 수준(상세·부분·미확인)을 솔직한 뱃지로 — 첫 판정 결과·입력칸을 가리지 않게 그 아래에, 뱃지를 누르면 그 나라 기준으로 바뀐다 -->
+        <div class="mk-cov mt-10" id="mkCoverage" role="group" aria-label="지원 지역 16곳의 기준 수준"></div>
         <!-- v3.5.8: 판정 결과가 나온 직후 한 번만 묻는 한 줄 후기(미확인 판정에는 묻지 않음) -->
         <div class="rv-ask" id="rvAsk" role="region" aria-label="한 줄 후기 부탁" hidden>
           <p class="rv-ask-t"><b>판정 결과가 도움이 됐나요?</b></p>
@@ -5149,6 +5215,15 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       <button class="qs-x" type="button" id="qsClose">닫기 <span aria-hidden="true">✕</span></button>
     </div>
     <div class="qs-body" id="qsBody"></div>
+  </div>
+</div>
+<div class="b3-backdrop" id="b3SosBackdrop" hidden>
+  <div class="b3-dlg" id="b3SosDlg" role="dialog" aria-modal="true" aria-labelledby="b3SosTitle" tabindex="-1">
+    <div class="b3-dlg-head"><h2 id="b3SosTitle">🆘 SOS · 긴급 번호</h2><button class="qs-x" type="button" id="b3SosClose">닫기 <span aria-hidden="true">✕</span></button></div>
+    <p class="b3-dlg-sub" id="b3SosSub"></p>
+    <div class="b3-tels" id="b3SosTels"></div>
+    <button class="b3-dlg-big" type="button" id="b3SosSym"><b>🤒 아플 때 — 현지어 약국 카드</b><small>증상을 고르면 약국에서 보여 줄 현지어 문장을 만듭니다</small></button>
+    <button class="b3-dlg-link" type="button" id="b3SosFull">긴급 번호 자세히 보기 <span aria-hidden="true">›</span></button>
   </div>
 </div>
 
@@ -9762,6 +9837,78 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
   }
+  /* v3.7.9 UX1·UX2: 큰 글씨 3탭 초심자 바(오늘 한 장·약 확인·SOS), SOS 허브 시트, 지역 기준 뱃지 선택 */
+  let b3Return = null;
+  function b3ScrollTo(id) {
+    setTimeout(() => { const el = $('#' + id); if (!el) return; try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }, 80);
+  }
+  function b3SosRender() {
+    const C = tripCountry(), sub = $('#b3SosSub'), box = $('#b3SosTels');
+    if (sub) sub.innerHTML = '<b>' + v20Esc(C.n) + '</b> 기준 · 번호를 누르면 바로 전화가 걸립니다.';
+    if (box) box.innerHTML = (C.sos || []).map(s => '<a class="b3-tel" href="tel:' + s[1] + '"><span>' + v20Esc(s[0]) + '</span><b>' + v20Esc(s[1]) + '</b></a>').join('') +
+      '<a class="b3-tel kr" href="tel:+82232100404"><span>외교부 영사콜센터 (24시간)</span><b>+82-2-3210-0404</b></a>';
+  }
+  function b3SosOpen() {
+    const bd = $('#b3SosBackdrop'); if (!bd) return;
+    b3Return = document.activeElement;
+    b3SosRender();
+    bd.hidden = false; document.body.classList.add('b3-open');
+    const w = document.querySelector('.wrap'); if (w) w.setAttribute('inert', '');
+    setTimeout(() => { const d = $('#b3SosDlg'); if (d) d.focus(); }, 30);
+  }
+  function b3SosClose(keepFocus) {
+    const bd = $('#b3SosBackdrop'); if (!bd || bd.hidden) return;
+    bd.hidden = true; document.body.classList.remove('b3-open');
+    const w = document.querySelector('.wrap'); if (w) w.removeAttribute('inert');
+    if (!keepFocus && b3Return && b3Return.focus) { try { b3Return.focus(); } catch (e) { /* noop */ } }
+    b3Return = null;
+  }
+  function b3Init() {
+    const bar = $('#big3');
+    if (bar) bar.addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('[data-b3]') : null; if (!b) return;
+      const k = b.dataset.b3;
+      if (k === 'today') {
+        if (state.tab !== 'home' || $('#panel-home').hidden) { go('home'); setTimeout(() => b3ScrollTo('todayCard'), 160); }
+        else b3ScrollTo('todayCard');
+      } else if (k === 'med') {
+        go('safe', 'mkCard');
+      } else if (k === 'sos') {
+        b3SosOpen();
+      }
+    });
+    const bd = $('#b3SosBackdrop');
+    if (bd) {
+      $('#b3SosClose').addEventListener('click', () => b3SosClose());
+      bd.addEventListener('click', e => { if (e.target === bd) b3SosClose(); });
+      $('#b3SosSym').addEventListener('click', () => { b3SosClose(true); go('safe', 'symCard'); });
+      $('#b3SosFull').addEventListener('click', () => { b3SosClose(true); go('safe', 'sosCard'); });
+      document.addEventListener('keydown', e => {
+        if (bd.hidden) return;
+        if (e.key === 'Escape') { b3SosClose(); return; }
+        if (e.key !== 'Tab') return;
+        const box = $('#b3SosDlg'); if (!box) return;
+        const f = $$('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', box).filter(el => !el.hidden && !el.disabled && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (!box.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+    document.addEventListener('click', e => {
+      const c = e.target.closest ? e.target.closest('[data-mkcov]') : null;
+      if (!c) return;
+      const k = c.dataset.mkcov, sel = $('#mkCountry');
+      if (!sel || !MED_RULES[k]) return;
+      if (sel.value !== k || v20.mk.country !== k) {
+        sel.value = k;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      const again = document.querySelector('#mkCoverage [data-mkcov="' + k + '"]');
+      if (again) { try { again.focus({ preventScroll: true }); } catch (err) { /* noop */ } }
+    });
+  }
   function go(name, anchor) {
     if (anchor) foldReveal(document.getElementById(anchor));
     activateTab(name, !anchor);
@@ -10423,6 +10570,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     rvInit();   /* v3.5.8 한 줄 후기: 후기 벽 불러오기·모달 연결 */
     if (typeof syInit === 'function') syInit();   /* v3.7.0 계정·기기 동기화: 로그인한 적 있으면 맞춘다 */
     v378InitScrollHints();   /* v3.7.8: 가로로 넘치는 칩 줄의 오른쪽 페이드·› 힌트 */
+    b3Init();   /* v3.7.9 UX: 큰 글씨 3탭 바 · SOS 허브 · 지역 기준 뱃지 */
   }
 
   /* =====================================================================
@@ -11797,6 +11945,38 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
      기준일은 나라 데이터의 확인월(checked)이고, 시행일이 명시된 나라(KR)만 basis에 따로 적혀 있다. */
   const MK_UNCONF_MSG = '미확인 · 출국 전 공식 확인 필요';
   const MK_UNCONF_RE = /미확인|확인하지 못|확인 미완/;
+  /* v3.7.9 UX3: 지원 16개 지역의 기준 수준을 있는 데이터 그대로 세 단계로 표시한다(새 법령을 만들지 않는다).
+     detail = 성분별 기준까지 정리(JP·KR), part = 수량·서류·주요 규제 성분 위주, unk = 전용 기준을 확인하지 못함 */
+  const MK_COV = {
+    JP: ['detail', '상세', '일본 44종 상세표와 성분별 기준까지 정리'],
+    KR: ['detail', '상세', '귀국 6병·3개월 규칙과 성분별 기준 정리'],
+    US: ['part', '부분', '규제약물·처방약 중심 정리 · 일반약은 기본 규칙'],
+    TH: ['part', '부분', '마약·향정 수량 중심 · 일반약 수량은 미확인'],
+    VN: ['part', '부분', '마약 7일분·향정 10일분 중심 정리'],
+    SG: ['part', '부분', 'HSA 승인 성분 목록 중심 정리'],
+    TW: ['part', '부분', '관제약품 처방전 기준 중심 정리'],
+    CN: ['part', '부분', '마약·향정 중심 정리 · 일부 성분 미확인'],
+    PH: ['part', '부분', '위험약물 30일분·PDEA 신청 중심 정리'],
+    ID: ['part', '부분', '처방전 90일분·향정 60일분 기준 정리'],
+    AE: ['part', '부분', '규제·준규제 3개월분·EDE 허가 중심 정리'],
+    FR: ['part', '부분', '프랑스 세관 기준 · 다른 EU 나라는 미확인'],
+    GB: ['part', '부분', '규제약물 3개월분·처방 서한 중심 정리'],
+    AU: ['part', '부분', '3개월분·ABF 신고 중심 정리'],
+    GU: ['unk', '미확인', '괌·사이판 전용 기준 미확인 · 미국 기준 안내'],
+    HK: ['unk', '미확인', '성분별 기준 대부분 미확인 · 위험약물 규정만 확인']
+  };
+  function mkCovOf(k) { return MK_COV[k] || ['part', '부분', '기본 규정만 확인']; }
+  function mkRenderCoverage(ck) {
+    const box = $('#mkCoverage'); if (!box) return;
+    const keys = Object.keys(MED_RULES);
+    const cnt = { detail: 0, part: 0, unk: 0 };
+    keys.forEach(k => { cnt[mkCovOf(k)[0]]++; });
+    const cur = mkCovOf(ck);
+    box.innerHTML = '<div class="mk-cov-head"><b>지원 ' + keys.length + '개 지역의 기준 수준</b><span class="cov-count"><span class="cov cov-detail">상세 ' + cnt.detail + '</span> <span class="cov cov-part">부분 ' + cnt.part + '</span> <span class="cov cov-unk">미확인 ' + cnt.unk + '</span></span></div>' +
+      '<p class="mk-cov-now" id="mkCovNow">지금 나라 <b>' + v20Esc(MED_RULES[ck].n) + '</b> <span class="cov cov-' + cur[0] + '">' + cur[1] + '</span> ' + v20Esc(cur[2]) + '</p>' +
+      '<div class="cov-chips" role="group" aria-label="지역을 눌러 그 나라 기준으로 확인">' + keys.map(k => { const c = mkCovOf(k); return '<button type="button" class="cov-chip" data-mkcov="' + k + '" aria-pressed="' + (k === ck) + '">' + v20Esc(MED_RULES[k].n) + ' <span class="cov cov-' + c[0] + '">' + c[1] + '</span></button>'; }).join('') + '</div>' +
+      '<p class="mk-cov-legend hint">상세 = 성분별 기준까지 정리 · 부분 = 수량·서류·주요 규제 성분 위주(일부 미확인) · 미확인 = 전용 기준을 확인하지 못함. 뱃지를 누르면 그 나라로 바뀝니다.</p>';
+  }
   function mkBasis(ck) {
     const R = MED_RULES[ck] || MED_RULES.JP;
     return { src: R.src || [], when: R.basis || ('확인 ' + (R.checked || '2026-12')), checked: R.checked || '' };
@@ -12506,6 +12686,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     { const sn = $('#mkShareNow'); if (sn) sn.hidden = !res.length; const tr = $('#mkTrust'); if (tr) tr.innerHTML = res.length ? mkTrustHtml() : ''; }
     v350LoadPhotos();
     v350EuRender(ck);
+    mkRenderCoverage(ck);
     mkRenderScope();
     mkRenderSync(ck);
     rvAskSync();   /* v3.5.8: 확정된 판정일 때만, 이 기기에서 한 번만 묻는다 */
@@ -12734,7 +12915,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       return;
     }
     const cty = String(MED_RULES[ck].n || '').replace(/^\S+\s+/, '');
-    box.innerHTML = '<h2 id="v352QuickTitle"><span aria-hidden="true">💊</span> <span class="v352-cty">' + v20Esc(cty) + '</span> 약 판정 · 여행 약 체크</h2><p class="v352-q-sub">약 이름만 넣으면 이 나라에 가져가도 되는지 바로 봅니다. 여행 날짜는 몰라도 됩니다.</p>' +
+    /* v3.7.9 UX1: 짧아진 첫 화면을 위해 한 줄 설명은 큰 글씨 3탭 바·입력 예시로 대신한다 */
+    box.innerHTML = '<h2 id="v352QuickTitle"><span aria-hidden="true">💊</span> <span class="v352-cty">' + v20Esc(cty) + '</span> 약 판정 · 여행 약 체크</h2>' +
       '<div class="v352-q-row"><label class="field"><span>약 이름</span><input id="v352QuickName" maxlength="40" autocomplete="off" placeholder="예: 타이레놀, 판콜, 지사제" enterkeyhint="go"></label>' +
       '<label class="field"><span>확인할 나라</span><select id="v352QuickCountry" aria-label="확인할 나라">' + Object.keys(MED_RULES).map(k => '<option value="' + k + '"' + (k === ck ? ' selected' : '') + '>' + v20Esc(MED_RULES[k].n) + '</option>').join('') + '</select></label>' +
       '<button type="button" class="btn btn-primary" id="v352QuickGo">판정</button></div>' +
