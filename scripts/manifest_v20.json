@@ -1149,7 +1149,7 @@
    "title": "Enter로 추가",
    "check": {
     "type": "contains",
-    "value": "if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkAdd(mk.value); }"
+    "value": "if (e.key !== 'Enter') return;"
    }
   },
   {
@@ -6201,7 +6201,7 @@
    "title": "동행자 빼기 aria-label",
    "check": {
     "type": "contains",
-    "value": "' 빼기\">✕</button>'"
+    "value": "' 빼기\" title=\"정산에서 빼기\">✕</button>'"
    }
   },
   {

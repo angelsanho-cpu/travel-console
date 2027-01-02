@@ -2778,7 +2778,11 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   /* 오프라인·업데이트 */
   .off-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: var(--muted); }
   .upd-bar { position: sticky; bottom: 76px; z-index: 40; display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; padding: 11px 13px; border-radius: 14px; background: #1f2937; color: #fff; font-size: 14px; font-weight: 700; }
+  .upd-bar > span { flex: 1; min-width: 0; }
   .upd-bar button { border: 0; background: #fff; color: #1f2937; font-weight: 800; border-radius: 10px; min-height: 36px; padding: 0 12px; cursor: pointer; }
+  /* v3.7.9 2차: 새 버전 배너 닫기(×) — 기억해 다시 띄우지 않는다 */
+  .upd-bar .upd-x { background: transparent; color: #fff; min-width: 44px; min-height: 40px; padding: 0 6px; font-size: 16px; line-height: 1; opacity: .9; }
+  .upd-bar #updGo:focus-visible, .upd-bar .upd-x:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .frame-guard { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 24px; background: #0f1b2d; color: #fff; text-align: center; }
   .frame-guard p { font-size: 17px; line-height: 1.6; max-width: 30ch; }
 
@@ -3315,6 +3319,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <div>
           <div class="eyebrow"><span class="dot"></span>예약 지갑 <span class="sub">항공·숙소·버스·기차·투어 바우처 한곳에</span></div>
           <h2>예약 사이트가 달라도<br>바우처는 <em>한 줄</em>로.</h2>
+          <p class="hint term-note" id="walTerm">💡 <b>바우처</b> = 항공·숙소·버스·투어 등의 예약 확인서(예약번호·QR코드·이용권)입니다. 사이트마다 흩어진 확인서를 이 한곳에 모아 둡니다.</p>
         </div>
         <button class="btn btn-primary fab-inline" type="button" id="wAddBtn">＋ 예약 추가</button>
       </div>
@@ -3724,9 +3729,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           <div class="lt-dose-rows" id="ltDoseRows"></div>
         </div>
         <pre class="lt-out mt-10" id="ltOut" aria-live="polite" tabindex="0" aria-label="영문 확인서 미리보기(키보드로 스크롤)"></pre>
+        <p class="hint mt-6" id="ltLegend">💡 영문 확인서의 <b>[대괄호]</b>는 아직 비어 있는 자리입니다. 위 칸(여권 영문 이름·생년월일·여행 일수)과 ‘용량·수량’을 채우면 실제 값으로 바뀝니다. 의사·병원·서명·날짜는 진료 후 의사가 적습니다.</p>
         <p class="lt-permit" id="ltPermitNote" hidden></p>
         <div class="tool-row mt-10">
-          <p class="hint" id="ltDoseWarn" role="status" hidden>⚠️ 용량·수량이 비어 있어요 — 위 확인서 자리의 ‘용량·수량’ 칸에 적으면 확인서에 들어갑니다.</p>
+          <p class="hint" id="ltDoseWarn" role="status" hidden>⚠️ 용량·수량이 비어 있어요 — 위 확인서 자리의 ‘용량·수량’ 칸에 적으면 확인서의 [dose]·[quantity] 자리에 들어갑니다.</p>
           <button class="btn btn-soft btn-sm" type="button" id="ltCopy">복사</button>
           <button class="btn btn-ghost btn-sm" type="button" id="ltPrint">인쇄 / PDF 저장</button>
         </div>
@@ -3832,7 +3838,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <button type="button" class="tool-card" data-go="sun" style="--tc:#b45309"><span class="tc-ico" aria-hidden="true">☀️</span><span class="tc-name">햇빛 좌석 · 시차</span><span class="tc-when">장거리 비행 왼쪽·오른쪽 창가, 시차 적응 스케줄</span><span class="tc-out">결과: 창가별 직사광 분 · 적응 일정</span></button>
         <button type="button" class="tool-card" data-go="stay" style="--tc:#6d28d9"><span class="tc-ico" aria-hidden="true">🏨</span><span class="tc-name">숙소 숨은 이동비</span><span class="tc-when">싼 숙소가 교통비·시간까지 더해도 쌀까?</span><span class="tc-out">결과: 실질 총액 · 역세권 한계 금액</span></button>
         <button type="button" class="tool-card" data-go="arrival" style="--tc:#0369a1"><span class="tc-ico" aria-hidden="true">🛬</span><span class="tc-name">도착 첫 1시간 생존</span><span class="tc-when">착륙→입국→공항 탈출→숙소. 체크인 전 짐 공백과 막차를 자동 판정</span><span class="tc-out">결과: 첫 1시간 동선 · 짐 보관 필요 여부</span></button>
-        <button type="button" class="tool-card" data-go="taxfree" style="--tc:#a16207"><span class="tc-ico" aria-hidden="true">🧾</span><span class="tc-name">택스프리 환급 계산</span><span class="tc-when">일본·유럽·태국·대만·싱가포르 최소 구매액과 예상 환급액</span><span class="tc-out">결과: 환급액 · 여권·영수증 조건</span></button>
+        <button type="button" class="tool-card" data-go="taxfree" style="--tc:#a16207"><span class="tc-ico" aria-hidden="true">🧾</span><span class="tc-name">택스프리 환급 계산</span><span class="tc-when">택스프리(출국 때 부가세·소비세 환급) · 일본·유럽·태국·대만·싱가포르 최소 구매액과 예상 환급액</span><span class="tc-out">결과: 환급액 · 여권·영수증 조건</span></button>
         <button type="button" class="tool-card" data-go="day" style="--tc:#047857"><span class="tc-ico" aria-hidden="true">🧳</span><span class="tc-name">당일 카드 · 동행자 링크</span><span class="tc-when">오늘 일정, 짐 보관 2단 백업, 동행자에게 링크 하나</span><span class="tc-out">결과: 다음 일정 · 보관소 판정</span></button>
         <button type="button" class="tool-card" data-go="disrupt" style="--tc:#c2410c"><span class="tc-ico" aria-hidden="true">🌧️</span><span class="tc-name">돌발 재편 · 무료 취소</span><span class="tc-when">연착·결항·폭우·체력 방전 때 오늘 일정 3안, 무료 취소 카운트다운</span><span class="tc-out">결과: 재편안 · 공항 데드라인</span></button>
         <button type="button" class="tool-card" data-go="safe" data-anchor="mkCard" style="--tc:#be123c"><span class="tc-ico" aria-hidden="true">💊</span><span class="tc-name">약 반입 판정 (일본 상세 + 주요 5개 지역)</span><span class="tc-when">감기약·ADHD약·수면제 반입 기준, 허용 수량, 필요 서류</span><span class="tc-out">결과: 약별 반입 판정</span></button>
@@ -3880,21 +3886,21 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
             <div class="shared-grid">
               <div class="stepper" role="group" aria-label="인원">
                 <span class="st-label">인원</span>
-                <button type="button" data-step="pax" data-dir="-1" aria-label="인원 줄이기">−</button>
+                <button type="button" data-step="pax" data-dir="-1" aria-label="인원 줄이기" title="인원 줄이기">−</button>
                 <input id="pax" type="number" min="1" max="9" step="1" value="2" inputmode="numeric" aria-label="인원 수">
-                <button type="button" data-step="pax" data-dir="1" aria-label="인원 늘리기">+</button>
+                <button type="button" data-step="pax" data-dir="1" aria-label="인원 늘리기" title="인원 늘리기">+</button>
               </div>
               <div class="stepper" role="group" aria-label="위탁 짐 개수">
                 <span class="st-label">위탁 짐</span>
-                <button type="button" data-step="bags" data-dir="-1" aria-label="위탁 짐 줄이기">−</button>
+                <button type="button" data-step="bags" data-dir="-1" aria-label="위탁 짐 줄이기" title="위탁 짐 줄이기">−</button>
                 <input id="bags" type="number" min="0" max="12" step="1" value="2" inputmode="numeric" aria-label="일행 전체 위탁 짐 개수">
-                <button type="button" data-step="bags" data-dir="1" aria-label="위탁 짐 늘리기">+</button>
+                <button type="button" data-step="bags" data-dir="1" aria-label="위탁 짐 늘리기" title="위탁 짐 늘리기">+</button>
               </div>
               <div class="stepper" role="group" aria-label="도착일 이후 일수">
                 <span class="st-label">이후 일수</span>
-                <button type="button" data-step="fullDays" data-dir="-1" aria-label="일수 줄이기">−</button>
+                <button type="button" data-step="fullDays" data-dir="-1" aria-label="일수 줄이기" title="일수 줄이기">−</button>
                 <input id="fullDays" type="number" min="0" max="14" step="1" value="2" inputmode="numeric" aria-label="도착일 이후 온전한 날 수">
-                <button type="button" data-step="fullDays" data-dir="1" aria-label="일수 늘리기">+</button>
+                <button type="button" data-step="fullDays" data-dir="1" aria-label="일수 늘리기" title="일수 늘리기">+</button>
               </div>
               <label class="field">내 시간가치 (원/h)
                 <input id="timeValue" type="number" min="0" max="500000" step="5000" value="0" inputmode="numeric" data-won>
@@ -5091,6 +5097,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
         <div class="eyebrow"><span class="dot"></span>여행 중 · 쇼핑 <span class="sub">택스프리 환급</span></div>
         <h2>면세점에서 안 받은 돈은<br><em>그냥 내는 돈</em>입니다.</h2>
         <p>나라마다 최소 구매액·환급률·서류·출국 절차가 다릅니다. 구매액을 넣으면 <b>예상 환급액</b>과 <b>놓치기 쉬운 조건</b>을 같이 보여 줍니다.</p>
+        <p class="hint term-note" id="tfTerm">💡 <b>택스프리(tax-free)</b> = 물건을 살 때 붙은 부가세·소비세를 출국할 때 돌려받는 제도(면세 환급)입니다.</p>
         <div class="tool-row">
           <button class="btn btn-ghost" type="button" data-reset="taxfree">이 탭 초기화</button>
         </div>
@@ -7184,7 +7191,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
           '</div>' +
           '<label class="hot-toggle"><input type="checkbox" data-f="hot"' + (it.hot ? ' checked' : '') + '> 주의 표시</label>' +
         '</div>' +
-        '<div class="it-ctl"><button type="button" data-act="up" aria-label="' + escapeHtml(it.title) + ' 위로">↑</button><button type="button" data-act="down" aria-label="' + escapeHtml(it.title) + ' 아래로">↓</button><button type="button" data-act="del" class="del" aria-label="' + escapeHtml(it.title) + ' 삭제">✕</button></div>' +
+        '<div class="it-ctl"><button type="button" data-act="up" aria-label="' + escapeHtml(it.title) + ' 위로" title="위로">↑</button><button type="button" data-act="down" aria-label="' + escapeHtml(it.title) + ' 아래로" title="아래로">↓</button><button type="button" data-act="del" class="del" aria-label="' + escapeHtml(it.title) + ' 삭제" title="삭제">✕</button></div>' +
       '</div>').join('') || '<p class="hint">일정이 없습니다. 아래 버튼으로 추가하세요.</p>';
   }
   function renderWeekdayChips() {
@@ -9016,7 +9023,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   }
   async function renderAttach() {
     const host = $('#wAttachList');
-    host.innerHTML = wAtt.map((a, i) => '<div class="att" data-i="' + i + '">' + (a.kind === 'pdf' ? 'PDF' : '<img alt="첨부 ' + (i + 1) + '" data-att="' + escapeHtml(a.id) + '">') + '<button type="button" data-attdel="' + i + '" aria-label="첨부 ' + (i + 1) + ' 삭제">✕</button></div>').join('');
+    host.innerHTML = wAtt.map((a, i) => '<div class="att" data-i="' + i + '">' + (a.kind === 'pdf' ? 'PDF' : '<img alt="첨부 ' + (i + 1) + '" data-att="' + escapeHtml(a.id) + '">') + '<button type="button" data-attdel="' + i + '" aria-label="첨부 ' + (i + 1) + ' 삭제" title="첨부 삭제">✕</button></div>').join('');
     for (const a of wAtt) {
       if (a.kind !== 'img') continue;
       const img = host.querySelector('img[data-att="' + a.id + '"]');
@@ -9520,7 +9527,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<div class="ph" data-pid="' + escapeHtml(p.id) + '"><div class="ph-ko"><span>' + escapeHtml(p.ko) + '</span></div>' +
       '<div class="ph-tr" lang="' + L + '">' + escapeHtml(p.tr) + '</div>' + (p.pr ? '<div class="ph-pr">' + escapeHtml(p.pr) + '</div>' : '') +
       '<div class="ph-actions"><button type="button" class="show" data-pact="show">보여주기</button><button type="button" data-pact="say">🔊 듣기</button><button type="button" data-pact="copy">복사</button>' +
-      (p.mine ? '<button type="button" data-pact="delmy">삭제</button>' : '<button type="button" class="star" data-pact="fav" aria-pressed="' + (talk.fav.indexOf(p.id) >= 0) + '" aria-label="즐겨찾기"><span aria-hidden="true">☆</span></button>') + '</div></div>'
+      (p.mine ? '<button type="button" data-pact="delmy">삭제</button>' : '<button type="button" class="star" data-pact="fav" aria-pressed="' + (talk.fav.indexOf(p.id) >= 0) + '" aria-label="즐겨찾기" title="즐겨찾기"><span aria-hidden="true">☆</span></button>') + '</div></div>'
     ).join('') : '<div class="empty"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>' + (talk.cat === 'fav' ? '문장의 즐겨찾기 버튼을 누르면 여기와 홈에 모입니다.' : '위 ‘내 말 번역하기’에서 번역 결과를 저장하세요.') + '</div>');
     /* 알레르기 */
     $('#algChips').innerHTML = ALLERGENS.map(a => '<label><input type="checkbox" data-alg="' + a.id + '"' + (talk.alg.indexOf(a.id) >= 0 ? ' checked' : '') + '><span>' + a.ko + '</span></label>').join('');
@@ -10320,7 +10327,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     spend.items.forEach(x => { (byDay[x.d] = byDay[x.d] || []).push(x); });
     const dayKeys = Object.keys(byDay).sort().reverse();
     $('#spList').innerHTML = dayKeys.length ? dayKeys.slice(0, 40).map(d => '<div class="sp-day"><div class="sp-dh"><b>' + mdw(d) + '</b><span>' + won(S.days[d]) + '</span></div>' +
-      byDay[d].slice().sort((a, b) => (b.t || '').localeCompare(a.t || '')).map(x => '<div class="sp-row"><span class="sp-c" aria-hidden="true">' + SP_CAT_N[x.cat].split(' ')[0] + '</span><span class="sp-m"><b>' + escapeHtml(fmtCur(x.amt, x.cur)) + '</b><small>' + escapeHtml([x.t, SP_CAT_N[x.cat].split(' ')[1], x.pay === 'card' ? '카드' : '현금', x.memo].filter(Boolean).join(' · ')) + '</small></span><span class="sp-k">' + won(x.krw) + '</span><button type="button" class="sp-del" data-spdel="' + x.id + '" aria-label="' + escapeHtml(fmtCur(x.amt, x.cur) + ' 기록 삭제') + '">✕</button></div>').join('') + '</div>').join('')
+      byDay[d].slice().sort((a, b) => (b.t || '').localeCompare(a.t || '')).map(x => '<div class="sp-row"><span class="sp-c" aria-hidden="true">' + SP_CAT_N[x.cat].split(' ')[0] + '</span><span class="sp-m"><b>' + escapeHtml(fmtCur(x.amt, x.cur)) + '</b><small>' + escapeHtml([x.t, SP_CAT_N[x.cat].split(' ')[1], x.pay === 'card' ? '카드' : '현금', x.memo].filter(Boolean).join(' · ')) + '</small></span><span class="sp-k">' + won(x.krw) + '</span><button type="button" class="sp-del" data-spdel="' + x.id + '" aria-label="' + escapeHtml(fmtCur(x.amt, x.cur) + ' 기록 삭제') + '" title="기록 삭제">✕</button></div>').join('') + '</div>').join('')
       : '<p class="hint">아직 기록이 없습니다. 결제할 때 금액만 넣고 ＋ 기록을 누르세요.</p>';
   }
   function addSpend() {
@@ -11195,6 +11202,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '· 💊 일본 OTC(EVE 등)의 알릴이소프로필아세틸우레아·브롬바레릴우레아를 새 성분으로 추가 — 한국은 향정신성의약품(6병 규칙 대상 아님 · 식약처 승인 없이 반입 불가), 호주는 TGA Schedule 10(수입 불법)',
       '· ✏️ 공식 원문 대조로 판정 정정 — 한국 덱스트로메토르판=향정 · 미국 규제약물 최대 50 dosage units · 태국 마약 2·3류 최대 90일분+FDA 허가 · UAE 규제약 최대 3개월분(EDE) · 일본 인슐린 Pre-filled Syringe/Self-injection Kit 조건 · 일본 향정 성분별 수치',
       '· 🧭 새로 확인한 기준(싱가포르 3개월분 이하·Appendix A, 인도네시아 BPOM, 필리핀 30일·PDEA) 반영 · 끊긴 공식 링크 교체 · 확인일 2026-12-31 · 약 반입 점검 카드와 약 확인 판정을 같은 기준으로 통일',
+      '· 🧭 초심자 2차 보완 — 새 버전 배너는 입력칸·대화상자 중엔 미루고 세션에 한 번(닫기 × 기억) · 약 이름 한글 조합 Enter 한 번에 추가 · 택스프리·바우처·DEET·ORS 용어 풀이 · 영문 확인서 빈칸을 대괄호 안내로',
       '— v3.7.8 —',
       '· 💊 약 확인의 범위 안내를 한 줄로 줄였습니다 — 「이번 약만 확인 · 여행지·긴급번호는 그대로」 / 「여행지·긴급번호·번역 언어가 함께 바뀝니다」',
       '· 👉 접은 화면에서 약사 안전 바로가기 칩이 가로로 더 있을 때 오른쪽 끝이 흐려지고 › 표시가 보이며, 끝까지 넘기면 사라집니다',
@@ -12436,7 +12444,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function rvFormHtml() {
     const len = String(rv.text || '').length;
     const starsPick = [1, 2, 3, 4, 5].map(n =>
-      '<button type="button" class="rv-star' + (rv.stars >= n ? ' on' : '') + '" data-rvstar="' + n + '" aria-pressed="' + (rv.stars === n ? 'true' : 'false') + '" aria-label="별 ' + n + '개"><span aria-hidden="true">★</span></button>').join('');
+      '<button type="button" class="rv-star' + (rv.stars >= n ? ' on' : '') + '" data-rvstar="' + n + '" aria-pressed="' + (rv.stars === n ? 'true' : 'false') + '" aria-label="별 ' + n + '개" title="별 ' + n + '개"><span aria-hidden="true">★</span></button>').join('');
     const roles = RV_ROLES.map(r =>
       '<button type="button" class="chip' + (rv.role === r ? ' is-active' : '') + '" data-rvrole="' + v20Esc(r) + '" aria-pressed="' + (rv.role === r ? 'true' : 'false') + '">' + v20Esc(r) + '</button>').join('');
     const cons = [['1', '네, 공개해도 돼요'], ['0', '아니요, 참고만 해주세요']].map(c =>
@@ -13073,34 +13081,41 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const n = parseInt(v20.lt.days, 10);
     return n > 0 && n <= 365 ? n : 0;
   }
+  /* v3.7.9 2차: 빈칸 밑줄(____) 나열 대신 무엇을 채울지 알려 주는 영문 안내(대괄호). 한글은 넣지 않는다 */
+  const LT_PH = {
+    name: '[your full name as in passport]', dob: '[YYYY-MM-DD]', days: '[N]',
+    brand: '[brand name on the package]', generic: '[generic name in English]', dose: '[dose]', qty: '[quantity]',
+    doctor: '[physician name]', clinic: '[hospital / clinic]', contact: '[phone / email]', sign: '[signature]', date: '[date]'
+  };
   function v20LetterText() {
     const meds = v20.mk.meds;
-    const nm = (v20.lt.name || '________________').toUpperCase();
-    const dob = parseBirthStr(v20.lt.birth) ? parseBirthStr(v20.lt.birth).iso : '____-__-__';
+    const nmRaw = str(v20.lt.name, 40).trim();
+    const nm = nmRaw ? nmRaw.toUpperCase() : LT_PH.name;
+    const dob = parseBirthStr(v20.lt.birth) ? parseBirthStr(v20.lt.birth).iso : LT_PH.dob;
     const days = v351LetterDays();
     const ck = mkCountryKey();
     let permitN = 0, docN = 0;
     const lines = meds.length ? meds.map((m, i) => {
-      /* v3.1: 영문 서류에 한글 상품명이 찍히지 않게 — 상품명 사전 → 영문 제품명 + 성분, 모르면 빈칸으로 남긴다 */
+      /* v3.1: 영문 서류에 한글 상품명이 찍히지 않게 — 상품명 사전 → 영문 제품명 + 성분, 모르면 안내 문구로 남긴다 */
       const pr = krProd(m.name);
       const ks = (m.keys && m.keys.length ? m.keys : mkDetect(m.name)).filter(k => k !== 'rx' && k !== 'otc' && k !== 'cold' && k !== 'bp').map(k => MK_ING[k].en);
       const hangul = /[가-힣]/.test(m.name);
-      const nm = pr ? (pr.en.toLowerCase() === pr.inn ? pr.en : pr.en + ' (' + pr.inn + ')') : hangul ? (ks.length ? ks.join(' / ') + ' (brand name: ____________)' : '____________ (generic name, in English) [INCOMPLETE]') : m.name + (ks.length ? ' (' + ks.join(', ') + ')' : ' (generic name: ____________)');
-      /* v3.5.2 P2: 약 카드에 적은 용량·수량이 있으면 채운다(없으면 빈칸 유지) */
+      const nm = pr ? (pr.en.toLowerCase() === pr.inn ? pr.en : pr.en + ' (' + pr.inn + ')') : hangul ? (ks.length ? ks.join(' / ') + ' (brand name: ' + LT_PH.brand + ')' : LT_PH.generic + ' [INCOMPLETE]') : m.name + (ks.length ? ' (' + ks.join(', ') + ')' : ' (generic name: ' + LT_PH.generic + ')');
+      /* v3.5.2 P2: 약 카드에 적은 용량·수량이 있으면 채운다(없으면 안내 문구 유지) */
       /* v3.5.9: 사전 허가 대상(🟠 permit)은 품목 옆에 한 줄로 명시한다 — 세관·의료진이 바로 보게 */
       const pm = v359Permit(m, ck);
       if (pm.on) permitN++;
       if (pm.doc) docN++;
-      return (i + 1) + '. ' + nm + ' — dose: ' + (m.dose ? v352EnUnit(m.dose) : '______') + '  quantity: ' + (m.qty ? v352EnUnit(m.qty) : '______') + (pm.on ? '  — Requires prior permit' : pm.doc ? '  — Psychotropic (prescription copy carried)' : '');
-    }).join('\n') : '1. ____________ (generic name) — dose: ______  quantity: ______';
+      return (i + 1) + '. ' + nm + ' — dose: ' + (m.dose ? v352EnUnit(m.dose) : LT_PH.dose) + '  quantity: ' + (m.qty ? v352EnUnit(m.qty) : LT_PH.qty) + (pm.on ? '  — Requires prior permit' : pm.doc ? '  — Psychotropic (prescription copy carried)' : '');
+    }).join('\n') : '1. ' + LT_PH.generic + ' — dose: ' + LT_PH.dose + '  quantity: ' + LT_PH.qty;
     return 'TO WHOM IT MAY CONCERN\n\n' +
       'This is to certify that ' + nm + ' (date of birth: ' + dob + ') is carrying the following medicines for personal use only' +
-      (days ? ' during a ' + days + '-day trip' : ' during a trip of ____ days') + (v346LetterDest(ck) ? ' to ' + v346LetterDest(ck) : '') + '.' +
+      (days ? ' during a ' + days + '-day trip' : ' during a trip of ' + LT_PH.days + ' days') + (v346LetterDest(ck) ? ' to ' + v346LetterDest(ck) : '') + '.' +
       (v20.lt.cond ? '\nCondition: ' + v20.lt.cond + '.' : '') + '\n\n' + lines + '\n\n' +
       'The quantity does not exceed the amount needed for the duration of the trip. The medicines are kept in their original packaging.\n\n' +
       (permitN ? 'NOTE: ' + (permitN > 1 ? permitN + ' items are' : '1 item is') + ' marked "Requires prior permit". Written approval from the importing country\'s authority must be obtained before travel and carried with this letter.\n\n' : '') +
       (docN ? 'NOTE: ' + (docN > 1 ? docN + ' items are' : '1 item is') + ' marked "Psychotropic". A copy of the prescription is carried with this letter. In Japan, no application to the Narcotics Control Department is required for psychotropics; amounts over one month\'s supply or injectables require an import confirmation (Yunyu Kakunin-sho) obtained before travel.\n\n' : '') +
-      'Prescribing physician: ____________________\nHospital / clinic: ____________________\nContact (phone / email): ____________________\nSignature: ____________________   Date: ____________\n\n' +
+      'Prescribing physician: ' + LT_PH.doctor + '\nHospital / clinic: ' + LT_PH.clinic + '\nContact (phone / email): ' + LT_PH.contact + '\nSignature: ' + LT_PH.sign + '   Date: ' + LT_PH.date + '\n\n' +
       '(Draft prepared with PowerJ Travel Console. Not valid without the physician\'s signature.)';
   }
   function v20RenderLetter() {
@@ -13121,7 +13136,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     { const dw = $('#ltDoseWarn'); if (dw) dw.hidden = !v20.mk.meds.length || v20.mk.meds.every(m => m.dose && m.qty); }
     const el = $('#ltWarn'); if (!el) return;
     el.hidden = !miss.length;
-    el.innerHTML = miss.length ? '✍️ 아직 비어 있는 칸: <b>' + miss.join(' · ') + '</b> — 채우면 확인서의 빈칸(____)이 사라집니다.' + (miss.indexOf('여행 일수') >= 0 ? ' 여행 날짜를 홈에 넣으면 일수가 자동으로 들어갑니다.' : '') : '';
+    el.innerHTML = miss.length ? '✍️ 아직 비어 있는 칸: <b>' + miss.join(' · ') + '</b> — 채우면 확인서의 <b>[ ]</b> 안내 자리가 실제 값으로 바뀝니다.' + (miss.indexOf('여행 일수') >= 0 ? ' 여행 날짜를 홈에 넣으면 일수가 자동으로 들어갑니다.' : '') : '';
   }
   function v20PrintLetter() {
     const w = window.open('', '_blank');
@@ -13145,12 +13160,12 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       ['daily', '💊 평소 먹는 약', (days + spare) + '일분 (여행 ' + days + '일 + 여유 ' + spare + '일)', '연착·결항에 대비해 여유분을 기내 가방에 나눠 넣으세요.'],
       ['letter', '📄 처방전 사본·영문 확인서', '1부', '위 ‘영문 복약 확인서’를 인쇄해 두세요.'],
       ['pain', '🌡️ 해열진통제 (아세트아미노펜)', '6~10정', '종합감기약과 같이 먹지 마세요(성분 중복).'],
-      ['gi', '🚽 지사제 + 경구 수분 보충염(ORS)', 'ORS 3~4포', '열·혈변이 있으면 지사제 대신 병원.'],
+      ['gi', '🚽 지사제 + 경구 수분 보충염(ORS)', 'ORS 3~4포', 'ORS = 탈수 때 마시는 소금·포도당 보충제. 열·혈변이 있으면 지사제 대신 병원.'],
       ['allergy', '🌿 항히스타민제 (덜 졸린 것)', '5~7정', '콧물·두드러기·벌레 물림에 두루 씁니다.'],
       ['stomach', '🔥 제산제·소화제', '1통', ''],
       ['motion', '🚢 멀미약 (배·버스 일정이 있으면)', '일정 수 + 1', '타기 30분~1시간 전 복용.'],
       ['wound', '🩹 밴드·소독제·물집 패드', '1세트', '많이 걷는 일정이면 물집 패드 필수.'],
-      ['bug', '🦟 모기 기피제 (DEET·이카리딘)', '1개', '동남아 우기에는 뎅기열 예방에 중요합니다.'],
+      ['bug', '🦟 모기 기피제 (DEET·이카리딘)', '1개', 'DEET·이카리딘 = 모기를 쫓는 성분 이름. 동남아 우기에는 뎅기열 예방에 중요합니다.'],
       ['sun', '🧴 자외선 차단제', '1개', ''],
       ['cold', '🤧 코감기약 — 성분 확인', '목적지 반입 판정 후', '슈도에페드린·코데인 성분은 반입 제한 국가가 있습니다.'],
       ['thermo', '🌡️ 휴대용 체온계 (아이 동반 시)', '1개', '']
@@ -13403,7 +13418,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v20RenderTrHist() {
     const box = $('#trHist'); if (!box) return;
     const H = v20.tr.hist.slice(0, 8);
-    box.innerHTML = H.length ? '<div class="card-row"><b>최근 번역</b><button type="button" class="link-btn" id="trHistClear">모두 지우기</button></div>' + H.map(h => '<div class="tr-h"><button type="button" class="tr-h-main" data-tract="load" data-hid="' + h.id + '"><span lang="' + v20Esc((TRL[h.to] || TRL.en).ct) + '">' + v20Esc(h.out) + '</span><small>' + v20Esc(h.src) + ' · ' + v20Esc((TRL[h.from] || TRL.ko).n) + '→' + v20Esc((TRL[h.to] || TRL.en).n) + '</small></button><button type="button" class="tr-h-del" data-tract="del" data-hid="' + h.id + '" aria-label="이 번역 지우기">✕</button></div>').join('') : '';
+    box.innerHTML = H.length ? '<div class="card-row"><b>최근 번역</b><button type="button" class="link-btn" id="trHistClear">모두 지우기</button></div>' + H.map(h => '<div class="tr-h"><button type="button" class="tr-h-main" data-tract="load" data-hid="' + h.id + '"><span lang="' + v20Esc((TRL[h.to] || TRL.en).ct) + '">' + v20Esc(h.out) + '</span><small>' + v20Esc(h.src) + ' · ' + v20Esc((TRL[h.from] || TRL.ko).n) + '→' + v20Esc((TRL[h.to] || TRL.en).n) + '</small></button><button type="button" class="tr-h-del" data-tract="del" data-hid="' + h.id + '" aria-label="이 번역 지우기" title="이 번역 지우기">✕</button></div>').join('') : '';
   }
   function v20RenderTr() {
     const sel = $('#trTarget'); if (!sel) return;
@@ -13487,7 +13502,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
   function v20RenderSettle() {
     const box = $('#stMembers'); if (!box) return;
     const M = v20Members();
-    box.innerHTML = M.map(m => '<span class="st-m">' + v20Esc(m.n) + (m.id === 'me' ? '' : '<button type="button" class="st-x" data-stdel="' + m.id + '" aria-label="' + v20Esc(m.n) + ' 빼기">✕</button>') + '</span>').join('');
+    box.innerHTML = M.map(m => '<span class="st-m">' + v20Esc(m.n) + (m.id === 'me' ? '' : '<button type="button" class="st-x" data-stdel="' + m.id + '" aria-label="' + v20Esc(m.n) + ' 빼기" title="정산에서 빼기">✕</button>') + '</span>').join('');
     $('#settleBadge').textContent = M.length > 1 ? M.length + '명' : '혼자';
     const rb = $('#stRound'); if (rb) rb.setAttribute('aria-pressed', v20.round ? 'true' : 'false');
     const out = $('#stOut');
@@ -14056,8 +14071,43 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     document.addEventListener('click', v20Click);
     document.addEventListener('click', v20SrcLink);
     ['#srcBox', '#faqBox'].forEach(sel => { const bx = $(sel); if (bx) bx.addEventListener('toggle', () => { const n = bx.querySelector(':scope > summary .src-n'); if (n) n.textContent = n.textContent.replace(/눌러서 (펼치기|접기)/, bx.open ? '눌러서 접기' : '눌러서 펼치기'); }); });
-    const vq = $('#v352Quick'); if (vq) vq.addEventListener('keydown', e => { if (e.target.id === 'v352QuickName' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); v352QuickGo(); } });
-    const mk = $('#mkName'); if (mk) mk.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkAdd(mk.value); } });
+    /* v3.7.9 2차: 한글 조합(IME) 중 Enter는 조합만 확정되고 약이 추가되지 않았다(실동선 1회 실패).
+       조합 중 Enter는 keyup에서 한 번만 추가하고, 바로 뒤따르는 Enter의 빈 입력 토스트는 건너뛴다 */
+    const vq = $('#v352Quick');
+    if (vq) {
+      let qIme = false, qAt = 0;
+      vq.addEventListener('keydown', e => {
+        if (e.target.id !== 'v352QuickName' || e.key !== 'Enter') return;
+        if (e.isComposing || e.keyCode === 229) { qIme = true; return; }
+        e.preventDefault(); qIme = false;
+        if (!(e.target.value || '').trim() && Date.now() - qAt < 800) return;
+        v352QuickGo();
+      });
+      vq.addEventListener('keyup', e => {
+        if (e.target.id !== 'v352QuickName' || e.key !== 'Enter' || !qIme) return;
+        qIme = false;
+        if ((e.target.value || '').trim()) { qAt = Date.now(); v352QuickGo(); }
+      });
+    }
+    const mk = $('#mkName');
+    if (mk) {
+      let mkIme = false, mkAt = 0;
+      mk.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        if (e.isComposing || e.keyCode === 229) { mkIme = true; return; }
+        e.preventDefault(); mkIme = false;
+        if (!mk.value.trim() && Date.now() - mkAt < 800) return;
+        mkAdd(mk.value);
+      });
+      mk.addEventListener('keyup', e => {
+        if (e.key !== 'Enter' || !mkIme) return;
+        mkIme = false;
+        const v = mk.value.trim();
+        if (v) { mkAt = Date.now(); mkAdd(v); }
+      });
+      /* 조합 확정 뒤에는 input 이벤트가 한 번 더 온다 — 미리보기 문장을 최신 값으로 맞춤 */
+      mk.addEventListener('compositionend', () => mkLiveSoon());
+    }
     /* v3.5.6: 입력 중·목적지 변경 때 판정 미리보기를 다시 계산(타자 중에는 120ms 묶음) */
     document.addEventListener('input', e => { const t = e.target; if (t && (t.id === 'mkName' || t.id === 'v352QuickName')) mkLiveSoon(); });
     document.addEventListener('change', e => { const t = e.target; if (t && (t.id === 'mkCountry' || t.id === 'mkEu' || t.id === 'v352QuickCountry')) mkLiveSoon(); });
@@ -14645,6 +14695,33 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       }
     } catch (e) { /* noop */ }
   }
+  /* v3.7.9 2차: 새 버전 배너는 흐름을 끊지 않을 때만 — 입력 중(포커스가 입력칸·선택칸 안)이거나
+     대화상자가 열려 있으면 끝날 때까지 미루고, 세션에 한 번만 띄운다. 닫기(×)는 이 세션 기억한다. */
+  const V30_UPD_KEY = 'pjtc.updNote';
+  let v30UpdSw = null, v30UpdTimer = null;
+  function v30UpdState() { try { return sessionStorage.getItem(V30_UPD_KEY) || ''; } catch (e) { return ''; } }
+  function v30UpdMark(v) { try { sessionStorage.setItem(V30_UPD_KEY, v); } catch (e) { /* noop */ } }
+  function v30UpdBlocked() {
+    const a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return true;
+    return $$('[role="dialog"][aria-modal="true"]').some(d => d.getClientRects().length > 0);
+  }
+  function v30UpdShow() {
+    const st = v30UpdState();
+    if (st === 'shown' || st === 'dismissed') return;   /* 세션에 한 번만 · 닫기(×) 기억 */
+    if ($('#updBar')) return;
+    if (v30UpdBlocked()) { v30UpdTimer = v30UpdTimer || setInterval(v30UpdShow, 600); return; }
+    if (v30UpdTimer) { clearInterval(v30UpdTimer); v30UpdTimer = null; }
+    v30UpdMark('shown');
+    const bar = document.createElement('div');
+    bar.className = 'upd-bar'; bar.id = 'updBar';
+    bar.innerHTML = '<span>새 버전이 준비되었습니다.</span><button type="button" id="updGo">새로 고침</button><button type="button" id="updClose" class="upd-x" aria-label="새 버전 안내 닫기">✕</button>';
+    (document.querySelector('main') || document.body).prepend(bar);
+    const b = $('#updGo');
+    if (b) b.addEventListener('click', () => { const w = v30UpdSw && (v30UpdSw.waiting || v30UpdSw.installing); if (w) w.postMessage({ type: 'SKIP_WAITING' }); setTimeout(() => location.reload(), 300); });
+    const x = $('#updClose');
+    if (x) x.addEventListener('click', () => { v30UpdMark('dismissed'); bar.remove(); });
+  }
   function v30Pwa() {
     const host = location.hostname || '';
     const localOk = /^(localhost|127\.0\.0\.1)$/.test(host);
@@ -14654,17 +14731,9 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     const chip = $('#offChip');
     navigator.serviceWorker.register('sw.js').then(reg => {
       if (chip) { chip.hidden = false; chip.title = '홈 화면에 추가하면 비행기 모드에서도 열립니다'; }
-      const showUpd = () => {
-        if ($('#updBar')) return;
-        const bar = document.createElement('div');
-        bar.className = 'upd-bar'; bar.id = 'updBar';
-        bar.innerHTML = '<span>새 버전이 준비되었습니다.</span><button type="button" id="updGo">새로 고침</button>';
-        (document.querySelector('main') || document.body).prepend(bar);
-        const b = $('#updGo');
-        if (b) b.addEventListener('click', () => { const w = reg.waiting || reg.installing; if (w) w.postMessage({ type: 'SKIP_WAITING' }); setTimeout(() => location.reload(), 300); });
-      };
-      if (reg.waiting) showUpd();
-      reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) showUpd(); }); });
+      v30UpdSw = reg;
+      if (reg.waiting) v30UpdShow();
+      reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) v30UpdShow(); }); });
     }).catch(() => { /* 파일이 없거나 http 환경이면 조용히 넘어간다 */ });
   }
 
@@ -15477,7 +15546,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
       '<span class="ko">' + escapeHtml(p.ko) + '</span>' +
       '<span class="tr" lang="' + L + '">' + escapeHtml(p.tr) + '</span>' +
       (p.pr ? '<span class="pr">' + escapeHtml(p.pr) + '</span>' : '') +
-      '<span class="acts"><button type="button" data-qpact="say" aria-label="읽어 주기">🔊</button><button type="button" data-qpact="copy" aria-label="복사">📋</button></span></div>'
+      '<span class="acts"><button type="button" data-qpact="say" aria-label="읽어 주기" title="읽어 주기">🔊</button><button type="button" data-qpact="copy" aria-label="복사" title="복사">📋</button></span></div>'
     ).join('') : '<div class="empty" style="margin-top:10px"><b>' + (talk.cat === 'fav' ? '즐겨찾기한 문장이 없습니다' : '저장한 문장이 없습니다') + '</b>문장의 즐겨찾기 버튼을 누르면 여기에 모습니다.</div>';
     const tg = LANGS[L];
     qsFind('#qsPapago').href = 'https://papago.naver.com/?sk=ko&tk=' + tg.pp;
@@ -16337,6 +16406,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }
     offsetAt, localToUtc, toDuration, toMin, activeMinutes, AIRPORTS, FLIGHT, LAYOVER,
     readPLink, makePLink: () => makePLink(),
     externalTarget: (ua, href) => v20ExternalTarget(ua, href),
+    /* v3.7.9 2차: 새 버전 배너 표시 규칙 테스트용 */
+    updShow: () => { v30UpdShow(); return !!document.getElementById('updBar'); }, updState: () => v30UpdState(), updBlocked: () => v30UpdBlocked(),
     letterText: () => v20LetterText(), medCardData: () => v346MedCardData(), medCardPng: () => v346DrawMedCard().then(c => c.toDataURL('image/png')), dayInfo: () => ({ date: $('#dayDate').value, city: $('#dayCity').value, n: dayData.items.length }),
     parseVoucherText, evalExpr, convert, analyzeWallet: () => analyzeWallet(), lockerStatus, arrCalc: () => arrCalc(), tripPhase: () => tripPhase(), budgetStats: () => v10BudgetStats(), tzOffsetMin, zonedEpoch, tripZone,
     mkDetect, mkJudge: (name, ck) => mkJudge({ name: name, keys: [] }, ck),

@@ -80,10 +80,10 @@ const letter = p => p.evaluate(() => document.getElementById('ltOut').textConten
     await p.fill('#ltBirth', '19420115'); await p.locator('#ltBirth').blur(); await W(150);
     ok((await letter(p)).indexOf('1942-01-15') >= 0, '② 8자리 19420115 → 1942-01-15');
     await p.fill('#ltBirth', '1899-12-31'); await p.locator('#ltBirth').blur(); await W(150);
-    ok((await letter(p)).indexOf('____-__-__') >= 0, '② 1899년 → 빈칸(범위 밖)');
+    ok((await letter(p)).indexOf('[YYYY-MM-DD]') >= 0, '② 1899년 → 안내 문구(범위 밖)');
     const fut = (new Date().getFullYear() + 1) + '-01-01';
     await p.fill('#ltBirth', fut); await p.locator('#ltBirth').blur(); await W(150);
-    ok((await letter(p)).indexOf('____-__-__') >= 0, '② 내년 날짜 → 빈칸');
+    ok((await letter(p)).indexOf('[YYYY-MM-DD]') >= 0, '② 내년 날짜 → 안내 문구');
     /* 여행 날짜 파서는 그대로(1990 미만 거부) */
     ok(await p.evaluate(() => window.PJTC && true), '② 앱 로드');
     ok(errs.length === 0, '② 페이지 오류 0', errs);
@@ -121,7 +121,7 @@ const letter = p => p.evaluate(() => document.getElementById('ltOut').textConten
     const empty = await p.evaluate(() => ({ e: document.getElementById('mkList').textContent, ph: document.getElementById('mkName').placeholder }));
     ok(/타이레놀·판콜·지사제/.test(empty.e) && empty.e.indexOf('콘서타') < 0 && empty.ph.indexOf('콘서타') < 0, '④ 빈 상태·입력 예시에서 콘서타 제거', empty);
     let lt = await letter(p);
-    ok(lt.indexOf('__-day') < 0 && lt.indexOf('____ days') >= 0, '④ 일수 없음 → "__-day" 대신 "____ days"', lt.slice(0, 200));
+    ok(lt.indexOf('__-day') < 0 && lt.indexOf('[N] days') >= 0 && !/_{3,}/.test(lt), '④ 일수 없음 → 빈칸 밑줄 대신 안내 문구 "[N] days"', lt.slice(0, 200));
     const warn = await p.evaluate(() => ({ h: document.getElementById('ltWarn').hidden, t: document.getElementById('ltWarn').textContent, dh: document.getElementById('ltDaysWrap').hidden }));
     ok(!warn.h && /여행 일수/.test(warn.t) && !warn.dh, '④ 빈 칸 안내(여행 일수) + 일수 입력칸 표시', warn);
     await p.fill('#ltDays', '5'); await W(150);

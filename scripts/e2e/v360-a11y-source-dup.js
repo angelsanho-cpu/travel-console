@@ -66,8 +66,8 @@ const QA = 'https://kouseikyoku.mhlw.go.jp/chugokushikoku/gyomu/bu_ka/iji/docume
 
     /* 1b. 글자로 넣은 별·점·화살표는 aria-hidden 안에 있다 */
     const srcHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    ok(/data-pact="fav" aria-pressed="' \+ \(talk\.fav\.indexOf\(p\.id\) >= 0\) \+ '" aria-label="즐겨찾기"><span aria-hidden="true">☆<\/span>/.test(srcHtml), '[1] 문장 즐겨찾기 ☆ — aria-label + aria-hidden', '');
-    ok(/aria-label="별 ' \+ n \+ '개"><span aria-hidden="true">★<\/span>/.test(srcHtml), '[1] 후기 별점 버튼 ★ — aria-hidden', '');
+    ok(/data-pact="fav"[\s\S]*?aria-label="즐겨찾기"( title="즐겨찾기")?><span aria-hidden="true">☆<\/span>/.test(srcHtml), '[1] 문장 즐겨찾기 ☆ — aria-label + aria-hidden', '');
+    ok(/aria-label="별 ' \+ n \+ '개"( title="별 ' \+ n \+ '개")?><span aria-hidden="true">★<\/span>/.test(srcHtml), '[1] 후기 별점 버튼 ★ — aria-hidden', '');
     ok(/\(isPick \? '<span aria-hidden="true">★ <\/span>'/.test(srcHtml), '[1] 재편성 추천 ★ — aria-hidden', '');
     ok(/id="offChip" hidden><span aria-hidden="true">●<\/span>/.test(srcHtml), '[1] 오프라인 점(●) — aria-hidden', '');
     /* 1c. 화면에 실제로 그려진 장식 기호 중 aria-hidden 밖에 있는 것 = 0 (가운뎃점 · 은 문장 구분자라 제외) */
